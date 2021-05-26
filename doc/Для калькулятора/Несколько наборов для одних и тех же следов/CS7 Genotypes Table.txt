@@ -1,0 +1,43 @@
+Sample Name	Run Name	Panel	Marker	Dye	Allele 1	Allele 2	Allele 3	Allele 4	Allele 5	AE Reason For Change 1	AE Reason For Change 2	AE Reason For Change 3	AE Reason For Change 4	AE Reason For Change 5	ADO	ME	BIN	AN	BD	CC	OVL	GQ	UD1	UD4	UD5	UD7	
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	LPL	B	10	11									false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13B	B	8	9	10								false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	FESFPS	B	10	11	12								false	true	1.0	1.0	1.0	-2.0	0.0	0.0					
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13A01	B	6	7									false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta D	B	11	12	16								false	true	1.0	1.0	1.0	-2.0	0.0	0.0					
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta C	G	5	9	11								false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta E	Y	7	12	13	16							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	LPL	B	7	8	9	10	11						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13B	B	6	7	8	9	10						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	FESFPS	B	7	8	9	10	11						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13A01	B	3	4	5	6	7						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta D	B	2.2	3.2	5	6	7						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta C	G	4	5	6	7	8						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta E	Y	5	6	7	8	9						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	LPL	B	10	11									false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13B	B	8	9	10								false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	FESFPS	B	10	11									false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13A01	B	5	6	7								false	true	1.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta D	B	9	11	16								false	true	1.0	1.0	1.0	-2.0	0.0	0.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta C	G	5	11	12								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-cs7	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta E	Y	10	12	13	15							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	LPL	B	OL	OL									false	false	1.0	0.0	0.0	-2.0	0.0	0.2					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13B	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	FESFPS	B	OL										false	false	1.0	0.0	0.0	-2.0	0.0	0.14					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13A01	B	5	7									false	false	0.0	0.0	0.0	-2.0	0.0	1.0					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta D	B	OL	OL									false	false	1.0	0.0	0.0	-2.0	0.0	0.2					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta C	G	OL	OL									false	false	1.0	0.0	0.0	-2.0	0.0	0.2					
+form	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta E	Y											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	LPL	B											false	true	-2.0	-2.0	-2.0	1.0	-2.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13B	B											false	true	-2.0	-2.0	-2.0	1.0	-2.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	FESFPS	B											false	true	-2.0	-2.0	-2.0	1.0	-2.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13A01	B											false	true	-2.0	-2.0	-2.0	1.0	-2.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta D	B											false	true	-2.0	-2.0	-2.0	1.0	-2.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta C	G											false	true	-2.0	-2.0	-2.0	1.0	-2.0	0.0					
+Neg_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta E	Y											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	LPL	B	11	13									false	true	1.0	1.0	0.0	1.0	0.0	0.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13B	B	6	9									false	true	1.0	1.0	0.0	1.0	0.0	0.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	FESFPS	B	11										false	true	1.0	1.0	0.0	1.0	0.0	0.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	F13A01	B	5	7									false	true	1.0	1.0	1.0	1.0	0.0	0.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta D	B	12	13									false	true	1.0	1.0	1.0	1.0	0.0	0.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta C	G	11	12									false	true	1.0	1.0	0.0	1.0	0.0	0.0					
+Pos_K	Gribalev_Kontrol_CS7_2016-07-03-14-19-00	PowerPlex_CS7_IDX_v2.0	Penta E	Y	7	15									false	true	1.0	1.0	1.0	1.0	0.0	0.0					

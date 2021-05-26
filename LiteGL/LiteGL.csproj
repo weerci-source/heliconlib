@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{10369E7F-C52E-4F2A-A0F5-A2BA5B86CD19}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>LiteGL</RootNamespace>
+    <AssemblyName>LiteGL</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>vbg%3bvvvvvq\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>retort_ss.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>2519E2B512197D82C4C0F8BCEF828A9477E199CA</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>LiteGL_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>false</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <TargetZone>LocalIntranet</TargetZone>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>Properties\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'TRIAL|AnyCPU'">
+    <OutputPath>bin\TRIAL\</OutputPath>
+    <DefineConstants>TRACE;TRIAL</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'TRIAL|x86'">
+    <OutputPath>bin\x86\TRIAL\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'TRIAL_DEBUG|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\TRIAL_DEBUG\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;TRIAL</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'TRIAL_DEBUG|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\TRIAL_DEBUG\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'no_access|AnyCPU'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\no_access\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;NACCESS</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'no_access|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\no_access\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>outer\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Word, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>outer\Microsoft.Office.Interop.Word.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationFramework.Aero" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite, Version=1.0.111.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SQLite.Core.1.0.111.0\lib\net46\System.Data.SQLite.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite.EF6, Version=1.0.111.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SQLite.EF6.1.0.111.0\lib\net46\System.Data.SQLite.EF6.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.SQLite.Linq, Version=1.0.111.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SQLite.Linq.1.0.111.0\lib\net46\System.Data.SQLite.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="Xceed.Wpf.AvalonDock, Version=3.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.3.5.0\lib\net40\Xceed.Wpf.AvalonDock.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Aero, Version=3.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.3.5.0\lib\net40\Xceed.Wpf.AvalonDock.Themes.Aero.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Metro, Version=3.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.3.5.0\lib\net40\Xceed.Wpf.AvalonDock.Themes.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.VS2010, Version=3.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.3.5.0\lib\net40\Xceed.Wpf.AvalonDock.Themes.VS2010.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit, Version=3.5.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>..\packages\Extended.Wpf.Toolkit.3.5.0\lib\net40\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="CommonSet\ApplicationOnTop.cs" />
+    <Compile Include="CommonSet\BaseDialog.cs" />
+    <Compile Include="CommonSet\BaseNotify.cs" />
+    <Compile Include="CommonSet\Common.cs" />
+    <Compile Include="CommonSet\CommonHelp.cs" />
+    <Compile Include="CommonSet\CommonRes.cs" />
+    <Compile Include="CommonSet\CommonRouting.cs" />
+    <Compile Include="CommonSet\CommonSettings.cs" />
+    <Compile Include="CommonSet\ErrorHandling.cs" />
+    <Compile Include="CommonSet\Hooks.cs" />
+    <Compile Include="CommonSet\IObserverLg.cs" />
+    <Compile Include="CommonSet\SC.cs" />
+    <Compile Include="CommonSet\Settings.cs" />
+    <Compile Include="CommonSet\SettingSerialize.cs" />
+    <Compile Include="CommonSet\Trial.cs" />
+    <Compile Include="CommonSet\ZeroConverter.cs" />
+    <Compile Include="Data\Fb.cs" />
+    <Compile Include="Data\FbDictionary.cs" />
+    <Compile Include="Data\FbLocus.cs" />
+    <Compile Include="Data\FbProfile.cs" />
+    <Compile Include="Data\LglCommand.cs" />
+    <Compile Include="Data\LoadOtherDb.cs" />
+    <Compile Include="Data\ProfileType.cs" />
+    <Compile Include="Frames\FrameAllele.xaml.cs">
+      <DependentUpon>FrameAllele.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Frames\FrameCompare.xaml.cs">
+      <DependentUpon>FrameCompare.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Frames\FrameFileStruct.xaml.cs">
+      <DependentUpon>FrameFileStruct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Frames\FrameProfile.xaml.cs">
+      <DependentUpon>FrameProfile.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Frames\GridViewColumnVisibilityManager.cs" />
+    <Compile Include="GlobalSuppressions.cs" />
+    <Compile Include="Handlers\BaseHandler.cs" />
+    <Compile Include="Handlers\BuilderComparer.cs" />
+    <Compile Include="Handlers\LocusHandler.cs" />
+    <Compile Include="Handlers\MessageBoxViewModel.cs" />
+    <Compile Include="Handlers\MessageInfo.cs" />
+    <Compile Include="Handlers\ProfileHandler.cs" />
+    <Compile Include="Handlers\SCHandler.cs" />
+    <Compile Include="Handlers\Unsubscriber.cs" />
+    <Compile Include="mdi\ClosingEventArgs.cs" />
+    <Compile Include="mdi\MdiChild.cs" />
+    <Compile Include="mdi\MdiContainer.cs" />
+    <Compile Include="mdi\MdiLayout.cs" />
+    <Compile Include="mdi\ThemeType.cs" />
+    <Compile Include="Model\Allele.cs" />
+    <Compile Include="Model\CopyTable.cs" />
+    <Compile Include="Model\FileStruct.cs" />
+    <Compile Include="Model\GroupTable.cs" />
+    <Compile Include="Model\Lang.cs" />
+    <Compile Include="Model\Locus.cs" />
+    <Compile Include="Model\Profile.cs" />
+    <Compile Include="Model\ProfileStore.cs" />
+    <Compile Include="Model\Project.cs" />
+    <Compile Include="Model\Synonym.cs" />
+    <Compile Include="Reports\ReportTemplates.cs" />
+    <Compile Include="Reports\ReportToExcel.cs" />
+    <Compile Include="Reports\ReportToWord.cs" />
+    <Compile Include="Research\BlendPresenter.cs" />
+    <Compile Include="Research\CognationPresenter.cs" />
+    <Compile Include="Research\CorrectDaata.cs" />
+    <Compile Include="Research\GridBlend.cs" />
+    <Compile Include="Research\Research.cs" />
+    <Compile Include="Research\ResearchMethod.cs" />
+    <Compile Include="Research\RtfOut.cs" />
+    <Compile Include="Search\ComparerProfile.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="ViewModels\AboutVM.cs" />
+    <Compile Include="ViewModels\AdminPswdVM.cs" />
+    <Compile Include="ViewModels\AlleleDialogVM.cs" />
+    <Compile Include="ViewModels\BlendVME.cs" />
+    <Compile Include="ViewModels\CognationVM.cs" />
+    <Compile Include="ViewModels\ColorBoxDialogVM.cs" />
+    <Compile Include="ViewModels\CompareVM.cs" />
+    <Compile Include="ViewModels\CustomDialogVM.cs" />
+    <Compile Include="ViewModels\DialogBehavior.cs" />
+    <Compile Include="ViewModels\GeneTableVM.cs" />
+    <Compile Include="ViewModels\IDialogBoxPresenter.cs" />
+    <Compile Include="ViewModels\IDialogViewModel.cs" />
+    <Compile Include="ViewModels\IUserDialogViewModel.cs" />
+    <Compile Include="ViewModels\LocusDialogVM.cs" />
+    <Compile Include="ViewModels\LocusVM.cs" />
+    <Compile Include="ViewModels\MainVM.cs" />
+    <Compile Include="ViewModels\FrameProfileVM.cs" />
+    <Compile Include="ViewModels\MessageBoxVM.cs" />
+    <Compile Include="ViewModels\OpenFileDialogVM.cs" />
+    <Compile Include="ViewModels\ProfileDialogVM.cs" />
+    <Compile Include="ViewModels\ProfileFromFileVM.cs" />
+    <Compile Include="ViewModels\ProfileVM.cs" />
+    <Compile Include="ViewModels\RelayCommand.cs" />
+    <Compile Include="ViewModels\SaveFileDialogVM.cs" />
+    <Compile Include="ViewModels\SelectAlleleDialogVM.cs" />
+    <Compile Include="ViewModels\SettingsVM.cs" />
+    <Compile Include="ViewModels\SynonymDialogVM.cs" />
+    <Compile Include="ViewModels\SynonymVM.cs" />
+    <Compile Include="ViewModels\TrialVM.cs" />
+    <Compile Include="View\AboutView.xaml.cs">
+      <DependentUpon>AboutView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AdminPswdView.xaml.cs">
+      <DependentUpon>AdminPswdView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\AlleleDialogView.xaml.cs">
+      <DependentUpon>AlleleDialogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\BlendVE.xaml.cs">
+      <DependentUpon>BlendVE.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CognationView.xaml.cs">
+      <DependentUpon>CognationView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ColorDialogPresenter.cs" />
+    <Compile Include="View\CompareView.xaml.cs">
+      <DependentUpon>CompareView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\GeneTableView.xaml.cs">
+      <DependentUpon>GeneTableView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LocusDialog.xaml.cs">
+      <DependentUpon>LocusDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\LocusView.xaml.cs">
+      <DependentUpon>LocusView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MessageBoxView.cs" />
+    <Compile Include="View\OpenFileDialogPresenter.cs" />
+    <Compile Include="View\ProfileDialogView.xaml.cs">
+      <DependentUpon>ProfileDialogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileFromFile.xaml.cs">
+      <DependentUpon>ProfileFromFile.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileView.xaml.cs">
+      <DependentUpon>ProfileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SaveFileDialogPresenter.cs" />
+    <Compile Include="View\SelectedAlleleDialog.xaml.cs">
+      <DependentUpon>SelectedAlleleDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SettingsAddView.xaml.cs">
+      <DependentUpon>SettingsAddView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SynonymDialogView.xaml.cs">
+      <DependentUpon>SynonymDialogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SynonymView.xaml.cs">
+      <DependentUpon>SynonymView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TrialView.xaml.cs">
+      <DependentUpon>TrialView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Frames\FrameAllele.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Frames\FrameCompare.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Frames\FrameFileStruct.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Frames\FrameProfile.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="View\AboutView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\AdminPswdView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\AlleleDialogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\BlendVE.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\CognationView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\CompareView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\GeneTableView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\LocusDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\LocusView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfileDialogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfileFromFile.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfileView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SelectedAlleleDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SettingsAddView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SynonymDialogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SynonymView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\TrialView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="LiteGLH.chm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\app.manifest" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\NewProjectPng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\OpenProjectPng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\SaveProjectPng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\CloseApplicationPng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\TableOfGenoTypePng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\CompareProfilePng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\CognationPng.png" />
+    <Resource Include="img\MixPng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\ExpertPng.png" />
+    <Resource Include="img\HelpPng.png" />
+    <Resource Include="img\LocusesPng.png" />
+    <Resource Include="img\SettingsPng.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="retort_ss.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Down.png" />
+    <Resource Include="img\Up.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Add.png" />
+    <Resource Include="img\Delete.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Edit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Brush.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Add_16.png" />
+    <Resource Include="img\Delete_16.png" />
+    <Resource Include="img\Edit_16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Load16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Chec16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\UnCheck16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\ForkArrow16.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\SyncArrow_32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Down_16.png" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Resource Include="img\Close.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.6.1">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.6.1 %28x86 и x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="img\Direction.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Work.txt" />
+    <Resource Include="Изменения фиксации.txt" />
+    <Resource Include="img\View_32x.png" />
+    <Resource Include="img\Excel_16.png" />
+    <Resource Include="img\plus_16.png" />
+    <Resource Include="img\Excel_48.png" />
+    <Resource Include="img\OpenFolder_32x.png" />
+    <Resource Include="img\OpenFolder_16x.png" />
+    <Resource Include="img\Danger_11x.png" />
+    <Resource Include="img\Danger_16x.png" />
+    <Resource Include="img\Synonym_16x.png" />
+    <Resource Include="img\Word_48.png" />
+    <Resource Include="img\Up_16.png" />
+    <Resource Include="img\Direction_16.png" />
+    <Resource Include="img\Help.png" />
+    <Resource Include="img\Help_32x.png" />
+    <Resource Include="img\Word_16.png" />
+    <Resource Include="img\add_40x.png" />
+    <Resource Include="img\DownFile_32x.png" />
+    <Resource Include="img\UpFile_32x.png" />
+    <Resource Include="img\next_16x.png" />
+    <Resource Include="img\prev_16x.png" />
+    <Resource Include="img\Astra_32.png" />
+    <Resource Include="img\Remove_16x.png" />
+    <Resource Include="img\edit_22x.png" />
+    <Resource Include="img\Copy_16x.png" />
+    <Resource Include="img\Main.png" />
+    <Content Include="outer\Microsoft.Office.Interop.Excel.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>call C:\temp\LiteGeneLib\LiteGL\after_compile.cmd</PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="..\packages\System.Data.SQLite.Core.1.0.111.0\build\net46\System.Data.SQLite.Core.targets" Condition="Exists('..\packages\System.Data.SQLite.Core.1.0.111.0\build\net46\System.Data.SQLite.Core.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Данный проект ссылается на пакеты NuGet, отсутствующие на этом компьютере. Используйте восстановление пакетов NuGet, чтобы скачать их.  Дополнительную информацию см. по адресу: http://go.microsoft.com/fwlink/?LinkID=322105. Отсутствует следующий файл: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\System.Data.SQLite.Core.1.0.111.0\build\net46\System.Data.SQLite.Core.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.Data.SQLite.Core.1.0.111.0\build\net46\System.Data.SQLite.Core.targets'))" />
+  </Target>
+</Project>

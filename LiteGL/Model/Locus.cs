@@ -1,0 +1,212 @@
+﻿using LiteGL.CommonSet;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Linq;
+
+namespace LiteGL.Model
+{
+    public class Locus : BaseNotify
+    {
+        /// <summary>
+        /// Копирующий конструктор
+        /// </summary>
+        /// <param name="locus">Локус, который требуется скопировать</param>
+        /// <param name="deep">deep, если установлен в true, то копируются аллели </param>
+        public Locus(Locus locus, bool deep = true)
+        {
+            Id = locus.Id;
+            name = locus.Name;
+            ord = locus.Ord;
+            allowCalc = locus.allowCalc;
+            MinFreq = locus.MinFreq;
+            if (deep)
+            {
+                this.Allelies = new ObservableCollection<Allele>(
+                    from a in locus.Allelies
+                    select new Allele
+                    {
+                        Id = a.Id,
+                        Name = a.Name,
+                        Freq = a.Freq,
+                        LocusId = a.LocusId,
+                        Unknown = a.Unknown
+                    });
+            }
+        }
+
+        /// <summary>
+        /// Пустрой конструктор
+        /// </summary>
+        public Locus() { }
+
+        #region Properties
+
+        /// <summary>
+        /// Идентификатор локуса униклаьный, не зависимый от базы
+        /// </summary>
+        private Guid _Guid = Guid.NewGuid();
+
+        /// <summary>
+        /// Идентификатор локуса в базе данных
+        /// </summary>
+        private int _Id = 0;
+        public int Id { get => _Id; set { _Id = value; Unknown = value == 0; OnPropertyChanged("Id"); } }
+
+        private bool _Unknown = true;
+        public bool Unknown { get { return _Unknown; } set { _Unknown = value; Debug.WriteLine($" Unknown is {value}--- Id = {Id}"); OnPropertyChanged("Unknown"); } }
+
+        /// <summary>
+        /// Имя профиля
+        /// </summary>
+        private string name;
+        public string Name
+        {
+            get
+            {
+                return name;
+            }
+            set
+            {
+                string s = value.Trim();
+                if (s != name)
+                {
+                    name = s;
+                    OnPropertyChanged("Name");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Значение определяющие порядковый номер локуса в наборе локусов
+        /// </summary>
+        private int ord;
+        public int Ord
+        {
+            get
+            {
+                return ord;
+            }
+            set
+            {
+                if (value != ord)
+                {
+                    ord = value;
+                    OnPropertyChanged("Ord");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Показывает, участвует ли локус в расчетах
+        /// </summary>
+        private bool allowCalc;
+        public bool AllowCalc
+        {
+            get => allowCalc;
+            set
+            {
+                if (value != allowCalc)
+                {
+                    allowCalc = value;
+                    OnPropertyChanged("AllowCalc");
+                }
+            }
+
+        }
+
+        /// <summary>
+        /// Показывает, минимальную частоту встречаемости аллели
+        /// </summary>
+        private double _MinFreq;
+        public double MinFreq
+        {
+            get => _MinFreq;
+            set
+            {
+                if (value != _MinFreq)
+                {
+                    _MinFreq = value;
+                    OnPropertyChanged("MinFreq");
+                }
+            }
+        }
+        /// <summary>
+        /// Список аллелей локуса
+        /// </summary>
+        private ObservableCollection<Allele> allelies = new ObservableCollection<Allele>();
+        public ObservableCollection<Allele> Allelies
+        {
+            get
+            {
+                return allelies;
+            }
+
+            set
+            {
+                allelies = value;
+                OnPropertyChanged("Allelies");
+            }
+        }
+
+        #endregion
+
+    }
+
+    public class LocusNameComparer : IEqualityComparer<Locus>
+    {
+        public bool Equals(Locus x, Locus y)
+        {
+            if (ReferenceEquals(x, y)) return true;
+            if (ReferenceEquals(x, null) || ReferenceEquals(y, null))
+                return false;
+            return x.Name == y.Name;
+        }
+        public int GetHashCode(Locus locus)
+        {
+            if (ReferenceEquals(locus, null)) return 0;
+            int hashLocusName = locus.Name == null ? 0 : locus.Name.GetHashCode();
+
+            return hashLocusName;
+        }
+    }
+
+    public class LocusIdNameComparer : IEqualityComparer<Locus>
+    {
+        public bool Equals(Locus x, Locus y)
+        {
+            if (Object.ReferenceEquals(x, y)) return true;
+            if (Object.ReferenceEquals(x, null) || Object.ReferenceEquals(y, null))
+                return false;
+            return x.Name == y.Name && x.Id == y.Id;
+        }
+        public int GetHashCode(Locus locus)
+        {
+            if (Object.ReferenceEquals(locus, null)) return 0;
+            int hashLocusName = locus.Name == null ? 0 : locus.Name.GetHashCode();
+            int hashLocusId = locus.Id.GetHashCode();
+
+            return hashLocusId ^ hashLocusName;
+        }
+    }
+
+    public class CheckedLocus : Locus
+    {
+        public CheckedLocus() { }
+        public CheckedLocus(Locus locus)
+        {
+            Id = locus.Id;
+            Name = locus.Name;
+            Ord = locus.Ord;
+            AllowCalc = locus.AllowCalc;
+            IsChecked = false;
+            MinFreq = locus.MinFreq;
+        }
+
+        private bool _IsChecked = false;
+        public bool IsChecked { get => _IsChecked; set { _IsChecked = value; OnPropertyChanged("IsChecked"); } }
+    }
+
+
+}

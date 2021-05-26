@@ -1,0 +1,79 @@
+Sample Name	Run Name	Panel	Marker	Dye	Allele 1	Allele 2	Allele 3	Allele 4	Allele 5	AE Reason For Change 1	AE Reason For Change 2	AE Reason For Change 3	AE Reason For Change 4	AE Reason For Change 5	ADO	ME	BIN	AN	BD	CC	OVL	GQ	UD1	UD4	UD5	UD7	
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	AM	B	X										false	false	0.0	0.0	0.0	-2.0	0.0	0.7					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D7S1517	B	18	20	21	25							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D3S1744	B	14	17	19								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D12S391	B	18	22	23	24							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D2S1360	B	20	23	24	25							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D6S474	B	13	14	16								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D4S2366	B	9	10	12	13							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D8S1132	G	17	19	21	23							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D5S2500	G	11										false	false	0.0	0.0	0.0	-2.0	0.0	1.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D18S51	G	12	15	16	20							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D21S2055	G	19.1										false	false	0.0	0.0	0.0	-2.0	0.0	0.7					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D10S2325	Y	12	13									false	false	0.0	0.0	0.0	-2.0	0.0	0.7					
+A-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	SE33	Y	18	21.2	25.2	29.2							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	AM	B	X	Y									false	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D7S1517	B	16	17	18	19	20						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D3S1744	B	13	14	15	16	17						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D12S391	B	15	16	17	18	19						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D2S1360	B	19	20	21	22	23						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D6S474	B	13	14	15	16	17						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D4S2366	B	9	10	11	11.2	12						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D8S1132	G	12.1	13.1	14.1	15	16						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D5S2500	G	9	10	11	12	13						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D18S51	G	8	9	10	10.2	11						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D21S2055	G	16.1	17.1	18.1	19.1	20.1						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D10S2325	Y	6	7	8	9	10						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+ALL	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	SE33	Y	6.3	7.3	8	9	10						true	false	-2.0	-2.0	0.0	-2.0	0.0	1.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	AM	B	X										false	false	0.0	0.0	0.0	-2.0	0.0	1.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D7S1517	B	18	20	22	25							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D3S1744	B	17	19									false	false	0.0	0.0	0.0	-2.0	0.0	0.7					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D12S391	B	15	23	24								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D2S1360	B	20	23	25	29							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D6S474	B	14	15	16								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D4S2366	B	9	10	12								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D8S1132	G	17	19									false	false	0.0	0.0	0.0	-2.0	0.0	1.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D5S2500	G	11	13	14								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D18S51	G	12	15	16	18							false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D21S2055	G	19.1	25	26								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D10S2325	Y	9	11	13								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+B-1-hd	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	SE33	Y	25.2	28.2	29.2								false	false	0.0	1.0	0.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	AM	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D7S1517	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D3S1744	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D12S391	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D2S1360	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D6S474	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D4S2366	B											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D8S1132	G											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D5S2500	G											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D18S51	G											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D21S2055	G											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D10S2325	Y											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Form	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	SE33	Y											false	false	-2.0	1.0	-2.0	-2.0	0.0	0.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	AM	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D7S1517	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D3S1744	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D12S391	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D2S1360	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D6S474	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D4S2366	B											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D8S1132	G											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D5S2500	G											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D18S51	G											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D21S2055	G											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D10S2325	Y											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Neg_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	SE33	Y											false	false	-2.0	-2.0	-2.0	0.0	-2.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	AM	B	X	Y									false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D7S1517	B	20	22									false	false	0.0	0.0	0.0	0.0	0.0	0.7					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D3S1744	B	18										false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D12S391	B	18	24									false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D2S1360	B	22	25									false	false	0.0	0.0	0.0	0.0	0.0	0.7					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D6S474	B	16										false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D4S2366	B	9	14									false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D8S1132	G	20	24									false	false	0.0	0.0	0.0	0.0	0.0	0.7					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D5S2500	G	11	15									false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D18S51	G	15	18									false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D21S2055	G	19.1	26									false	false	0.0	0.0	0.0	0.0	0.0	0.7					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	D10S2325	Y	8	14									false	false	0.0	0.0	0.0	0.0	0.0	1.0					
+Pos_K	Gribalev_E_Kontrol-HD-CS7_2016-07-19-02-15-02	HDplex_Panels_v3	SE33	Y	23.2	26.2									false	false	0.0	0.0	0.0	0.0	0.0	1.0					

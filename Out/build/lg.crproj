@@ -1,0 +1,4 @@
+<project outputDir="C:\temp\LiteGeneLib\Out\trial\Confused" baseDir="C:\temp\LiteGeneLib\Out\trial" xmlns="http://confuser.codeplex.com">
+  <packer id="compressor" />
+  <module path="LiteGL.exe" />
+</project>

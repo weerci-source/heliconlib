@@ -1,0 +1,208 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using static LiteGL.Handlers.BuilderComparer.ComparePresenter;
+
+namespace LiteGL.Research
+{
+    public static class RtfExcelOut
+    {
+        public static string Header(OutFormat format)
+        {
+            return format == OutFormat.Rtf ? @"{\rtf1\ansi\ansicpg1251\deff0\deflang1049{\fonttbl{\f0\fnil\fcharset0 Calibri;}}" : "";
+        }
+
+        #region Частоты
+
+        public static string Freq(Allele[] alleles, OutFormat format, bool withHeader = false)
+        {
+            StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
+            for (int i = 0; i < alleles.Length; i++)
+                if (i < alleles.Length - 1)
+                    sb.Append(format == OutFormat.Rtf ?
+                            $@"\fs23\i p\i0{{\sub {alleles[i].Name}}}=\fs19 {alleles[i].Freq}; " :
+                            $"P{alleles[i].Name}={alleles[i].Freq}; "
+                            );
+                else
+                    sb.Append(format == OutFormat.Rtf ?
+                        $@"\fs23\i p\i0{{\sub {alleles[i].Name}}}=\fs19 {alleles[i].Freq}" :
+                        $"P{alleles[i].Name}={alleles[i].Freq}"
+                        );
+            return sb.ToString();
+        }
+
+        #endregion
+
+        #region Formula
+
+        /// <summary>
+        /// Прямая идентификация один ребенок
+        /// </summary>
+        /// <param name="a">Первая аллель</param>
+        /// <param name="b">Вторая аллель</param>
+        /// <returns></returns>
+        public static string DIR(Allele a, Allele b, OutFormat format, bool withHeader = false)
+        {
+            StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
+            if (b == null)
+                //pa*pa
+                sb.Append(format == OutFormat.Rtf ? $@"{pn(a.Name)}{pq(2)}" : $"P{a.Name}*P{a.Name}");
+            else
+                //2 * pa * pb
+                sb.Append(format == OutFormat.Rtf ? $@"2{pn(a.Name)} {pn(b.Name)}" : $"2*P{a.Name}*P{b.Name}");
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Ребенок и один предполагаемый родитель
+        /// </summary>
+        public static string CAP(Allele a, Allele b, OutFormat format, bool withHeader = false)
+        {
+            StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
+            if (b == null)
+                //pa * (2 – pa) 
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"{pn(a.Name)}(2-{pn(a.Name)})" :
+                    $"P{a.Name}*(2-P{a.Name})"
+                    );
+            else
+                //(pa+pb)*(2-(pa+pb))
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)}))" :
+                    $"(P{a.Name}+P{b.Name})*(2-(P{a.Name}+P{b.Name}))"
+                    );
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Ребенок и два предполагаемых родителя
+        /// </summary>
+        public static string TPP(Allele a, Allele b, OutFormat format, bool withHeader = false)
+        {
+            StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
+            if (b == null)
+                //(pa * (2 – pa))^2
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"({pn(a.Name)}(2-{pn(a.Name)})){pq(2)}" :
+                    $"(P{a.Name}*(2-P{a.Name}))^2"
+                    );
+            else
+                //2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"2{pn(a.Name)}(2-{pn(a.Name)})*{pn(b.Name)}(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}" :
+                    $"2*P{a.Name}(2-P{a.Name})*P{b.Name}(2-P{b.Name})-2*P{a.Name}*P{b.Name}*2P{a.Name}*P{b.Name}"
+                    );
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Один известный и один предполагаемый родитель
+        /// </summary>
+        public static string OKOP(Allele a, Allele b, OutFormat format, bool withHeader = false)
+        {
+            StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
+            if (b == null)
+                //pa * (2 – pa) 
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"{pn(a.Name)}(2-{pn(a.Name)})" :
+                    $"P{a.Name}*(2-P{a.Name})"
+                    );
+            else
+                //(pa+pb)*(2-pa+pb)
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"({pn(a.Name)}+{pn(b.Name)})*(2-{pn(a.Name)}+{pn(b.Name)})" :
+                    $"(P{a.Name}+P{b.Name})*(2-P{a.Name}+P{b.Name})"
+                    );
+
+            return sb.ToString();
+        }
+
+        public static string pX(IEnumerable<Allele> a, int x)
+        {
+            StringBuilder sb = new StringBuilder();
+            if (a.Count() > 1)
+                sb.Append("(" + a.Select(n => n.Name).Aggregate(new StringBuilder(), (n, next) => { if (n.Length > 0) n.Append("+"); n.Append(pn(next)); return n; }) + $@"){pq(2 * x)}");
+            else
+                sb.Append(a.Select(n => n.Name).Aggregate(new StringBuilder(), (n, next) => { if (n.Length > 0) n.Append("+"); n.Append(pn(next)); return n; }) + $@"{pq(2 * x)}");
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// ОБщая формула расчета
+        /// </summary>
+        /// <param name="u">Неизвестные аллели</param>
+        /// <param name="e">Аллели смеси</param>
+        /// <returns>Формула в формате rtf</returns>
+        public static string pP(IEnumerable<Allele> u, IEnumerable<Allele> e, int cnt)
+        {
+            //string se = $"{ e.Select(n => n.Name).Aggregate(String.Empty, (n, next) => n == String.Empty ? next : n + "," + next)} ".TrimEnd();
+            //if (u == null)
+            //    return $@"{{\fs23\i P{{\sub {cnt}}}\i0(\fs20\u981\'3f|{se}\fs23 ) = }}";
+            //else
+            //{
+            //    string su = $"{ u.Select(n => n.Name).Aggregate(String.Empty, (n, next) => n == String.Empty ? next : n + "," + next)} ".TrimEnd();
+            //    return $@"{{\fs23\i P{{\sub {cnt}}}\i0(\fs20 {su}|{se}\fs23 ) = }}";
+            //}
+            return "";
+        }
+
+        /// <summary>
+        /// Возвращает в формате RTF список аллелей локуса
+        /// </summary>
+        /// <param name="locus">Локус</param>
+        /// <returns>Строка в формате RTF</returns>
+        public static string AlleliesToRtf(Model.Locus locus)
+        {
+            if (locus.Allelies.Count == 0)
+                return "";
+
+            return $"{ locus.Allelies.Select(n => $"{pn(n.Name)}={n.Freq}").Aggregate(String.Empty, (n, next) => n == String.Empty ? next : n + "; " + next)}".TrimEnd();
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Переданное число возвращает в формате точки с запятой и со степенью
+        /// </summary>
+        /// <param name="value"></param>
+        /// <returns></returns>
+        public static string DoubleToReport(double value, bool withPlus = false)
+        {
+            string result = value.ToString("G4");
+
+            Regex regex;
+            if (withPlus)
+                regex = new Regex(@"E");
+            else
+                regex = new Regex(@"E\+*");
+            result = regex.Replace(result, "x");
+            string[] arr = result.Split('x');
+            if (arr.Length > 1)
+                return $@"{{\fs24 {arr[0]}x10\super {arr[1]}}}";
+            else
+                return $@"{{\fs24 {arr[0]}}}";
+
+        }
+
+        #region Helper
+
+        private static string pn(string name)
+        {
+            return $@"{{\fs23\i p\i0{{\sub {name}}}}}";
+        }
+        private static string pq(int pow)
+        {
+            return $@"{{\fs23\super {pow}}}";
+        }
+
+        #endregion
+    }
+
+    public enum OutFormat { Excel, Rtf }
+}

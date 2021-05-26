@@ -1,0 +1,62 @@
+﻿<Window x:Class="LiteGL.View.AdminPswdView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+        mc:Ignorable="d"
+        Title="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Title}" 
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen" 
+        Icon="/LiteGL;component/retort_ss.ico"
+        ResizeMode="NoResize" 
+        TextInput="Window_TextInput"
+        >
+    <DockPanel Margin="4" FocusManager.FocusedElement="{Binding ElementName=tbPswd}" >
+        <DockPanel x:Name="spAdminConfirm" Visibility="{Binding AdminInput}">
+            <TextBlock Text="Программа не авторизованна для запуска на выбранном носителе." TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center" VerticalAlignment="Center" Width="200"/>
+        </DockPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+            <StackPanel x:Name="spSetPassword" Visibility="{Binding PasswordPanel}">
+                <GroupBox>
+                    <GroupBox.Header>
+                        <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=AdminUser}"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <DockPanel Margin="0,2">
+                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=AdminPswd_Pswd}" HorizontalAlignment="Left" />
+                            <TextBox x:Name="tbPswd" Text="{Binding AdminPassowrd, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right"  Width="130" Margin="5,0,0,0"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,2" x:Name="spConfirm">
+                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=AdminPswd_Confirm}" HorizontalAlignment="Left"/>
+                            <TextBox Text="{Binding AdminConfirm, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right" Width="130" Margin="5,0,0,0"/>
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox x:Name="gbModerator">
+                    <GroupBox.Header>
+                        <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=ModeratorUser}"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <DockPanel Margin="0,2">
+                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=AdminPswd_Pswd}" HorizontalAlignment="Left" />
+                            <TextBox Text="{Binding ModeratorPassowrd, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right" Width="130" Margin="5,0,0,0"/>
+                        </DockPanel>
+                        <DockPanel Margin="0,2" >
+                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=AdminPswd_Confirm}" HorizontalAlignment="Left"/>
+                            <TextBox Text="{Binding ModeratorConfirm, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Right" Width="130" Margin="5,0,0,0"/>
+                        </DockPanel>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+            <StackPanel x:Name="spButtons" Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding ButtonsPanel}">
+                <Button x:Name="btn_Ok" IsDefault="True" IsEnabled="{Binding IsEnabled}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok}" Style="{StaticResource ButtonDialog}" Command="{Binding OkCommand}"/>
+                <Button Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}"  Command="{Binding CancelCommand}" Style="{StaticResource ButtonDialog}"/>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

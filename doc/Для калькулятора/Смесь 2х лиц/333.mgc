@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<ProfileStore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>C:\Users\dima\Documents\Projects\LiteGeneLib\doc\Для калькулятора\Смесь 2х лиц\333.mgc</Name>
+  <Profiles>
+    <Profile>
+      <Id>0</Id>
+      <Name>2</Name>
+      <TypeId>0</TypeId>
+      <Locuses>
+        <Locus>
+          <Id>1</Id>
+          <Name>CSF1PO</Name>
+          <Ord>1</Ord>
+          <AllowCalc>true</AllowCalc>
+          <Allelies />
+        </Locus>
+      </Locuses>
+      <IsUnique>true</IsUnique>
+    </Profile>
+    <Profile>
+      <Id>0</Id>
+      <Name>23</Name>
+      <TypeId>0</TypeId>
+      <Locuses>
+        <Locus>
+          <Id>2</Id>
+          <Name>D3S1358</Name>
+          <Ord>2</Ord>
+          <AllowCalc>true</AllowCalc>
+          <Allelies />
+        </Locus>
+      </Locuses>
+      <IsUnique>true</IsUnique>
+    </Profile>
+  </Profiles>
+</ProfileStore>

@@ -1,0 +1,50 @@
+﻿<Window x:Class="LiteGL.View.AboutView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:LiteGL.View"
+        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+        mc:Ignorable="d"
+        Title="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Title}" 
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterScreen" 
+        Icon="/LiteGL;component/retort_ss.ico"
+        ResizeMode="NoResize" ShowInTaskbar="False"
+        Width="490"
+        >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1"/>
+            <RowDefinition Height="45"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="315"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" >
+            <Image Source="/LiteGL;component/img/Main.png" Stretch="Fill" Margin="10,0"/>
+            <Label Content="{Binding AssemblyTitle}" FontFamily="Georgia" FontSize="30" VerticalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Margin="15,2" Grid.ColumnSpan="2">
+            <TextBlock Text="{Binding AssemblyVersion}" Margin="0,5,0,0"/>
+            <TextBlock Text="{Binding AssemblyCopyright}"/>
+            <TextBlock Margin="0,10,0,10" >
+                Разработчики:<LineBreak/>
+                Иванов Дмитрий Валерьевич<LineBreak/>Грибалев Евгений Сергеевич<LineBreak/><LineBreak/>
+                Нам очень важно Ваше мнение!<LineBreak/>
+                Напишите нам об опыте практического использования, обнаруженных ошибках.<LineBreak/>
+                Приветствуются Ваши предложения и замечания.<LineBreak/><LineBreak/>Связаться с нами можно по почте: <Hyperlink Click="Hyperlink_Click">litegenelib@yandex.ru</Hyperlink>
+            </TextBlock>
+        </StackPanel>
+        <Rectangle Fill="Gray" Height="11" Grid.Row="2" Grid.ColumnSpan="2"/>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left" Visibility="{Binding IsTrial}">
+            <Button Content="{Binding Source={x:Static cmn:Common.Res}, Path=TrialWindow_SaveKey}"  Command="{Binding SaveKeyCommand}" Style="{StaticResource ButtonDialog}" Margin="15,0" Visibility="{Binding IsTrial}"/>
+        </StackPanel>
+        <StackPanel x:Name="spButtons" Grid.Row="3" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Close}"  Command="{Binding CancelCommand}" Style="{StaticResource ButtonDialog}" Margin="0,0,15,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

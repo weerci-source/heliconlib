@@ -1,0 +1,175 @@
+﻿using LiteGL.CommonSet;
+using System;
+using System.Collections.Generic;
+
+namespace LiteGL.Model
+{
+    public class Allele : BaseNotify
+    {
+        /// <summary>
+        /// Копирующий конструктор
+        /// </summary>
+        /// <param name="allele">Аллель, которую требуется скопировать</param>
+        public Allele(Allele allele)
+        {
+            Id = allele.Id;
+            this.name = allele.Name;
+            this.freq = allele.Freq;
+            this.Ord = allele.Ord;
+            LocusId = allele.LocusId;
+            Unknown = allele.Unknown;
+        }
+
+        public Allele() { }
+
+        private string name;
+        private double freq;
+
+        private int _Id;
+        public int Id
+        {
+            get => _Id;
+            set { _Id = value; OnPropertyChanged("Id"); }
+        }
+        public string Name
+        {
+            get
+            {
+                return name;
+            }
+            set
+            {
+                if (value != name)
+                {
+                    name = value;
+                    Ord = Common.GetDouble(name);
+                    OnPropertyChanged("Name");
+                }
+            }
+        }
+        public double Freq
+        {
+            get
+            {
+                return freq;
+            }
+            set
+            {
+                if (value != freq)
+                {
+                    freq = value;
+                    OnPropertyChanged("Freq");
+                }
+            }
+        }
+        public int LocusId { get; set; }
+        public double Ord { get; set; }
+        
+        /// <summary>
+        /// Флаг для аллели с неизвестной частотой встречаемости
+        /// </summary>
+        private int _Unknown = 0;
+        public int Unknown { get => _Unknown; set { _Unknown = value; OnPropertyChanged("Unknown"); } }
+    }
+
+    /// <summary>
+    /// Сравнивает аллели только по имени, применяется для сравнения аллелей только внутри одного локуса, 
+    /// при загрузке профиля из файла, т.е. когда идентификатор локуса и аллеля не известен
+    /// </summary>
+    public class AlleleNameComparer : IEqualityComparer<Allele>
+    {
+        public bool Equals(Allele x, Allele y)
+        {
+            if (Object.ReferenceEquals(x, y)) return true;
+            if (x is null || y is null)
+                return false;
+            return x.Name == y.Name;
+        }
+        public int GetHashCode(Allele obj)
+        {
+            if (obj is null) return 0;
+            int hashLocusName = obj.Name == null ? 0 : obj.Name.GetHashCode();
+
+            return hashLocusName;
+        }
+    }
+
+    public class CheckedAlleleNameComparer : IEqualityComparer<CheckedAllele>
+    {
+        public bool Equals(CheckedAllele x, CheckedAllele y)
+        {
+            if (Object.ReferenceEquals(x, y)) return true;
+            if (x is null || y is null)
+                return false;
+            return x.Name == y.Name;
+        }
+        public int GetHashCode(CheckedAllele obj)
+        {
+            if (obj is null) return 0;
+            int hashLocusName = obj.Name == null ? 0 : obj.Name.GetHashCode();
+
+            return hashLocusName;
+        }
+    }
+
+    /// <summary>
+    /// Сравнивает аллели только по имени, применяется для сравнения аллелей только внутри одного локуса, 
+    /// при загрузке профиля из файла, т.е. когда идентификатор локуса и аллеля не известен
+    /// </summary>
+    public class AlleleLocusIdNameComparer : IEqualityComparer<Allele>
+    {
+        public bool Equals(Allele x, Allele y)
+        {
+            if (Object.ReferenceEquals(x, y)) return true;
+            if (x is null || y is null)
+                return false;
+            return x.Id == y.Id && x.Name == y.Name;
+        }
+        public int GetHashCode(Allele obj)
+        {
+            if (obj is null) return 0;
+            int hasAlleleId = obj.Id.GetHashCode();
+            int hashAlleleName = obj.Name == null ? 0 : obj.Name.GetHashCode();
+
+            return hasAlleleId ^ hashAlleleName;
+        }
+    }
+
+    public class AlleleIdNameComparer : IEqualityComparer<Allele>
+    {
+        public bool Equals(Allele x, Allele y)
+        {
+            if (Object.ReferenceEquals(x, y)) return true;
+            if (x is null || y is null)
+                return false;
+            return x.LocusId == y.LocusId && x.Name == y.Name;
+        }
+        public int GetHashCode(Allele obj)
+        {
+            if (obj is null) return 0;
+            int hasAlleleId = obj.LocusId.GetHashCode();
+            int hashAlleleName = obj.Name == null ? 0 : obj.Name.GetHashCode();
+
+            return hasAlleleId ^ hashAlleleName;
+        }
+    }
+
+    public class CheckedAllele : Allele
+    {
+        public CheckedAllele() { }
+        public CheckedAllele(Allele allele)
+        {
+            Id = allele.Id;
+            Name = allele.Name;
+            Freq = allele.Freq;
+            LocusId = allele.LocusId;
+            IsChecked = false;
+            Ord = allele.Ord;
+        }
+
+        private bool _IsChecked = false;
+        public bool IsChecked { get => _IsChecked; set { _IsChecked = value; OnPropertyChanged("IsChecked"); } }
+    }
+}
+
+

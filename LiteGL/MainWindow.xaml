@@ -1,0 +1,355 @@
+﻿<Window x:Class="LiteGL.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
+        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
+        xmlns:mdi="clr-namespace:LiteGL.mdi"
+        mc:Ignorable="d"
+        Icon="retort_ss.ico"
+        Title="{Binding Caption}" Height="680" Width="940" WindowStartupLocation="CenterScreen">
+    <Window.InputBindings>
+        <KeyBinding Command="{Binding NewProjectCommand}" Key="N" Modifiers="Control"/>
+        <KeyBinding Command="{Binding LoadProjectCommand}" Key="O" Modifiers="Control"/>
+        <KeyBinding Command="{Binding SaveProjectCommand}" Key="S" Modifiers="Control"/>
+        <KeyBinding Command="{Binding CloseMainWindowCommand}" Key="F4" Modifiers="Alt"/>
+        <KeyBinding Command="{Binding ShowSettingsWindowCommand}" Key="I" Modifiers="Ctrl"/>
+        <KeyBinding Command="{Binding OpenCognationCommand}" Key="R" Modifiers="Ctrl"/>
+        <KeyBinding Command="{Binding OpenBlendCommand}" Key="B" Modifiers="Ctrl"/>
+        <KeyBinding Command="{Binding OpenGeneTableCommand}" Key="G" Modifiers="Ctrl"/>
+        <KeyBinding Command="{Binding OpenCompareCommand}" Key="F" Modifiers="Ctrl"/>
+    </Window.InputBindings>
+    <Window.Resources>
+        <Style x:Key="ProfileDoubleEvent" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource ProfileColor}">
+            <EventSetter Event="MouseDoubleClick" Handler="HandleProfileDoubleClick" />
+        </Style>
+        <Style x:Key="ProfileFFDoubleEvent" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource ProfileColor}">
+            <EventSetter Event="MouseDoubleClick" Handler="HandleProfileFFDoubleClick" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="1" Style="{StaticResource BorderMenu}"/>
+        <Menu Style="{StaticResource MenuVisible}">
+            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_File}">
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" Command="{Binding NewProjectCommand}" InputGestureText="Ctrl+N">
+                    <MenuItem.Icon>
+                        <Image Source="img/NewProjectPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" Command="{Binding LoadProjectCommand}" InputGestureText="Ctrl+O">
+                    <MenuItem.Icon>
+                        <Image Source="img/OpenProjectPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" Command="{Binding SaveProjectCommand}" InputGestureText="Ctrl+S">
+                    <MenuItem.Icon>
+                        <Image Source="img/SaveProjectPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Close}" Command="{Binding CloseMainWindowCommand}" InputGestureText="Alt+F4">
+                    <MenuItem.Icon>
+                        <Image Source="img/CloseApplicationPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Action}">
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" Command="{Binding OpenGeneTableCommand}" InputGestureText="Ctrl+G">
+                    <MenuItem.Icon>
+                        <Image Source="img/TableOfGenoTypePng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" Command="{Binding OpenCompareCommand}" InputGestureText="Ctrl+F">
+                    <MenuItem.Icon>
+                        <Image Source="img/CompareProfilePng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}">
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" Command="{Binding OpenCognationCommand}" InputGestureText="Ctrl+R">
+                    <MenuItem.Icon>
+                        <Image Source="img/CognationPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" Command="{Binding OpenBlendCommand}" InputGestureText="Ctrl+B">
+                    <MenuItem.Icon>
+                        <Image Source="img/MixPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Admin}">
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" Command="{Binding OpenLocusViewCommand}" Visibility="{Binding LocusVisible}">
+                    <MenuItem.Icon>
+                        <Image Source="img/LocusesPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" Command="{Binding ShowExpertWindowCommand}">
+                    <MenuItem.Icon>
+                        <Image Source="img/ExpertPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" Command="{Binding ShowSettingsWindowCommand}" InputGestureText="Ctrl+I">
+                    <MenuItem.Icon>
+                        <Image Source="img/SettingsPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}">
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LookHelp}" Command="{Binding HelpCommand}" CommandParameter="about">
+                    <MenuItem.Icon>
+                        <Image Source="img/HelpPng.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_About}" Command="{Binding OpenAboutBoxCommand}"/>
+            </MenuItem>
+        </Menu>
+        <Grid Grid.Row="2" >
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition />
+
+            </Grid.ColumnDefinitions>
+            <GridSplitter  Grid.Row="1" Style="{StaticResource SplitterForWindowsH}"/>
+            <GridSplitter  Grid.Column="1" Grid.RowSpan="3" Style="{StaticResource SplitterForWindows}"/>
+            <Border Style="{StaticResource BorderForWindow}" Margin="3,3,0,2"/>
+            <Border Grid.Row="2" Style="{StaticResource BorderForWindow}" Margin="3,2,1,2"/>
+            <Border Grid.Column="2" Grid.RowSpan="3" Style="{StaticResource BorderForWindow}" Margin="1,3,3,2"/>
+            <ListView x:Name="lvProjectProfileView" ItemsSource="{Binding ProjectProfileView}" BorderThickness="0" 
+                  Margin="5,5,2,4"  IsSynchronizedWithCurrentItem="True" KeyUp="lvProjectProfileView_KeyUp"
+                  ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn x:Name="gvc" Width="150">
+                            <GridViewColumn.Header>
+                                <DockPanel Width="{Binding ActualWidth, ElementName=gvc}">
+                                    <Button Height="18" Click="Button_Click">
+                                        <Button.ContextMenu>
+                                            <ContextMenu>
+                                                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" Command="{Binding OpenProjectProfileForm}" >
+                                                    <MenuItem.Icon>
+                                                        <Image Source="img/OpenProjectPng.png"/>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Command="{Binding LoadProfileCommand}">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="img/Down_16.png"/>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                                <Separator/>
+                                                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" Command="{Binding AddProfileCommand}">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="img/Add_16.png"/>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Command="{Binding EditProfileCommand}">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="img/Edit_16.png"/>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" Click="MenuItem_Click" 
+                                                          InputGestureText="Del" IsEnabled="{Binding IsSelectedProfile}">
+                                                    <MenuItem.Icon>
+                                                        <Image Source="img/Delete_16.png"/>
+                                                    </MenuItem.Icon>
+                                                </MenuItem>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                        <Image Source="img/plus_16.png" Margin="1,1"/>
+                                    </Button>
+                                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileFromFileWindow_Title}" Margin="5,0"/>
+                                </DockPanel>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <DockPanel Width="auto">
+                                        <TextBlock Text="{Binding Name}"/>
+                                        <Image Source="img/Danger_16x.png" Width="16" ToolTip="{Binding ComparedProfile}" Margin="5,0,0,0" Style="{StaticResource EqualProfiles}"
+                                               MouseUp="Image_MouseDown"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+                <ListView.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" Command="{Binding OpenProjectProfileForm}" >
+                            <MenuItem.Icon>
+                                <Image Source="img/OpenProjectPng.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Command="{Binding LoadProfileCommand}">
+                            <MenuItem.Icon>
+                                <Image Source="img/Down_16.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <Separator/>
+                        <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" Command="{Binding AddProfileCommand}">
+                            <MenuItem.Icon>
+                                <Image Source="img/Add_16.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Command="{Binding EditProfileCommand}">
+                            <MenuItem.Icon>
+                                <Image Source="img/Edit_16.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" Click="MenuItem_Click" InputGestureText="Del" 
+                                  IsEnabled="{Binding IsSelectedProfile}">
+                            <MenuItem.Icon>
+                                <Image Source="img/Delete_16.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </ListView.ContextMenu>
+            </ListView>
+            <ListView x:Name="lvProfiles" Grid.Row="2" ItemsSource="{Binding ProfileView}" BorderThickness="0" SelectionMode="Single"
+                  Margin="5,4,3,4"  IsSynchronizedWithCurrentItem="True" ItemContainerStyle="{StaticResource ProfileFFDoubleEvent}">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                    </GridView>
+                </ListView.View>
+                <ListView.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" Command="{Binding OpenProfileForm}" >
+                            <MenuItem.Icon>
+                                <Image Source="img/OpenProjectPng.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </ListView.ContextMenu>
+            </ListView>
+            <mdi:MdiContainer x:Name="mdiPanel" Grid.Column="2" Grid.RowSpan="3"  Margin="4" Background="White"/>
+        </Grid>
+        <ToolBar Grid.Row="1" Style="{DynamicResource ToolBarStyleResearch}" >
+            <ToolBar.Resources>
+                <Style TargetType="{x:Type ToolBarPanel}">
+                    <Setter Property="Orientation" Value="Vertical"/>
+                </Style>
+            </ToolBar.Resources>
+            <DockPanel Height="22">
+                <DockPanel.Resources>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                </DockPanel.Resources>
+                <Button x:Name="btnNewProject" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" Command="{Binding NewProjectCommand}" 
+                    Style="{StaticResource btnNewProjectVisible}">
+                    <Image Source="img/NewProjectPng.png" />
+                </Button>
+                <Button x:Name="btnLoadProject" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" Command="{Binding LoadProjectCommand}" 
+                    Style="{StaticResource btnLoadProjectVisible}">
+                    <Image Source="img/OpenProjectPng.png" />
+                </Button>
+                <Button x:Name="btnSaveProject" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" Command="{Binding SaveProjectCommand}"
+                    Style="{StaticResource btnSaveProjectVisible}">
+                    <Image Source="img/SaveProjectPng.png" />
+                </Button>
+                <Separator x:Name="spProject" Style="{StaticResource groupProjectVisible}"/>
+                <Button x:Name="btnOpenProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" Command="{Binding OpenProjectProfileForm}" 
+                    Style="{StaticResource btnOpenProfileVisible}">
+                    <Image Source="img/OpenFolder_16x.png"/>
+                </Button>
+                <Button x:Name="btnLoadProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Command="{Binding LoadProfileCommand}" 
+                    Style="{StaticResource btnLoadProfileVisible}">
+                    <Image Source="img/Down_16.png" />
+                </Button>
+                <Button x:Name="btnAddProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" Command="{Binding AddProfileCommand}"
+                    Style="{StaticResource btnAddProfileVisible}">
+                    <Image Source="img/Add_16.png" />
+                </Button>
+                <Button x:Name="btnEditProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Command="{Binding EditProfileCommand}"
+                    Style="{StaticResource btnEditProfileVisible}">
+                    <Image Source="img/Edit_16.png" />
+                </Button>
+                <Button x:Name="btnDeleteProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" Click="MenuItem_Click" 
+                    Style="{StaticResource btnDeleteProfileVisible}" IsEnabled="{Binding IsSelectedProfile}">
+                    <Image Source="img/Delete_16.png" />
+                </Button>
+                <Separator x:Name="spProfile" Style="{StaticResource groupProfileVisible}"/>
+                <Button x:Name="btnGenTable" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" Command="{Binding OpenGeneTableCommand}"
+                    Style="{StaticResource btnGenTableVisible}">
+                    <Image Source="img/TableOfGenoTypePng.png" />
+                </Button>
+                <Button x:Name="btnCompare" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" Command="{Binding OpenCompareCommand}"
+                    Style="{StaticResource btnCompareVisible}">
+                    <Image Source="img/CompareProfilePng.png" />
+                </Button>
+                <Separator x:Name="spAction" Style="{StaticResource groupActionsVisible}"/>
+                <Button x:Name="btnCognation" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" Command="{Binding OpenCognationCommand}"
+                    Style="{StaticResource btnCognationVisible}">
+                    <Image Source="img/CognationPng.png" />
+                </Button>
+                <Button x:Name="btnBlend" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" Command="{Binding OpenBlendCommand}"
+                Style="{StaticResource btnBlendVisible}">
+                    <Image Source="img/MixPng.png" />
+                </Button>
+                <Separator x:Name="spResearch" Style="{StaticResource groupResearchVisible}"/>
+                <Button x:Name="btnLocus" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" Command="{Binding OpenLocusViewCommand}"
+                    Visibility="{Binding LocusVisible}">
+                    <Image Source="img/LocusesPng.png" />
+                </Button>
+                <Button x:Name="btnExpert" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" Command="{Binding ShowExpertWindowCommand}"
+                    Style="{StaticResource btnExpertButtonVisible}">
+                    <Image Source="img/ExpertPng.png" />
+                </Button>
+                <Separator x:Name="spAdmin" Style="{StaticResource groupAdminVisible}" />
+                <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" Command="{Binding ShowSettingsWindowCommand}"
+                    Style="{StaticResource btnSettingsVisible}">
+                    <Image Source="img/SettingsPng.png" />
+                </Button>
+                <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" HorizontalAlignment="Right" Margin="0,0,-10,0"
+                    Style="{StaticResource btnHelpVisible}" VerticalAlignment="Bottom" Command="{Binding HelpCommand}">
+                    <Image Source="img/HelpPng.png" />
+                </Button>
+            </DockPanel>
+        </ToolBar>
+        <StatusBar Grid.Row="3" Style="{StaticResource StatusBarVisible}">
+            <StatusBarItem>
+                <DockPanel Width="auto">
+                    <Ellipse Height="13" Width="13" Fill="{Binding Source={x:Static cmn:Common.Settings}, Path=PFromFile}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=ColorLegend_FromFile}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StatusBarItem>
+            <StatusBarItem>
+                <DockPanel Width="auto">
+                    <Ellipse Height="13" Width="13" Fill="{Binding Source={x:Static cmn:Common.Settings}, Path=PCreated}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_Create}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StatusBarItem>
+            <StatusBarItem>
+                <DockPanel Width="auto">
+                    <Ellipse Height="13" Width="13" Fill="{Binding Source={x:Static cmn:Common.Settings}, Path=PExpert}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=ColorLegend_Experts}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StatusBarItem>
+            <StatusBarItem>
+                <DockPanel Width="auto">
+                    <Ellipse Height="13" Width="13" Fill="{Binding Source={x:Static cmn:Common.Settings}, Path=PControl}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=ColorLegend_Controls}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StatusBarItem>
+            <StatusBarItem>
+                <DockPanel Width="auto">
+                    <Image Width="16" VerticalAlignment="Center" Margin="5,0,3,0" Source="img/Danger_16x.png"/>
+                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_MatchingProfile}" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

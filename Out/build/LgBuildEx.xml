@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Ini xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <PathToBat>C:\temp\LiteGeneLib\LgBuildEx\bats\</PathToBat>
+  <ProjectDir>C:\temp\LiteGeneLib\LiteGL\</ProjectDir>
+  <BatTrial>C:\temp\LiteGeneLib\LGBuildEx\bats\trial.bat</BatTrial>
+  <BatRelease>C:\temp\LiteGeneLib\LGBuildEx\bats\release.bat</BatRelease>
+  <BuilderPath>C:\Program Files (x86)\Microsoft Visual Studio\2019\Enterprise\MSBuild\Current\Bin\msbuild.exe</BuilderPath>
+  <TrialArg>"C:\temp\LiteGeneLib\LiteGL\LiteGL.csproj" /p:configuration=trial </TrialArg>
+  <ReleaseArg>"C:\temp\LiteGeneLib\LiteGL\LiteGL.csproj" /p:configuration=release </ReleaseArg>
+  <DbConnect>Data Source=ld;</DbConnect>
+  <DbKey>ErnscSt8dfgRwesdxcjk00097s5efd</DbKey>
+  <TrialData>2022, 11, 5</TrialData>
+</Ini>

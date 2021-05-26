@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="LiteGL.Frames.FrameProfile"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+             xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local1="clr-namespace:LiteGL.Frames"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Control.Resources>
+        <cmn:ZeroConverter x:Key="VisibleButton" IdValue="0" />
+        <CollectionViewSource x:Key="SortedLocus" Source="{Binding Profile.Locuses}" IsLiveSortingRequested="True">
+            <CollectionViewSource.SortDescriptions>
+                <scm1:SortDescription PropertyName="AllowCalc" Direction="Descending"/>
+                <scm1:SortDescription PropertyName="Ord"/>
+                <scm1:SortDescription PropertyName="Name"/>
+            </CollectionViewSource.SortDescriptions>
+        </CollectionViewSource>
+        <Style x:Key="HideButton" TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsExpertControl}" Value="False">
+                    <Setter Property="Visibility" Value="Visible"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="HandleDoubleClick" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource LocusColor}" >
+            <EventSetter Event="MouseDoubleClick" Handler="HandleDoubleClick" />
+        </Style>
+    </Control.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <ToolBar Style="{DynamicResource ToolBarStyleResearch}">
+            <ToolBar.Resources>
+                <Style TargetType="{x:Type ToolBarPanel}">
+                    <Setter Property="Orientation" Value="Vertical"/>
+                </Style>
+            </ToolBar.Resources>
+            <DockPanel Height="24" Margin="0,1,0,1">
+                <DockPanel.Resources>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                </DockPanel.Resources>
+                <Button x:Name="btnLoadProfile" Command="{Binding LoadProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Style="{StaticResource HideButton}" >
+                    <Image Source="/LiteGL;component/img/Down.png"/>
+                </Button>
+                <Button x:Name="btnEditProfile" Command="{Binding EditProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Style="{StaticResource HideButton}">
+                    <Image Source="/LiteGL;component/img/Edit.png"/>
+                </Button>
+                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+                <Button x:Name="btnDirectIdent" Command="{Binding DirectIdentCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}">
+                    <Image Source="/LiteGL;component/img/Direction.png"/>
+                </Button>
+                <Button x:Name="btnDirectIdentWord" Command="{Binding DirectIdentToWordCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}">
+                    <Image Source="/LiteGL;component/img/Word_48.png"/>
+                </Button>
+                <Button x:Name="btnCopyProfile" Command="{Binding CopyProfileCommand}" CommandParameter="{Binding ElementName=btnCopyProfile}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_CopyProfile}">
+                    <Image Source="/LiteGL;component/img/Copy_16x.png"/>
+                </Button>
+                <Button HorizontalAlignment="Right" Margin="0,0,-10,0"  Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWork}">
+                    <Image Source="/LiteGL;component/img/Help_32x.png" />
+                </Button>
+            </DockPanel>
+        </ToolBar>
+        <ListView x:Name="lvLocuses" Grid.Row="1" Margin="3,0,3,3" 
+                  ItemsSource="{Binding Source={StaticResource SortedLocus}}" IsSynchronizedWithCurrentItem="True"
+                  ItemContainerStyle="{StaticResource HandleDoubleClick}" >
+            <ListView.Resources>
+                <Style x:Key="HeaderStyle" TargetType="GridViewColumnHeader">
+                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                </Style>
+            </ListView.Resources>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{Binding HeaderListLocuses}" Width="100" HeaderContainerStyle="{StaticResource HeaderStyle}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource WrongLocusStyle}"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn Header="{Binding HeaderListAllelies}" Width="250" HeaderContainerStyle="{StaticResource HeaderStyle}" >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <local1:FrameAllele Grid.Column="1" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
+    </Grid>
+</UserControl>
