@@ -316,6 +316,7 @@
     <Compile Include="ViewModels\ProfileFromFileVM.cs" />
     <Compile Include="ViewModels\ProfileVM.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
+    <Compile Include="ViewModels\SaveCardVM.cs" />
     <Compile Include="ViewModels\SaveFileDialogVM.cs" />
     <Compile Include="ViewModels\SelectAlleleDialogVM.cs" />
     <Compile Include="ViewModels\SettingsVM.cs" />
@@ -360,6 +361,9 @@
     </Compile>
     <Compile Include="View\ProfileView.xaml.cs">
       <DependentUpon>ProfileView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SaveCardView.xaml.cs">
+      <DependentUpon>SaveCardView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SaveFileDialogPresenter.cs" />
     <Compile Include="View\SelectedAlleleDialog.xaml.cs">
@@ -450,6 +454,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ProfileView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SaveCardView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

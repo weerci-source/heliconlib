@@ -1006,13 +1006,13 @@ namespace LiteGL.ViewModels
                                 new ReportTemplates().ShowWordReport(NC.blend_ssu);
                                 break;
                             case "btnShow_ikl":
-                                new ReportTemplates().ShowWordReport(NC.template_ikl);
+                                new ReportTemplates().ShowExcelReport(NC.template_ikl);
                                 break;
                             case "btnShow_ik2":
-                                new ReportTemplates().ShowWordReport(NC.template_ik2);
+                                new ReportTemplates().ShowExcelReport(NC.template_ik2);
                                 break;
                             case "btnShow_dnk":
-                                new ReportTemplates().ShowWordReport(NC.template_dnk);
+                                new ReportTemplates().ShowExcelReport(NC.template_dnk);
                                 break;
                             default:
                                 break;

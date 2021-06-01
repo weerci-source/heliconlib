@@ -8,7 +8,7 @@
         xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
         dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" 
-        Title="{Binding Title}" Height="720" Width="540">
+        Title="{Binding Title}" Height="320" Width="540">
     <Window.Resources>
         <Style x:Key ="PasswordError" TargetType="TextBox">
             <Style.Triggers>

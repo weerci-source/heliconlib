@@ -16,6 +16,7 @@
         <view:LocusView x:Key="{x:Type vm:LocusVM}" x:Shared="False" />
         <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
         <view:CognationView x:Key="{x:Type vm:CognationVM}" x:Shared="False" />
+        <view:SaveCardView x:Key="{x:Type vm:SaveCardVM}" x:Shared="False" />
         <view:BlendVE x:Key="{x:Type vm:BlendVME}" x:Shared="False" />
         <view:CompareView x:Key="{x:Type vm:CompareVM}" x:Shared="False" />
         <view:ProfileView x:Key="{x:Type vm:ProfileVM}" x:Shared="False" />

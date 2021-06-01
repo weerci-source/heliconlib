@@ -21,6 +21,15 @@ namespace LiteGL.CommonSet
             }
         }
 
+        private string _TemplateDNKName;
+        public string TemplateDNKName { get => _TemplateDNKName; set { _TemplateDNKName = value; OnPropertyChanged("TemplateDNKName"); } }
+
+        private string _TemplateIK2Name;
+        public string TemplateIK2Name { get => _TemplateIK2Name; set { _TemplateIK2Name = value; OnPropertyChanged("TemplateIK2Name"); } }
+
+        private string _TemplateIKLName;
+        public string TemplateIKLName { get => _TemplateIKLName; set { _TemplateIKLName = value; OnPropertyChanged("TemplateIKLName"); } }
+
         private string _TemplateName;
         public string TemplateName { get => _TemplateName; set { _TemplateName = value; OnPropertyChanged("TemplateName"); } }
 
@@ -852,6 +861,9 @@ namespace LiteGL.CommonSet
             TemplateIKL = res["TemplateIKL"];
             TemplateDNK = res["TemplateDNK"];
             TemplateName = res["TemplateName"];
+            TemplateIKLName = res["TemplateIKLName"];
+            TemplateIK2Name = res["TemplateIK2Name"];
+            TemplateDNKName = res["TemplateDNKName"];
+        }
     }
-}
 }
