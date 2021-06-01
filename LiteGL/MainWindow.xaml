@@ -72,6 +72,11 @@
                         <Image Source="img/CompareProfilePng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=TempateCreateCard}" Command="{Binding SaveCardToFileCommand}" >
+                    <MenuItem.Icon>
+                        <Image Source="/img/prev_16x.png"/>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}">
                 <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" Command="{Binding OpenCognationCommand}" InputGestureText="Ctrl+R">

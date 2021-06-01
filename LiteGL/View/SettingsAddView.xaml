@@ -523,58 +523,6 @@
                     </ScrollViewer>
                 </TabItem.Content>
             </TabItem>
-            <TabItem Name="pwImpExp" Header="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_ImpExp}">
-                <Grid>
-                    <Grid.Resources>
-                        <Style x:Key="tbStyle" TargetType="TextBlock">
-                            <Setter Property="Width" Value="90"/>
-                            <Setter Property="VerticalAlignment" Value="Center"/>
-                        </Style>
-                    </Grid.Resources>
-                    <Grid.RowDefinitions>
-                        <RowDefinition />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-                    <GroupBox Margin="4,2">
-                        <GroupBox.Header>
-                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}"/>
-                        </GroupBox.Header>
-                        <StackPanel Margin="10,10">
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_Import}" Style="{StaticResource tbStyle}"/>
-                                <Button Command="{Binding ImportExpert}" >
-                                    <Image Source="/img/prev_16x.png" />
-                                </Button>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_Export}" Style="{StaticResource tbStyle}"/>
-                                <Button Command="{Binding ExportExpert}">
-                                    <Image Source="/img/next_16x.png" />
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </GroupBox>
-                    <GroupBox Margin="5,2" Grid.Row="1">
-                        <GroupBox.Header>
-                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingWindow_Library}"/>
-                        </GroupBox.Header>
-                        <StackPanel Margin="10,10">
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_Import}" Style="{StaticResource tbStyle}"/>
-                                <Button Command="{Binding ImportLocusLibrary}">
-                                    <Image Source="/img/prev_16x.png" />
-                                </Button>
-                            </StackPanel>
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_Export}" Style="{StaticResource tbStyle}"/>
-                                <Button Command="{Binding ExportLocusLibrary}">
-                                    <Image Source="/img/next_16x.png" />
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </GroupBox>
-                </Grid>
-            </TabItem>
             <TabItem Name="pwModerator" Header="{Binding Source={x:Static cmn:Common.Res}, Path=ModeratorUser}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
                     <Grid Margin="5,2">

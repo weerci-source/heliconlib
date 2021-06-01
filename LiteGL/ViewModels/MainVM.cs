@@ -87,13 +87,33 @@ namespace LiteGL.ViewModels
         #region Menu
 
         /// <summary>
+        /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
+        /// </summary>
+        private RelayCommand _SaveCardToFileCommand;
+        public RelayCommand SaveCardToFileCommand => _SaveCardToFileCommand ?? (_SaveCardToFileCommand = new RelayCommand(
+            obj =>
+            {
+                _ = new SaveCardVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
+                {
+                    Caption = Common.Res.TempateCreateCard,
+
+                    OnOk = (sender) =>
+                    {
+                        sender.Close();
+                    }
+                }.Show(Dialogs);
+
+            }, obj => ProjectNotEmpty));
+
+
+        /// <summary>
         /// Открывается форма исследования смеси
         /// </summary>
         private RelayCommand _OpenBlendCommand;
         public RelayCommand OpenBlendCommand => _OpenBlendCommand ?? (_OpenBlendCommand = new RelayCommand(
             obj =>
             {
-                new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                _ = new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 {
                     Caption = Common.Res.MainWindow_Mix,
 
@@ -101,7 +121,7 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(this.Dialogs);
+                }.Show(Dialogs);
             }, obj => ProjectNotEmpty));
 
         /// <summary>
@@ -111,7 +131,7 @@ namespace LiteGL.ViewModels
         public RelayCommand OpenCognationCommand => _OpenCognationCommand ?? (_OpenCognationCommand = new RelayCommand(
             obj =>
             {
-                new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                _ = new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 {
                     Caption = Common.Res.CognationWindow_Title,
 
@@ -392,16 +412,16 @@ namespace LiteGL.ViewModels
         public RelayCommand LoadProfileCommand => loadProfileCommand ?? (loadProfileCommand = new RelayCommand(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                OpenFileDialogVM dlg = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = (Fb.Dictionary.LoadFileStruct().Aggregate("", (total, next) => total + "|" + next.FileDesc) + "|All files(*.*)|*.*").Remove(0, 1),
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Dialogs))
                 {
-                    this.Dialogs.Add(new ProfileFromFileVM(dlg.FileName)
+                    Dialogs.Add(new ProfileFromFileVM(dlg.FileName)
                     {
                         Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -424,7 +444,7 @@ namespace LiteGL.ViewModels
                                 ProjectProfileView.Refresh();
 
                                 if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
-                                    ComparerProfile.ShowMatchedProfile(Project.Profiles, this.Dialogs);
+                                    ComparerProfile.ShowMatchedProfile(Project.Profiles, Dialogs);
 
                                 sender.Close();
 
@@ -543,6 +563,7 @@ namespace LiteGL.ViewModels
                 }
 
             }, obj => Project.Count > 0 && Project.IsChanged));
+
 
         private RelayCommand helpCommand;
         public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(

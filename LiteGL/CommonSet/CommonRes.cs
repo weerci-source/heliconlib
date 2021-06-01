@@ -21,6 +21,9 @@ namespace LiteGL.CommonSet
             }
         }
 
+        private string _TempateCreateCard;
+        public string TempateCreateCard { get => _TempateCreateCard; set { _TempateCreateCard = value; OnPropertyChanged("TempateCreateCard"); } }
+
         private string _TemplateDNKName;
         public string TemplateDNKName { get => _TemplateDNKName; set { _TemplateDNKName = value; OnPropertyChanged("TemplateDNKName"); } }
 
@@ -864,6 +867,7 @@ namespace LiteGL.CommonSet
             TemplateIKLName = res["TemplateIKLName"];
             TemplateIK2Name = res["TemplateIK2Name"];
             TemplateDNKName = res["TemplateDNKName"];
+            TempateCreateCard = res["TempateCreateCard"];
         }
     }
 }

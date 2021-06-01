@@ -67,7 +67,7 @@ namespace LiteGL.ViewModels
                 else
                     _CheckedList.Remove(cp);
 
-                IsEnabled = Profiles.Where(n => n.IsChecked).Any();
+                IsEnabled = Profiles.Any(n => n.IsChecked);
             }));
 
         /// <summary>
