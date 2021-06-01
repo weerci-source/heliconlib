@@ -1,4 +1,8 @@
 ﻿using LiteGL.CommonSet;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace LiteGL.Model
 {
@@ -99,6 +103,37 @@ namespace LiteGL.Model
         }
 
         #endregion
+
+        public static int[] GetPositions(ref List<string> collection, FileStruct fileStruct, bool byName = false)
+        {
+            int j;
+            // Удаляем все незначимые символы
+            for (j = 0; j < collection.Count; j++)
+                if (collection[j].Trim().ToUpper().Contains("SAMPLE NAME"))
+                    break;
+            collection = collection.Skip(j).ToList();
+
+            List<int> ls = new List<int>();
+            string[] arr = collection[0].Split(fileStruct.Separator);
+            for (int i = 0; i < arr.Length - 1; i++)
+            {
+                switch (arr[i].Trim().ToUpper())
+                {
+                    case "SAMPLE NAME":
+                        ls.Insert(0, i);
+                        break;
+                    case "MARKER":
+                        ls.Insert(1, i);
+                        break;
+                    default:
+                        if (arr[i].Trim().ToUpper().Contains("ALLELE"))
+                            ls.Add(i);
+                        break;
+                }
+            }
+            return ls.ToArray();
+        }
+
 
     }
 

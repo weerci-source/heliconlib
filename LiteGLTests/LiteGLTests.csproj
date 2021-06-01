@@ -172,6 +172,9 @@
     <Compile Include="ViewModels\MdiProfileTest.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="412-CS7_AlleleReport.csv">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="App.config" />
     <None Include="GE-295 Genotypes Table.txt.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -189,6 +192,9 @@
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
+    <Content Include="412-CS7_AlleleReport.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="GE-291 Genotypes Table.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

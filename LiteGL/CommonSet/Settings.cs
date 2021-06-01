@@ -30,6 +30,10 @@ namespace LiteGL.CommonSet
             { NC.blend_ksu, "BLEND_KSU"},
             { NC.blend_suu, "BLEND_SUU"},
             { NC.blend_ssu, "BLEND_SSU"},
+
+            { NC.template_ikl, "TEMPLATE_IKL"},
+            { NC.template_ik2, "TEMPLATE_IK2" },
+            { NC.template_dnk, "TEMPLATE_DNK" },
         };
 
         /// <summary>
@@ -163,6 +167,22 @@ namespace LiteGL.CommonSet
         /// Смесь трех лиц, два предполагаемых и одно неизвестное
         /// </summary>
         blend_ssu,
+
+        #endregion
+
+        #region Card const
+        /// <summary>
+        /// Шаблон карточки ИКЛ
+        /// </summary>
+        template_ikl,
+        /// <summary>
+        /// Шаблон карточки ИК-2
+        /// </summary>
+        template_ik2,
+        /// <summary>
+        /// Шаблон карточки ДНК
+        /// </summary>
+        template_dnk,
 
         #endregion
     }

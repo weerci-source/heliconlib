@@ -1472,5 +1472,13 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageLocuses', 'Ло
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageLocuses', 'Locus:', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('LocusWindow_UA_ChangeFreq', 'Неизвестная аллель всегда счтается по частоте Pmin, заданной в локусе', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('LocusWindow_UA_ChangeFreq', 'The unknown allele is always counted according to the frequency Pmin given at the locus', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIKL', 'Шаблон карты ИКЛ', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIKL', 'Template of IKL card', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIK2', 'Шаблон карты ИК-2', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIK2', 'Template of IK-2 card', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNK', 'Шаблон карты ДНК', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNK', 'Template of DNA card', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateName', 'Шаблоны карточек', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateName', 'Templates of cards', 2);
 
 commit;

@@ -312,7 +312,7 @@ namespace LiteGL.Data
                 FileStruct fileStruct = Fb.Dictionary.ByFileExt(fileName);
                 int startInx = fileStruct.LineStart;
                 char separator = fileStruct.Separator;
-                int[] positions = GetPositions(collection, fileStruct, byName);
+                int[] positions = FileStruct.GetPositions(ref collection, fileStruct, byName);
 
                 string curProfileName = "";
                 Profile profile = new Profile();
@@ -417,34 +417,6 @@ namespace LiteGL.Data
                     ft.Commit();
                 }
             }
-        }
-
-        private static int[] GetPositions(List<string> collection, FileStruct fileStruct, bool byName = false)
-        {
-            if (byName)
-            {
-                List<int> ls = new List<int>();
-                string[] arr = collection[0].Split(fileStruct.Separator);
-                for (int i = 0; i < arr.Length - 1; i++)
-                {
-                    switch (arr[i].Trim().ToUpper())
-                    {
-                        case "SAMPLE NAME":
-                            ls.Insert(0, i);
-                            break;
-                        case "MARKER":
-                            ls.Insert(1, i);
-                            break;
-                        default:
-                            if (arr[i].Trim().ToUpper().Contains("ALLELE"))
-                                ls.Add(i);
-                            break;
-                    }
-                }
-                return ls.ToArray();
-            }
-            else
-                return fileStruct.ListPosition.Split(',').Select(n => Convert.ToInt32(n, CultureInfo.InvariantCulture)).ToArray();
         }
 
         #region Constructors

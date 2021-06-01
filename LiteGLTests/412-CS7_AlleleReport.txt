@@ -1,0 +1,26 @@
+Allele Report
+Software Package: SoftGenetics GeneMarker_HID 3.0.0
+Date/Time: 5/28/2021 3:11:26 PM
+
+Project: D:\Нанофор 05\Data\412-CS7.SGF
+Panel: PowerPlex_CS7
+Size: ILS600
+Analysis Type: HID
+
+Report Style: Forensics
+
+	File Name	Sample Name	Marker	Allele#1	Allele#2	
+1	412-kav_B10.fsa	412-kav	LPL	10	11	
+2	412-kav_B10.fsa	412-kav	F13B	10	10	
+3	412-kav_B10.fsa	412-kav	FESFPS	11	11	
+4	412-kav_B10.fsa	412-kav	F13A01	6	7	
+5	412-kav_B10.fsa	412-kav	Penta D	12	13	
+6	412-kav_B10.fsa	412-kav	Penta C	12	13	
+7	412-kav_B10.fsa	412-kav	Penta E	16	17	
+8	412-ken_A10.fsa	412-kev	LPL	11	12	
+9	412-ken_A10.fsa	412-kev	F13B	10	10	
+10	412-ken_A10.fsa	412-kev	FESFPS	11	11	
+11	412-ken_A10.fsa	412-kev	F13A01	4	6	
+12	412-ken_A10.fsa	412-kev	Penta D	11	13	
+13	412-ken_A10.fsa	412-kev	Penta C	11	12	
+14	412-ken_A10.fsa	412-kev	Penta E	7	17	

@@ -881,6 +881,18 @@ namespace LiteGL.ViewModels
                             fileName = GetFileName(Common.Res.BlendWindow_Method8, Common.Settings.FILE_WORD);
                             SaveWordToDb(Settings.ToWord(NC.blend_ssu), fileName);
                             break;
+                        case "btnLoad_ikl":
+                            fileName = GetFileName(Common.Res.TemplateIKL, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(Settings.ToExcel(NC.template_ikl), fileName);
+                            break;
+                        case "btnLoad_ik2":
+                            fileName = GetFileName(Common.Res.TemplateIK2, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(Settings.ToExcel(NC.template_ik2), fileName);
+                            break;
+                        case "btnLoad_dnk":
+                            fileName = GetFileName(Common.Res.TemplateDNK, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(Settings.ToExcel(NC.template_dnk), fileName);
+                            break;
                         default:
                             break;
                     }
@@ -992,6 +1004,15 @@ namespace LiteGL.ViewModels
                                 break;
                             case "btnShow_BL_2S_U_W":
                                 new ReportTemplates().ShowWordReport(NC.blend_ssu);
+                                break;
+                            case "btnShow_ikl":
+                                new ReportTemplates().ShowWordReport(NC.template_ikl);
+                                break;
+                            case "btnShow_ik2":
+                                new ReportTemplates().ShowWordReport(NC.template_ik2);
+                                break;
+                            case "btnShow_dnk":
+                                new ReportTemplates().ShowWordReport(NC.template_dnk);
                                 break;
                             default:
                                 break;

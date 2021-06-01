@@ -14,13 +14,34 @@ namespace LiteGL.Data.Tests
         [TestMethod()]
         public void LoadFromFileTest()
         {
+            #region gmaper
+            
             string path = @"test.txt";
             ObservableCollection<Profile> profilies = Fb.Profile.LoadFromFile(path);
-
             Assert.AreEqual(12, profilies.Count);
 
             profilies = Fb.Profile.LoadFromFile(path, true);
             Assert.AreEqual(12, profilies.Count);
+
+            profilies = Fb.Profile.LoadFromFile("GE-295 Genotypes Table.txt.csv", true);
+            Assert.AreEqual(5, profilies.Count);
+            Assert.AreEqual("AMEL", profilies.FirstOrDefault(n => n.Name == "ALL").Locuses.ElementAt(0).Name);
+            Assert.AreEqual("DYS570", profilies.FirstOrDefault(n => n.Name == "ALL").Locuses.ElementAt(26).Name);
+            Assert.AreEqual(27, profilies.FirstOrDefault(n => n.Name == "NEG_K").Locuses.Count);
+
+            #endregion
+
+            #region Maker
+
+            profilies = Fb.Profile.LoadFromFile(@"412-CS7_AlleleReport.csv");
+            Assert.AreEqual(2, profilies.Count);
+            Assert.AreEqual("LPL", profilies.FirstOrDefault(n => n.Name == "412-kav").Locuses.ElementAt(0).Name);
+            Assert.AreEqual("Penta E", profilies.FirstOrDefault(n => n.Name == "412-kev").Locuses.ElementAt(6).Name);
+
+            profilies = Fb.Profile.LoadFromFile(@"412-CS7_AlleleReport.txt");
+            Assert.AreEqual(2, profilies.Count);
+
+            #endregion
 
             try
             {

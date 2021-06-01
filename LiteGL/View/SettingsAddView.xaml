@@ -8,7 +8,7 @@
         xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
         dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" 
-        Title="{Binding Title}" Height="320" Width="540">
+        Title="{Binding Title}" Height="720" Width="540">
     <Window.Resources>
         <Style x:Key ="PasswordError" TargetType="TextBox">
             <Style.Triggers>
@@ -204,7 +204,8 @@
                                 <RowDefinition Height="25"/>
                                 <RowDefinition Height="25"/>
                                 <RowDefinition Height="100"/>
-                                <RowDefinition Height="220"/>
+                                <RowDefinition Height="200"/>
+                                <RowDefinition Height="100"/>
                             </Grid.RowDefinitions>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="47"/>
@@ -254,7 +255,6 @@
                                     <Image Source="/LiteGL;component/img/View_32x.png" />
                                 </Button>
                             </StackPanel>
-
                             <GroupBox FontSize="12" Foreground="Black" Grid.Row="2" Grid.ColumnSpan="3" >
                                 <GroupBox.Header>
                                     <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Title}" FontWeight="SemiBold"/>
@@ -462,7 +462,63 @@
                                     </StackPanel>
                                 </Grid>
                             </GroupBox>
-
+                            <GroupBox FontSize="12" Foreground="Black" Grid.Row="4" Grid.ColumnSpan="3" >
+                                <GroupBox.Header>
+                                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateName}" FontWeight="SemiBold"/>
+                                </GroupBox.Header>
+                                <Grid >
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                        <RowDefinition Height="25"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="350"/>
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateIKL}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Height="25"  >
+                                        <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
+                                        <Button x:Name="btnLoad_ikl" Command="{Binding LoadReportCommand}" 
+                                             CommandParameter="{Binding ElementName=btnLoad_ikl, Path=Name}" Margin="1,3" >
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button x:Name="btnShow_ikl" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                            CommandParameter="{Binding ElementName=btnShow_ikl, Path=Name}" >
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateIK2}" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="1" Height="25"  >
+                                        <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
+                                        <Button x:Name="btnLoad_ik2" Command="{Binding LoadReportCommand}" 
+                                             CommandParameter="{Binding ElementName=btnLoad_ik2, Path=Name}" Margin="1,3" >
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button x:Name="btnShow_ik2" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                             CommandParameter="{Binding ElementName=btnShow_ik2, Path=Name}" >
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateDNK}" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Grid.Column="1" Height="25"  >
+                                        <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
+                                        <Button x:Name="btnLoad_dnk" Command="{Binding LoadReportCommand}" 
+                                             CommandParameter="{Binding ElementName=btnLoad_dnk, Path=Name}" Margin="1,3" >
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button x:Name="btnShow_dnk" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                             CommandParameter="{Binding ElementName=btnShow_dnk, Path=Name}" >
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </GroupBox>
                         </Grid>
                     </ScrollViewer>
                 </TabItem.Content>
@@ -724,6 +780,5 @@
                 <Image Source="/img/HelpPng.png" />
             </Button>
         </Canvas>
-
     </Grid>
 </Window>
