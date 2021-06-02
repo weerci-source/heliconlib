@@ -30,6 +30,7 @@
         <view:ProfileFromFile x:Key="{x:Type vm:ProfileFromFileVM}" x:Shared="False" />
         <view:OpenFileDialogPresenter x:Key="{x:Type vm:OpenFileDialogVM}"/>
         <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
+        <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
         <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
         
         <Style x:Key="RichEditor" TargetType="RichTextBox">

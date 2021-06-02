@@ -312,6 +312,7 @@
     <Compile Include="ViewModels\FrameProfileVM.cs" />
     <Compile Include="ViewModels\MessageBoxVM.cs" />
     <Compile Include="ViewModels\OpenFileDialogVM.cs" />
+    <Compile Include="ViewModels\OpenFolderDialogVM.cs" />
     <Compile Include="ViewModels\ProfileDialogVM.cs" />
     <Compile Include="ViewModels\ProfileFromFileVM.cs" />
     <Compile Include="ViewModels\ProfileVM.cs" />
@@ -353,6 +354,7 @@
     </Compile>
     <Compile Include="View\MessageBoxView.cs" />
     <Compile Include="View\OpenFileDialogPresenter.cs" />
+    <Compile Include="View\OpenFolderDialogPresenter.cs" />
     <Compile Include="View\ProfileDialogView.xaml.cs">
       <DependentUpon>ProfileDialogView.xaml</DependentUpon>
     </Compile>

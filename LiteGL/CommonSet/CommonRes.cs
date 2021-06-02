@@ -21,6 +21,9 @@ namespace LiteGL.CommonSet
             }
         }
 
+        private string _OpenFolderDialogCard;
+        public string OpenFolderDialogCard { get => _OpenFolderDialogCard; set { _OpenFolderDialogCard = value; OnPropertyChanged("OpenFolderDialogCard"); } }
+
         private string _TempateCreateCard;
         public string TempateCreateCard { get => _TempateCreateCard; set { _TempateCreateCard = value; OnPropertyChanged("TempateCreateCard"); } }
 
@@ -868,6 +871,7 @@ namespace LiteGL.CommonSet
             TemplateIK2Name = res["TemplateIK2Name"];
             TemplateDNKName = res["TemplateDNKName"];
             TempateCreateCard = res["TempateCreateCard"];
+            OpenFolderDialogCard = res["OpenFolderDialogCard"];
         }
     }
 }
