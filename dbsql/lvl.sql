@@ -1488,5 +1488,7 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNKName', '2-�
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNKName', '2-DNA', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TempateCreateCard', 'Создать карты', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TempateCreateCard', 'Create cards', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('OpenFolderDialogCard', 'Выберите папку для сохранения карточек', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('OpenFolderDialogCard', 'Select a folder to save  cards', 2);
 
 commit;

@@ -96,9 +96,21 @@ namespace LiteGL.ViewModels
                 _ = new SaveCardVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
                 {
                     Caption = Common.Res.TempateCreateCard,
+                    
 
                     OnOk = (sender) =>
                     {
+                        var dlg = new OpenFolderDialogVM
+                        {
+                            ShowNewFolderButton = true,
+                            Description = Common.Res.OpenFolderDialogCard
+                        };
+
+                        if (dlg.Show(Dialogs) || sender is SaveCardVM scm)
+                        {
+                            
+                        }
+
                         sender.Close();
                     }
                 }.Show(Dialogs);
