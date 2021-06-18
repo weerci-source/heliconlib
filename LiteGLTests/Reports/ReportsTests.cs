@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LiteGL.Reports;
+using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -7,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using Excel = Microsoft.Office.Interop.Excel;
+using OfficeOpenXml;
 
 namespace LiteGL.Reports.Tests
 {
@@ -57,8 +59,32 @@ namespace LiteGL.Reports.Tests
             }
             finally
             {
-                ex.Quit();                
+                ex.Quit();
             }
+
+        }
+
+        [TestMethod()]
+        public void LoadFromDbTest()
+        {
+
+            //Fb.Dictionary.SaveSettingToDb("test", "test", Convert.ToBase64String(File.ReadAllBytes(@"C:\temp\DNA.xlsx")));
+            //string text = Fb.Dictionary.LoadSettingFromDb("test");
+            //File.WriteAllBytes(@"C:\temp\DNA1.xlsm", Convert.FromBase64String(text));
+            //ExcelPackage e = new ExcelPackage(new MemoryStream(Convert.FromBase64String(text)));
+            //ExcelWorksheet ws = e.Workbook.Worksheets[1];
+            //ws.Cells["A20"].Value = "Date";
+            //File.WriteAllBytes(@"c:\temp\test1.xlsx", e.GetAsByteArray());
+
+            //string text = Fb.Dictionary.LoadSettingFromDb("TEMPLATE_IKL_E");
+            //File.WriteAllBytes(@"C:\temp\DNA1.xlsm", Convert.FromBase64String(text));
+            //ExcelPackage e = new ExcelPackage(new MemoryStream(Convert.FromBase64String(text)));
+            //ExcelWorksheet ws = e.Workbook.Worksheets[1];
+            //ws.Cells["A20"].Value = "Date";
+            //File.WriteAllBytes(@"c:\temp\test1.xlsx", e.GetAsByteArray());
+
+            EpReport.ToExcel();
+
 
         }
     }
