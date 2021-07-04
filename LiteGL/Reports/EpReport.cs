@@ -1,10 +1,12 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Data;
+using LiteGL.Model;
 using MegaC.Reports;
 using Microsoft.Office.Interop.Excel;
 using OfficeOpenXml;
 using System;
 using System.IO;
+using System.Collections.Generic;
 using Excel = Microsoft.Office.Interop.Excel;
 
 
@@ -12,15 +14,15 @@ namespace LiteGL.Reports
 {
     public class EpReport
     {
-        private static Excel.Application _Excel;
-        private static Excel.Workbook _Book;
+        private static Application _Excel;
+        private static Workbook _Book;
         private readonly object misValue = System.Reflection.Missing.Value;
 
-        public static void ToExcel()
+        public static void ToExcel(List<Profile> lst)
         {
             try
             {
-                _Excel = new Excel.Application
+                _Excel = new Application
                 {
                     Visible = false
                 };
