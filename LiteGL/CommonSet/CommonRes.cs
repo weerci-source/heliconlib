@@ -21,6 +21,12 @@ namespace LiteGL.CommonSet
             }
         }
 
+        private string _SettingsLoadTemplate;
+        public string SettingsLoadTemplate { get => _SettingsLoadTemplate; set { _SettingsLoadTemplate = value; OnPropertyChanged("SettingsLoadTemplate"); } }
+
+        private string _SettingsSaveTemplate;
+        public string SettingsSaveTemplate { get => _SettingsSaveTemplate; set { _SettingsSaveTemplate = value; OnPropertyChanged("SettingsSaveTemplate"); } }
+
         private string _OpenFolderDialogCard;
         public string OpenFolderDialogCard { get => _OpenFolderDialogCard; set { _OpenFolderDialogCard = value; OnPropertyChanged("OpenFolderDialogCard"); } }
 
@@ -872,6 +878,8 @@ namespace LiteGL.CommonSet
             TemplateDNKName = res["TemplateDNKName"];
             TempateCreateCard = res["TempateCreateCard"];
             OpenFolderDialogCard = res["OpenFolderDialogCard"];
+            SettingsSaveTemplate = res["SettingsSaveTemplate"];
+            SettingsLoadTemplate = res["SettingsLoadTemplate"];
         }
     }
 }

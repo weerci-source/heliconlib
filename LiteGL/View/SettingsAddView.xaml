@@ -215,20 +215,20 @@
                             <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,5,0,4" Grid.ColumnSpan="2" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
                                 <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                <Button x:Name="btnLoadDirW" Margin="1,3" Command="{Binding LoadReportCommand}" 
+                                <Button x:Name="btnLoadDirW" Margin="1,3" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                 CommandParameter="{Binding ElementName=btnLoadDirW, Path=Name}" >
                                     <Image Source="/LiteGL;component/img/add_40x.png" />
                                 </Button>
-                                <Button x:Name="btnShowDirW" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                <Button x:Name="btnShowDirW" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}" 
                                 CommandParameter="{Binding ElementName=btnShowDirW, Path=Name}" >
                                     <Image Source="/LiteGL;component/img/View_32x.png" />
                                 </Button>
                                 <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                <Button x:Name="btnLoadDirE" Margin="1,3" Command="{Binding LoadReportCommand}" 
+                                <Button x:Name="btnLoadDirE" Margin="1,3" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                 CommandParameter="{Binding ElementName=btnLoadDirE, Path=Name}" >
                                     <Image Source="/LiteGL;component/img/add_40x.png" />
                                 </Button>
-                                <Button x:Name="btnShowDirE" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                <Button x:Name="btnShowDirE" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                 CommandParameter="{Binding ElementName=btnShowDirE, Path=Name}" >
                                     <Image Source="/LiteGL;component/img/View_32x.png" />
                                 </Button>
@@ -237,20 +237,20 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,5,0,4" />
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="2" Margin="0,0,6,0" >
                                 <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                <Button x:Name="btnLoadGeneW" Command="{Binding LoadReportCommand}" 
+                                <Button x:Name="btnLoadGeneW" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                     CommandParameter="{Binding ElementName=btnLoadGeneW, Path=Name}" Margin="1,3" >
                                     <Image Source="/LiteGL;component/img/add_40x.png" />
                                 </Button>
-                                <Button x:Name="btnShowGeneW" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                <Button x:Name="btnShowGeneW" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                 CommandParameter="{Binding ElementName=btnShowGeneW, Path=Name}" >
                                     <Image Source="/LiteGL;component/img/View_32x.png" />
                                 </Button>
                                 <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                <Button x:Name="btnLoadGeneE" Command="{Binding LoadReportCommand}" 
+                                <Button x:Name="btnLoadGeneE" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                 CommandParameter="{Binding ElementName=btnLoadGeneE, Path=Name}" Margin="1,3" >
                                     <Image Source="/LiteGL;component/img/add_40x.png" />
                                 </Button>
-                                <Button x:Name="btnShowGeneE" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                <Button x:Name="btnShowGeneE" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                 CommandParameter="{Binding ElementName=btnShowGeneE, Path=Name}" >
                                     <Image Source="/LiteGL;component/img/View_32x.png" />
                                 </Button>
@@ -273,20 +273,20 @@
                                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_CH_1S_PR_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_CH_1S_PR_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                             CommandParameter="{Binding ElementName=btnLoad_CH_1S_PR_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_CH_1S_PR_W" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_CH_1S_PR_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_CH_1S_PR_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                        <Button x:Name="btnLoad_CH_1S_PR_E" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_CH_1S_PR_E" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                             CommandParameter="{Binding ElementName=btnLoad_CH_1S_PR_E, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_CH_1S_PR_E" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_CH_1S_PR_E" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_CH_1S_PR_E, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -295,20 +295,20 @@
                                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_2S_PR_W"  Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_2S_PR_W"  Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                             CommandParameter="{Binding ElementName=btnLoad_2S_PR_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_2S_PR_W"  Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_2S_PR_W"  Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_2S_PR_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                        <Button x:Name="btnLoad_2S_PR_E" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_2S_PR_E" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                             CommandParameter="{Binding ElementName=btnLoad_2S_PR_E, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_2S_PR_E" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_2S_PR_E" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_2S_PR_E, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -317,20 +317,20 @@
                                         HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_1KN_1S_PR_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_1KN_1S_PR_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                             CommandParameter="{Binding ElementName=btnLoad_1KN_1S_PR_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_1KN_1S_PR_W" Margin="1,3" Command="{Binding ShowReportCommand}" 
+                                        <Button x:Name="btnShow_1KN_1S_PR_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_1KN_1S_PR_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                        <Button x:Name="btnLoad_1KN_1S_PR_E" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_1KN_1S_PR_E" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                             CommandParameter="{Binding ElementName=btnLoad_1KN_1S_PR_E, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_1KN_1S_PR_E" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_1KN_1S_PR_E" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_1KN_1S_PR_E, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -360,11 +360,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_2_S_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_2_S_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_2_S_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_2_S_W" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_BL_2_S_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_BL_2_S_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -373,11 +373,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_KN_S_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_KN_S_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_KN_S_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_KN_S_W" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_BL_KN_S_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_BL_KN_S_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -386,11 +386,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_S_U_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_S_U_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_S_U_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_S_U_W" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_BL_S_U_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_BL_S_U_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -399,11 +399,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="3" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_3S_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_3S_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_3S_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_3S_W" Margin="1,3" Command="{Binding ShowReportCommand}" 
+                                        <Button x:Name="btnShow_BL_3S_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_BL_3S_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -412,11 +412,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="4" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_K_2S_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_K_2S_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_K_2S_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_K_2S_W" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_BL_K_2S_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_BL_K_2S_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -425,11 +425,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="5" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_K_S_U_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_K_S_U_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_K_S_U_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_K_S_U_W" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_BL_K_S_U_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_BL_K_S_U_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -438,11 +438,11 @@
                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="6" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_BL_S_2U_W" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_BL_S_2U_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_BL_S_2U_W, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_BL_S_2U_W" Margin="1,3" Command="{Binding ShowReportCommand}" 
+                                        <Button x:Name="btnShow_BL_S_2U_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_BL_S_2U_W, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -484,11 +484,11 @@
                                     <TextBlock TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateIKL}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_ikl" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_ikl" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_ikl, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_ikl" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_ikl" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                             CommandParameter="{Binding ElementName=btnShow_ikl, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -496,11 +496,11 @@
                                     <TextBlock TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateIK2}" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_ik2" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_ik2" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_ik2, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_ik2" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_ik2" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_ik2, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -508,11 +508,11 @@
                                     <TextBlock TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateDNK}" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="2" Grid.Column="1" Height="25"  >
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoad_dnk" Command="{Binding LoadReportCommand}" 
+                                        <Button x:Name="btnLoad_dnk" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
                                              CommandParameter="{Binding ElementName=btnLoad_dnk, Path=Name}" Margin="1,3" >
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShow_dnk" Margin="1,3" Command="{Binding ShowReportCommand}"
+                                        <Button x:Name="btnShow_dnk" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
                                              CommandParameter="{Binding ElementName=btnShow_dnk, Path=Name}" >
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -652,7 +652,7 @@
                             </TextBox>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,3">
-                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_Confirmation}" Style="{StaticResource tbWidth}"/>
+                            <TextBlock  Style="{StaticResource tbWidth}"/>
                             <TextBox Width="180" Height="22" Style="{StaticResource PasswordError}">
                                 <TextBox.Text>
                                     <Binding Path="ConfirmAdminPswd" NotifyOnValidationError="True" UpdateSourceTrigger="PropertyChanged">
@@ -680,7 +680,7 @@
                             </TextBox>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,3">
-                            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_Confirmation}" Style="{StaticResource tbWidth}"/>
+                            <TextBlock Style="{StaticResource tbWidth}"/>
                             <TextBox Width="180" Height="22" Style="{StaticResource PasswordError}">
                                 <TextBox.Text>
                                     <Binding Path="ConfirmModeratorPswd" NotifyOnValidationError="True" UpdateSourceTrigger="PropertyChanged">
