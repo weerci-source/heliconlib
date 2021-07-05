@@ -295,7 +295,7 @@
     <Compile Include="Model\ProfileStore.cs" />
     <Compile Include="Model\Project.cs" />
     <Compile Include="Model\Synonym.cs" />
-    <Compile Include="Reports\EpReport.cs" />
+    <Compile Include="Reports\MarkerReport.cs" />
     <Compile Include="Reports\ReportTemplates.cs" />
     <Compile Include="Reports\ReportToExcel.cs" />
     <Compile Include="Reports\ReportToWord.cs" />

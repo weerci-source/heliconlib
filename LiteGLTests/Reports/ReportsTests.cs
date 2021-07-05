@@ -8,12 +8,28 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using Excel = Microsoft.Office.Interop.Excel;
+using LiteGL.Research;
+using System.Linq;
 
 namespace LiteGL.Reports.Tests
 {
     [TestClass()]
     public class ReportsTests
     {
+        [TestMethod()]
+        public void DoubleToReportTest()
+        {
+            double x = 1.23498436363;
+            Assert.AreEqual(@"{\fs24 1,235}", RtfExcelOut.DoubleToReport(x));
+
+            x = 0.000023498436363;
+            Assert.AreEqual(@"{\fs24 2,35x10\super -05}", RtfExcelOut.DoubleToReport(x));
+
+            x = 23498436363.2343535;
+            Assert.AreEqual(@"{\fs24 2,35x10\super 10}", RtfExcelOut.DoubleToReport(x));
+            Assert.AreEqual(@"{\fs24 2,35x10\super +10}", RtfExcelOut.DoubleToReport(x, true));
+
+        }
         [TestMethod()]
         public void UploadTest()
         {
@@ -63,11 +79,24 @@ namespace LiteGL.Reports.Tests
 
         }
 
+        /// <summary>
+        /// Exporting a file in the Game Maker compatibility format
+        /// </summary>
         [TestMethod()]
-        public void LoadFromDbTest()
+        public void UploadToGeneMarkerFileTest()
         {
+            string path = @"Smes 2x Genotypes Table.txt";
+            ObservableCollection<Profile> profilies = Fb.Profile.LoadFromFile(path);
+            Assert.AreEqual(9, profilies.Count);
 
-            
+            string fileGeneMarker = @"c:\temp\1.txt";
+            MarkerReport.ToGeneMarkerFile(profilies.ToList(), fileGeneMarker);
+            ObservableCollection<Profile> geneMarkerProfile = Fb.Profile.LoadFromFile(fileGeneMarker);
+
+            File.Delete(fileGeneMarker);
+
+            Assert.AreEqual(9, geneMarkerProfile.Count);
+
 
 
         }

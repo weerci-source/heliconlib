@@ -180,7 +180,6 @@
     <Compile Include="Model\ProfileStoreTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reports\ReportsTests.cs" />
-    <Compile Include="Research\ReportsTests.cs" />
     <Compile Include="ViewModels\BlendVMETests.cs" />
     <Compile Include="ViewModels\CognationVMTests.cs" />
     <Compile Include="ViewModels\MdiProfileTest.cs" />
