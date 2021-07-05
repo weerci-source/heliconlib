@@ -3,7 +3,6 @@ using LiteGL.Data;
 using LiteGL.Model;
 using MegaC.Reports;
 using Microsoft.Office.Interop.Excel;
-using OfficeOpenXml;
 using System;
 using System.IO;
 using System.Collections.Generic;
@@ -56,15 +55,6 @@ namespace LiteGL.Reports
 
         }
 
-        public ExcelPackage ExcelPackage { get; set; }
-
-        public void LoadFromDb(NC nc)
-        {
-            string text = Fb.Dictionary.LoadReportFromDb(Settings.ToExcel(nc));
-
-            MemoryStream str = new MemoryStream(Convert.FromBase64String(text));
-            ExcelPackage = new ExcelPackage(str);
-
-        }
+        
     }
 }
