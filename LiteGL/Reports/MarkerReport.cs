@@ -14,44 +14,89 @@ namespace LiteGL.Reports
 {
     public class MarkerReport
     {
-        private static Application _Excel;
-        private static Workbook _Book;
-        private readonly object misValue = System.Reflection.Missing.Value;
 
-        public static void ToExcel(List<Profile> lst)
+        /// <summary>
+        /// Saves the report in Excel according to the specified template
+        /// </summary>
+        /// <param name="lst">List of profiles</param>
+        /// <param name="templateName">Excel tamplate name</param>
+        /// <param name="pathFolder">The directory where the final Excel files will be saved</param>
+        public static void ToGeneMarkerExcel(string pathFolder, List<Profile> ikls, List<Profile> dnas, List<Profile> ik2s)
         {
+            Application _Excel;
+            Workbook _Book;
+            Range _Range;
+            Excel._Worksheet _Sheet;
+            int i, j;
+
+            object misValue = System.Reflection.Missing.Value;
+            _Excel = new Application { Visible = false };
+
             try
             {
-                _Excel = new Application
+                if (ikls != null && ikls.Count > 0)
                 {
-                    Visible = false
-                };
-                try
-                {
-
-                    for (int i = 0; i < 20; i++)
+                    ReportTemplates.SaveExcelTemplateToFile(Settings.Item(NC.template_ikl));
+                    _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
+                    foreach (Profile ikl in ikls)
                     {
-                        ReportTemplates.SaveExcelTemplateToFile(Settings.ToExcel(NC.template_dnk));
-                        _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
-                        _Book.SaveAs($@"c:\temp\1\test{i}", XlFileFormat.xlWorkbookNormal);
+
                     }
                 }
-                catch (Exception e)
+                if (dnas != null && dnas.Count > 0)
                 {
-                    throw new ReportException(e, ReportException.not_find_excel_error);
+                    ReportTemplates.SaveExcelTemplateToFile(Settings.ToExcel(NC.template_dnk));
+                    _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
+                    _Sheet = (_Worksheet)_Book.Worksheets.get_Item(1);
+                    RangeExcel rangeDna = Fb.Dictionary.GetRangeForCard();
+
+                    foreach (Profile dna in dnas)
+                    {
+                        i = j = 0;
+                        foreach (var locus in dna.Locuses.LocusOrderEx())
+                        {
+                            _Range = _Sheet.get_Range(rangeDna.LocusesList[i], misValue);
+                            _Range.set_Value(misValue, locus.Name);
+                            IEnumerable<Allele> allelies = locus.Allelies.OrderBy(n => n.Ord);
+                            if (allelies.Count() == 0)
+                            {
+                                _Range = _Sheet.get_Range(rangeDna.AlleliesList[j], misValue);
+                                _Range.set_Value(misValue, "");
+                                j++;
+                                _Range = _Sheet.get_Range(rangeDna.AlleliesList[j], misValue);
+                                _Range.set_Value(misValue, "");
+                                j++;
+                            } else
+                            foreach (var allele in allelies)
+                            {
+                                _Range = _Sheet.get_Range(rangeDna.AlleliesList[j], misValue);
+                                _Range.set_Value(misValue, allele.Name);
+                                j++;
+                                if (locus.Allelies.Count == 1) // Удваиваем гомозиготную аллель
+                                {
+                                    _Range = _Sheet.get_Range(rangeDna.AlleliesList[j], misValue);
+                                    _Range.set_Value(misValue, allele.Name);
+                                    j++;
+                                }
+                            }
+                            i++;
+                        }
+                        _Book.SaveAs($@"{pathFolder}{dna.Name}_{DateTime.Now:ddMMyyhhmm}", XlFileFormat.xlWorkbookNormal);
+                    }
+                }
+                if (ik2s != null && ik2s.Count > 0)
+                {
+                    ReportTemplates.SaveExcelTemplateToFile(Settings.Item(NC.template_ik2));
+                    _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
                 }
 
-
-                //_Excel.Visible = true;
-                //OnTop.Excel();
                 _Excel.Quit();
 
-                //                ReportToExcel.DisconnectExcel();
             }
             catch (Exception e)
             {
                 _Excel.Quit();
-                throw new ReportException(e);
+                throw new ReportException(e, ReportException.not_find_excel_error);
             }
 
         }
@@ -62,13 +107,13 @@ namespace LiteGL.Reports
         public static void ToGeneMarkerFile(List<Profile> list, string fileName)
         {
             StringBuilder sb = new StringBuilder("Sample Name\tMarker\tAllele#1\tAllele#2\tAllele#3\tAllele#4\tAllele#5\tAllele#6\tAllele#7\tAllele#8\r\n");
-            foreach (Profile profile in list)
+            foreach (Profile profile in list.ProfileOrder())
             {
-                foreach (Locus locus in profile.Locuses)
+                foreach (Locus locus in profile.Locuses.LocusOrderEx())
                 {
                     sb.Append($"{profile.Name}\t{locus.Name}");
                     for (int i = 0; i < 8; i++)
-                        sb.Append("\t"+locus.Allelies.Select(n=>n.Name).ElementAtOrDefault(i));
+                        sb.Append("\t" + locus.Allelies.OrderBy(n=>n.Ord).Select(n => n.Name).ElementAtOrDefault(i));
                     sb.Append("\r\n");
                 }
             }
