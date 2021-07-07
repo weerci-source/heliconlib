@@ -283,14 +283,21 @@ namespace LiteGL.Data
         /// Returns a class containing the names of Excel cells to fill in with profile data
         /// </summary>
         /// <returns>RangeExcel class</returns>
-        public RangeExcel GetRangeForCard()
+        public RangeExcel GetRangeForCard(NC nc)
         {
-            return new RangeExcel
-            {
-                ProfieStr = LoadSettingFromDb(Settings.Item(NC.range_profle)),
-                LocusesStr = LoadSettingFromDb(Settings.Item(NC.range_locuses)),
-                AlleliesStr = LoadSettingFromDb(Settings.Item(NC.range_allele)),
-            };
+            return nc == NC.template_ik2 ?
+                new RangeExcel
+                {
+                    ProfieStr = LoadSettingFromDb(Settings.Item(NC.range_profle_ik2)),
+                    LocusesStr = LoadSettingFromDb(Settings.Item(NC.range_locuses_ik2)),
+                    AlleliesStr = LoadSettingFromDb(Settings.Item(NC.range_allele_ik2)),
+                } :
+                new RangeExcel
+                {
+                    ProfieStr = LoadSettingFromDb(Settings.Item(NC.range_profle)),
+                    LocusesStr = LoadSettingFromDb(Settings.Item(NC.range_locuses)),
+                    AlleliesStr = LoadSettingFromDb(Settings.Item(NC.range_allele)),
+                };
         }
 
         #endregion

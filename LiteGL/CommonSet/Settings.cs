@@ -38,6 +38,10 @@ namespace LiteGL.CommonSet
             { NC.range_profle, "RANGE_PROFLE"},
             { NC.range_locuses, "RANGE_LOCUSES" },
             { NC.range_allele, "RANGE_ALLELE" },
+
+            { NC.range_profle_ik2, "RANGE_PROFLE_IK2"},
+            { NC.range_locuses_ik2, "RANGE_LOCUSES_IK2" },
+            { NC.range_allele_ik2, "RANGE_ALLELE_IK2" },
         };
 
         /// <summary>
@@ -190,15 +194,15 @@ namespace LiteGL.CommonSet
         /// <summary>
         /// Range of Excel where will added profile value for ikl
         /// </summary>
-        range_profle_ikl,
+        range_profle_ik2,
         /// <summary>
         ///  Range of Excel where will added locuses value for ikl
         /// </summary>
-        range_locuses_ikl,
+        range_locuses_ik2,
         /// <summary>
         /// Range of Excel where will added allelies value for ikl
         /// </summary>
-        range_allele_ikl,
+        range_allele_ik2,
         /// <summary>
         /// Range of Excel where will added profile value
         /// </summary>

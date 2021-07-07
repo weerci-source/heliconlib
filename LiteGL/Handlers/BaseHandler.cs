@@ -39,7 +39,7 @@ namespace LiteGL.Handlers
                 }
                 catch (Exception e)
                 {
-                    Debug.WriteLine(e.Message);
+                    //Debug.WriteLine(e.Message);
                     continue;
                 }
             }

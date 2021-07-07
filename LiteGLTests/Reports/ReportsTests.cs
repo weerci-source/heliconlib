@@ -47,14 +47,29 @@ namespace LiteGL.Reports.Tests
         }
 
         [TestMethod()]
-        public void ExcelTest()
+        public void ExcelToCardTest()
         {
-            string path = @"Smes 2x Genotypes Table.txt";
+            string path = @"Fusion_04.05.txt";
             string outPath = @"c:\temp\";
 
-            IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(path).Where(n=>n.CountPerson == CountPerson.One);
-
+            IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(path).Where(n => n.CountPerson == CountPerson.One);
             MarkerReport.ToGeneMarkerExcel(outPath, null, dna.ToList(), null);
+
+        }
+
+        [TestMethod()]
+        public void ExcelToIk2Test()
+        {
+            string path = @"GE-291 Genotypes Table.txt";
+            string outPath = @"c:\temp\";
+
+            IEnumerable<Profile> smes = Fb.Profile.LoadFromFile(path).Where(n=>n.Name == "smes");
+            MarkerReport.ToGeneMarkerExcel(outPath, null, null, smes.ToList());
+
+            smes = Fb.Profile.LoadFromFile(path).Where(n => n.Name == "Face-1" || n.Name == "Face-1" || 
+            n.Name == "Face-2" || n.Name == "Face-3");
+            MarkerReport.ToGeneMarkerExcel(outPath, null, null, smes.ToList());
+
 
         }
 
