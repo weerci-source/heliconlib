@@ -58,12 +58,12 @@ namespace LiteGL.Reports
             object misValue = System.Reflection.Missing.Value;
 
             ReportTemplates.SaveExcelTemplateToFile(Settings.ToExcel(NC.template_ik2));
-            _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
-            _Sheet = (_Worksheet)_Book.Worksheets.get_Item(1);
             RangeExcel rangeIk2 = Fb.Dictionary.GetRangeForCard(NC.template_ik2);
 
             foreach (Profile ik2 in ik2s)
             {
+                _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
+                _Sheet = (_Worksheet)_Book.Worksheets.get_Item(1);
                 int indexLocus = 0;
                 int j = 0;
                 foreach (var locus in ik2.Locuses.LocusOrderEx())
@@ -73,7 +73,7 @@ namespace LiteGL.Reports
 
                     _Range = _Sheet.get_Range(rangeIk2.LocusesList[indexLocus], misValue);
                     _Range.set_Value(misValue, locus.Name);
-                    
+
                     IEnumerable<Allele> allelies = locus.Allelies.OrderBy(n => n.Ord);
                     int cnt = allelies.Count();
                     for (int k = 0; k < 6; k++)
@@ -100,12 +100,12 @@ namespace LiteGL.Reports
             object misValue = System.Reflection.Missing.Value;
 
             ReportTemplates.SaveExcelTemplateToFile(Settings.ToExcel(nC));
-            _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
-            _Sheet = (_Worksheet)_Book.Worksheets.get_Item(1);
             RangeExcel rangeDna = Fb.Dictionary.GetRangeForCard(nC);
 
             foreach (Profile dna in dnas)
             {
+                _Book = _Excel.Workbooks.Add(Common.Settings.TEMP_PATH);
+                _Sheet = (_Worksheet)_Book.Worksheets.get_Item(1);
                 int i = 0;
                 int j = 0;
                 foreach (var locus in dna.Locuses.LocusOrderEx())

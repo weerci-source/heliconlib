@@ -49,29 +49,18 @@ namespace LiteGL.Reports.Tests
         [TestMethod()]
         public void ExcelToCardTest()
         {
-            string path = @"Fusion_04.05.txt";
+            Assert.AreEqual(0,1);
             string outPath = @"c:\temp\";
 
-            IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(path).Where(n => n.CountPerson == CountPerson.One);
-            MarkerReport.ToGeneMarkerExcel(outPath, null, dna.ToList(), null);
+            IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(@"Fusion_04.05.txt").Where(n => n.CountPerson == CountPerson.One);
+            IEnumerable<Profile> smes = Fb.Profile.LoadFromFile("Сместь3лиц.txt").Take(4);
+            IEnumerable<Profile> ikl = Fb.Profile.LoadFromFile("412-CS7_AlleleReport.txt");
+            
+            MarkerReport.ToGeneMarkerExcel(outPath, ikl.ToList(), dna.ToList(), smes.ToList());
 
         }
 
-        [TestMethod()]
-        public void ExcelToIk2Test()
-        {
-            string path = @"GE-291 Genotypes Table.txt";
-            string outPath = @"c:\temp\";
-
-            IEnumerable<Profile> smes = Fb.Profile.LoadFromFile(path).Where(n=>n.Name == "smes");
-            MarkerReport.ToGeneMarkerExcel(outPath, null, null, smes.ToList());
-
-            smes = Fb.Profile.LoadFromFile(path).Where(n => n.Name == "Face-1" || n.Name == "Face-1" || 
-            n.Name == "Face-2" || n.Name == "Face-3");
-            MarkerReport.ToGeneMarkerExcel(outPath, null, null, smes.ToList());
-
-
-        }
+        
 
         /// <summary>
         /// Exporting a file in the Game Maker compatibility format
