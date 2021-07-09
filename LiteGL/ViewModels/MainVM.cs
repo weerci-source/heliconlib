@@ -4,6 +4,7 @@ using LiteGL.Frames;
 using LiteGL.Handlers;
 using LiteGL.mdi;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using LiteGL.Search;
 using System;
@@ -87,33 +88,64 @@ namespace LiteGL.ViewModels
         #region Menu
 
         /// <summary>
-        /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
+        /// Unload profiles to excel cards
         /// </summary>
-        private RelayCommand _SaveCardToFileCommand;
-        public RelayCommand SaveCardToFileCommand => _SaveCardToFileCommand ?? (_SaveCardToFileCommand = new RelayCommand(
+        private RelayCommand _ExportToExcelCommand;
+        public RelayCommand ExportToExcelCommand => _ExportToExcelCommand ?? (_ExportToExcelCommand = new RelayCommand(
             obj =>
             {
-                _ = new SaveCardVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
+
+            }, obj => ProjectNotEmpty));
+
+
+        /// <summary>
+        /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
+        /// </summary>
+        private RelayCommand _ExportToFileCommand;
+        public RelayCommand ExportToFileCommand => _ExportToFileCommand ?? (_ExportToFileCommand = new RelayCommand(
+            obj =>
+            {
+                Dialogs.Add(new ProfileFromFileVM(Project.Profiles.Cast<Profile>())
                 {
-                    Caption = Common.Res.TempateCreateCard,
-                    
+                    Caption = Common.Res.ProfileWindow_ExportExpert,
 
                     OnOk = (sender) =>
                     {
-                        var dlg = new OpenFolderDialogVM
+                        Mouse.OverrideCursor = Cursors.Wait;
+                        try
                         {
-                            ShowNewFolderButton = true,
-                            Description = Common.Res.OpenFolderDialogCard
-                        };
+                            if (sender is ProfileFromFileVM pvm)
+                            {
+                                var dlg = new SaveFileDialogVM
+                                {
+                                    Title = Common.Res.OpenGenotypeFile_Title,
+                                    Filter = "Profiles files (*.txt)|*.exp|All files (*.*)|*.*",
+                                    Multiselect = false,
+                                    FileName = $"exp_{DateTime.Now:ddMMyyyy}.txt"
+                                };
 
-                        if (dlg.Show(Dialogs) || sender is SaveCardVM scm)
-                        {
-                            
+                                if (dlg.Show(this.Dialogs))
+                                    MarkerReport.ToGeneMarkerFile(pvm.Profiles.Where(n => n.IsChecked).Cast<Profile>().ToList(), dlg.FileName);
+                            }
+                            sender.Close();
+                            new MessageBoxVM
+                            {
+                                Caption = Common.Res.MainWindow_Title,
+                                Message = Common.Res.MainWindows_ExprotIsDone,
+                                Buttons = MessageBoxButton.OK,
+                                Image = MessageBoxImage.Information
+                            }.Show(this.Dialogs);
                         }
-
+                        finally
+                        {
+                            Mouse.OverrideCursor = Cursors.Arrow;
+                        }
+                    },
+                    OnCancel = (sender) =>
+                    {
                         sender.Close();
                     }
-                }.Show(Dialogs);
+                });
 
             }, obj => ProjectNotEmpty));
 
@@ -205,8 +237,8 @@ namespace LiteGL.ViewModels
             {
                 SettingsVM svm = new SettingsVM();
 
-                //Устанавливаем цвета из MegaCSetting
-                svm.CancelColorCommand.Execute(null);
+        //Устанавливаем цвета из MegaCSetting
+        svm.CancelColorCommand.Execute(null);
 
                 this.Dialogs.Add(svm);
             }));
@@ -482,21 +514,21 @@ namespace LiteGL.ViewModels
         public RelayCommand NewProjectCommand => newProjectCommand ?? (newProjectCommand = new RelayCommand(
             obj =>
             {
-                // Проверяем сохранность изменений проекта
-                if (CancelCloseProject())
+        // Проверяем сохранность изменений проекта
+        if (CancelCloseProject())
                     return;
 
-                // Очищаем список проектов
-                Project.Clear();
+        // Очищаем список проектов
+        Project.Clear();
 
-                // Закрываем открытые формы
-                _MdiContainer.Children.Clear();
+        // Закрываем открытые формы
+        _MdiContainer.Children.Clear();
 
-                // Заглавие с новым проектом
-                Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
+        // Заглавие с новым проектом
+        Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
 
-                // Сбрасываем флаг наличия изменений в проекте
-                Project.SetChange(false);
+        // Сбрасываем флаг наличия изменений в проекте
+        Project.SetChange(false);
 
                 ProjectProfileView.Refresh();
 
@@ -693,7 +725,7 @@ namespace LiteGL.ViewModels
                     Locus locus = Fb.Locus.Load(eSyn.LoucsId).FirstOrDefault();
                     if (locus != null)
                     {
-                        item.Allelies = new ObservableCollection<Allele>( locus.Allelies.Intersect(item.Allelies, new AlleleNameComparer()));
+                        item.Allelies = new ObservableCollection<Allele>(locus.Allelies.Intersect(item.Allelies, new AlleleNameComparer()));
                         item.AllowCalc = locus.AllowCalc;
                         item.Id = locus.Id;
                         item.MinFreq = locus.MinFreq;

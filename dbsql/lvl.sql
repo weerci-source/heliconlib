@@ -1490,5 +1490,9 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TempateCreateCard', '�
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TempateCreateCard', 'Create cards', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('OpenFolderDialogCard', 'Выберите папку для сохранения карточек', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('OpenFolderDialogCard', 'Select a folder to save  cards', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_ExportToCard', 'Экспорт карточек', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_ExportToCard', 'Export to cards', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Выгрузка профилей завершена', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Profile upload is complete', 2);
 
 commit;

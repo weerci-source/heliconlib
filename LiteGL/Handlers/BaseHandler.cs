@@ -37,7 +37,9 @@ namespace LiteGL.Handlers
                 {
                     _Observers[i].OnNext(messageInfo);
                 }
+#pragma warning disable CS0168 // Переменная объявлена, но не используется
                 catch (Exception e)
+#pragma warning restore CS0168 // Переменная объявлена, но не используется
                 {
                     //Debug.WriteLine(e.Message);
                     continue;

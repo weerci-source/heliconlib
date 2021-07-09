@@ -49,7 +49,7 @@ namespace LiteGL.Reports.Tests
         [TestMethod()]
         public void ExcelToCardTest()
         {
-            Assert.AreEqual(0,1);
+            Assert.Inconclusive();
             string outPath = @"c:\temp\";
 
             IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(@"Fusion_04.05.txt").Where(n => n.CountPerson == CountPerson.One);
