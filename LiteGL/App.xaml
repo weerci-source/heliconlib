@@ -28,6 +28,7 @@
         <view:SelectedAlleleDialog x:Key="{x:Type vm:SelectAlleleDialogVM}" x:Shared="False" />
         <view:ColorDialogPresenter x:Key="{x:Type vm:ColorBoxDialogVM}"/>
         <view:ProfileFromFile x:Key="{x:Type vm:ProfileFromFileVM}" x:Shared="False" />
+        <view:ProfileFromFile3View x:Key="{x:Type vm:ProfileFromFile3VM}" x:Shared="False" />
         <view:OpenFileDialogPresenter x:Key="{x:Type vm:OpenFileDialogVM}"/>
         <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
         <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>

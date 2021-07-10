@@ -94,6 +94,52 @@ namespace LiteGL.ViewModels
         public RelayCommand ExportToExcelCommand => _ExportToExcelCommand ?? (_ExportToExcelCommand = new RelayCommand(
             obj =>
             {
+                Dialogs.Add(new ProfileFromFile3VM(Project.Profiles.Cast<Profile>().ProfileOrder())
+                {
+                    Caption = Common.Res.ProfileWindow_ExportExpert,
+
+                    OnOk = (sender) =>
+                    {
+                        Mouse.OverrideCursor = Cursors.Wait;
+                        try
+                        {
+                            if (sender is ProfileFromFile3VM pvm)
+                            {
+                                var dlg = new OpenFolderDialogVM
+                                {
+                                    ShowNewFolderButton = true,
+                                    RootFolder = Environment.SpecialFolder.Desktop,
+                                    Description = Common.Res.MainWindow_UnloadCardExcel,
+                                };
+
+                                if (dlg.Show(this.Dialogs))
+                                {
+                                    MarkerReport.ToGeneMarkerExcel(dlg.SelectedPath,
+                                        pvm.ProfilesIKL.Where(n => n.IsChecked).Cast<Profile>(),
+                                        pvm.ProfilesDNA.Where(n => n.IsChecked).Cast<Profile>(),
+                                        pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>());
+                                    sender.Close();
+                                    new MessageBoxVM
+                                    {
+                                        Caption = Common.Res.MainWindow_Title,
+                                        Message = Common.Res.MainWindows_ExprotIsDone,
+                                        Buttons = MessageBoxButton.OK,
+                                        Image = MessageBoxImage.Information
+                                    }.Show(this.Dialogs);
+                                } else
+                                    sender.Close();
+                            }
+                        }
+                        finally
+                        {
+                            Mouse.OverrideCursor = Cursors.Arrow;
+                        }
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        sender.Close();
+                    }
+                });
 
             }, obj => ProjectNotEmpty));
 
@@ -125,16 +171,19 @@ namespace LiteGL.ViewModels
                                 };
 
                                 if (dlg.Show(this.Dialogs))
+                                { 
                                     MarkerReport.ToGeneMarkerFile(pvm.Profiles.Where(n => n.IsChecked).Cast<Profile>().ToList(), dlg.FileName);
+                                    sender.Close();
+                                    new MessageBoxVM
+                                    {
+                                        Caption = Common.Res.MainWindow_Title,
+                                        Message = Common.Res.MainWindows_ExprotIsDone,
+                                        Buttons = MessageBoxButton.OK,
+                                        Image = MessageBoxImage.Information
+                                    }.Show(this.Dialogs);
+                                } else
+                                    sender.Close();
                             }
-                            sender.Close();
-                            new MessageBoxVM
-                            {
-                                Caption = Common.Res.MainWindow_Title,
-                                Message = Common.Res.MainWindows_ExprotIsDone,
-                                Buttons = MessageBoxButton.OK,
-                                Image = MessageBoxImage.Information
-                            }.Show(this.Dialogs);
                         }
                         finally
                         {
@@ -146,7 +195,6 @@ namespace LiteGL.ViewModels
                         sender.Close();
                     }
                 });
-
             }, obj => ProjectNotEmpty));
 
 
@@ -237,8 +285,8 @@ namespace LiteGL.ViewModels
             {
                 SettingsVM svm = new SettingsVM();
 
-        //Устанавливаем цвета из MegaCSetting
-        svm.CancelColorCommand.Execute(null);
+                //Устанавливаем цвета из MegaCSetting
+                svm.CancelColorCommand.Execute(null);
 
                 this.Dialogs.Add(svm);
             }));
@@ -514,21 +562,21 @@ namespace LiteGL.ViewModels
         public RelayCommand NewProjectCommand => newProjectCommand ?? (newProjectCommand = new RelayCommand(
             obj =>
             {
-        // Проверяем сохранность изменений проекта
-        if (CancelCloseProject())
+                // Проверяем сохранность изменений проекта
+                if (CancelCloseProject())
                     return;
 
-        // Очищаем список проектов
-        Project.Clear();
+                // Очищаем список проектов
+                Project.Clear();
 
-        // Закрываем открытые формы
-        _MdiContainer.Children.Clear();
+                // Закрываем открытые формы
+                _MdiContainer.Children.Clear();
 
-        // Заглавие с новым проектом
-        Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
+                // Заглавие с новым проектом
+                Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
 
-        // Сбрасываем флаг наличия изменений в проекте
-        Project.SetChange(false);
+                // Сбрасываем флаг наличия изменений в проекте
+                Project.SetChange(false);
 
                 ProjectProfileView.Refresh();
 

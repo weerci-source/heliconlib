@@ -56,7 +56,7 @@ namespace LiteGL.Reports.Tests
             IEnumerable<Profile> smes = Fb.Profile.LoadFromFile("Сместь3лиц.txt").Take(4);
             IEnumerable<Profile> ikl = Fb.Profile.LoadFromFile("412-CS7_AlleleReport.txt");
             
-            MarkerReport.ToGeneMarkerExcel(outPath, ikl.ToList(), dna.ToList(), smes.ToList());
+            MarkerReport.ToGeneMarkerExcel(outPath, ikl, dna, smes);
 
         }
 

@@ -330,6 +330,7 @@
     <Compile Include="ViewModels\OpenFileDialogVM.cs" />
     <Compile Include="ViewModels\OpenFolderDialogVM.cs" />
     <Compile Include="ViewModels\ProfileDialogVM.cs" />
+    <Compile Include="ViewModels\ProfileFromFile3VM.cs" />
     <Compile Include="ViewModels\ProfileFromFileVM.cs" />
     <Compile Include="ViewModels\ProfileVM.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
@@ -376,6 +377,9 @@
     </Compile>
     <Compile Include="View\ProfileFromFile.xaml.cs">
       <DependentUpon>ProfileFromFile.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ProfileFromFile3View.xaml.cs">
+      <DependentUpon>ProfileFromFile3View.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\ProfileView.xaml.cs">
       <DependentUpon>ProfileView.xaml</DependentUpon>
@@ -468,6 +472,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ProfileFromFile.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ProfileFromFile3View.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

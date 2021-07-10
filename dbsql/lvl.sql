@@ -1498,6 +1498,7 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_ExportToCar
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_ExportToCard', 'Export to cards', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Выгрузка профилей завершена', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Profile upload is complete', 2);
-
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'Профили будут выгружены в карточки Excel по указанному пути', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'The profiles will be uploaded to Excel cards using the specified path', 2);
 
 commit;

@@ -84,11 +84,11 @@
                         <Image Source="/img/exportToFile.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <!--<MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" Command="{Binding ExportToExcelCommand}" >
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" Command="{Binding ExportToExcelCommand}" >
                     <MenuItem.Icon>
                         <Image Source="/img/ExportToExcel.png"/>
                     </MenuItem.Icon>
-                </MenuItem>-->
+                </MenuItem>
             </MenuItem>
             <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}">
                 <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" Command="{Binding OpenCognationCommand}" InputGestureText="Ctrl+R">
@@ -334,10 +334,10 @@
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/exportToFile.png" />
                 </Button>
-                <!--<Button x:Name="btnExportToCard" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" Command="{Binding ExportToExcelCommand}"
+                <Button x:Name="btnExportToCard" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" Command="{Binding ExportToExcelCommand}"
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/ExportToExcel.png" />
-                </Button>-->
+                </Button>
                 <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" HorizontalAlignment="Right" Margin="0,0,-10,0"
                     Style="{StaticResource btnHelpVisible}" VerticalAlignment="Bottom" Command="{Binding HelpCommand}">
                     <Image Source="img/HelpPng.png" />

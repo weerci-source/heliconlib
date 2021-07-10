@@ -22,7 +22,7 @@ namespace LiteGL.Reports
         /// <param name="lst">List of profiles</param>
         /// <param name="templateName">Excel tamplate name</param>
         /// <param name="pathFolder">The directory where the final Excel files will be saved</param>
-        public static void ToGeneMarkerExcel(string pathFolder, List<Profile> ikls, List<Profile> dnas, List<Profile> ik2s)
+        public static void ToGeneMarkerExcel(string pathFolder, IEnumerable<Profile> ikls, IEnumerable<Profile> dnas, IEnumerable<Profile> ik2s)
         {
             Application _Excel;
 
@@ -30,14 +30,14 @@ namespace LiteGL.Reports
 
             try
             {
-                if (ikls != null && ikls.Count > 0)
-                    ToCard(pathFolder, ikls, _Excel, NC.template_ikl);
+                if (ikls != null && ikls.Count() > 0)
+                    ToCard(pathFolder, ikls.ToList(), _Excel, NC.template_ikl);
 
-                if (dnas != null && dnas.Count > 0)
-                    ToCard(pathFolder, dnas, _Excel, NC.template_dnk);
+                if (dnas != null && dnas.Count() > 0)
+                    ToCard(pathFolder, dnas.ToList(), _Excel, NC.template_dnk);
 
-                if (ik2s != null && ik2s.Count > 0)
-                    ToIk2(pathFolder, ik2s, _Excel);
+                if (ik2s != null && ik2s.Count() > 0)
+                    ToIk2(pathFolder, ik2s.ToList(), _Excel);
 
                 _Excel.Quit();
 
@@ -87,7 +87,7 @@ namespace LiteGL.Reports
                     }
                     indexLocus++;
                 }
-                _Book.SaveAs($@"{pathFolder}{ik2.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
+                _Book.SaveAs($@"{pathFolder}\{ik2.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
             }
 
         }
@@ -134,7 +134,7 @@ namespace LiteGL.Reports
                         }
                     i++;
                 }
-                _Book.SaveAs($@"{pathFolder}{dna.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
+                _Book.SaveAs($@"{pathFolder}\{dna.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
             }
         }
 

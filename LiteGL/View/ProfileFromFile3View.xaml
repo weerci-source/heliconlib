@@ -1,0 +1,131 @@
+﻿<Window x:Class="LiteGL.View.ProfileFromFile3View"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+        xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        mc:Ignorable="d"
+        Title="{Binding Caption}" Height="300" Width="380" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <Grid Margin="5,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="120"/>
+                <ColumnDefinition Width="120"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateIKLName}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateIK2Name}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Column="2" Text="{Binding Source={x:Static cmn:Common.Res}, Path=TemplateDNKName}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <ToolBar Grid.Row="1" Style="{DynamicResource ToolBarStyleResearch}" >
+                <ToolBar.Resources>
+                    <Style TargetType="{x:Type ToolBarPanel}">
+                        <Setter Property="Orientation" Value="Vertical"/>
+                    </Style>
+                </ToolBar.Resources>
+                <DockPanel Height="22" d:IsLocked="True">
+                    <DockPanel.Resources>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                    </DockPanel.Resources>
+                    <Button Command="{Binding SelectAllCommand}" CommandParameter="IKL" ToolTip="Выбрать все" d:IsLocked="True" >
+                        <Image Source="/LiteGL;component/img/Chec16.png" d:IsLocked="True"/>
+                    </Button>
+                    <Button Command="{Binding DeSelectAllCommand}" CommandParameter="IKL" ToolTip="Очистить все" d:IsLocked="True">
+                        <Image Source="/LiteGL;component/img/UnCheck16.png" d:IsLocked="True"/>
+                    </Button>
+                    <Button Command="{Binding RevertCommand}" CommandParameter="IKL" ToolTip="Инвертировать выбор" HorizontalAlignment="Left">
+                        <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform" />
+                    </Button>
+                </DockPanel>
+            </ToolBar>
+            <ToolBar Grid.Row="1" Grid.Column="1" Style="{DynamicResource ToolBarStyleResearch}" >
+                <ToolBar.Resources>
+                    <Style TargetType="{x:Type ToolBarPanel}">
+                        <Setter Property="Orientation" Value="Vertical"/>
+                    </Style>
+                </ToolBar.Resources>
+                <DockPanel Height="22" d:IsLocked="True">
+                    <DockPanel.Resources>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                    </DockPanel.Resources>
+                    <Button Command="{Binding SelectAllCommand}" CommandParameter="IK2" ToolTip="Выбрать все" >
+                        <Image Source="/LiteGL;component/img/Chec16.png" d:IsLocked="True"/>
+                    </Button>
+                    <Button Command="{Binding DeSelectAllCommand}" CommandParameter="IK2" ToolTip="Очистить все">
+                        <Image Source="/LiteGL;component/img/UnCheck16.png" d:IsLocked="True"/>
+                    </Button>
+                    <Button Command="{Binding RevertCommand}" CommandParameter="IK2" ToolTip="Инвертировать выбор" HorizontalAlignment="Left">
+                        <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform" d:IsLocked="True"/>
+                    </Button>
+                </DockPanel>
+            </ToolBar>
+            <ToolBar Grid.Row="1" Grid.Column="2" Style="{DynamicResource ToolBarStyleResearch}" >
+                <ToolBar.Resources>
+                    <Style TargetType="{x:Type ToolBarPanel}">
+                        <Setter Property="Orientation" Value="Vertical"/>
+                    </Style>
+                </ToolBar.Resources>
+                <DockPanel Height="22" d:IsLocked="True">
+                    <DockPanel.Resources>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                    </DockPanel.Resources>
+                    <Button Command="{Binding SelectAllCommand}" CommandParameter="DNA" ToolTip="Выбрать все" d:IsLocked="True" >
+                        <Image Source="/LiteGL;component/img/Chec16.png" d:IsLocked="True"/>
+                    </Button>
+                    <Button Command="{Binding DeSelectAllCommand}" CommandParameter="DNA" ToolTip="Очистить все" d:IsLocked="True">
+                        <Image Source="/LiteGL;component/img/UnCheck16.png" d:IsLocked="True"/>
+                    </Button>
+                    <Button Command="{Binding RevertCommand}" CommandParameter="DNA" ToolTip="Инвертировать выбор" d:IsLocked="True">
+                        <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform" d:IsLocked="True"/>
+                    </Button>
+                    <Button HorizontalAlignment="Right" Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" Margin="0,0,-10,0" d:IsLocked="True">
+                        <Image Source="/LiteGL;component/img/HelpPng.png" d:IsLocked="True" />
+                    </Button>
+                </DockPanel>
+            </ToolBar>
+            <ListBox Grid.Row="2" ItemsSource="{Binding ProfilesIKL}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsChecked}" 
+                              Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
+                            <TextBlock Text="{Binding Name}"/>
+                        </CheckBox>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <ListBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding ProfilesIK2}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsChecked}" 
+                              Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
+                            <TextBlock Text="{Binding Name}"/>
+                        </CheckBox>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <ListBox Grid.Row="2" Grid.Column="2" ItemsSource="{Binding ProfilesDNA}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <CheckBox IsChecked="{Binding IsChecked}" 
+                              Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
+                            <TextBlock Text="{Binding Name}"/>
+                        </CheckBox>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Grid.ColumnSpan="2" HorizontalAlignment="Right" d:IsLocked="True">
+            <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

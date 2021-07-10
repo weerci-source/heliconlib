@@ -302,11 +302,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleLoadProject == Visibility.Visible ? true : false;
+                return _VisibleLoadProject == Visibility.Visible;
             }
             set
             {
-                _VisibleLoadProject = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleLoadProject = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleLoadProject");
             }
         }
@@ -320,7 +320,7 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleSaveProject == Visibility.Visible ? true : false;
+                return _VisibleSaveProject == Visibility.Visible;
             }
             set
             {
@@ -338,11 +338,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleOpenProfile == Visibility.Visible ? true : false;
+                return _VisibleOpenProfile == Visibility.Visible;
             }
             set
             {
-                _VisibleOpenProfile = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleOpenProfile = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleOpenProfile");
             }
         }
@@ -356,11 +356,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleLoadProfile == Visibility.Visible ? true : false;
+                return _VisibleLoadProfile == Visibility.Visible;
             }
             set
             {
-                _VisibleLoadProfile = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleLoadProfile = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleLoadProfile");
             }
         }
@@ -374,11 +374,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleAddProfile == Visibility.Visible ? true : false;
+                return _VisibleAddProfile == Visibility.Visible;
             }
             set
             {
-                _VisibleAddProfile = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleAddProfile = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleAddProfile");
             }
         }
@@ -392,11 +392,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleEditProfile == Visibility.Visible ? true : false;
+                return _VisibleEditProfile == Visibility.Visible;
             }
             set
             {
-                _VisibleEditProfile = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleEditProfile = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleEditProfile");
             }
         }
@@ -410,11 +410,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleDeleteProfile == Visibility.Visible ? true : false;
+                return _VisibleDeleteProfile == Visibility.Visible;
             }
             set
             {
-                _VisibleDeleteProfile = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleDeleteProfile = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleDeleteProfile");
             }
         }
@@ -428,11 +428,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleGenTable == Visibility.Visible ? true : false;
+                return _VisibleGenTable == Visibility.Visible;
             }
             set
             {
-                _VisibleGenTable = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleGenTable = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleGenTable");
             }
         }
@@ -446,11 +446,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleCompare == Visibility.Visible ? true : false;
+                return _VisibleCompare == Visibility.Visible;
             }
             set
             {
-                _VisibleCompare = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleCompare = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleCompare");
             }
         }
@@ -464,11 +464,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleCognation == Visibility.Visible ? true : false;
+                return _VisibleCognation == Visibility.Visible;
             }
             set
             {
-                _VisibleCognation = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleCognation = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleCognation");
             }
         }
@@ -482,11 +482,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleBlend == Visibility.Visible ? true : false;
+                return _VisibleBlend == Visibility.Visible;
             }
             set
             {
-                _VisibleBlend = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleBlend = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleBlend");
             }
         }
@@ -500,7 +500,7 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleSettings == Visibility.Visible ? true : false;
+                return _VisibleSettings == Visibility.Visible;
             }
             set
             {
@@ -518,11 +518,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleLocus == Visibility.Visible ? true : false;
+                return _VisibleLocus == Visibility.Visible;
             }
             set
             {
-                _VisibleLocus = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleLocus = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleLocus");
             }
         }
@@ -536,11 +536,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleExpertButton == Visibility.Visible ? true : false;
+                return _VisibleExpertButton == Visibility.Visible;
             }
             set
             {
-                _VisibleExpertButton = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleExpertButton = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleExpertButton");
             }
         }
@@ -554,11 +554,11 @@ namespace LiteGL.CommonSet
         {
             get
             {
-                return _VisibleHelp == Visibility.Visible ? true : false;
+                return _VisibleHelp == Visibility.Visible;
             }
             set
             {
-                _VisibleHelp = value == true ? Visibility.Visible : Visibility.Collapsed;
+                _VisibleHelp = value ? Visibility.Visible : Visibility.Collapsed;
                 OnPropertyChanged("VisibleHelp");
             }
         }

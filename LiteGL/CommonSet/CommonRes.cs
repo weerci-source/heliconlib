@@ -21,19 +21,22 @@ namespace LiteGL.CommonSet
             }
         }
 
+        private string _MainWindow_UnloadCardExcel;
+        public string MainWindow_UnloadCardExcel { get => _MainWindow_UnloadCardExcel; set { _MainWindow_UnloadCardExcel = value; OnPropertyChanged("MainWindow_UnloadCardExcel"); } }
+
         private string _MainWindows_ExprotIsDone;
         public string MainWindows_ExprotIsDone { get => _MainWindows_ExprotIsDone; set { _MainWindows_ExprotIsDone = value; OnPropertyChanged("MainWindows_ExprotIsDone"); } }
 
         private string _MainWindow_ExportToCard;
         public string MainWindow_ExportToCard { get => _MainWindow_ExportToCard; set { _MainWindow_ExportToCard = value; OnPropertyChanged("MainWindow_ExportToCard"); } }
 
-		private string _SettingsLoadTemplate;
+        private string _SettingsLoadTemplate;
         public string SettingsLoadTemplate { get => _SettingsLoadTemplate; set { _SettingsLoadTemplate = value; OnPropertyChanged("SettingsLoadTemplate"); } }
 
         private string _SettingsSaveTemplate;
         public string SettingsSaveTemplate { get => _SettingsSaveTemplate; set { _SettingsSaveTemplate = value; OnPropertyChanged("SettingsSaveTemplate"); } }
-        
-		private string _OpenFolderDialogCard;
+
+        private string _OpenFolderDialogCard;
         public string OpenFolderDialogCard { get => _OpenFolderDialogCard; set { _OpenFolderDialogCard = value; OnPropertyChanged("OpenFolderDialogCard"); } }
 
         private string _TempateCreateCard;
@@ -885,7 +888,9 @@ namespace LiteGL.CommonSet
             TempateCreateCard = res["TempateCreateCard"];
             OpenFolderDialogCard = res["OpenFolderDialogCard"];
             SettingsSaveTemplate = res["SettingsSaveTemplate"];
-            SettingsLoadTemplate = res["SettingsLoadTemplate"];MainWindow_ExportToCard = res["MainWindow_ExportToCard"];
-            MainWindows_ExprotIsDone = res["MainWindows_ExprotIsDone"];        }
+            SettingsLoadTemplate = res["SettingsLoadTemplate"]; MainWindow_ExportToCard = res["MainWindow_ExportToCard"];
+            MainWindows_ExprotIsDone = res["MainWindows_ExprotIsDone"];
+            MainWindow_UnloadCardExcel = res["MainWindow_UnloadCardExcel"];
+        }
     }
 }
