@@ -30,11 +30,11 @@ namespace Build
                 Console.WriteLine("Файлы копируются в итоговую директорию");
                 Common.CopyProjectFile(set);
 
-                //Console.WriteLine("База данных шифруется и в базе сохраняется hash exe-шника");
-                //Common.EncryptDbAndCrc(set);
+                Console.WriteLine("База данных шифруется и в базе сохраняется hash exe-шника");
+                Common.EncryptDbAndCrc(set);
 
-                //Console.WriteLine("Программа добавляется в архив");
-                //Common.AddToZip(set);
+                Console.WriteLine("Программа добавляется в архив");
+                Common.AddToZip(set);
 
                 Console.WriteLine("Построение завершено успешно. Press any key.");
             }

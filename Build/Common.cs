@@ -47,7 +47,7 @@ namespace Build
 
         internal static void EncryptDbAndCrc(Common c)
         {
-            using (SQLiteConnection connect = new SQLiteConnection("Data Source=test;"))
+            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDir}\ld;"))
             {
                 connect.Open();
                 string hash = GetHash($@"{c.OutDir}\LiteGL.exe");
