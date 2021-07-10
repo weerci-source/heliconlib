@@ -884,7 +884,7 @@ namespace LiteGL.CommonSet
             TemplateDNKName = res["TemplateDNKName"];
             TempateCreateCard = res["TempateCreateCard"];
             OpenFolderDialogCard = res["OpenFolderDialogCard"];
-SettingsSaveTemplate = res["SettingsSaveTemplate"];
+            SettingsSaveTemplate = res["SettingsSaveTemplate"];
             SettingsLoadTemplate = res["SettingsLoadTemplate"];MainWindow_ExportToCard = res["MainWindow_ExportToCard"];
             MainWindows_ExprotIsDone = res["MainWindows_ExprotIsDone"];        }
     }

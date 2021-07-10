@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using System.Data.SQLite;
 using System.IO;
 
@@ -13,7 +13,7 @@ namespace LiteGL.Data
 #if DEBUG
         private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;");
 #else
-        private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;Password=ErnscSt8dfgRwesdxcjk00097s5efd");
+        private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;Password=ErnscSt8dfgRwesdxcjk00097s5efd12asf");
 #endif
         public static SQLiteConnection Connect
         {

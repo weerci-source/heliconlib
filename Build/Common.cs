@@ -21,6 +21,7 @@ namespace Build
         public string Version { get; set; }
         public string OutZip { get; set; }
 
+        public string KeyFile { get; set; }
 
         public static Common Init(string fileName)
         {
@@ -40,7 +41,8 @@ namespace Build
                 PathMSBuild = dic["PATHMSBUILD"],
                 VersionFile = dic["VERSIONFILE"],
                 DbKey = dic["DBKEY"],
-                OutZip = dic["OUTZIP"]
+                OutZip = dic["OUTZIP"],
+                KeyFile = dic["KEYFILE"],
             };
 
         }
@@ -53,7 +55,7 @@ namespace Build
                 string hash = GetHash($@"{c.OutDir}\LiteGL.exe");
                 SQLiteCommand command = new SQLiteCommand($"update db set crc = '{hash}' where id = 1", connect);
                 command.ExecuteNonQuery();
-                command.CommandText = "PRAGMA rekey = 'ErnscSt8dfgRwesdxcjk00097s5efd';";// $"PRAGMA rekey = '{c.DbKey}';";
+                command.CommandText = $"PRAGMA rekey = '{c.DbKey}';";
                 int i = command.ExecuteNonQuery();
 
                 command.Dispose();
@@ -87,6 +89,20 @@ namespace Build
             File.WriteAllLines($@"{c.VersionFile}", strs);
         }
 
+        internal static void SetKey(Common c)
+        {
+            string[] strs = File.ReadAllLines($@"{c.KeyFile}");
+            for (int i = 0; i < strs.Length; i++)
+            {
+                if (strs[i].Contains("Data Source=ld;Password="))
+                {
+                    strs[i] = $"        private static readonly SQLiteConnection _Connect = new SQLiteConnection(\"Data Source=ld;Password={c.DbKey}\");";
+                    break;
+                }
+            }
+            File.WriteAllLines($@"{c.KeyFile}", strs);
+        }
+
         public static void CopyProjectFile(Common c)
         {
             File.Copy($@"{c.BinDir}\Release\LiteGL.exe", $@"{c.OutDir}\LiteGL.exe");
@@ -105,6 +121,9 @@ namespace Build
 
         public static void AddToZip(Common c)
         {
+            DirectoryInfo d = new DirectoryInfo(c.OutZip);
+            foreach (FileInfo file in d.GetFiles())
+                file.Delete();
             ZipFile.CreateFromDirectory(c.OutDir, $@"{c.OutZip}\{c.Version}.zip");
         }
 

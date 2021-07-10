@@ -24,6 +24,9 @@ namespace Build
                 Console.WriteLine("Устанавливается очередная версия программы");
                 Common.SetVersion(set);
 
+                Console.WriteLine("Устанавливается ключ доступа к базе");
+                Common.SetKey(set);
+
                 Console.WriteLine("Компилируется Release версия");
                 Common.Compile(set);
 
