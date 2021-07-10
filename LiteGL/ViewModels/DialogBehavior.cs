@@ -132,7 +132,7 @@ namespace LiteGL.ViewModels
             {
                 if (viewModel is IObserverLg<MessageInfo> observer)
                 {
-                    Debug.WriteLine($"Add observer {observer.GetType()}");
+                    //Debug.WriteLine($"Add observer {observer.GetType()}");
                     LocusHandler.Item.Subscribe(observer);
                     ProfileHandler.Item.Subscribe(observer);
                     SCHandler.Item.Subscribe(observer);
@@ -185,7 +185,7 @@ namespace LiteGL.ViewModels
 
                 if (viewModel is IObserverLg<MessageInfo> observer)
                 {
-                    Debug.WriteLine($"Remove observer {observer.GetType()}");
+                    //Debug.WriteLine($"Remove observer {observer.GetType()}");
                     LocusHandler.Item.Dispose(observer);
                     ProfileHandler.Item.Dispose(observer);
                     SCHandler.Item.Dispose(observer);

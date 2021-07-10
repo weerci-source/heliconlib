@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LiteGL.Reports;
+using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -7,6 +8,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using Excel = Microsoft.Office.Interop.Excel;
+using LiteGL.Research;
+using System.Linq;
 
 namespace LiteGL.Reports.Tests
 {
@@ -14,18 +17,20 @@ namespace LiteGL.Reports.Tests
     public class ReportsTests
     {
         [TestMethod()]
-        public void UploadTest()
+        public void DoubleToReportTest()
         {
+            double x = 1.23498436363;
+            Assert.AreEqual(@"{\fs24 1,235}", RtfExcelOut.DoubleToReport(x));
 
-            string path = @"test.txt";
-            ObservableCollection<Profile> profilies = Fb.Profile.LoadFromFile(path);
-            Assert.AreEqual(12, profilies.Count);
+            x = 0.000023498436363;
+            Assert.AreEqual(@"{\fs24 2,35x10\super -05}", RtfExcelOut.DoubleToReport(x));
 
-            //ReportToWord report = new ReportToWord();
-            //List<CognationPresenter> list = CognationPresenter.Build(profilies[3], null);
-            //new ReportToWord().Upload(list, Settings.Item[NC.direct_word]);
+            x = 23498436363.2343535;
+            Assert.AreEqual(@"{\fs24 2,35x10\super 10}", RtfExcelOut.DoubleToReport(x));
+            Assert.AreEqual(@"{\fs24 2,35x10\super +10}", RtfExcelOut.DoubleToReport(x, true));
+
         }
-
+       
         [TestMethod()]
         public void ToRtfTest()
         {
@@ -42,23 +47,50 @@ namespace LiteGL.Reports.Tests
         }
 
         [TestMethod()]
-        public void ExcelTest()
+        public void ExcelToCardTest()
         {
-            Excel.Application ex = new Excel.Application() { Visible = false };
-            Excel.Workbook bk, bk1;
+            Assert.Inconclusive();
+            string outPath = @"c:\temp\";
 
-            try
-            {
-                string text = Fb.Dictionary.LoadReportFromDb(Settings.ToExcel(NC.template_dnk));
-                File.WriteAllBytes(Common.Settings.TEMP_PATH, Convert.FromBase64String(text));
-                bk = ex.Workbooks.Add(Common.Settings.TEMP_PATH);
-                bk1 = ex.Workbooks.Open(Fb.Dictionary.LoadReportFromDb(Settings.ToExcel(NC.template_dnk)));
-                Excel.Worksheet sh = ex.Sheets[1];
-            }
-            finally
-            {
-                ex.Quit();                
-            }
+            IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(@"Fusion_04.05.txt").Where(n => n.CountPerson == CountPerson.One);
+            IEnumerable<Profile> smes = Fb.Profile.LoadFromFile("Сместь3лиц.txt").Take(4);
+            IEnumerable<Profile> ikl = Fb.Profile.LoadFromFile("412-CS7_AlleleReport.txt");
+            
+            MarkerReport.ToGeneMarkerExcel(outPath, ikl.ToList(), dna.ToList(), smes.ToList());
+
+        }
+
+        
+
+        /// <summary>
+        /// Exporting a file in the Game Maker compatibility format
+        /// </summary>
+        [TestMethod()]
+        public void UploadToGeneMarkerFileTest()
+        {
+            string path = @"Smes 2x Genotypes Table.txt";
+            ObservableCollection<Profile> profilies = Fb.Profile.LoadFromFile(path);
+            Assert.AreEqual(0, profilies.FirstOrDefault(n=>n.Name == "Face-1").Locuses.FirstOrDefault(n=>n.Name == "Yindel").Allelies.Count);
+            Assert.AreEqual(9, profilies.Count);
+
+            string fileGeneMarker = @"c:\temp\1.txt";
+            MarkerReport.ToGeneMarkerFile(profilies.ToList(), fileGeneMarker);
+            ObservableCollection<Profile> geneMarkerProfile = Fb.Profile.LoadFromFile(fileGeneMarker);
+
+            File.Delete(fileGeneMarker);
+
+            Assert.AreEqual(9, geneMarkerProfile.Count);
+
+            path = "412-CS7_AlleleReport.txt";
+            profilies = Fb.Profile.LoadFromFile(path);
+            Assert.AreEqual(2, profilies.Count);
+
+            MarkerReport.ToGeneMarkerFile(profilies.ToList(), fileGeneMarker);
+            geneMarkerProfile = Fb.Profile.LoadFromFile(fileGeneMarker);
+
+            File.Delete(fileGeneMarker);
+
+            Assert.AreEqual(2, geneMarkerProfile.Count);
 
         }
     }

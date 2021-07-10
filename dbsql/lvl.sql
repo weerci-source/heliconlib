@@ -1494,6 +1494,10 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsSaveTemplate',
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsSaveTemplate', 'Save tempate of reports', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsLoadTemplate', 'Показать шаблон отчета', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsLoadTemplate', 'Look template of reports', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_ExportToCard', 'Экспорт карточек', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_ExportToCard', 'Export to cards', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Выгрузка профилей завершена', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Profile upload is complete', 2);
 
 
 commit;

@@ -34,6 +34,14 @@ namespace LiteGL.CommonSet
             { NC.template_ikl, "TEMPLATE_IKL"},
             { NC.template_ik2, "TEMPLATE_IK2" },
             { NC.template_dnk, "TEMPLATE_DNK" },
+
+            { NC.range_profle, "RANGE_PROFLE"},
+            { NC.range_locuses, "RANGE_LOCUSES" },
+            { NC.range_allele, "RANGE_ALLELE" },
+
+            { NC.range_profle_ik2, "RANGE_PROFLE_IK2"},
+            { NC.range_locuses_ik2, "RANGE_LOCUSES_IK2" },
+            { NC.range_allele_ik2, "RANGE_ALLELE_IK2" },
         };
 
         /// <summary>
@@ -183,7 +191,30 @@ namespace LiteGL.CommonSet
         /// Шаблон карточки ДНК
         /// </summary>
         template_dnk,
-
+        /// <summary>
+        /// Range of Excel where will added profile value for ikl
+        /// </summary>
+        range_profle_ik2,
+        /// <summary>
+        ///  Range of Excel where will added locuses value for ikl
+        /// </summary>
+        range_locuses_ik2,
+        /// <summary>
+        /// Range of Excel where will added allelies value for ikl
+        /// </summary>
+        range_allele_ik2,
+        /// <summary>
+        /// Range of Excel where will added profile value
+        /// </summary>
+        range_profle,
+        /// <summary>
+        ///  Range of Excel where will added locuses value
+        /// </summary>
+        range_locuses,
+        /// <summary>
+        /// Range of Excel where will added allelies value
+        /// </summary>
+        range_allele,
         #endregion
     }
 

@@ -231,7 +231,7 @@ namespace LiteGL.Data
                 cmd.Parameters.Add("@profile_id", DbType.String).Value = profile.Id;
                 cmd.Parameters.Add("@allele_id", DbType.Int32).Value = allele.Id;
 #if DEBUG
-                Debug.WriteLine(allele.Id);
+                //Debug.WriteLine(allele.Id);
 #endif
                 cmd.ExecuteNonQuery();
             }
@@ -403,9 +403,9 @@ namespace LiteGL.Data
                         cmd.Parameters.Add("@type_id", DbType.Int32).Value = item.TypeId;
 
 #if DEBUG
-                        Debug.WriteLine($"profile_id = {item.Id}");
-                        Debug.WriteLine($"name = {item.Name}");
-                        Debug.WriteLine($"type_id = {item.TypeId}");
+                        //Debug.WriteLine($"profile_id = {item.Id}");
+                        //Debug.WriteLine($"name = {item.Name}");
+                        //Debug.WriteLine($"type_id = {item.TypeId}");
 #endif
 
                         cmd.ExecuteNonQuery();

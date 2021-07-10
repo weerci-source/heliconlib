@@ -674,7 +674,7 @@ namespace MegaC.Reports
         /// Получает шаблон отчета Excel из базы данных и сохраняет его во временный файл
         /// </summary>
         /// <param name="typeTemplates">Тип отчета</param>
-        private void SaveExcelTemplateToFile(string templateName)
+        public static void SaveExcelTemplateToFile(string templateName)
         {
             string text = Fb.Dictionary.LoadReportFromDb(templateName);
             if (!String.IsNullOrEmpty(text))

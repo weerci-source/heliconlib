@@ -1,0 +1,112 @@
+﻿using System.IO.Compression;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using System.Data.SQLite;
+
+namespace Build
+{
+    public class Common
+    {
+        public string OutDir { get; private set; }
+        public string BinDir { get; private set; }
+        public string VersionFile { get; private set; }
+        public string PathMSBuild { get; private set; }
+        public string ArgsMsBuild {get; private set; }
+        public string DbKey { get; private set; }
+        public string Version { get; set; }
+        public string OutZip { get; set; }
+
+
+        public static Common Init(string fileName)
+        {
+            string[] fileText = File.ReadAllLines(fileName);
+            Dictionary<string, string> dic = new Dictionary<string, string>();
+            foreach (var item in fileText)
+            {
+                string[] s = item.Split(';');
+                dic.Add(s[0].ToUpper().Trim(), s[1].Trim());
+            }
+
+            return new Common
+            {
+                ArgsMsBuild = dic["ARGSMSBUILD"],
+                BinDir = dic["BINDIR"],
+                OutDir = dic["OUTDIR"],
+                PathMSBuild = dic["PATHMSBUILD"],
+                VersionFile = dic["VERSIONFILE"],
+                DbKey = dic["DBKEY"],
+                OutZip = dic["OUTZIP"]
+            };
+
+        }
+
+        internal static void EncryptDbAndCrc(Common c)
+        {
+            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDir}\ld;"))
+            {
+                connect.Open();
+                string hash = GetHash($@"{c.OutDir}\LiteGL.exe");
+                SQLiteCommand command = new SQLiteCommand($"update db set crc = '{hash}' where id = 1", connect);
+                command.ExecuteNonQuery();
+                command.CommandText = "PRAGMA rekey = 'ErnscSt8dfgRwesdxcjk00097s5efd';";// $"PRAGMA rekey = '{c.DbKey}';";
+                int i = command.ExecuteNonQuery();
+
+                command.Dispose();
+                connect.Dispose();
+            }
+        }
+
+        public static string GetHash(string fileName)
+        {
+            byte[] data = File.ReadAllBytes(fileName);
+            SHA512 shaM = new SHA512Managed();
+            byte[] result = shaM.ComputeHash(data);
+            return Convert.ToBase64String(result);
+        }
+
+        public static void SetVersion(Common c)
+        {
+            string[] strs = File.ReadAllLines($@"{c.VersionFile}");
+            for (int i = 0; i < strs.Length; i++)
+            {
+                if (strs[i].StartsWith("[assembly: AssemblyVersion") || strs[i].StartsWith("[assembly: AssemblyFileVersion("))
+                {
+                    Regex regex = new Regex(@"\d+\.\d+\.\d+\.\d+");
+
+                    string[] ver = regex.Match(strs[i]).Value.Split('.');
+                    ver[3] = (Convert.ToInt32(ver[3]) + 1).ToString();
+                    c.Version = ver.Aggregate((n, next) => n + '.' + next);
+                    strs[i] = regex.Replace(strs[i], c.Version);
+                }
+            }
+            File.WriteAllLines($@"{c.VersionFile}", strs);
+        }
+
+        public static void CopyProjectFile(Common c)
+        {
+            File.Copy($@"{c.BinDir}\Release\LiteGL.exe", $@"{c.OutDir}\LiteGL.exe");
+            File.Copy($@"{c.BinDir}\Release\ld", $@"{c.OutDir}\ld");
+            File.Copy($@"{c.BinDir}\Release\LiteGLH.chm", $@"{c.OutDir}\LiteGLH.chm");
+            File.Copy($@"{c.BinDir}\Release\System.Data.SQLite.dll", $@"{c.OutDir}\System.Data.SQLite.dll");
+            File.Copy($@"{c.BinDir}\Release\Xceed.Wpf.Toolkit.dll", $@"{c.OutDir}\Xceed.Wpf.Toolkit.dll");
+            File.Copy($@"{c.BinDir}\Release\x86\SQLite.Interop.dll", $@"{c.OutDir}\SQLite.Interop.dll");
+        }
+
+        public static void Compile(Common com)
+        {
+            Process proc = Process.Start($@"{com.PathMSBuild}", $@"{com.ArgsMsBuild}");
+            proc.WaitForExit();
+        }
+
+        public static void AddToZip(Common c)
+        {
+            ZipFile.CreateFromDirectory(c.OutDir, $@"{c.OutZip}\{c.Version}.zip");
+        }
+
+    }
+}

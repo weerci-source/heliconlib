@@ -55,7 +55,7 @@ namespace LiteGL.Model
         public int Id { get => _Id; set { _Id = value; Unknown = value == 0; OnPropertyChanged("Id"); } }
 
         private bool _Unknown = true;
-        public bool Unknown { get { return _Unknown; } set { _Unknown = value; Debug.WriteLine($" Unknown is {value}--- Id = {Id}"); OnPropertyChanged("Unknown"); } }
+        public bool Unknown { get { return _Unknown; } set { _Unknown = value; OnPropertyChanged("Unknown"); } }
 
         /// <summary>
         /// Имя профиля

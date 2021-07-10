@@ -293,6 +293,11 @@ namespace LiteGL.CommonSet
 
     public static class LINQExtension
     {
+        public static T ElementAtOrDefaultChar<T>(this IEnumerable<T> list, int index, T @default)
+        {
+            return index >= 0 && index < list.Count() ? list.ElementAt(index) : @default;
+        }
+
         public static IEnumerable<Profile> ProfileOrder<T>(this IEnumerable<T> source)
         {
             return ((IEnumerable<Profile>)source).OrderBy(n => n.Name, new ProfileComparerForOrder());

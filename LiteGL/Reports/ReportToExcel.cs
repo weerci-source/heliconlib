@@ -111,7 +111,7 @@ namespace MegaC.Reports
 
         #region Fields and Helper
 
-        private void DisconnectExcel()
+        public static void DisconnectExcel()
         {
             if (_Excel != null)
             {
