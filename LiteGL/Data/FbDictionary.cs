@@ -15,13 +15,10 @@ namespace LiteGL.Data
 
         public List<FileStruct> LoadFileStruct(string name)
         {
-           
             List<FileStruct> result = new List<FileStruct>();
             using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                fmd.CommandText = "SELECT * FROM FILESTRUCT WHERE name=@name";
-                fmd.CommandType = CommandType.Text;
-
+                fmd.CommandText = $"SELECT * FROM FILESTRUCT WHERE name=@name";
                 fmd.Parameters.Add("@name", DbType.String).Value = name;
 
                 SQLiteDataReader r = fmd.ExecuteReader();

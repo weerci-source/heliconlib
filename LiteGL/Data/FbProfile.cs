@@ -299,98 +299,98 @@ namespace LiteGL.Data
         /// <param name="fileName">Имя файла, содержащего профиль</param>
         /// <returns>Коллекция профилей, загруженных из файла. Для профилей, в которых есть локусы не известные базе, их иденификатор = 0, 
         /// так же и у аллелей</returns>
-        public ObservableCollection<Profile> LoadFromFile(string fileName, bool byName = false)
+        public ObservableCollection<Profile> LoadFromFile(string fileName)
         {
-            //try
-            //{
-            //    return new ObservableCollection<Profile>(new FileStructEx(fileName).Profiles.ProfileOrder());
-            //}
-            //catch (Exception e)
-            //{
-            //    throw new LoadProfileException(e);
-            //}
-            ObservableCollection<Profile> profilies = new ObservableCollection<Profile>();
-            IEnumerable<LocusAlleleSyn> la = Fb.Locus.LoadLocusAlleleSyn;
-
             try
             {
-                List<string> collection = File.ReadAllLines(fileName, Encoding.Default).ToList();
-
-                // Загружаем данные о правиле разбора файла
-                FileStruct fileStruct = Fb.Dictionary.ByFileExt(fileName);
-                int startInx = fileStruct.LineStart;
-                char separator = fileStruct.Separator;
-                int[] positions = FileStruct.GetPositions(ref collection, fileStruct, byName);
-
-                string curProfileName = "";
-                Profile profile = new Profile();
-
-                for (int i = startInx; i <= collection.Count - 1; i++)
-                {
-                    // Делим полученную строку на столбцы
-                    string[] sa = collection[i].Split(separator);
-
-                    // Первый из значимых символов представляет название профиля, второй локус, далее аллели
-                    string name = sa[positions[0]];
-                    if (curProfileName != name)
-                    {
-                        profile = new Profile
-                        {
-                            Name = sa[positions[0]],
-                        };
-                        curProfileName = profile.Name;
-                        profilies.Add(profile);
-                    }
-
-                    // Добавляем локус
-                    Locus locus = new Locus
-                    {
-                        Name = sa[positions[1]],
-                        Ord = Common.Settings.UNLIM_POSITION
-                    };
-                    IEnumerable<LocusAlleleSyn> locusAllele = la.Where(n => n.Sname == locus.Name);
-                    if (locusAllele.Count() > 0)
-                    {
-                        LocusAlleleSyn ll = locusAllele.FirstOrDefault();
-                        locus.Id = ll.LocusId;
-                        locus.Ord = ll.LocusOrd;
-                        locus.Name = ll.LocusName;
-                        locus.AllowCalc = ll.IsCalc;
-                        locus.MinFreq = ll.MinFreq;
-                    }
-
-                    // Добавляем аллели
-                    for (int j = 2; j <= positions.Count() - 1; j++)
-                    {
-                        string nameAllele = sa[positions[j]];
-                        if (nameAllele != "")
-                        {
-                            Allele allele = locusAllele.Where(n => n.AlleleName == nameAllele).Select(n => new Allele()
-                            {
-                                Id = n.AlleleId,
-                                Name = n.AlleleName,
-                                Freq = n.Freq,
-                                LocusId = n.LocusId,
-                                Unknown = 0
-                            }).FirstOrDefault();
-
-                            // Если в локусе есть аллели не представленные в базе данных, то вычисления проводятся на основании минимальной
-                            // частоты min_freq, заданной для локуса
-                            if (allele != null)
-                                locus.Allelies.Add(allele);
-                            else
-                                locus.Allelies.Add(new Allele() { Name = sa[positions[j]], Freq = locus.MinFreq, LocusId = locus.Id, Unknown = 1 });
-                        }
-                    }
-                    profile.Locuses.Add(locus);
-                }
-
-                return new ObservableCollection<Profile>(profilies.OrderBy(n => n.Name));
+                return new ObservableCollection<Profile>(new FileStructEx(fileName).Profiles.OrderBy(n => n.Name));//ProfileOrder());
             }
             catch (Exception e)
             {
                 throw new LoadProfileException(e);
             }
+            //ObservableCollection<Profile> profilies = new ObservableCollection<Profile>();
+            //IEnumerable<LocusAlleleSyn> la = Fb.Locus.LoadLocusAlleleSyn;
+
+            //try
+            //{
+            //    List<string> collection = File.ReadAllLines(fileName, Encoding.Default).ToList();
+
+            //    // Загружаем данные о правиле разбора файла
+            //    FileStruct fileStruct = Fb.Dictionary.ByFileExt(fileName);
+            //    int startInx = fileStruct.LineStart;
+            //    char separator = fileStruct.Separator;
+            //    int[] positions = FileStruct.GetPositions(ref collection, fileStruct);
+
+            //    string curProfileName = "";
+            //    Profile profile = new Profile();
+
+            //    for (int i = startInx; i <= collection.Count - 1; i++)
+            //    {
+            //        // Делим полученную строку на столбцы
+            //        string[] sa = collection[i].Split(separator);
+
+            //        // Первый из значимых символов представляет название профиля, второй локус, далее аллели
+            //        string name = sa[positions[0]];
+            //        if (curProfileName != name)
+            //        {
+            //            profile = new Profile
+            //            {
+            //                Name = sa[positions[0]],
+            //            };
+            //            curProfileName = profile.Name;
+            //            profilies.Add(profile);
+            //        }
+
+            //        // Добавляем локус
+            //        Locus locus = new Locus
+            //        {
+            //            Name = sa[positions[1]],
+            //            Ord = Common.Settings.UNLIM_POSITION
+            //        };
+            //        IEnumerable<LocusAlleleSyn> locusAllele = la.Where(n => n.Sname == locus.Name);
+            //        if (locusAllele.Count() > 0)
+            //        {
+            //            LocusAlleleSyn ll = locusAllele.FirstOrDefault();
+            //            locus.Id = ll.LocusId;
+            //            locus.Ord = ll.LocusOrd;
+            //            locus.Name = ll.LocusName;
+            //            locus.AllowCalc = ll.IsCalc;
+            //            locus.MinFreq = ll.MinFreq;
+            //        }
+
+            //        // Добавляем аллели
+            //        for (int j = 2; j <= positions.Count() - 1; j++)
+            //        {
+            //            string nameAllele = sa[positions[j]];
+            //            if (nameAllele != "")
+            //            {
+            //                Allele allele = locusAllele.Where(n => n.AlleleName == nameAllele).Select(n => new Allele()
+            //                {
+            //                    Id = n.AlleleId,
+            //                    Name = n.AlleleName,
+            //                    Freq = n.Freq,
+            //                    LocusId = n.LocusId,
+            //                    Unknown = 0
+            //                }).FirstOrDefault();
+
+            //                // Если в локусе есть аллели не представленные в базе данных, то вычисления проводятся на основании минимальной
+            //                // частоты min_freq, заданной для локуса
+            //                if (allele != null)
+            //                    locus.Allelies.Add(allele);
+            //                else
+            //                    locus.Allelies.Add(new Allele() { Name = sa[positions[j]], Freq = locus.MinFreq, LocusId = locus.Id, Unknown = 1 });
+            //            }
+            //        }
+            //        profile.Locuses.Add(locus);
+            //    }
+
+            //    return new ObservableCollection<Profile>(profilies.OrderBy(n => n.Name));
+            //}
+            //catch (Exception e)
+            //{
+            //    throw new LoadProfileException(e);
+            //}
         }
 
         /// <summary>

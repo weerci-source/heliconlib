@@ -689,7 +689,8 @@ INSERT INTO Profile(id, Name,TypeId)VALUES('CB94E1BE-F557-47EB-9193-5FBB9B42DE10
 
 delete from filestruct;
 INSERT INTO FileStruct(Name,LineStart,Separator,ListPosition,FileDesc)VALUES('txt',1,'\t','0,3,5,6,7,8,9','Текстовый файл|*.txt');
-INSERT INTO FileStruct(Name,LineStart,Separator,ListPosition,FileDesc)VALUES('csv',1,',','0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16', 'Файл Excel|*.csv');
+INSERT INTO FileStruct(Name,LineStart,Separator,ListPosition,FileDesc)VALUES('csv',1,',','Sample Name,Marker,Allele 1,Allele 2,Allele 3,Allele 4,Allele 5,Allele 6,Allele 7,Allele 8,Allele 9,Allele 10,Allele 11,Allele 12,Allele 13,Allele 14,Allele 15', 'Файл Excel|*.csv');
+INSERT INTO FileStruct(Name,LineStart,Separator,ListPosition,FileDesc)VALUES('gm',1,'\t','Sample Name,Run Name,Panel,Marker,Dye,Allele 1,Allele 2,Allele 3,Allele 4,Allele 5,Allele#1,Allele#2,Allele#3,Allele#4,Allele#5,AE Reason For Change 1,AE Reason For Change 2,AE Reason For Change 3,AE Reason For Change 4,AE Reason For Change 5,ADO,ME,BIN,AN,BD,CC,OVL,GQ,UD1,UD4,UD5,UD7', 'Gene Mapper');
 
 delete from allele;
 delete from locus;

@@ -17,7 +17,7 @@ namespace LiteGL.ViewModels
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
             try
             {
-                _Profiles = new ObservableCollection<CheckedProfile>(Fb.Profile.LoadFromFile(fileName, true).ProfileOrder().Select(n => new CheckedProfile
+                _Profiles = new ObservableCollection<CheckedProfile>(Fb.Profile.LoadFromFile(fileName).ProfileOrder().Select(n => new CheckedProfile
                 {
                     Id = n.Id,
                     IsChecked = false,

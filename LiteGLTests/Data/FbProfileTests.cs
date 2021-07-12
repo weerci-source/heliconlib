@@ -38,10 +38,10 @@ namespace LiteGL.Data.Tests
             ObservableCollection<Profile> profilies = Fb.Profile.LoadFromFile(path);
             Assert.AreEqual(12, profilies.Count);
 
-            profilies = Fb.Profile.LoadFromFile(path, true);
+            profilies = Fb.Profile.LoadFromFile(path);
             Assert.AreEqual(12, profilies.Count);
 
-            profilies = Fb.Profile.LoadFromFile("GE-295 Genotypes Table.txt.csv", true);
+            profilies = Fb.Profile.LoadFromFile("GE-295 Genotypes Table.txt.csv");
             Assert.AreEqual(5, profilies.Count);
             Assert.AreEqual("AMEL", profilies.FirstOrDefault(n => n.Name == "ALL").Locuses.ElementAt(0).Name);
             Assert.AreEqual("DYS570", profilies.FirstOrDefault(n => n.Name == "ALL").Locuses.ElementAt(26).Name);
@@ -63,7 +63,7 @@ namespace LiteGL.Data.Tests
 
             try
             {
-                profilies = Fb.Profile.LoadFromFile(@"c:\zzz\qqq\nnn.txt", true);
+                profilies = Fb.Profile.LoadFromFile(@"c:\zzz\qqq\nnn.txt");
 
                 Assert.Fail();
             }
