@@ -49,7 +49,7 @@ namespace LiteGL.Reports.Tests
         [TestMethod()]
         public void ExcelToCardTest()
         {
-            //Assert.Inconclusive();
+            Assert.Inconclusive();
             string outPath = @"c:\temp";
 
 

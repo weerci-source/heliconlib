@@ -186,7 +186,7 @@ namespace LiteGL.Model
             List<string> res = new List<string>();
             using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                fmd.CommandText = $"SELECT name FROM FILESTRUCT";
+                fmd.CommandText = $"SELECT name FROM FILESTRUCT ORDER BY ORD";
                 SQLiteDataReader r = fmd.ExecuteReader();
                 while (r.Read())
                     res.Add(r[0].ToString());

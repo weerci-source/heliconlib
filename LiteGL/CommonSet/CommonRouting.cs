@@ -41,7 +41,7 @@ namespace LiteGL.CommonSet
         public string GetFilterForFiles(List<string> filters)
         {
             StringBuilder sb = new StringBuilder();
-            foreach (var item in filters)
+            foreach (string item in filters)
                 sb.Append($"{item} files (*.{item})|*.{item}|");
 
             sb.Append("All files (*.*)|*.*");
