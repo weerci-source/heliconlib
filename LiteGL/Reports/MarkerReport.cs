@@ -71,9 +71,12 @@ namespace LiteGL.Reports
                     if (indexLocus > rangeIk2.LocusesList.Count() - 1)
                         break;
 
-                    _Range = _Sheet.get_Range(rangeIk2.LocusesList[indexLocus], misValue);
+                    _Range = _Sheet.get_Range(rangeIk2.ProfileList[indexLocus], misValue);
                     _Range.set_Value(misValue, locus.Name);
-
+                    
+                    _Range = _Sheet.get_Range(rangeIk2.LocusesList[indexLocus], misValue);
+                    _Range.set_Value(misValue, locus.Panel);
+                    
                     IEnumerable<Allele> allelies = locus.Allelies.OrderBy(n => n.Ord);
                     int cnt = allelies.Count();
                     for (int k = 0; k < 6; k++)
@@ -108,10 +111,16 @@ namespace LiteGL.Reports
                 _Sheet = (_Worksheet)_Book.Worksheets.get_Item(1);
                 int i = 0;
                 int j = 0;
-                foreach (var locus in dna.Locuses.LocusOrderEx())
+                foreach (Locus locus in dna.Locuses.LocusOrderEx())
                 {
-                    _Range = _Sheet.get_Range(rangeDna.LocusesList[i], misValue);
+                    // Устанавливаем локус 
+                    _Range = _Sheet.get_Range(rangeDna.ProfileList[i], misValue);
                     _Range.set_Value(misValue, locus.Name);
+
+                    // Устанавливаем маркер
+                    _Range = _Sheet.get_Range(rangeDna.LocusesList[i], misValue);
+                    _Range.set_Value(misValue, locus.Panel);
+
                     IEnumerable<Allele> allelies = locus.Allelies.OrderBy(n => n.Ord);
                     if (allelies.Count() == 0)
                     {
@@ -120,7 +129,7 @@ namespace LiteGL.Reports
                         j++;
                     }
                     else
-                        foreach (var allele in allelies)
+                        foreach (Allele allele in allelies)
                         {
                             _Range = _Sheet.get_Range(rangeDna.AlleliesList[j], misValue);
                             _Range.set_Value(misValue, allele.Name);
@@ -143,18 +152,57 @@ namespace LiteGL.Reports
         /// </summary>
         public static void ToGeneMarkerFile(List<Profile> list, string fileName)
         {
-            StringBuilder sb = new StringBuilder("Sample Name\tMarker\tAllele#1\tAllele#2\tAllele#3\tAllele#4\tAllele#5\tAllele#6\tAllele#7\tAllele#8\r\n");
+            // Load fileStruct from db
+            FileStruct fs = new FileStruct("gm");
+
+            // Create dictionary for anchor header column to position value in file
+            Dictionary<string, int> dic = new Dictionary<string, int>();
+            for (int i = 0; i < fs.Columns.Count(); i++)
+                dic.Add(fs.Columns[i], i);
+
+            StringBuilder sb = new StringBuilder(fs.ListPosition.Replace(',', '\t') + "\r\n");
             foreach (Profile profile in list.ProfileOrder())
-            {
                 foreach (Locus locus in profile.Locuses.LocusOrderEx())
                 {
-                    sb.Append($"{profile.Name}\t{locus.Name}");
-                    for (int i = 0; i < 8; i++)
-                        sb.Append("\t" + locus.Allelies.OrderBy(n=>n.Ord).Select(n => n.Name).ElementAtOrDefault(i));
-                    sb.Append("\r\n");
+                    string[] str = new string[dic.Count];
+                    foreach (var d in dic)
+                        switch (d.Key)
+                        {
+                            case "Sample Name":
+                                str[d.Value] = profile.Name;
+                                break;
+                            case "Run Name":
+                                str[d.Value] = locus.Run;
+                                break;
+                            case "Panel":
+                                str[d.Value] = locus.Panel;
+                                break;
+                            case "Marker":
+                                str[d.Value] = locus.Name;
+                                break;
+                            case "Allele 1":
+                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n=>n.Name).ToArray(), 0);
+                                break;
+                            case "Allele 2":
+                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n => n.Name).ToArray(), 1);
+                                break;
+                            case "Allele 3":
+                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n => n.Name).ToArray(), 2);
+                                break;
+                            case "Allele 4":
+                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n => n.Name).ToArray(), 3);
+                                break;
+                            case "Allele 5":
+                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n => n.Name).ToArray(), 4);
+                                break;
+                            default:
+                                break;
+                        }
+                    sb.Append(str.Aggregate((n, next) => n + '\t' + next) + "\r\n");
                 }
-            }
             File.WriteAllText(fileName, sb.ToString(), Encoding.Default);
         }
+    
+
     }
 }

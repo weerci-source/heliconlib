@@ -1,25 +1,60 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Data;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SQLite;
 using System.Globalization;
 using System.Linq;
 
 namespace LiteGL.Model
 {
+    /// <summary>
+    /// Класс сохраняет структуру файла, который нужно распарсить, структура храниться в базе данных
+    /// </summary>
     public class FileStruct : BaseNotify
     {
+        public FileStruct(string structName)
+        {
+            List<FileStruct> result = new List<FileStruct>();
+            using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
+            {
+                fmd.CommandText = $"SELECT * FROM FILESTRUCT";
+                fmd.Parameters.Add("@name", DbType.String).Value = structName;
+
+                SQLiteDataReader r = fmd.ExecuteReader();
+                while (r.Read())
+                {
+                    if (r[1].ToString() == structName)
+                    {
+                        Id = Convert.ToInt32(r[0]);
+                        Name = r[1].ToString();
+                        LineStart = Convert.ToInt32(r[2]);
+                        Separator = Common.Routing.ToChar(r[3].ToString());
+                        ListPosition = r[4].ToString();
+                        FileDesc = r[5].ToString();
+                    }
+                    Extention.Add(r[1].ToString());
+                }
+            }
+        }
 
         #region Properties
+
+        /// <summary>
+        /// Список столбцов
+        /// </summary>
+        public List<string> Columns => ListPosition.Split(',').ToList();
 
         /// <summary>
         /// Идентификатор структуры в базе данных
         /// </summary>
         public int Id { get; set; }
 
+        private string _Name;
         /// <summary>
         /// Имя 
         /// </summary>
-        private string _Name;
         public string Name
         {
             get => _Name;
@@ -33,10 +68,10 @@ namespace LiteGL.Model
             }
         }
 
+        private int _LineStart;
         /// <summary>
         /// Строка файл с которой начинаются значащие строки
         /// </summary>
-        private int _LineStart;
         public int LineStart
         {
             get => _LineStart;
@@ -50,10 +85,10 @@ namespace LiteGL.Model
             }
         }
 
+        private char _Separator;
         /// <summary>
         /// Разделитель используемый в файле для определения следующего объекта в строке
         /// </summary>
-        private char _Separator;
         public char Separator
         {
             get => _Separator;
@@ -67,10 +102,10 @@ namespace LiteGL.Model
             }
         }
 
+        private string _ListPosition;
         /// <summary>
         /// Значимое положение в строке файла, из которой считывается значение
         /// </summary>
-        private string _ListPosition;
         public string ListPosition
         {
             get => _ListPosition;
@@ -84,11 +119,11 @@ namespace LiteGL.Model
             }
         }
 
+        public string _FileDesc;
         /// <summary>
         /// Описание файла связанного со стрктурой используемое для создания списка фильтрации в диалоговом 
         /// окне выбора файла
         /// </summary>
-        public string _FileDesc;
         public string FileDesc
         {
             get => _FileDesc;
@@ -102,39 +137,62 @@ namespace LiteGL.Model
             }
         }
 
+        /// <summary>
+        /// Returns file extensions for which parsing is possible
+        /// </summary>
+        public List<string> Extention { get; set; } = new List<string>();
         #endregion
 
-        public static int[] GetPositions(ref List<string> collection, FileStruct fileStruct, bool byName = false)
+        /// <summary>
+        /// Get index for column name
+        /// </summary>
+        /// <param name="columnName">Name of column</param>
+        /// <returns>If column exist - return index of column, else return -1</returns>
+        public int ColumnIndex(string columnName)
         {
-            int j;
-            // Удаляем все незначимые символы
-            for (j = 0; j < collection.Count; j++)
-                if (collection[j].Trim().ToUpper().Contains("SAMPLE NAME"))
-                    break;
-            collection = collection.Skip(j).ToList();
-
-            List<int> ls = new List<int>();
-            string[] arr = collection[0].Split(fileStruct.Separator);
-            for (int i = 0; i < arr.Length - 1; i++)
-            {
-                switch (arr[i].Trim().ToUpper())
-                {
-                    case "SAMPLE NAME":
-                        ls.Insert(0, i);
-                        break;
-                    case "MARKER":
-                        ls.Insert(1, i);
-                        break;
-                    default:
-                        if (arr[i].Trim().ToUpper().Contains("ALLELE"))
-                            ls.Add(i);
-                        break;
-                }
-            }
-            return ls.ToArray();
+            return Columns.IndexOf(columnName);
         }
 
+        /// <summary>
+        /// По расширению файла получает FileStruct
+        /// </summary>
+        /// <param name="fileName"></param>
+        public static FileStruct ByFileExt(string fileName)
+        {
+            try
+            {
+                string[] collection = fileName.Split('.');
+                switch (collection[collection.Length - 1].ToUpper())
+                {
+                    case "CSV":
+                        return new FileStruct("csv");
+                    case "TXT":
+                        return new FileStruct("gm");
+                }
+                return new FileStruct("gm");
+            }
+            catch (Exception e)
+            {
+                throw new LoadProfileException(e, LoadProfileException.extension_file_error);
+            }
+        }
 
+        /// <summary>
+        /// Returns file extensions for which parsing is possible
+        /// </summary>
+        /// <returns>Extention of files</returns>
+        public static List<string> GetFileExt()
+        {
+            List<string> res = new List<string>();
+            using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
+            {
+                fmd.CommandText = $"SELECT name FROM FILESTRUCT";
+                SQLiteDataReader r = fmd.ExecuteReader();
+                while (r.Read())
+                    res.Add(r[0].ToString());
+            }
+            return res;
+        }
     }
 
 }

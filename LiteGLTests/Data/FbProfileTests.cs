@@ -101,7 +101,7 @@ namespace LiteGL.Data.Tests
         {
             try
             {
-                Fb.Dictionary.ByFileExt(@"c:\1\1\1");
+                FileStruct.ByFileExt(@"c:\1\1\1");
             }
             catch (Exception e)
             {

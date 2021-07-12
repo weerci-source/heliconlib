@@ -21,7 +21,7 @@ namespace LiteGL.Model
         {
 
             // Get struct file
-            Fs = locadStruct(filePath).FirstOrDefault();
+            Fs = FileStruct.ByFileExt(filePath);
             Rows = File.ReadAllLines(filePath, Encoding.Default).Where(n => !String.IsNullOrEmpty(n.Trim())).Select(n => n.Split(Fs.Separator)).ToList();
 
             IsMarker = Rows[HeaderPosition].Length == 1;
@@ -125,7 +125,7 @@ namespace LiteGL.Model
         /// <summary>
         /// Структура содежит последовательность столбцов, разделители и пр.
         /// </summary>
-        public FileStruct Fs { get; private set; } = new FileStruct();
+        public FileStruct Fs { get; private set; } 
 
         /// <summary>
         /// Показывает номер строки, с которой начинается таблица значений
@@ -148,26 +148,12 @@ namespace LiteGL.Model
             int idx = _Dic.GetValueOrDefault(key, -1);
             return idx == -1 ? "" : Rows[rowNumber][idx];
         }
+        /// <summary>
+        /// Loads the file structure from the database to prepare parsing.
+        /// Now it prepares only text and csv files
+        /// </summary>
+        /// <param name="fileName">Path to file</param>
+        /// <returns>Struct of file</returns>
 
-        private List<FileStruct> locadStruct(string fileName)
-        {
-            try
-            {
-                string[] collection = fileName.Split('.');
-                switch (collection[collection.Length - 1].ToUpper())
-                {
-                    case "CSV":
-                        return Fb.Dictionary.LoadFileStruct("csv");
-                    case "TXT":
-                        return Fb.Dictionary.LoadFileStruct("gm");
-                }
-                return Fb.Dictionary.LoadFileStruct("gm");
-            }
-            catch (Exception e)
-            {
-                throw new LoadProfileException(e, LoadProfileException.extension_file_error);
-            }
-
-        }
     }
 }

@@ -49,8 +49,9 @@ namespace LiteGL.Reports.Tests
         [TestMethod()]
         public void ExcelToCardTest()
         {
-            Assert.Inconclusive();
-            string outPath = @"c:\temp\";
+            //Assert.Inconclusive();
+            string outPath = @"c:\temp";
+
 
             IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(@"Fusion_04.05.txt").Where(n => n.CountPerson == CountPerson.One);
             IEnumerable<Profile> smes = Fb.Profile.LoadFromFile("Сместь3лиц.txt").Take(4);
@@ -59,8 +60,6 @@ namespace LiteGL.Reports.Tests
             MarkerReport.ToGeneMarkerExcel(outPath, ikl, dna, smes);
 
         }
-
-        
 
         /// <summary>
         /// Exporting a file in the Game Maker compatibility format

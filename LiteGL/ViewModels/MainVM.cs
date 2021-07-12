@@ -507,7 +507,7 @@ namespace LiteGL.ViewModels
                 OpenFileDialogVM dlg = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
-                    Filter = (Fb.Dictionary.LoadFileStruct().Aggregate("", (total, next) => total + "|" + next.FileDesc) + "|All files(*.*)|*.*").Remove(0, 1),
+                    Filter = Common.Routing.GetFilterForFiles(FileStruct.GetFileExt()),
                     Multiselect = false
                 };
 

@@ -73,7 +73,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=TempateCreateCard}" Command="{Binding SaveCardToFileCommand}" >
+                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=TempateCreateCard}" Command="{Binding ExportToFileCommand}" >
                     <MenuItem.Icon>
                         <Image Source="/img/prev_16x.png"/>
                     </MenuItem.Icon>

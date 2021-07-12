@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace LiteGL.Model
 {
     /// <summary>
-    /// 
+    /// Class represnt number of cells for profiles, locuses and allelies
     /// </summary>
     public class RangeExcel
     {

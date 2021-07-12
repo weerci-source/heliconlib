@@ -44,11 +44,6 @@ namespace LiteGL.ViewModels
         public string Title => Common.Res.SettingsWindow_Title;
 
         /// <summary>
-        /// Стрктуры файлов
-        /// </summary>
-        public ObservableCollection<FileStruct> FileStructs => new ObservableCollection<FileStruct>(Fb.Dictionary.LoadFileStruct());
-
-        /// <summary>
         /// Определяет видимость функционала администратора
         /// </summary>
         private Visibility _AdminVisible = Visibility.Collapsed;

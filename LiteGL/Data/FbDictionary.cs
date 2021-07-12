@@ -13,58 +13,6 @@ namespace LiteGL.Data
 
         #region Methods
 
-        public List<FileStruct> LoadFileStruct(string name)
-        {
-            List<FileStruct> result = new List<FileStruct>();
-            using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
-            {
-                fmd.CommandText = $"SELECT * FROM FILESTRUCT WHERE name=@name";
-                fmd.Parameters.Add("@name", DbType.String).Value = name;
-
-                SQLiteDataReader r = fmd.ExecuteReader();
-                while (r.Read())
-                {
-                    FileStruct fileStruct = new FileStruct
-                    {
-                        Id = Convert.ToInt32(r[0]),
-                        Name = r[1].ToString(),
-                        LineStart = Convert.ToInt32(r[2]),
-                        Separator = Common.Routing.ToChar(r[3].ToString()),
-                        ListPosition = r[4].ToString(),
-                        FileDesc = r[5].ToString()
-                    };
-                    result.Add(fileStruct);
-                }
-            }
-            return result;
-        }
-
-        public List<FileStruct> LoadFileStruct()
-        {
-            List<FileStruct> result = new List<FileStruct>();
-            using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
-            {
-                fmd.CommandText = "SELECT * FROM FILESTRUCT";
-                fmd.CommandType = CommandType.Text;
-
-                SQLiteDataReader r = fmd.ExecuteReader();
-                while (r.Read())
-                {
-                    FileStruct fileStruct = new FileStruct
-                    {
-                        Id = Convert.ToInt32(r[0]),
-                        Name = r[1].ToString(),
-                        LineStart = Convert.ToInt32(r[2]),
-                        Separator = Common.Routing.ToChar(r[3].ToString()),
-                        ListPosition = r[4].ToString(),
-                        FileDesc = r[5].ToString()
-                    };
-                    result.Add(fileStruct);
-                }
-            }
-            return result;
-        }
-
         /// <summary>
         /// Сохраняет xml-текст с настройками в базе данных
         /// </summary>
@@ -286,23 +234,6 @@ namespace LiteGL.Data
                     result.Add(r[2].ToString(), r[3].ToString());
             }
             return result;
-        }
-
-        /// <summary>
-        /// По расширению файла получает FileStruct
-        /// </summary>
-        /// <param name="fileName"></param>
-        public FileStruct ByFileExt(string fileName)
-        {
-            try
-            {
-                string[] collection = fileName.Split('.');
-                return LoadFileStruct().Where(n => n.Name == collection[collection.Length - 1]).First();
-            }
-            catch (Exception e)
-            {
-                throw new LoadProfileException(e, LoadProfileException.extension_file_error);
-            }
         }
 
         /// <summary>

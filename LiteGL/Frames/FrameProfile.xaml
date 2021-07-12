@@ -63,7 +63,7 @@
                 <Button x:Name="btnCopyProfile" Command="{Binding CopyProfileCommand}" CommandParameter="{Binding ElementName=btnCopyProfile}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_CopyProfile}">
                     <Image Source="/LiteGL;component/img/Copy_16x.png"/>
                 </Button>
-                <Button HorizontalAlignment="Right" Margin="0,0,-10,0"  Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWork}">
+                <Button HorizontalAlignment="Right" Margin="0,0,-10,0"  Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}">
                     <Image Source="/LiteGL;component/img/Help_32x.png" />
                 </Button>
             </DockPanel>

@@ -34,6 +34,32 @@ namespace LiteGL.CommonSet
         }
 
         /// <summary>
+        /// Формирует правильную строку фильтров для отображения в диалоге открытия файлов
+        /// </summary>
+        /// <param name="arr">Список расширений файлов, по которым нужно фильтровать</param>
+        /// <returns></returns>
+        public string GetFilterForFiles(List<string> filters)
+        {
+            StringBuilder sb = new StringBuilder();
+            foreach (var item in filters)
+                sb.Append($"{item} files (*.{item})|*.{item}|");
+
+            sb.Append("All files (*.*)|*.*");
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// For string array get value is index in array and get "" if index of array
+        /// </summary>
+        /// <param name="array">String array from which to get the values </param>
+        /// <param name="idx">Index of value</param>
+        /// <returns>Value of array by index</returns>
+        public string GetStrOfArray(string[] array, int idx)
+        {
+            return idx > array.Length - 1 ? "" : array[idx];
+        }
+
+        /// <summary>
         /// Возвращает строку, в которой точки или запятые заменены на decimal separator из системных установок
         /// </summary>
         /// <param name="decimalStr"></param>

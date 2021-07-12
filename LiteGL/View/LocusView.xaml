@@ -55,7 +55,7 @@
                 <Button x:Name="btnMoveDown" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=LocusWindows_LocusDown}" Click="Button_Click">
                     <Image Source="/LiteGL;component/img/Down_16.png" />
                 </Button>
-                <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=LocusWindow_LocusAdd}" Command="{Binding AddLocusCommand}" CommandParameter="{Binding CurrentLocus}">
+                <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=LocusWindow_LocusAdd}" Command="{Binding AddLocusCommand}">
                     <Image Source="/LiteGL;component/img/Add_16.png" />
                 </Button>
                 <Button x:Name="btnEditLocus" IsEnabled="{Binding IsSelectedLocus}" Command="{Binding EditLocusCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=LocusWindow_LocusEdit}">
