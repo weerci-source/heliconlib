@@ -288,6 +288,7 @@
     <Compile Include="Model\Allele.cs" />
     <Compile Include="Model\CopyTable.cs" />
     <Compile Include="Model\FileStruct.cs" />
+    <Compile Include="Model\FileStructEx.cs" />
     <Compile Include="Model\GroupTable.cs" />
     <Compile Include="Model\Lang.cs" />
     <Compile Include="Model\Locus.cs" />

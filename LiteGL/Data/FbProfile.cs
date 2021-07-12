@@ -301,6 +301,14 @@ namespace LiteGL.Data
         /// так же и у аллелей</returns>
         public ObservableCollection<Profile> LoadFromFile(string fileName, bool byName = false)
         {
+            //try
+            //{
+            //    return new ObservableCollection<Profile>(new FileStructEx(fileName).Profiles.ProfileOrder());
+            //}
+            //catch (Exception e)
+            //{
+            //    throw new LoadProfileException(e);
+            //}
             ObservableCollection<Profile> profilies = new ObservableCollection<Profile>();
             IEnumerable<LocusAlleleSyn> la = Fb.Locus.LoadLocusAlleleSyn;
 

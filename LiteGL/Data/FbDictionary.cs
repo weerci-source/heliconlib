@@ -13,6 +13,35 @@ namespace LiteGL.Data
 
         #region Methods
 
+        public List<FileStruct> LoadFileStruct(string name)
+        {
+           
+            List<FileStruct> result = new List<FileStruct>();
+            using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
+            {
+                fmd.CommandText = "SELECT * FROM FILESTRUCT WHERE name=@name";
+                fmd.CommandType = CommandType.Text;
+
+                fmd.Parameters.Add("@name", DbType.String).Value = name;
+
+                SQLiteDataReader r = fmd.ExecuteReader();
+                while (r.Read())
+                {
+                    FileStruct fileStruct = new FileStruct
+                    {
+                        Id = Convert.ToInt32(r[0]),
+                        Name = r[1].ToString(),
+                        LineStart = Convert.ToInt32(r[2]),
+                        Separator = Common.Routing.ToChar(r[3].ToString()),
+                        ListPosition = r[4].ToString(),
+                        FileDesc = r[5].ToString()
+                    };
+                    result.Add(fileStruct);
+                }
+            }
+            return result;
+        }
+
         public List<FileStruct> LoadFileStruct()
         {
             List<FileStruct> result = new List<FileStruct>();

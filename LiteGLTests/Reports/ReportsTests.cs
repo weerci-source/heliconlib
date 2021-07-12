@@ -55,7 +55,7 @@ namespace LiteGL.Reports.Tests
             IEnumerable<Profile> dna = Fb.Profile.LoadFromFile(@"Fusion_04.05.txt").Where(n => n.CountPerson == CountPerson.One);
             IEnumerable<Profile> smes = Fb.Profile.LoadFromFile("Сместь3лиц.txt").Take(4);
             IEnumerable<Profile> ikl = Fb.Profile.LoadFromFile("412-CS7_AlleleReport.txt");
-            
+
             MarkerReport.ToGeneMarkerExcel(outPath, ikl, dna, smes);
 
         }

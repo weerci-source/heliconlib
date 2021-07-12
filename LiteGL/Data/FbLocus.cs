@@ -22,6 +22,8 @@ namespace LiteGL.Data
         public double Freq { get; set; }
         public double MinFreq { get; set; }
         public int Unknown { get; set; }
+        public string Run { get; set; }
+        public string Panel { get; set; }
     }
 
     /// <summary>
@@ -38,6 +40,8 @@ namespace LiteGL.Data
         public double Freq { get; set; }
         public double MinFreq { get; set; }
         public string Sname { get; set; }
+        public string Run { get; set; }
+        public string Panel { get; set; }
     }
 
 

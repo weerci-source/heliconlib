@@ -21,6 +21,8 @@ namespace LiteGL.Model
             ord = locus.Ord;
             allowCalc = locus.allowCalc;
             MinFreq = locus.MinFreq;
+            Panel = locus.Panel;
+            Run = locus.Run;
             if (deep)
             {
                 this.Allelies = new ObservableCollection<Allele>(
@@ -132,6 +134,7 @@ namespace LiteGL.Model
                 }
             }
         }
+        
         /// <summary>
         /// Список аллелей локуса
         /// </summary>
@@ -150,6 +153,15 @@ namespace LiteGL.Model
             }
         }
 
+        /// <summary>
+        /// Пробег локуса
+        /// </summary>
+        public string Run { get; set; }
+
+        /// <summary>
+        /// Набор с помощью которого был сделан анализ
+        /// </summary>
+        public string Panel { get; set; }
         #endregion
 
     }

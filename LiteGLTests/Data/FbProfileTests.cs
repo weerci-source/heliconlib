@@ -11,11 +11,29 @@ namespace LiteGL.Data.Tests
     [TestClass()]
     public class FbProfileTests
     {
+
+        [TestMethod()]
+        public void LoadFromFileGeneMapperTest()
+        {
+            FileStructEx fs = new FileStructEx(@"GE-295 Genotypes Table.txt.csv");
+            Assert.AreEqual(5, fs.Profiles.Count);
+
+            fs = new FileStructEx(@"GE-291 Genotypes Table.txt");
+            Assert.AreEqual(15, fs.Profiles.Count);
+
+            fs = new FileStructEx(@"test.txt");
+            Assert.AreEqual(12, fs.Profiles.Count);
+
+
+            fs = new FileStructEx(@"Fusion_04.05.txt");
+            Assert.AreEqual(26, fs.Profiles.Count);
+        }
+
         [TestMethod()]
         public void LoadFromFileTest()
         {
             #region gmaper
-            
+
             string path = @"test.txt";
             ObservableCollection<Profile> profilies = Fb.Profile.LoadFromFile(path);
             Assert.AreEqual(12, profilies.Count);
@@ -45,7 +63,7 @@ namespace LiteGL.Data.Tests
 
             try
             {
-                profilies = Fb.Profile.LoadFromFile(@"F:/zzz/qqq/nnn.txt", true);
+                profilies = Fb.Profile.LoadFromFile(@"c:\zzz\qqq\nnn.txt", true);
 
                 Assert.Fail();
             }

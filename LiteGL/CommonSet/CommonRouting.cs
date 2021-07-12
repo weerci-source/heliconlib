@@ -247,7 +247,7 @@ namespace LiteGL.CommonSet
             }
             .Show(dialogs) == MessageBoxResult.Yes;
         }
-    
+
     }
 
     public class FixList
@@ -293,6 +293,7 @@ namespace LiteGL.CommonSet
 
     public static class LINQExtension
     {
+        
         public static T ElementAtOrDefaultChar<T>(this IEnumerable<T> list, int index, T @default)
         {
             return index >= 0 && index < list.Count() ? list.ElementAt(index) : @default;
@@ -306,6 +307,11 @@ namespace LiteGL.CommonSet
         public static IEnumerable<Locus> LocusOrderEx<T>(this IEnumerable<T> source)
         {
             return ((IEnumerable<Locus>)source).OrderByDescending(n => n.AllowCalc).ThenBy(n => n.Ord).ThenBy(n => n.Name);
+        }
+
+        public static TValue GetValueOrDefault<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, TKey key,  TValue defaultValue)
+        {
+            return dictionary.TryGetValue(key, out TValue value) ? value : defaultValue;
         }
     }
 
