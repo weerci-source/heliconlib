@@ -73,10 +73,10 @@ namespace LiteGL.Reports
 
                     _Range = _Sheet.get_Range(rangeIk2.ProfileList[indexLocus], misValue);
                     _Range.set_Value(misValue, locus.Name);
-                    
+
                     _Range = _Sheet.get_Range(rangeIk2.LocusesList[indexLocus], misValue);
                     _Range.set_Value(misValue, locus.Panel);
-                    
+
                     IEnumerable<Allele> allelies = locus.Allelies.OrderBy(n => n.Ord);
                     int cnt = allelies.Count();
                     for (int k = 0; k < 6; k++)
@@ -90,12 +90,12 @@ namespace LiteGL.Reports
                     }
                     indexLocus++;
                 }
-                _Book.SaveAs($@"{pathFolder}\{ik2.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
+                _Book.SaveAs($@"{pathFolder}\{Common.Res.TemplateIK2Name}_{ik2.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
             }
 
         }
 
-        private static void ToCard(string pathFolder,  List<Profile> dnas, Application _Excel, NC nC)
+        private static void ToCard(string pathFolder, List<Profile> dnas, Application _Excel, NC nC)
         {
             Workbook _Book;
             Range _Range;
@@ -143,7 +143,11 @@ namespace LiteGL.Reports
                         }
                     i++;
                 }
-                _Book.SaveAs($@"{pathFolder}\{dna.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
+                if (nC == NC.template_dnk)
+                    _Book.SaveAs($@"{pathFolder}\{Common.Res.TemplateDNKName}_{dna.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
+                else
+                    _Book.SaveAs($@"{pathFolder}\{Common.Res.TemplateIKLName}_{dna.Name}_{DateTime.Now:ddMMyyhhmmss}", XlFileFormat.xlWorkbookNormal);
+
             }
         }
 
@@ -181,7 +185,7 @@ namespace LiteGL.Reports
                                 str[d.Value] = locus.Name;
                                 break;
                             case "Allele 1":
-                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n=>n.Name).ToArray(), 0);
+                                str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n => n.Name).ToArray(), 0);
                                 break;
                             case "Allele 2":
                                 str[d.Value] = Common.Routing.GetStrOfArray(locus.Allelies.Select(n => n.Name).ToArray(), 1);
@@ -202,7 +206,7 @@ namespace LiteGL.Reports
                 }
             File.WriteAllText(fileName, sb.ToString(), Encoding.Default);
         }
-    
+
 
     }
 }

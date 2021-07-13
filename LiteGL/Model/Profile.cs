@@ -126,9 +126,18 @@ namespace LiteGL.Model
                         return CountPerson.Lot;
                 }
             }
-        }            
-            
-            
+        }
+
+        /// <summary>
+        /// Максимальное количество аллелей в профиле
+        /// </summary>
+        public int NumberOfPerson => Locuses.Select(n => n.Allelies.Count()).Max();
+
+        /// <summary>
+        /// Показывает, что в профиле есть локусы с количеством аллелей больше двух
+        /// </summary>
+        public bool IsSmes => Locuses.Select(n => n.Allelies.Count()).Max() > 2;
+
         #endregion
 
         private static string IncName(IEnumerable<Profile> profiles, string name, int i = 1)

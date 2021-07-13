@@ -7,6 +7,18 @@
         xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         mc:Ignorable="d"
         Title="{Binding Caption}" Height="300" Width="380" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" >
+    <Window.Resources>
+        <Style x:Key="checkEnabled" TargetType="{x:Type CheckBox}" >
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsSmes}" Value="True"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="IsEnabled" Value="False"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
@@ -92,12 +104,19 @@
                     </Button>
                 </DockPanel>
             </ToolBar>
-            <ListBox Grid.Row="2" ItemsSource="{Binding ProfilesIKL}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
+            <ListBox x:Name="lbProfileIKL" Grid.Row="2" ItemsSource="{Binding ProfilesIKL}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <CheckBox IsChecked="{Binding IsChecked}" 
+                        <CheckBox IsChecked="{Binding IsChecked}" Style="{StaticResource checkEnabled}"
                               Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
-                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock>
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0} ({1})">
+                                        <Binding Path="Name"/>
+                                        <Binding Path="NumberOfPerson"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
                         </CheckBox>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -112,12 +131,19 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <ListBox Grid.Row="2" Grid.Column="2" ItemsSource="{Binding ProfilesDNA}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
+            <ListBox Grid.Row="2" Grid.Column="2" ItemsSource="{Binding ProfilesDNA}" Margin="4,4,6,4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <CheckBox IsChecked="{Binding IsChecked}" 
+                        <CheckBox IsChecked="{Binding IsChecked}" Style="{StaticResource checkEnabled}" 
                               Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
-                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock>
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0} ({1})">
+                                        <Binding Path="Name"/>
+                                        <Binding Path="NumberOfPerson"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
                         </CheckBox>
                     </DataTemplate>
                 </ListBox.ItemTemplate>

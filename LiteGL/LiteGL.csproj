@@ -251,6 +251,7 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
+    <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
     <Compile Include="Data\Fb.cs" />
     <Compile Include="Data\FbDictionary.cs" />
     <Compile Include="Data\FbLocus.cs" />
