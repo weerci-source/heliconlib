@@ -18,6 +18,18 @@
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>
+        <Style x:Key="showEx" TargetType="Image">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition  Binding="{Binding Path=Name, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ListBox}}" Value="lbProfileIKL"/>
+                        <Condition  Binding="{Binding IsSmes, RelativeSource={RelativeSource Self}}" Value="False" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Visibility" Value="Visible"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -111,11 +123,20 @@
                               Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
                             <TextBlock>
                                 <TextBlock.Text>
-                                    <MultiBinding StringFormat="{}{0} ({1})">
-                                        <Binding Path="Name"/>
-                                        <Binding Path="NumberOfPerson"/>
-                                    </MultiBinding>
+                                    <Binding Path="Name"/>
                                 </TextBlock.Text>
+                                <Image Source="../img/exc_red.png" Margin="1,0,0,0" Height="12" VerticalAlignment="Center">
+                                    <Image.Style>
+                                        <Style TargetType="{x:Type Image}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSmes}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>               
+                                        </Style>
+                                    </Image.Style>    
+                                </Image>
                             </TextBlock>
                         </CheckBox>
                     </DataTemplate>

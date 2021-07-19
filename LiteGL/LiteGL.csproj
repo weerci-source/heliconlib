@@ -649,6 +649,8 @@
     <Resource Include="img\Main.png" />
     <Resource Include="img\ExportToExcel.png" />
     <Resource Include="img\exportToFile.png" />
+    <Resource Include="img\exc_black.png" />
+    <Resource Include="img\exc_red.png" />
     <Content Include="outer\Microsoft.Office.Interop.Excel.dll" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
