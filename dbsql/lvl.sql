@@ -972,7 +972,7 @@ delete from RESOURCE;
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ExceptionLoadFile', 'Формат файла не разобран', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ExceptionLoadFile', 'File format not parsed', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ProfileWindow_ExportExpert', 'Экспорт профилей', 1);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ProfileWindow_ExportExpert', 'Export experts', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ProfileWindow_ExportExpert', 'Export profiles', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ProfileWindow_ImportExpert', 'Импорт профилей', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ProfileWindow_ImportExpert', 'Import experts', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('ExceptionFileExError', 'Не найдена структура, по заданному расширению', 1);
@@ -1501,5 +1501,7 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDo
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Profile upload is complete', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'Профили будут выгружены в карточки Excel по указанному пути', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'The profiles will be uploaded to Excel cards using the specified path', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', '! - Количество аллелей превышает допустимое', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', '! - The number of alleles exceeds the allowed number', 2);
 
 commit;

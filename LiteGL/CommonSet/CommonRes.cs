@@ -20,6 +20,8 @@ namespace LiteGL.CommonSet
                 return _CommonRes;
             }
         }
+        private string _MessageManyAllele;
+        public string MessageManyAllele { get => _MessageManyAllele; set { _MessageManyAllele = value; OnPropertyChanged("MessageManyAllele"); } }
 
         private string _MainWindow_UnloadCardExcel;
         public string MainWindow_UnloadCardExcel { get => _MainWindow_UnloadCardExcel; set { _MainWindow_UnloadCardExcel = value; OnPropertyChanged("MainWindow_UnloadCardExcel"); } }
@@ -891,6 +893,7 @@ namespace LiteGL.CommonSet
             SettingsLoadTemplate = res["SettingsLoadTemplate"]; MainWindow_ExportToCard = res["MainWindow_ExportToCard"];
             MainWindows_ExprotIsDone = res["MainWindows_ExprotIsDone"];
             MainWindow_UnloadCardExcel = res["MainWindow_UnloadCardExcel"];
+            MessageManyAllele = res["MessageManyAllele"];
         }
     }
 }

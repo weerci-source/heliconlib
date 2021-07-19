@@ -18,15 +18,13 @@
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>
-        <Style x:Key="showEx" TargetType="Image">
-            <Setter Property="Visibility" Value="Collapsed"/>
+        <Style x:Key="checkEnabledIk2" TargetType="{x:Type CheckBox}" >
             <Style.Triggers>
                 <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
-                        <Condition  Binding="{Binding Path=Name, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=ListBox}}" Value="lbProfileIKL"/>
-                        <Condition  Binding="{Binding IsSmes, RelativeSource={RelativeSource Self}}" Value="False" />
+                        <Condition Binding="{Binding IsLageSmes}" Value="True"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Visible"/>
+                    <Setter Property="IsEnabled" Value="False"/>
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>
@@ -121,10 +119,7 @@
                     <DataTemplate>
                         <CheckBox IsChecked="{Binding IsChecked}" Style="{StaticResource checkEnabled}"
                               Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
-                            <TextBlock>
-                                <TextBlock.Text>
-                                    <Binding Path="Name"/>
-                                </TextBlock.Text>
+                            <TextBlock Text="{Binding Name}">
                                 <Image Source="../img/exc_red.png" Margin="1,0,0,0" Height="12" VerticalAlignment="Center">
                                     <Image.Style>
                                         <Style TargetType="{x:Type Image}">
@@ -145,9 +140,22 @@
             <ListBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding ProfilesIK2}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <CheckBox IsChecked="{Binding IsChecked}" 
+                        <CheckBox IsChecked="{Binding IsChecked}" Style="{StaticResource checkEnabledIk2}" 
                               Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
-                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock Text="{Binding Name}">
+                                <Image Source="../img/exc_red.png" Margin="1,0,0,0" Height="12" VerticalAlignment="Center">
+                                    <Image.Style>
+                                        <Style TargetType="{x:Type Image}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsMediumSmes}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>               
+                                        </Style>
+                                    </Image.Style>    
+                                </Image>
+                            </TextBlock>
                         </CheckBox>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
@@ -157,22 +165,38 @@
                     <DataTemplate>
                         <CheckBox IsChecked="{Binding IsChecked}" Style="{StaticResource checkEnabled}" 
                               Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
-                            <TextBlock>
-                                <TextBlock.Text>
-                                    <MultiBinding StringFormat="{}{0} ({1})">
-                                        <Binding Path="Name"/>
-                                        <Binding Path="NumberOfPerson"/>
-                                    </MultiBinding>
-                                </TextBlock.Text>
+                            <TextBlock Text="{Binding Name}">
+                                <Image Source="../img/exc_red.png" Margin="1,0,0,0" Height="12" VerticalAlignment="Center">
+                                    <Image.Style>
+                                        <Style TargetType="{x:Type Image}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSmes}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>               
+                                        </Style>
+                                    </Image.Style>    
+                                </Image>
                             </TextBlock>
                         </CheckBox>
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
         </Grid>
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Grid.ColumnSpan="2" HorizontalAlignment="Right" d:IsLocked="True">
-            <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
-            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="163"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Margin="20,0,0,0" 
+                           Text="{Binding Source={x:Static cmn:Common.Res}, Path=MessageManyAllele}" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal"  HorizontalAlignment="Right" d:IsLocked="True">
+                    <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+                    <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+                </StackPanel>
+            </Grid>
         </StackPanel>
     </Grid>
 </Window>

@@ -138,6 +138,9 @@ namespace LiteGL.Model
         /// </summary>
         public bool IsSmes => Locuses.Select(n => n.Allelies.Count()).Max() > 2;
 
+        public bool IsMediumSmes => Locuses.Select(n => n.Allelies.Count()).Max() > 4;
+
+        public bool IsLageSmes => Locuses.Select(n => n.Allelies.Count()).Max() > 6;
         #endregion
 
         private static string IncName(IEnumerable<Profile> profiles, string name, int i = 1)
