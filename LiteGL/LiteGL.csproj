@@ -620,6 +620,9 @@
     <Resource Include="img\Direction.png" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="SQLite.Interop.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Resource Include="Work.txt" />
     <Resource Include="Изменения фиксации.txt" />
     <Resource Include="img\View_32x.png" />
