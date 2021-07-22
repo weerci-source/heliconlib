@@ -13,7 +13,7 @@ namespace LiteGL.Data
 #if DEBUG
         private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;");
 #else
-        private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;Password=ErnscSt8dfgRwesdxcjk00097s5efd12asf");
+        private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;Password=ErnscSt8dfgRwesdxcjk00097s5efd");
 #endif
         public static SQLiteConnection Connect
         {
