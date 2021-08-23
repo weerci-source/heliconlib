@@ -214,6 +214,8 @@ namespace LiteGL.Model
             AllowCalc = locus.AllowCalc;
             IsChecked = false;
             MinFreq = locus.MinFreq;
+            Panel = locus.Panel;
+            Run = locus.Run;
         }
 
         private bool _IsChecked = false;
