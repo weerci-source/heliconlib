@@ -558,7 +558,8 @@ namespace LiteGL.Research
                         return l;
                     }
                     // Генотипы лиц должны составлять генотип смеси
-                    if (BlendIsConsistOf(a_b, a_p1, a_p2))
+                    //if (BlendIsConsistOf(a_b, a_p1, a_p2))
+                    if (BlendIsConsistOfEx(l_b, l_p1, l_p2))
                         return commonLocus;
                     else
                     {
@@ -585,7 +586,8 @@ namespace LiteGL.Research
                         return l;
                     }
                     // Генотипы лиц должны составлять генотип смеси
-                    if (BlendIsConsistOf(a_b, a_p1, a_p2, a_p3))
+                    //if (BlendIsConsistOf(a_b, a_p1, a_p2, a_p3))
+                    if (BlendIsConsistOfEx(l_b, l_p1, l_p2, l_p3))
                         return commonLocus;
                     else
                     {
@@ -661,6 +663,21 @@ namespace LiteGL.Research
             return a_p3 == null ?
                 a_b.OrderBy(n => n.Id).SequenceEqual((a_p1.Union(a_p2, new AlleleIdNameComparer()).OrderBy(n => n.Id)), new AlleleIdNameComparer()) :
                 a_b.OrderBy(n => n.Id).SequenceEqual((a_p1.Union(a_p2, new AlleleIdNameComparer()).Union(a_p3, new AlleleIdNameComparer()).OrderBy(n => n.Id)), new AlleleIdNameComparer());
+        }
+
+        private static bool BlendIsConsistOfEx(IEnumerable<Locus> l_b, IEnumerable<Locus> l_p1, IEnumerable<Locus> l_p2, IEnumerable<Locus> l_p3 = null)
+        {
+            // Исследуемая смесь должна состоять из тех же локусов и аллелей что и два предполагаемых лица
+            foreach (Locus blend_item in l_b)
+            {
+                IEnumerable<string> a_1 = l_p1.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
+                IEnumerable<string> a_2 = l_p2.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
+                IEnumerable<string> a_3 = l_p3?.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
+                IEnumerable<string> mix = (a_3 != null) ? a_1.Union(a_2).Union(a_3) : a_1.Union(a_2);
+                if (!blend_item.Allelies.Select(n => n.Name).OrderBy(n => n).SequenceEqual(mix.OrderBy(n => n)))
+                    return false;
+            }
+            return true;
         }
 
         #endregion
