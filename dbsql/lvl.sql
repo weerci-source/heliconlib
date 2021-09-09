@@ -1503,5 +1503,9 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardE
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'The profiles will be uploaded to Excel cards using the specified path', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', '! - Количество аллелей превышает допустимое', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', '! - The number of alleles exceeds the allowed number', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardExportToFile', 'Экспорт в файл', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardExportToFile', 'Export to file', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardCreateIK', 'Создать ИК', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardCreateIK', 'Create IK', 2);
 
 commit;

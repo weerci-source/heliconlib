@@ -20,6 +20,13 @@ namespace LiteGL.CommonSet
                 return _CommonRes;
             }
         }
+
+        private string _CardCreateIK;
+        public string CardCreateIK { get => _CardCreateIK; set { _CardCreateIK = value; OnPropertyChanged("CardCreateIK"); } }
+
+        private string _CardExportToFile;
+        public string CardExportToFile { get => _CardExportToFile; set { _CardExportToFile = value; OnPropertyChanged("CardExportToFile"); } }
+
         private string _MessageManyAllele;
         public string MessageManyAllele { get => _MessageManyAllele; set { _MessageManyAllele = value; OnPropertyChanged("MessageManyAllele"); } }
 
@@ -894,6 +901,8 @@ namespace LiteGL.CommonSet
             MainWindows_ExprotIsDone = res["MainWindows_ExprotIsDone"];
             MainWindow_UnloadCardExcel = res["MainWindow_UnloadCardExcel"];
             MessageManyAllele = res["MessageManyAllele"];
-        }
+            CardCreateIK = res["CardCreateIK"];
+            CardExportToFile = res["CardExportToFile"];
     }
+}
 }

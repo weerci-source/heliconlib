@@ -324,11 +324,13 @@
                     <Image Source="img/SettingsPng.png" />
                 </Button>
                 <Separator x:Name="spExport" Style="{StaticResource groupExportVisible}" />
-                <Button x:Name="btnExportToFile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_ExportExpert}" Command="{Binding ExportToFileCommand}"
+                <Button x:Name="btnExportToFile" 
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardExportToFile}" Command="{Binding ExportToFileCommand}"
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/exportToFile.png" />
                 </Button>
-                <Button x:Name="btnExportToCard" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" Command="{Binding ExportToExcelCommand}"
+                <Button x:Name="btnExportToCard" 
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" Command="{Binding ExportToExcelCommand}"
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/ExportToExcel.png" />
                 </Button>
