@@ -116,7 +116,7 @@ namespace LiteGL.Research
             else
                 //(pa+pb)*(2-pa+pb)
                 sb.Append(format == OutFormat.Rtf ?
-                    $@"({pn(a.Name)}+{pn(b.Name)})*(2-{pn(a.Name)}+{pn(b.Name)})" :
+                    $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)}))" :
                     $"(P{a.Name}+P{b.Name})*(2-(P{a.Name}+P{b.Name}))"
                     );
 
