@@ -6,7 +6,7 @@ namespace LiteGL.CommonSet
 {
     public class CommonRes : BaseNotify
     {
-        private static readonly object syncRoot = new Object();
+        private static readonly object syncRoot = new object();
         private static CommonRes _CommonRes;
         public static CommonRes Get
         {
@@ -20,6 +20,12 @@ namespace LiteGL.CommonSet
                 return _CommonRes;
             }
         }
+
+        private string _MessageExclamation;
+        public string MessageExclamation { get => _MessageExclamation; set { _MessageExclamation = value; OnPropertyChanged("MessageExclamation"); } }
+
+        private string _SettingsWindow_PswdChange;
+        public string SettingsWindow_PswdChange { get => _SettingsWindow_PswdChange; set { _SettingsWindow_PswdChange = value; OnPropertyChanged("SettingsWindow_PswdChange"); } }
 
         private string _CardCreateIK;
         public string CardCreateIK { get => _CardCreateIK; set { _CardCreateIK = value; OnPropertyChanged("CardCreateIK"); } }
@@ -903,6 +909,8 @@ namespace LiteGL.CommonSet
             MessageManyAllele = res["MessageManyAllele"];
             CardCreateIK = res["CardCreateIK"];
             CardExportToFile = res["CardExportToFile"];
-    }
+            SettingsWindow_PswdChange = res["SettingsWindow_PswdChange"];
+            MessageExclamation = res["MessageExclamation"];
+        }
 }
 }

@@ -191,7 +191,13 @@
                     <ColumnDefinition Width="163"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock VerticalAlignment="Center" Margin="20,0,0,0" 
-                           Text="{Binding Source={x:Static cmn:Common.Res}, Path=MessageManyAllele}" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+                           TextWrapping="Wrap" HorizontalAlignment="Left">
+                    <Run FontWeight="Bold"
+                         FontSize="15"
+                         Text="{Binding Source={x:Static cmn:Common.Res}, Path=MessageExclamation}" Foreground="Red"/>
+                    <Run Text=" - " />
+                    <Run Text="{Binding Source={x:Static cmn:Common.Res}, Path=MessageManyAllele}"/>
+                </TextBlock>
                 <StackPanel Grid.Column="1" Orientation="Horizontal"  HorizontalAlignment="Right" d:IsLocked="True">
                     <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
                     <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>

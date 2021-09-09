@@ -689,7 +689,6 @@ namespace LiteGL.ViewModels
                 this.Dialogs.Add(new LocusVM());
             }));
 
-
         /// <summary>
         /// Новый пароль модератора
         /// </summary>

@@ -563,7 +563,7 @@
                         </StackPanel>
                         <GroupBox Grid.Row="2" Margin="0,1" Visibility="{Binding ModeratorVisible}">
                             <GroupBox.Header>
-                                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_Pswds}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_PswdChange}" FontWeight="SemiBold"/>
                             </GroupBox.Header>
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" >
@@ -608,16 +608,6 @@
                             </StackPanel>
                         </StackPanel>
                         <StackPanel Grid.Row="4" Margin="0,1" Visibility="{Binding ModeratorVisible}">
-                            <StackPanel Orientation="Horizontal" Margin="0,2">
-                                <StackPanel Width="158" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_FullReturn}" Margin="5,0"/>
-                                    <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_DS}" Margin="5,0"/>
-                                </StackPanel>
-                                <Button Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingWindows_Return}" Style="{StaticResource ButtonFix}"
-                                        />
-                            </StackPanel>
-                        </StackPanel>
-                        <StackPanel Grid.Row="5" Margin="0,1" Visibility="{Binding ModeratorVisible}">
                             <StackPanel Orientation="Horizontal" Margin="0,2">
                                 <Button Margin="5,0" Style="{StaticResource ButtonFix}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_CloseNow}"
                                         Command="{Binding CheckModeratorCommand}" CommandParameter="{Binding ElementName=tbModerator}" Width="120"/>

@@ -1477,10 +1477,10 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIKL', 'Шаб�
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIKL', 'Template of IKL card', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIK2', 'Шаблон карты ИК-2', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIK2', 'Template of IK-2 card', 2);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNK', 'Шаблон карты ДНК', 1);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNK', 'Template of DNA card', 2);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateName', 'Шаблоны карточек', 1);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateName', 'Templates of cards', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNK', 'Шаблон карты 2ДНК', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateDNK', 'Template of 2DNA card', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateName', 'Шаблоны информационных карт', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateName', 'Templates of information cards', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIKLName', 'ИКЛ', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIKLName', 'IKL', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('TemplateIK2Name', 'ИК-2', 1);
@@ -1501,11 +1501,15 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDo
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindows_ExprotIsDone', 'Profile upload is complete', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'Профили будут выгружены в карточки Excel по указанному пути', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_UnloadCardExcel', 'The profiles will be uploaded to Excel cards using the specified path', 2);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', '! - Количество аллелей превышает допустимое', 1);
-INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', '! - The number of alleles exceeds the allowed number', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', 'Количество аллелей превышает допустимое', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageManyAllele', 'The number of alleles exceeds the allowed number', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardExportToFile', 'Экспорт в файл', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardExportToFile', 'Export to file', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardCreateIK', 'Создать ИК', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('CardCreateIK', 'Create IK', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsWindow_PswdChange', 'Сменить пароль', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsWindow_PswdChange', 'Change password', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageExclamation', '!', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageExclamation', '!', 2);
 
 commit;

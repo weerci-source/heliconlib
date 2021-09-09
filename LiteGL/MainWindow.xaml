@@ -8,6 +8,7 @@
 		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         xmlns:mdi="clr-namespace:LiteGL.mdi"
         mc:Ignorable="d"
+        TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
         Title="{Binding Caption}" Height="680" Width="940" WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
