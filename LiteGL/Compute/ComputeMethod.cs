@@ -1,0 +1,59 @@
+﻿using LiteGL.Model;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LiteGL.Compute
+{
+    /// <summary>
+    /// Метод расчета
+    /// </summary>
+    interface ComputeMethod
+    {
+        /// <summary>
+        /// Код расчета, состоящий из следующих частей:
+        /// 1. Метод рачаета: Смесь = 0, Родство 1
+        /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
+        /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
+        /// </summary>
+        string Code { get; set; }
+        /// <summary>
+        /// Имя метода расчета
+        /// </summary>
+        string Name { get; set; }
+
+        /// <summary>
+        /// Название метода, отображаемое в интерфейсе пользователя
+        /// </summary>
+        string Caption {  get; set; }
+
+        ObservableCollection<ComputeProfile> Profiles {  get; set; }
+
+        /// <summary>
+        /// Количество профилей в коллекции Profiles
+        /// </summary>
+        int Count { get; }
+
+        /// <summary>
+        /// Расчет вероятности 
+        /// </summary>
+        /// <returns></returns>
+        ComputeTable Compute();
+    }
+
+    public class ComputeProfile
+    {
+        /// <summary>
+        /// Название отображаемое в интерфейсе пользователя
+        /// </summary>
+        public string Capion {  get; set; }
+
+        /// <summary>
+        /// Профиль
+        /// </summary>
+        public Profile Profile { get; set; }
+    }
+}
