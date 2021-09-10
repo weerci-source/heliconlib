@@ -66,7 +66,7 @@ namespace LiteGL
             {
                 throw;
             }
-        ////}
+        }
 
         private void HandleProfileDoubleClick(object sender, MouseButtonEventArgs e)
         {
