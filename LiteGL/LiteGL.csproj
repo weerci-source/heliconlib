@@ -252,6 +252,10 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
+    <Compile Include="Compute\BlendView.xaml.cs">
+      <DependentUpon>BlendView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Compute\BlendVM.cs" />
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
     <Compile Include="Compute\ComputeTable.cs" />
@@ -416,6 +420,10 @@
     <Compile Include="View\TrialView.xaml.cs">
       <DependentUpon>TrialView.xaml</DependentUpon>
     </Compile>
+    <Page Include="Compute\BlendView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Compute\ComputeStyle.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

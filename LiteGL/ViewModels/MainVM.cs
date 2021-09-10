@@ -148,7 +148,6 @@ namespace LiteGL.ViewModels
 
             }, obj => ProjectNotEmpty));
 
-
         /// <summary>
         /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
         /// </summary>
@@ -201,7 +200,6 @@ namespace LiteGL.ViewModels
                     }
                 });
             }, obj => ProjectNotEmpty));
-
 
         /// <summary>
         /// Открывается форма исследования смеси
