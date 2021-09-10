@@ -44,6 +44,11 @@ namespace LiteGL.Compute
         int Count { get; }
 
         /// <summary>
+        /// Порядковый номер метода в наборе методов
+        /// </summary>
+        double Ord { get; }
+
+        /// <summary>
         /// Расчет вероятности 
         /// </summary>
         /// <returns></returns>

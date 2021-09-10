@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 
 namespace Blend
 {
+    /// <summary>
+    /// Смесь 2-х лиц (2 предполагаемых лица) (P) — [2]
+    /// </summary>
     [Export(typeof(IComputeMethod))]
     public class TwoAllegedPersons : BaseNotify, IComputeMethod
     {
@@ -19,7 +22,6 @@ namespace Blend
         /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
-
         public string Code => "00101";
         
         public bool IsBlend => true;
@@ -32,6 +34,8 @@ namespace Blend
         public ObservableCollection<ComputeProfile> Profiles { get; set; }
 
         public int Count => Profiles.Count();
+
+        public double Ord => 10;
 
         public ComputeTable Compute()
         {
