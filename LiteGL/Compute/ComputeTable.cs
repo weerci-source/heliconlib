@@ -1,47 +1,46 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace LiteGL.Compute
 {
     /// <summary>
     /// Интерфейс итоговой таблицы расчета
     /// </summary>
-    interface ComputeTable
+    public class ComputeTable
     {
         /// <summary>
         /// Применяемый метод расчета
         /// </summary>
-        ComputeMethod ComputeMethod { get; set; }
+        public IComputeMethod ComputeMethod { get; set; }
 
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
         /// </summary>
-        bool IsBlend { get; set; }
+        public bool IsBlend { get; set; } = true;
 
         /// <summary>
         /// Список лиц, участвующих в расчете
         /// </summary>
-        List<ComputeProfile> ComputeProfiles { get; set; }
+        public List<ComputeProfile> ComputeProfiles { get; set; } = new List<ComputeProfile>();
 
         /// <summary>
         /// Поакзывает, что расчет содержит значения для отношения гипотез
         /// </summary>
-        bool IsLR {  get; set; }
+        public bool IsLR { get; set; }
 
         /// <summary>
         /// Строки таблицы
         /// </summary>
-        List<ComputeRows> Items { get; set; }
+        public List<ComputeRows> Items { get; set; } = new List<ComputeRows>();
 
         /// <summary>
         /// Добавление локусов в итоговую таблицу расчета
         /// <param name="rd">Локус расчета прямой гипотезы</param>
         /// <param name="rr">Локус расчета обратной гипотезы</param>
         /// </summary>
-        void Add(ComputeRows rows);
+        public void Add(ComputeRows rows)
+        {
+            Items.Add(rows);
+        }
 
         /// <summary>
         /// Количество локусов, в которых не совпадают аллели
@@ -55,7 +54,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// 1 / Direct
         /// </summary>
-        double InvertDirect { get; set; }
+        double InvertDirect => 1 / Direct;
 
         /// <summary>
         /// Результат обратной гипотезы
@@ -64,13 +63,13 @@ namespace LiteGL.Compute
         /// <summary>
         /// 1 / Reverse
         /// </summary>
-        double InvertReverse { get; set; }
+        double InvertReverse => 1 / Reverse;
 
         /// <summary>
         /// Отношение вероятностей 
         /// Direct / Reverse
         /// </summary>
-        double LR { get; set; }
+        double LR => Direct / Reverse;
 
     }
 }

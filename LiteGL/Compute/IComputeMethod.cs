@@ -11,7 +11,7 @@ namespace LiteGL.Compute
     /// <summary>
     /// Метод расчета
     /// </summary>
-    interface ComputeMethod
+    public interface IComputeMethod
     {
         /// <summary>
         /// Код расчета, состоящий из следующих частей:
@@ -20,6 +20,12 @@ namespace LiteGL.Compute
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
         string Code { get; set; }
+        
+        /// <summary>
+        /// Показывает, ялвяется ли метод итерфейса предназначенным для расчета смесей
+        /// </summary>
+        bool IsBlend { get; set; }
+        
         /// <summary>
         /// Имя метода расчета
         /// </summary>

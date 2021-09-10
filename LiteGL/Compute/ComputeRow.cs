@@ -3,48 +3,48 @@ using System.Collections.Generic;
 
 namespace LiteGL.Compute
 {
-    interface ComputeRows
+    public class ComputeRows
     {
-        ComputeRow Direct { get; set; }
-        ComputeRow Reverse {  get; set; }
+        public ComputeRow Direct { get; set; }
+        public ComputeRow Reverse {  get; set; }
     }
 
     /// <summary>
     /// Строка расчета
     /// </summary>
-    interface ComputeRow
+    public class ComputeRow
     {
 
         /// <summary>
         /// Локус по которому ведется расчет
         /// </summary>
-        Locus Locus { get; set; }
+        public Locus Locus { get; set; }
 
         /// <summary>
         /// Лица участвующие в расчете, из которых составляются аллели локуса
         /// </summary>
-        List<ComputeProfile> ComputeProfiles { get; set; }
+        public List<ComputeProfile> ComputeProfiles { get; set; }
 
         /// <summary>
         /// Флаг показывает является ли локус мутантным (Если аллели от детей не совпадают с аллелями родителя)
         /// </summary>
-        bool IsMutant { get; set; }
+        public bool IsMutant { get; set; }
 
         /// <summary>
         /// Общие аллели локуса для вычисляемых лиц 
         /// </summary>
-        List<Allele> MutantAllele { get; set; }
+        public List<Allele> MutantAllele { get; set; }
 
         /// <summary>
         /// Список аллелей по которым ведется расчет
         /// </summary>
-        IEnumerable<Allele> ResearchAllelies {  get; set; }
+        public IEnumerable<Allele> ResearchAllelies {  get; set; } = new List<Allele>();
 
         /// <summary>
         /// Результат вычисления гипотезы для локуса и формула расчета
         /// </summary>
-        ResultFormula ResultFormula { get; set; }
-        object OutFormat { get; set; }
+        public ResultFormula ResultFormula { get; set; }
+        public object OutFormat { get; set; }
     }
 
 }

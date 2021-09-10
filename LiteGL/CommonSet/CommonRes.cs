@@ -21,6 +21,15 @@ namespace LiteGL.CommonSet
             }
         }
 
+        private string _MainWindow_Restore;
+        public string MainWindow_Restore { get => _MainWindow_Restore; set { _MainWindow_Restore = value; OnPropertyChanged("MainWindow_Restore"); } }
+
+        private string _MainWindow_Max;
+        public string MainWindow_Max { get => _MainWindow_Max; set { _MainWindow_Max = value; OnPropertyChanged("MainWindow_Max"); } }
+
+        private string _MainWindow_Min;
+        public string MainWindow_Min { get => _MainWindow_Min; set { _MainWindow_Min = value; OnPropertyChanged("MainWindow_Min"); } }
+
         private string _MessageExclamation;
         public string MessageExclamation { get => _MessageExclamation; set { _MessageExclamation = value; OnPropertyChanged("MessageExclamation"); } }
 
@@ -911,6 +920,9 @@ namespace LiteGL.CommonSet
             CardExportToFile = res["CardExportToFile"];
             SettingsWindow_PswdChange = res["SettingsWindow_PswdChange"];
             MessageExclamation = res["MessageExclamation"];
+            MainWindow_Min = res["MainWindow_Min"];
+            MainWindow_Max = res["MainWindow_Max"];
+            MainWindow_Restore = res["MainWindow_Restore"];
         }
 }
 }

@@ -1,7 +1,14 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Handlers;
 using LiteGL.ViewModels;
+using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel.Composition;
+using System.ComponentModel.Composition.Hosting;
+using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -15,6 +22,10 @@ namespace LiteGL
     public partial class MainWindow : Window
     {
         private readonly FixList profileFl;
+        private CompositionContainer _container;
+        
+        [ImportMany(typeof(IComputeMethod))]
+        private IEnumerable<Lazy<IComputeMethod>> _pluggers;
 
         public MainWindow()
         {
@@ -22,7 +33,40 @@ namespace LiteGL
             InitializeComponent();
             this.DataContext = new MainVM(mdiPanel);
             profileFl = new FixList(lvProjectProfileView, lvProjectProfileView.SelectedItem, Dispatcher);
+            LoadPluggers();
         }
+
+        private void LoadPluggers()
+        {
+            try
+            {
+
+#if DEBUG
+                string[] connectors = Directory.GetDirectories("plugs");
+                AggregateCatalog catalog = new AggregateCatalog();
+                connectors.ToList().ForEach(connect => catalog.Catalogs.Add(new DirectoryCatalog(connect)));
+#else
+                var catalog = new AggregateCatalog();
+                if (Directory.Exists("plugs"))
+                {
+                    catalog.Catalogs.Add(new DirectoryCatalog("plugs"));
+                }
+#endif
+                _container = new CompositionContainer(catalog);
+                _container.ComposeParts(this);
+
+                foreach (Lazy<IComputeMethod> plug in _pluggers)
+                    if (plug.Value.IsBlend)
+                        ComputePluggers.BlendPluggs.Add(plug.Value);
+                    else
+                        ComputePluggers.RelativePlugs.Add(plug.Value);
+
+            }
+            catch (Exception e)
+            {
+                throw;
+            }
+        ////}
 
         private void HandleProfileDoubleClick(object sender, MouseButtonEventArgs e)
         {

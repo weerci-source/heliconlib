@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+
+namespace LiteGL.Converters
+{
+    public static class WpfExtensions
+    {
+        /// <summary>
+        /// The button is close button
+        /// </summary>
+        public static readonly DependencyProperty IsCloseButtonProperty = DependencyProperty.RegisterAttached(
+            "IsCloseButton",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender)
+        );
+        public static void SetIsCloseButton(UIElement element, bool value)
+        {
+            element.SetValue(IsCloseButtonProperty, value);
+        }
+        public static bool GetIsCloseButton(UIElement element)
+        {
+            return (bool)element.GetValue(IsCloseButtonProperty);
+        }
+
+        /// <summary>
+        /// Is min or max button
+        /// </summary>
+        public static readonly DependencyProperty IsMinMaxButtonProperty = DependencyProperty.RegisterAttached(
+            "IsMinMaxButton",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false)
+        );
+        public static void SetIsMinMaxButton(UIElement element, bool value)
+        {
+            element.SetValue(IsMinMaxButtonProperty, value);
+        }
+        public static bool GetIsMinMaxButton(UIElement element)
+        {
+            return (bool)element.GetValue(IsMinMaxButtonProperty);
+        }
+
+    }
+}

@@ -5,6 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+        xmlns:cmp="clr-namespace:LiteGL.Compute"
+        xmlns:cnv="clr-namespace:LiteGL.Converters"
 		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         xmlns:mdi="clr-namespace:LiteGL.mdi"
         mc:Ignorable="d"
@@ -45,18 +47,27 @@
                         <Image Source="img/NewProjectPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" Command="{Binding LoadProjectCommand}" InputGestureText="Ctrl+O">
+                <MenuItem 
+                    Command="{Binding LoadProjectCommand}" 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" 
+                    InputGestureText="Ctrl+O">
                     <MenuItem.Icon>
                         <Image Source="img/OpenProjectPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" Command="{Binding SaveProjectCommand}" InputGestureText="Ctrl+S">
+                <MenuItem 
+                    Command="{Binding SaveProjectCommand}" 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" 
+                    InputGestureText="Ctrl+S">
                     <MenuItem.Icon>
                         <Image Source="img/SaveProjectPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Close}" Command="{Binding CloseMainWindowCommand}" InputGestureText="Alt+F4">
+                <MenuItem 
+                    Command="{Binding CloseMainWindowCommand}" 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Close}" 
+                    InputGestureText="Alt+F4">
                     <MenuItem.Icon>
                         <Image Source="img/CloseApplicationPng.png"/>
                     </MenuItem.Icon>
@@ -85,13 +96,23 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}">
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" Command="{Binding OpenCognationCommand}" InputGestureText="Ctrl+R">
+            <MenuItem 
+                Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}"
+                Visibility="{Binding Source={x:Static cmp:ComputePluggers.Count}, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}">
+                <MenuItem 
+                    Command="{Binding OpenCognationCommand}" 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" 
+                    Visibility="{Binding Source={x:Static cmp:ComputePluggers.RelativePlugs}, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
+                    InputGestureText="Ctrl+R">
                     <MenuItem.Icon>
                         <Image Source="img/CognationPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" Command="{Binding OpenBlendCommand}" InputGestureText="Ctrl+B">
+                <MenuItem 
+                    Command="{Binding OpenBlendCommand}" 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" 
+                    Visibility="{Binding Source={x:Static cmp:ComputePluggers.BlendPluggs}, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
+                    InputGestureText="Ctrl+B">
                     <MenuItem.Icon>
                         <Image Source="img/MixPng.png"/>
                     </MenuItem.Icon>

@@ -1,5 +1,9 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary 
+    x:Class="LiteGL.Compute.ComputeStyle"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+    xmlns:ext="clr-namespace:LiteGL.Converters"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="White" />
     <SolidColorBrush x:Key="VS2012WindowBorderBrush" Color="DarkGray" />
@@ -63,7 +67,6 @@
                                                 <ColumnDefinition Width="34"/>
                                                 <ColumnDefinition Width="34"/>
                                                 <ColumnDefinition Width="34"/>
-                                                <ColumnDefinition Width="34"/>
                                             </Grid.ColumnDefinitions>
                                             <Image 
                                                 x:Name="Icon" 
@@ -86,22 +89,9 @@
                                                 FontSize="12" 
                                                 Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
                                             <Button 
-                                                x:Name="UserMessageButton" 
-                                                Grid.Column="2" 
-                                                ToolTip="{x:Static res:Res.win_error_wnd_caption}"
-                                                Style="{StaticResource HelWindowStyleTitleBarButton}" 
-                                                Click="UserMessageClick"
-                                                WindowChrome.IsHitTestVisibleInChrome="True">
-                                                <Image 
-                                                    Source="../img/wnd_message.ico" 
-                                                    Height="18"
-                                                    Width="18"
-                                                    Stretch="Fill"/>
-                                            </Button>
-                                            <Button 
                                                 x:Name="HelpButton" 
-                                                Grid.Column="3" 
-                                                ToolTip="{x:Static res:Res.win_help}" 
+                                                Grid.Column="2" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -113,8 +103,8 @@
                                             </Button>
                                             <Button 
                                                 x:Name="MinButton" 
-                                                Grid.Column="4" 
-                                                ToolTip="{x:Static res:Res.win_min}" 
+                                                Grid.Column="3" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=min}" 
                                                 Click="MinButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -131,8 +121,8 @@
                                             </Button>
                                             <Button 
                                                 x:Name="MaxButton" 
-                                                Grid.Column="5" 
-                                                ToolTip="{x:Static res:Res.win_max}"
+                                                Grid.Column="4" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Max}"
                                                 Click="MaxButtonClick" 
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -150,8 +140,8 @@
                                             </Button>
                                             <Button 
                                                 x:Name="CloseButton" 
-                                                Grid.Column="6" 
-                                                ToolTip="{x:Static res:Res.win_close}" 
+                                                Grid.Column="5" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Close}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -175,7 +165,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter TargetName="PART_MaxButton_Path" Property="Data" Value="M0,3 H5 V8 H0 V3 M0,4 H5 M3,0 H8 V5 H7 M3,1 H8"/>
-                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static res:Res.win_normal}"/>
+                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Restore}"/>
                         </Trigger>
                         <Trigger Property="WindowState" Value="Normal">
                             <Setter TargetName="PART_Border" Property="Effect">

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.Compute;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -9,19 +10,42 @@ using System.Windows.Data;
 
 namespace LiteGL.Converters
 {
-    class ProfileNameWithCountPersonConverter : IValueConverter
+
+    public static class Converters
+    {
+        public static ProfileNameWithCountPersonConverter ProfileNameWithCountPersonConverter { get; } = new ProfileNameWithCountPersonConverter();
+        public static ConvertVisibleCompute ConvertVisibleCompute { get; } = new ConvertVisibleCompute();
+    }
+
+    public class ConvertVisibleCompute : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (parameter != null && parameter.ToString() == "EN")
-                return ((DateTime)value).ToString("MM-dd-yyyy");
-
-            return ((DateTime)value).ToString("dd.MM.yyyy");
+            if (value is int key)
+                return key > 0 ? Visibility.Visible : Visibility.Collapsed;
+            return Visibility.Collapsed;
         }
-
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return DependencyProperty.UnsetValue;
+            throw new NotImplementedException();
         }
     }
+
 }
+
+public class ProfileNameWithCountPersonConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (parameter != null && parameter.ToString() == "EN")
+            return ((DateTime)value).ToString("MM-dd-yyyy");
+
+        return ((DateTime)value).ToString("dd.MM.yyyy");
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        return DependencyProperty.UnsetValue;
+    }
+}
+

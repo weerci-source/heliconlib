@@ -1511,5 +1511,11 @@ INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsWindow_PswdCha
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('SettingsWindow_PswdChange', 'Change password', 2);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageExclamation', '!', 1);
 INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MessageExclamation', '!', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_Min', 'Минимизировать', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_Min', 'Minimize', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_Max', 'Максимизировать', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_Max', 'Maximize', 2);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_Restore', 'Восстановить', 1);
+INSERT INTO RESOURCE (NAME, "VALUE", CULTURE_ID) VALUES ('MainWindow_Restore', 'Restore', 2);
 
 commit;

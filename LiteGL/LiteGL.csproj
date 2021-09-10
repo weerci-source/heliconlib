@@ -180,6 +180,7 @@
     </Reference>
     <Reference Include="PresentationFramework.Aero" />
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Data" />
@@ -251,16 +252,18 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
+    <Compile Include="Compute\ComputePluggers.cs" />
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
     <Compile Include="Compute\ComputeTable.cs" />
-    <Compile Include="Compute\ComputeMethod.cs" />
+    <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Compute\RelativeVM.cs" />
     <Compile Include="Compute\ResultFormula.cs" />
     <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
+    <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Data\Fb.cs" />
     <Compile Include="Data\FbDictionary.cs" />
     <Compile Include="Data\FbLocus.cs" />
