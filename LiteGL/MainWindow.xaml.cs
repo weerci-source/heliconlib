@@ -55,14 +55,16 @@ namespace LiteGL
                 _container = new CompositionContainer(catalog);
                 _container.ComposeParts(this);
 
-                foreach (Lazy<IComputeMethod> plug in _pluggers)
-                    if (plug.Value.IsBlend)
-                        ComputePluggers.BlendPluggs.Add(plug.Value);
-                    else
-                        ComputePluggers.RelativePlugs.Add(plug.Value);
-
+                if (DataContext is MainVM mv)
+                {
+                    foreach (Lazy<IComputeMethod> plug in _pluggers)
+                        if (plug.Value.IsBlend)
+                            mv.BlendPluggs.Add(plug.Value);
+                        else
+                            mv.RelativePlugs.Add(plug.Value);
+                }
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 throw;
             }

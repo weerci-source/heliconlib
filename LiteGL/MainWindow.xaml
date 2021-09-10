@@ -8,7 +8,7 @@
         xmlns:cmp="clr-namespace:LiteGL.Compute"
         xmlns:cnv="clr-namespace:LiteGL.Converters"
 		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
-        xmlns:mdi="clr-namespace:LiteGL.mdi"
+        xmlns:mdi="clr-namespace:LiteGL.mdi" d:DataContext="{d:DesignInstance Type=dlgs:MainVM}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
@@ -98,11 +98,11 @@
             </MenuItem>
             <MenuItem 
                 Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}"
-                Visibility="{Binding Source={x:Static cmp:ComputePluggers.Count}, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}">
+                Visibility="{Binding IsReseacheable, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}">
                 <MenuItem 
                     Command="{Binding OpenCognationCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" 
-                    Visibility="{Binding Source={x:Static cmp:ComputePluggers.RelativePlugs}, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
+                    Visibility="{Binding RelativePlugs.Count, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
                     InputGestureText="Ctrl+R">
                     <MenuItem.Icon>
                         <Image Source="img/CognationPng.png"/>
@@ -111,7 +111,7 @@
                 <MenuItem 
                     Command="{Binding OpenBlendCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" 
-                    Visibility="{Binding Source={x:Static cmp:ComputePluggers.BlendPluggs}, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
+                    Visibility="{Binding BlendPluggs.Count , Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
                     InputGestureText="Ctrl+B">
                     <MenuItem.Icon>
                         <Image Source="img/MixPng.png"/>

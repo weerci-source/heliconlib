@@ -252,7 +252,6 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
-    <Compile Include="Compute\ComputePluggers.cs" />
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
     <Compile Include="Compute\ComputeTable.cs" />

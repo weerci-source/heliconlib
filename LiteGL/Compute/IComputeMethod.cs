@@ -19,24 +19,24 @@ namespace LiteGL.Compute
         /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
-        string Code { get; set; }
+        string Code { get; }
         
         /// <summary>
         /// Показывает, ялвяется ли метод итерфейса предназначенным для расчета смесей
         /// </summary>
-        bool IsBlend { get; set; }
+        bool IsBlend { get; }
         
         /// <summary>
         /// Имя метода расчета
         /// </summary>
-        string Name { get; set; }
+        string Name { get; }
 
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
         string Caption {  get; set; }
 
-        ObservableCollection<ComputeProfile> Profiles {  get; set; }
+        ObservableCollection<ComputeProfile> Profiles { get; set; }
 
         /// <summary>
         /// Количество профилей в коллекции Profiles

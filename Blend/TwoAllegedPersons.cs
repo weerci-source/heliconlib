@@ -1,0 +1,41 @@
+﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Blend
+{
+    [Export(typeof(IComputeMethod))]
+    public class TwoAllegedPersons : BaseNotify, IComputeMethod
+    {
+        /// <summary>
+        /// Код расчета, состоящий из следующих частей:
+        /// 1. Метод рачаета: Смесь = 0, Родство 1
+        /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
+        /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
+        /// </summary>
+
+        public string Code => "00101";
+        
+        public bool IsBlend => true;
+
+        public string Name => "BlendWindow_Method1"; 
+        
+        private string _Caption = Common.Res.BlendWindow_Method1;
+        public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
+        
+        public ObservableCollection<ComputeProfile> Profiles { get; set; }
+
+        public int Count => Profiles.Count();
+
+        public ComputeTable Compute()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

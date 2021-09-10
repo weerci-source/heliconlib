@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Frames;
 using LiteGL.Handlers;
@@ -80,6 +81,10 @@ namespace LiteGL.ViewModels
         /// True - если нет загруженных профилей
         /// </summary>
         public bool ProjectNotEmpty => ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()).Count() > 0;
+
+        public ObservableCollection<IComputeMethod> RelativePlugs { get; set; } = new ObservableCollection<IComputeMethod>();
+        public ObservableCollection<IComputeMethod> BlendPluggs { get; set; } = new ObservableCollection<IComputeMethod>();
+        public int IsReseacheable => RelativePlugs.Count + BlendPluggs.Count;
 
         #endregion
 
