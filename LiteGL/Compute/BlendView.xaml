@@ -6,6 +6,7 @@
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:local="clr-namespace:LiteGL.Compute"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
+        xmlns:cnv="clr-namespace:LiteGL.Converters"
         xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
         Title="{Binding Caption}"
@@ -14,7 +15,7 @@
         Height="550" Width="1100" 
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         >
-    <Grid Background="White" >
+    <Grid Background="White" d:IsLocked="True" >
         <Grid.RowDefinitions>
             <RowDefinition Height="130"/>
             <RowDefinition/>
@@ -26,14 +27,15 @@
         </Grid.ColumnDefinitions>
         <GroupBox
             Header="{x:Static cs:PluggersRes.blend_name}"
-            Margin="4,0">
-            <StackPanel >
+            Margin="4,0" d:IsLocked="True">
+            <StackPanel d:IsLocked="True" >
                 <ComboBox 
                     DisplayMemberPath="Name" 
                     ItemsSource="{Binding BlendView}"
                     Margin="4 0 0 0"
-                    HorizontalAlignment="Stretch"/>
-                <Grid Margin="4,2,0,0" >
+                    SelectionChanged="ComboBox_SelectionChanged"
+                    HorizontalAlignment="Stretch" d:IsLocked="True"/>
+                <Grid Margin="4,2,0,0" d:IsLocked="True" >
                     <Grid.RowDefinitions>
                         <RowDefinition Height="28"/>
                         <RowDefinition Height="28"/>
@@ -44,62 +46,66 @@
                         <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
                     <TextBlock 
-                    Text="{x:Static cs:PluggersRes.blend_first_person}" 
-                    VerticalAlignment="Center"/>
+                        Text="{Binding FirstPersonName}" 
+                        VerticalAlignment="Center" d:IsLocked="True"/>
                     <ComboBox 
                         Grid.Column="1" 
-                        ItemsSource="{Binding FirstView}" 
+                        ItemsSource="{Binding BlendView}" 
                         Margin="1" 
                         DisplayMemberPath="Name"
-                        Height="22"
-                        SelectedItem="{Binding CurrentFirst}"/>
+                        SelectionChanged="ComboBox_SelectionChanged"
+                        Height="22" d:IsLocked="True"
+                        />
                     <TextBlock 
-                        Text="{x:Static cs:PluggersRes.blend_second_person}" 
+                        Text="{Binding SecondPersonName}" 
                         Grid.Row="1" 
-                        VerticalAlignment="Center"/>
+                        VerticalAlignment="Center" d:IsLocked="True"/>
                     <ComboBox 
-                        ItemsSource="{Binding SecondView}" 
+                        ItemsSource="{Binding BlendView}" 
                         Grid.Row="1" Grid.Column="1" 
                         Margin="1" 
                         Height="22"
                         DisplayMemberPath="Name" 
-                        IsEnabled="{Binding IsSecondEnabled}" 
-                        SelectedItem="{Binding CurrentSecond}"/>
+                        SelectionChanged="ComboBox_SelectionChanged"
+                        IsEnabled="{Binding IsSecondEnabled}" d:IsLocked="True" 
+                        />
                     <TextBlock 
-                        Text="{x:Static cs:PluggersRes.blend_third_person}" 
+                        x:Name="tbThird"
+                        Text="{Binding ThirdPersonName}" 
                         Grid.Row="2" 
-                        VerticalAlignment="Center"/>
+                        VerticalAlignment="Center" d:IsLocked="True"/>
                     <ComboBox 
-                        ItemsSource="{Binding ThirdView}" 
+                        ItemsSource="{Binding BlendView}"
                         Height="22"
                         Grid.Row="2" Grid.Column="1" 
                         Margin="1" 
                         DisplayMemberPath="Name" 
-                        IsEnabled="{Binding IsThirdEnabled}" 
-                        SelectedItem="{Binding CurrentThird}"/>
+                        SelectedItem="{Binding CurrentItem}"
+                        IsEnabled="{Binding ElementName=tbThird, Path=Text, Converter={x:Static cnv:Converters.ConvertEmptyStringToBool}}" d:IsLocked="True" 
+                        />
                 </Grid>
             </StackPanel>
         </GroupBox>
         <GroupBox 
             Grid.Column="1" 
-            Header="{x:Static cs:PluggersRes.blend_methods_name}">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
+            Header="{x:Static cs:PluggersRes.blend_methods_name}" d:IsLocked="True">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" d:IsLocked="True">
                 <ScrollViewer.Resources>
                     <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
                 </ScrollViewer.Resources>
                 <ItemsControl 
-                BorderThickness="0"
-                Margin="0 1"
-                HorizontalContentAlignment="Stretch"
-                ItemsSource="{Binding Methods}">
+                    BorderThickness="0"
+                    Margin="0 1"
+                    HorizontalContentAlignment="Stretch"
+                    ItemsSource="{Binding Methods}" d:IsLocked="True">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <RadioButton 
-                            Command="{Binding SelectProfileCommand}"
-                            GroupName="Method_calc"
-                            CommandParameter="{Binding RelativeSource={x:Static RelativeSource.Self}}">
+                                Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectMethodCommand}"
+                                CommandParameter="{Binding}"
+                                GroupName="Method_calc">
                                 <TextBlock 
-                                Text="{Binding Caption}"/>
+                                    Text="{Binding Caption}"/>
                             </RadioButton>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -109,18 +115,18 @@
         <GroupBox 
             Grid.Column="2" 
             Margin="4 0"
-            Header="{x:Static cs:PluggersRes.blend_reports}">
-            <StackPanel>
+            Header="{x:Static cs:PluggersRes.blend_reports}" d:IsLocked="True">
+            <StackPanel d:IsLocked="True">
                 <CheckBox 
                     Margin="4"
-                    Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}"/>
+                    Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}" d:IsLocked="True"/>
                 <Button 
                     Margin="4 1" 
                     Command="{Binding ToWordCommand}" 
                     HorizontalAlignment="Left" 
                     ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
-                    Width="35">
-                    <Image Source="/LiteGL;component/img/Word_48.png" />
+                    Width="35" d:IsLocked="True">
+                    <Image Source="/LiteGL;component/img/Word_48.png" d:IsLocked="True" />
                 </Button>
             </StackPanel>
         </GroupBox>
@@ -129,7 +135,7 @@
             ItemsSource="{Binding PresenterView}" 
             Grid.Row="2" 
             Margin="4" 
-            Grid.ColumnSpan="3" >
+            Grid.ColumnSpan="3" d:IsLocked="True" >
         </ListView>
 
     </Grid>

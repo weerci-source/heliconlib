@@ -60,7 +60,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Название отображаемое в интерфейсе пользователя
         /// </summary>
-        public string Capion {  get; set; }
+        public string Caption { get; set; }
 
         /// <summary>
         /// Профиль

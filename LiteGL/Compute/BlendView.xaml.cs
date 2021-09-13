@@ -23,5 +23,16 @@ namespace LiteGL.Compute
         {
             InitializeComponent();
         }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.RemovedItems.Count == 0)
+                return;
+
+            if (sender is ComboBox cmb && DataContext is BlendVM bvm)
+            {
+                //bvm.SelectProfileCommand.Execute(e.AddedItems[0]);
+            }
+        }
     }
 }

@@ -15,6 +15,8 @@ namespace LiteGL.Converters
     {
         public static ProfileNameWithCountPersonConverter ProfileNameWithCountPersonConverter { get; } = new ProfileNameWithCountPersonConverter();
         public static ConvertVisibleCompute ConvertVisibleCompute { get; } = new ConvertVisibleCompute();
+        public static ConvertEmptyStringToBool ConvertEmptyStringToBool { get; } = new ConvertEmptyStringToBool();
+        public static ConvertNullToBool ConvertNullToBool { get; } = new ConvertNullToBool();
     }
 
     public class ConvertVisibleCompute : IValueConverter
@@ -24,6 +26,29 @@ namespace LiteGL.Converters
             if (value is int key)
                 return key > 0 ? Visibility.Visible : Visibility.Collapsed;
             return Visibility.Collapsed;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class ConvertEmptyStringToBool : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (string)value != string.Empty;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    public class ConvertNullToBool : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return value != null;
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {

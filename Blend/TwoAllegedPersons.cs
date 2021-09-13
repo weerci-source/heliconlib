@@ -33,9 +33,10 @@ namespace Blend
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
-            new ComputeProfile{Capion = PluggersRes.blend_name},
-            new ComputeProfile{Capion = PluggersRes.blend_allaged_person},
-            new ComputeProfile{Capion = PluggersRes.blend_allaged_person},
+            new ComputeProfile{Caption = PluggersRes.blend_name},
+            new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
+            new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
+            new ComputeProfile{ Caption = string.Empty},    
         };
 
         public int Count => Profiles.Count();
