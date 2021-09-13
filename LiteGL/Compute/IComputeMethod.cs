@@ -36,7 +36,7 @@ namespace LiteGL.Compute
         /// </summary>
         string Caption {  get; set; }
 
-        ObservableCollection<ComputeProfile> Profiles { get; set; }
+        ObservableCollection<ComputeProfile> Profiles { get; }
 
         /// <summary>
         /// Количество профилей в коллекции Profiles

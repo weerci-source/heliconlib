@@ -4,9 +4,99 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LiteGL.Compute"
+        xmlns:cs="clr-namespace:LiteGL.CommonSet"
         mc:Ignorable="d"
-        Title="BlendView" Height="450" Width="800">
-    <Grid>
-        
+        Title="{Binding Caption}"
+        WindowStyle="None"
+        Style="{StaticResource HelWindowStyle}"
+        Height="550" Width="1100" 
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        >
+    <Grid Background="White" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="150"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="500"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="4,0">
+            <TextBlock 
+                Text="{x:Static cs:PluggersRes.blend_name}"
+                Margin="0 1"/>
+            <ComboBox 
+                DisplayMemberPath="Name" 
+                ItemsSource="{Binding BlendView}"
+                Margin="0 1"
+                HorizontalAlignment="Stretch"/>
+            <Grid Margin="0,2,0,0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock 
+                    Text="{x:Static cs:PluggersRes.blend_first_person}" 
+                    VerticalAlignment="Center"/>
+                <ComboBox 
+                    Grid.Column="1" 
+                    ItemsSource="{Binding FirstView}" 
+                    Margin="1" 
+                    DisplayMemberPath="Name"
+                    SelectedItem="{Binding CurrentFirst}"/>
+                <TextBlock 
+                    Text="{x:Static cs:PluggersRes.blend_second_person}" 
+                    Grid.Row="1" 
+                    VerticalAlignment="Center"/>
+                <ComboBox 
+                    ItemsSource="{Binding SecondView}" 
+                    Grid.Row="1" Grid.Column="1" 
+                    Margin="1" 
+                    DisplayMemberPath="Name" 
+                    IsEnabled="{Binding IsSecondEnabled}" 
+                    SelectedItem="{Binding CurrentSecond}"/>
+                <TextBlock 
+                    Text="{x:Static cs:PluggersRes.blend_third_person}" 
+                    Grid.Row="2" 
+                    VerticalAlignment="Center"/>
+                <ComboBox 
+                    ItemsSource="{Binding ThirdView}" 
+                    Grid.Row="2" Grid.Column="1" 
+                    Margin="1" 
+                    DisplayMemberPath="Name" 
+                    IsEnabled="{Binding IsThirdEnabled}" 
+                    SelectedItem="{Binding CurrentThird}"/>
+            </Grid>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="4 0">
+            <TextBlock 
+                Text="{x:Static cs:PluggersRes.blend_methods_name}"
+                Margin="0 1"/>
+            <ListBox 
+                BorderThickness="0"
+                Margin="0 1"
+                HorizontalContentAlignment="Stretch"
+                IsSynchronizedWithCurrentItem="True"
+                SelectedItem="{Binding }"
+                ItemsSource="{Binding Methods}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <RadioButton 
+                            Command="{Binding SelectProfileCommand}"
+                            GroupName="Method_calc"
+                            CommandParameter="{Binding RelativeSource={x:Static RelativeSource.Self}}">
+                            <TextBlock 
+                                Text="{Binding Caption}"/>
+                        </RadioButton>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </StackPanel>
     </Grid>
 </Window>

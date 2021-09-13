@@ -14,7 +14,7 @@ namespace Blend
     /// Смесь 2-х лиц (1 известное + 1 предполагаемое) 
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class KnownAssumed : BaseNotify, IComputeMethod
+    public class KnownAlleged : BaseNotify, IComputeMethod
     {
         /// <summary>
         /// Код расчета, состоящий из следующих частей:
@@ -26,12 +26,17 @@ namespace Blend
 
         public bool IsBlend => true;
 
-        public string Name => "BlendWindow_Method2";
+        public string Name => "b_method_known_alleged";
 
-        private string _Caption = Common.Res.BlendWindow_Method2;
+        private string _Caption = PluggersRes.b_method_known_alleged;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
-        
-        public ObservableCollection<ComputeProfile> Profiles { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public ObservableCollection<ComputeProfile> Profiles => new ObservableCollection<ComputeProfile>
+        {
+            new ComputeProfile{ Capion = PluggersRes.blend_persons},
+            new ComputeProfile{ Capion = PluggersRes.blend_known_person},
+            new ComputeProfile{ Capion = PluggersRes.blend_allaged_person},
+        };
 
         public int Count => Profiles.Count;
 

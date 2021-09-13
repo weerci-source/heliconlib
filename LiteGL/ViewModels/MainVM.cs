@@ -208,7 +208,8 @@ namespace LiteGL.ViewModels
         public RelayCommand OpenBlendCommand => _OpenBlendCommand ?? (_OpenBlendCommand = new RelayCommand(
             obj =>
             {
-                _ = new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                //_ = new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                new BlendVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), BlendPluggs)
                 {
                     Caption = Common.Res.MainWindow_Mix,
 

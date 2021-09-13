@@ -182,6 +182,64 @@ namespace LiteGL.Model
             return result;
         }
 
+        public static int Ordering(Profile a, Profile b)
+        {
+            string x = a.Name;
+            string y = b.Name;
+
+            var a1 = Regex.Replace(x, @"\W", ";").Split(';');
+            var a2 = Regex.Replace(y, @"\W", ";").Split(';');
+
+            var min = Math.Min(a1.Length, a2.Length);
+            int res = 0;
+
+            for (int i = 0; i < min; i++)
+            {
+                bool firstIsNumber = double.TryParse(a1[i], out double firstNumber);
+                bool secondIsNumber = double.TryParse(a2[i], out double secondNumber);
+
+                if (firstIsNumber)
+                {
+                    // If they're both numbers, compare them; otherwise first comes first
+                    res = secondIsNumber ? firstNumber.CompareTo(secondNumber) : -1;
+                    if (res == 0)
+                        continue;
+
+                    return res;
+                }
+
+                // If second is a number, that should come first; otherwise compare
+                // as strings
+                res = secondIsNumber ? 1 : x.CompareTo(y);
+                if (res == 0)
+                    continue;
+                return res;
+            }
+            return res;
+        }
+
+    }
+
+    /// <summary>
+    /// Comparer for profile for Linq extention
+    /// </summary>
+    public class SortProfileLinq : IComparer<Profile>
+    {
+        public int Compare(Profile x, Profile y)
+        {
+            return Profile.Ordering(x, y);
+        }
+    }
+    
+    /// <summary>
+    /// Comparer for ordering locuses in ListCollectionView
+    /// </summary>
+    public class SortProfileView : System.Collections.IComparer
+    {
+        public int Compare(object x, object y)
+        {
+            return Profile.Ordering((Profile)x, (Profile)y);
+        }
     }
 
     public enum CountPerson { None, One, Two, Three, Four, Five, Six, Lot}

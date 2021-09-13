@@ -8,7 +8,8 @@
         xmlns:gh="clr-namespace:LiteGL.Frames"        
         x:Class="LiteGL.View.BlendVE"        
         mc:Ignorable="d"
-        Title="{Binding Caption}" Height="550" Width="1100" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+        Title="{Binding Caption}" Height="550" Width="1100" 
+    WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -35,7 +36,10 @@
                 <StackPanel Width="240" >
                     <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=BlendWindow_Blend}"/>
                     <DockPanel Margin="0,2,0,0" >
-                        <ComboBox x:Name="cbBlend" DisplayMemberPath="Name" ItemsSource="{Binding BlendView}" Margin="0,0,3,0" SelectionChanged="SelectionChanged"
+                        <ComboBox x:Name="cbBlend" 
+                              DisplayMemberPath="Name" 
+                              ItemsSource="{Binding BlendView}" 
+                              Margin="0,0,3,0" SelectionChanged="SelectionChanged"
                               SelectedItem="{Binding CurrentBlend}" />
                     </DockPanel>
                     <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=BlendWindow_Persons}"/>

@@ -4,710 +4,717 @@
              xmlns:view="clr-namespace:LiteGL.View"
              xmlns:vm="clr-namespace:LiteGL.ViewModels"
              xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+             xmlns:cmp="clr-namespace:LiteGL.Compute"
              xmlns:Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero"        
              DispatcherUnhandledException="Application_DispatcherUnhandledException"
              xmlns:local="clr-namespace:LiteGL.mdi"
              Exit="Application_Exit"
              Startup="Application_Startup">
     <Application.Resources>
-        <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
-        <view:LocusDialog x:Key="{x:Type vm:LocusDialogVM}" x:Shared="False" />
-        <view:AlleleDialogView x:Key="{x:Type vm:AlleleDialogVM}" x:Shared="False" />
-        <view:LocusView x:Key="{x:Type vm:LocusVM}" x:Shared="False" />
-        <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
-        <view:CognationView x:Key="{x:Type vm:CognationVM}" x:Shared="False" />
-        <view:SaveCardView x:Key="{x:Type vm:SaveCardVM}" x:Shared="False" />
-        <view:BlendVE x:Key="{x:Type vm:BlendVME}" x:Shared="False" />
-        <view:CompareView x:Key="{x:Type vm:CompareVM}" x:Shared="False" />
-        <view:ProfileView x:Key="{x:Type vm:ProfileVM}" x:Shared="False" />
-        <view:SettingsAddView x:Key="{x:Type vm:SettingsVM}" x:Shared="False"/>
-        <view:ProfileDialogView x:Key="{x:Type vm:ProfileDialogVM}" x:Shared="False" />
-        <view:SynonymDialogView x:Key="{x:Type vm:SynonymDialogVM}" x:Shared="False" />
-        <view:SynonymView x:Key="{x:Type vm:SynonymVM}" x:Shared="False" />
-        <view:MessageBoxView x:Key="{x:Type vm:MessageBoxVM}" />
-        <view:SelectedAlleleDialog x:Key="{x:Type vm:SelectAlleleDialogVM}" x:Shared="False" />
-        <view:ColorDialogPresenter x:Key="{x:Type vm:ColorBoxDialogVM}"/>
-        <view:ProfileFromFile x:Key="{x:Type vm:ProfileFromFileVM}" x:Shared="False" />
-        <view:ProfileFromFile3View x:Key="{x:Type vm:ProfileFromFile3VM}" x:Shared="False" />
-        <view:OpenFileDialogPresenter x:Key="{x:Type vm:OpenFileDialogVM}"/>
-        <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
-        <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
-        <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
-        
-        <Style x:Key="RichEditor" TargetType="RichTextBox">
-            <Setter Property="IsReadOnly" Value="True" />
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#042271"/>
-        </Style>
-        <Style x:Key="CognitionMethodText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#042271"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Margin" Value="5,0"/>
-        </Style>
-        <Style x:Key="btnNewProjectVisible" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" TargetType="{x:Type Button}" >
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleNewProject}" />
-        </Style>
-        <Style x:Key="btnLoadProjectVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleLoadProject}" />
-        </Style>
-        <Style x:Key="btnSaveProjectVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleSaveProject}" />
-        </Style>
-        <Style x:Key="btnOpenProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleOpenProfile}" />
-        </Style>
-        <Style x:Key="btnLoadProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleLoadProfile}" />
-        </Style>
-        <Style x:Key="btnAddProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleAddProfile}" />
-        </Style>
-        <Style x:Key="btnEditProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleEditProfile}" />
-        </Style>
-        <Style x:Key="btnDeleteProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleDeleteProfile}" />
-        </Style>
-        <Style x:Key="btnGenTableVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleGenTable}" />
-        </Style>
-        <Style x:Key="btnCompareVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleCompare}" />
-        </Style>
-        <Style x:Key="btnCognationVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleCognation}" />
-        </Style>
-        <Style x:Key="btnBlendVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleBlend}" />
-        </Style>
-        <Style x:Key="btnSettingsVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleSettings}" />
-        </Style>
-        <Style x:Key="btnLocusVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleLocus}" />
-        </Style>
-        <Style x:Key="btnExpertButtonVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleExpertButton}" />
-        </Style>
-        <Style x:Key="btnHelpVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleHelp}" />
-        </Style>
-        <Style x:Key="groupAdminVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=btnLocus, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnExpert, Path=Visibility}" Value="Collapsed" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="groupExportVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=btnExportToFile, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnExportToCard, Path=Visibility}" Value="Collapsed" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="groupResearchVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=btnCognation, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnBlend, Path=Visibility}" Value="Collapsed" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="groupProfileVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=btnOpenProfile, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnLoadProfile, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnAddProfile, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnEditProfile, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnDeleteProfile, Path=Visibility}" Value="Collapsed" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="groupProjectVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=btnNewProject, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnLoadProject, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnSaveProject, Path=Visibility}" Value="Collapsed" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="groupActionsVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=btnGenTable, Path=Visibility}" Value="Collapsed" />
-                        <Condition Binding="{Binding ElementName=btnCompare, Path=Visibility}" Value="Collapsed" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="MenuVisible" TargetType="{x:Type Menu}" >
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="StatusBarVisible" TargetType="{x:Type StatusBar}" >
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleStatusBar}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleStatusBar}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="BorderMenu" TargetType="Border">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-            <Setter Property="BorderThickness" Value="0.2"/>
-            <Setter Property="BorderBrush" Value="Gray"/>
-            <Setter Property="Margin" Value="3,0,3,0"/>
-        </Style>
-        <Style x:Key="ToolBarVisible" TargetType="{x:Type ToolBar}" >
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="LocusColor" TargetType="{x:Type ListViewItem}" >
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding AllowCalc}" Value="False">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotCalcLocus}" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="BorderForWindow" TargetType="Border">
-            <Setter Property="BorderThickness" Value="0.5"/>
-            <Setter Property="BorderBrush" Value="Gray"/>
-            <Setter Property="CornerRadius" Value="3"/>
-        </Style>
-        <Style x:Key="ButtonCommon" TargetType="Button">
-            <Setter Property="Margin" Value="2" />
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="ButtonFix" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
-            <Setter Property="Width" Value="65" />
-            <Setter Property="Height" Value="22"/>
-        </Style>
-        <Style x:Key="ButtonMenu" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
-            <Setter Property="Width" Value="25" />
-            <Setter Property="Height" Value="25"/>
-        </Style>
-        <Style x:Key="ButtonSubMenu" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
-            <Setter Property="Width" Value="20" />
-            <Setter Property="Height" Value="20"/>
-            <Setter Property="Margin" Value="2,2,0,2"/>
-        </Style>
-        <Style x:Key="ButtonMenuRight" BasedOn="{StaticResource ButtonMenu}" TargetType="Button">
-            <Setter Property="HorizontalAlignment" Value="Right"/>
-        </Style>
-        <Style x:Key="ProfileColor" TargetType="{x:Type ListViewItem}" >
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding TypeId}" Value="0">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PFromFile}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="1">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PExpert}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="2">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PControl}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="3">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PCreated}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="4">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PEqualProfile}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="WrongLocusStyle" TargetType="TextBlock">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Unknown}" Value="False">
-                    <Setter Property="Foreground" Value="Black"/>
-                    <Setter Property="FontWeight" Value="Normal"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding AllowCalc}" Value="False">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotCalcLocus}" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding Unknown}" Value="True">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PWrongLocusAllele}"/>
-                    <Setter Property="FontWeight" Value="Medium"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="EqualProfiles" TargetType="Image" >
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsUnique}" Value="True">
-                    <Setter Property="Visibility" Value="Hidden"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding IsUnique}" Value="False">
-                    <Setter Property="Visibility" Value="Visible"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="TextBlockList" TargetType="TextBlock" BasedOn="{StaticResource TextBlock14}">
-            <Setter Property="Margin" Value="0"/>
-        </Style>
-        <Style x:Key="LoadedProfileStyle" TargetType="TextBlock" BasedOn="{StaticResource TextBlockList}">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding TypeId}" Value="0">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PFromFile}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="1">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PExpert}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="2">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PControl}"/>
-                </DataTrigger>
-                <DataTrigger Binding="{Binding TypeId}" Value="3">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PCreated}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="WrongAlleleStyle" TargetType="TextBlock">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Unknown}" Value="1">
-                    <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PWrongLocusAllele}"/>
-                    <Setter Property="FontWeight" Value="Medium"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="BorderCommon" TargetType="Border">
-            <Setter Property="BorderThickness" Value="0.2"/>
-            <Setter Property="BorderBrush" Value="Gray"/>
-            <Setter Property="Margin" Value="3,0,3,0"/>
-        </Style>
-        <Style x:Key="SplitterBase" TargetType="GridSplitter">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="ShowsPreview" Value="True"/>
-        </Style>
-        <Style x:Key="SplitterForWindows" TargetType="GridSplitter" BasedOn="{StaticResource SplitterBase}">
-            <Setter Property="Width" Value="4"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Stretch"/>
-        </Style>
-        <Style x:Key="SplitterForWindowsH" TargetType="GridSplitter" BasedOn="{StaticResource SplitterBase}">
-            <Setter Property="Height" Value="2"/>
-            <Setter Property="HorizontalAlignment" Value="Stretch"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="TextBox14" TargetType="TextBox">
-            <Setter Property="Foreground" Value="#FF171717"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="MinWidth" Value="125"/>
-        </Style>
-        <Style x:Key="TextBlock14" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#FF171717"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="5"/>
-        </Style>
-        <Style x:Key="ComboBox14" TargetType="ComboBox">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="MinWidth" Value="125"/>
-        </Style>
-        <Style x:Key="Combobox14_1" BasedOn="{StaticResource ComboBox14}" TargetType="ComboBox">
-            <Setter Property="Foreground" Value="#FF171717"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="MinWidth" Value="125"/>
-        </Style>
-        <Style x:Key="ButtonDialog" TargetType="Button">
-            <Setter Property="MinWidth" Value="70"/>
-            <Setter Property="Height" Value="25"/>
-            <Setter Property="HorizontalAlignment" Value="Right"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="2,0,5,0"/>
-            <Setter Property="Padding" Value="2,0,2,0"/>
-        </Style>
-        <Style x:Key="BorderForAllele" TargetType="Border">
-            <Setter Property="BorderThickness" Value="0.5"/>
-            <Setter Property="BorderBrush" Value="Gray"/>
-            <Setter Property="CornerRadius" Value="3"/>
-            <Setter Property="Margin" Value="3,0,0,0"/>
-            <Setter Property="Height" Value="15"/>
-            <Setter Property="MinWidth" Value="22"/>
-        </Style>
-        <Style x:Key="BorderForEqualAllele" TargetType="Border" BasedOn="{StaticResource BorderForAllele}">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=cbInvert, Path=IsChecked}" Value="False" />
-                        <Condition Binding="{Binding IsUnique}" Value="True" />
-                    </MultiDataTrigger.Conditions>
-                    <MultiDataTrigger.Setters>
-                        <Setter Property="Background" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotEqualAllele}"/>
-                    </MultiDataTrigger.Setters>
-                </MultiDataTrigger>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding ElementName=cbInvert, Path=IsChecked}" Value="True" />
-                        <Condition Binding="{Binding IsUnique}" Value="False" />
-                    </MultiDataTrigger.Conditions>
-                    <MultiDataTrigger.Setters>
-                        <Setter Property="Background" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PEqualAllele}" />
-                    </MultiDataTrigger.Setters>
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <SolidColorBrush x:Key="ToolBarHorizontalBackground" Color="#FFEEF5FD"/>
-        <SolidColorBrush x:Key="ToolBarToggleButtonVerticalBackground" Color="#FFEEF5FD"/>
-        <SolidColorBrush x:Key="ToolBarButtonHover" Color="#210080FF"/>
-        <SolidColorBrush x:Key="ToolBarGripper" Color="#FF6D6D6D"/>
-        <Style x:Key="ToolBarVerticalOverflowButtonStyle" TargetType="{x:Type ToggleButton}">
-            <Setter Property="Background" Value="{StaticResource ToolBarToggleButtonVerticalBackground}"/>
-            <Setter Property="MinHeight" Value="0"/>
-            <Setter Property="MinWidth" Value="0"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ToggleButton}">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0,0,3,3" SnapsToDevicePixels="true">
-                            <Canvas HorizontalAlignment="Right" Height="6" Margin="2,7,2,2" SnapsToDevicePixels="true" VerticalAlignment="Bottom" Width="7">
-                                <Path Data="M 1.5 1 L 1.5 6" Stroke="White"/>
-                                <Path Data="M 0.5 0 L 0.5 5" Stroke="{TemplateBinding Foreground}"/>
-                                <Path Data="M 3.5 0.5 L 7 3.5 L 4 6.5 Z" Fill="White"/>
-                                <Path Data="M 3 -0.5 L 6 2.5 L 3 5.5 Z" Fill="{TemplateBinding Foreground}"/>
-                            </Canvas>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="true">
-                                <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Foreground" Value="{StaticResource ToolBarGripper}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
-                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <SolidColorBrush x:Key="ToolBarVerticalBackground" Color="#FFEEF5FD"/>
-        <SolidColorBrush x:Key="ToolBarToggleButtonHorizontalBackground" Color="#FFEEF5FD"/>
-        <Style x:Key="ToolBarHorizontalOverflowButtonStyle" TargetType="{x:Type ToggleButton}">
-            <Setter Property="Background" Value="{StaticResource ToolBarToggleButtonHorizontalBackground}"/>
-            <Setter Property="MinHeight" Value="0"/>
-            <Setter Property="MinWidth" Value="0"/>
-            <Setter Property="Visibility" Value="Collapsed"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ToggleButton}">
-                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0,3,3,0" SnapsToDevicePixels="true">
-                            <Canvas HorizontalAlignment="Right" Height="7" Margin="7,2,2,2" SnapsToDevicePixels="true" VerticalAlignment="Bottom" Width="6">
-                                <Path Data="M 1 1.5 L 6 1.5" Stroke="White"/>
-                                <Path Data="M 0 0.5 L 5 0.5" Stroke="{TemplateBinding Foreground}"/>
-                                <Path Data="M 0.5 4 L 6.5 4 L 3.5 7 Z" Fill="White"/>
-                                <Path Data="M -0.5 3 L 5.5 3 L 2.5 6 Z" Fill="{TemplateBinding Foreground}"/>
-                            </Canvas>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="true">
-                                <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Foreground" Value="{StaticResource ToolBarGripper}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
-                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <SolidColorBrush x:Key="ToolBarMenuBorder" Color="#FFB6BDC5"/>
-        <SolidColorBrush x:Key="ToolBarSubMenuBackground" Color="#FFEEF5FD"/>
-        <Style x:Key="ToolBarThumbStyle" TargetType="{x:Type Thumb}">
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type Thumb}">
-                        <Border Background="Transparent" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                            <Rectangle>
-                                <Rectangle.Fill>
-                                    <DrawingBrush TileMode="Tile" Viewbox="0,0,4,4" Viewport="0,0,4,4" ViewportUnits="Absolute" ViewboxUnits="Absolute">
-                                        <DrawingBrush.Drawing>
-                                            <DrawingGroup>
-                                                <GeometryDrawing Brush="White" Geometry="M 1 1 L 1 3 L 3 3 L 3 1 z"/>
-                                                <GeometryDrawing Brush="{StaticResource ToolBarGripper}" Geometry="M 0 0 L 0 2 L 2 2 L 2 0 z"/>
-                                            </DrawingGroup>
-                                        </DrawingBrush.Drawing>
-                                    </DrawingBrush>
-                                </Rectangle.Fill>
-                            </Rectangle>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="true">
-                                <Setter Property="Cursor" Value="SizeAll"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="ToolBarMainPanelBorderStyle" TargetType="{x:Type Border}">
-            <Setter Property="Margin" Value="0,0,11,0"/>
-            <Setter Property="CornerRadius" Value="3,3,3,3"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
-                    <Setter Property="CornerRadius" Value="0,0,0,0"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="ToolBarStyleResearch" BasedOn="{StaticResource ToolBarVisible}" TargetType="{x:Type ToolBar}">
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type ToolBar}">
-                        <Grid x:Name="Grid" Margin="3,1,1,1" SnapsToDevicePixels="true">
-                            <Grid x:Name="OverflowGrid" HorizontalAlignment="Right">
-                                <ToggleButton x:Name="OverflowButton" ClickMode="Press" FocusVisualStyle="{x:Null}" IsChecked="{Binding IsOverflowOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{TemplateBinding HasOverflowItems}" Style="{StaticResource ToolBarHorizontalOverflowButtonStyle}"/>
-                                <Popup x:Name="OverflowPopup" AllowsTransparency="true" Focusable="false" IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Placement="Bottom" StaysOpen="false">
-                                    <Themes:SystemDropShadowChrome x:Name="Shdw" Color="Transparent">
-                                        <Border x:Name="ToolBarSubMenuBorder" BorderBrush="{StaticResource ToolBarMenuBorder}" BorderThickness="1" Background="{StaticResource ToolBarSubMenuBackground}" RenderOptions.ClearTypeHint="Enabled">
-                                            <ToolBarOverflowPanel x:Name="PART_ToolBarOverflowPanel" KeyboardNavigation.DirectionalNavigation="Cycle" FocusVisualStyle="{x:Null}" Focusable="true" Margin="2" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" KeyboardNavigation.TabNavigation="Cycle" WrapWidth="200"/>
-                                        </Border>
-                                    </Themes:SystemDropShadowChrome>
-                                </Popup>
+        <ResourceDictionary >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Compute/ComputeStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <cmp:BlendView x:Key="{x:Type cmp:BlendVM}" x:Shared="False" />
+            <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
+            <view:LocusDialog x:Key="{x:Type vm:LocusDialogVM}" x:Shared="False" />
+            <view:AlleleDialogView x:Key="{x:Type vm:AlleleDialogVM}" x:Shared="False" />
+            <view:LocusView x:Key="{x:Type vm:LocusVM}" x:Shared="False" />
+            <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
+            <view:CognationView x:Key="{x:Type vm:CognationVM}" x:Shared="False" />
+            <view:SaveCardView x:Key="{x:Type vm:SaveCardVM}" x:Shared="False" />
+            <view:BlendVE x:Key="{x:Type vm:BlendVME}" x:Shared="False" />
+            <view:CompareView x:Key="{x:Type vm:CompareVM}" x:Shared="False" />
+            <view:ProfileView x:Key="{x:Type vm:ProfileVM}" x:Shared="False" />
+            <view:SettingsAddView x:Key="{x:Type vm:SettingsVM}" x:Shared="False"/>
+            <view:ProfileDialogView x:Key="{x:Type vm:ProfileDialogVM}" x:Shared="False" />
+            <view:SynonymDialogView x:Key="{x:Type vm:SynonymDialogVM}" x:Shared="False" />
+            <view:SynonymView x:Key="{x:Type vm:SynonymVM}" x:Shared="False" />
+            <view:MessageBoxView x:Key="{x:Type vm:MessageBoxVM}" />
+            <view:SelectedAlleleDialog x:Key="{x:Type vm:SelectAlleleDialogVM}" x:Shared="False" />
+            <view:ColorDialogPresenter x:Key="{x:Type vm:ColorBoxDialogVM}"/>
+            <view:ProfileFromFile x:Key="{x:Type vm:ProfileFromFileVM}" x:Shared="False" />
+            <view:ProfileFromFile3View x:Key="{x:Type vm:ProfileFromFile3VM}" x:Shared="False" />
+            <view:OpenFileDialogPresenter x:Key="{x:Type vm:OpenFileDialogVM}"/>
+            <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
+            <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
+            <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
+
+            <Style x:Key="RichEditor" TargetType="RichTextBox">
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="#042271"/>
+            </Style>
+            <Style x:Key="CognitionMethodText" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#042271"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="Margin" Value="5,0"/>
+            </Style>
+            <Style x:Key="btnNewProjectVisible" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" TargetType="{x:Type Button}" >
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleNewProject}" />
+            </Style>
+            <Style x:Key="btnLoadProjectVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleLoadProject}" />
+            </Style>
+            <Style x:Key="btnSaveProjectVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleSaveProject}" />
+            </Style>
+            <Style x:Key="btnOpenProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleOpenProfile}" />
+            </Style>
+            <Style x:Key="btnLoadProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleLoadProfile}" />
+            </Style>
+            <Style x:Key="btnAddProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleAddProfile}" />
+            </Style>
+            <Style x:Key="btnEditProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleEditProfile}" />
+            </Style>
+            <Style x:Key="btnDeleteProfileVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleDeleteProfile}" />
+            </Style>
+            <Style x:Key="btnGenTableVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleGenTable}" />
+            </Style>
+            <Style x:Key="btnCompareVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleCompare}" />
+            </Style>
+            <Style x:Key="btnCognationVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleCognation}" />
+            </Style>
+            <Style x:Key="btnBlendVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleBlend}" />
+            </Style>
+            <Style x:Key="btnSettingsVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleSettings}" />
+            </Style>
+            <Style x:Key="btnLocusVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleLocus}" />
+            </Style>
+            <Style x:Key="btnExpertButtonVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleExpertButton}" />
+            </Style>
+            <Style x:Key="btnHelpVisible" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleHelp}" />
+            </Style>
+            <Style x:Key="groupAdminVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=btnLocus, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnExpert, Path=Visibility}" Value="Collapsed" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="groupExportVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=btnExportToFile, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnExportToCard, Path=Visibility}" Value="Collapsed" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="groupResearchVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=btnCognation, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnBlend, Path=Visibility}" Value="Collapsed" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="groupProfileVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=btnOpenProfile, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnLoadProfile, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnAddProfile, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnEditProfile, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnDeleteProfile, Path=Visibility}" Value="Collapsed" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="groupProjectVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=btnNewProject, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnLoadProject, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnSaveProject, Path=Visibility}" Value="Collapsed" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="groupActionsVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=btnGenTable, Path=Visibility}" Value="Collapsed" />
+                            <Condition Binding="{Binding ElementName=btnCompare, Path=Visibility}" Value="Collapsed" />
+                        </MultiDataTrigger.Conditions>
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="MenuVisible" TargetType="{x:Type Menu}" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}" Value="False">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="StatusBarVisible" TargetType="{x:Type StatusBar}" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleStatusBar}" Value="False">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleStatusBar}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BorderMenu" TargetType="Border">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="False">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+                <Setter Property="BorderThickness" Value="0.2"/>
+                <Setter Property="BorderBrush" Value="Gray"/>
+                <Setter Property="Margin" Value="3,0,3,0"/>
+            </Style>
+            <Style x:Key="ToolBarVisible" TargetType="{x:Type ToolBar}" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="False">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}" Value="True">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="LocusColor" TargetType="{x:Type ListViewItem}" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding AllowCalc}" Value="False">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotCalcLocus}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BorderForWindow" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0.5"/>
+                <Setter Property="BorderBrush" Value="Gray"/>
+                <Setter Property="CornerRadius" Value="3"/>
+            </Style>
+            <Style x:Key="ButtonCommon" TargetType="Button">
+                <Setter Property="Margin" Value="2" />
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="ButtonFix" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
+                <Setter Property="Width" Value="65" />
+                <Setter Property="Height" Value="22"/>
+            </Style>
+            <Style x:Key="ButtonMenu" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
+                <Setter Property="Width" Value="25" />
+                <Setter Property="Height" Value="25"/>
+            </Style>
+            <Style x:Key="ButtonSubMenu" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
+                <Setter Property="Width" Value="20" />
+                <Setter Property="Height" Value="20"/>
+                <Setter Property="Margin" Value="2,2,0,2"/>
+            </Style>
+            <Style x:Key="ButtonMenuRight" BasedOn="{StaticResource ButtonMenu}" TargetType="Button">
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+            </Style>
+            <Style x:Key="ProfileColor" TargetType="{x:Type ListViewItem}" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding TypeId}" Value="0">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PFromFile}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="1">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PExpert}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="2">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PControl}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="3">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PCreated}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="4">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PEqualProfile}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="WrongLocusStyle" TargetType="TextBlock">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Unknown}" Value="False">
+                        <Setter Property="Foreground" Value="Black"/>
+                        <Setter Property="FontWeight" Value="Normal"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding AllowCalc}" Value="False">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotCalcLocus}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Unknown}" Value="True">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PWrongLocusAllele}"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="EqualProfiles" TargetType="Image" >
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsUnique}" Value="True">
+                        <Setter Property="Visibility" Value="Hidden"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsUnique}" Value="False">
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="TextBlockList" TargetType="TextBlock" BasedOn="{StaticResource TextBlock14}">
+                <Setter Property="Margin" Value="0"/>
+            </Style>
+            <Style x:Key="LoadedProfileStyle" TargetType="TextBlock" BasedOn="{StaticResource TextBlockList}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding TypeId}" Value="0">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PFromFile}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="1">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PExpert}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="2">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PControl}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding TypeId}" Value="3">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PCreated}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="WrongAlleleStyle" TargetType="TextBlock">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Unknown}" Value="1">
+                        <Setter Property="Foreground" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PWrongLocusAllele}"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BorderCommon" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0.2"/>
+                <Setter Property="BorderBrush" Value="Gray"/>
+                <Setter Property="Margin" Value="3,0,3,0"/>
+            </Style>
+            <Style x:Key="SplitterBase" TargetType="GridSplitter">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="ShowsPreview" Value="True"/>
+            </Style>
+            <Style x:Key="SplitterForWindows" TargetType="GridSplitter" BasedOn="{StaticResource SplitterBase}">
+                <Setter Property="Width" Value="4"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+            </Style>
+            <Style x:Key="SplitterForWindowsH" TargetType="GridSplitter" BasedOn="{StaticResource SplitterBase}">
+                <Setter Property="Height" Value="2"/>
+                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="TextBox14" TargetType="TextBox">
+                <Setter Property="Foreground" Value="#FF171717"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="MinWidth" Value="125"/>
+            </Style>
+            <Style x:Key="TextBlock14" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#FF171717"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="5"/>
+            </Style>
+            <Style x:Key="ComboBox14" TargetType="ComboBox">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="MinWidth" Value="125"/>
+            </Style>
+            <Style x:Key="Combobox14_1" BasedOn="{StaticResource ComboBox14}" TargetType="ComboBox">
+                <Setter Property="Foreground" Value="#FF171717"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="MinWidth" Value="125"/>
+            </Style>
+            <Style x:Key="ButtonDialog" TargetType="Button">
+                <Setter Property="MinWidth" Value="70"/>
+                <Setter Property="Height" Value="25"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="2,0,5,0"/>
+                <Setter Property="Padding" Value="2,0,2,0"/>
+            </Style>
+            <Style x:Key="BorderForAllele" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0.5"/>
+                <Setter Property="BorderBrush" Value="Gray"/>
+                <Setter Property="CornerRadius" Value="3"/>
+                <Setter Property="Margin" Value="3,0,0,0"/>
+                <Setter Property="Height" Value="15"/>
+                <Setter Property="MinWidth" Value="22"/>
+            </Style>
+            <Style x:Key="BorderForEqualAllele" TargetType="Border" BasedOn="{StaticResource BorderForAllele}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=cbInvert, Path=IsChecked}" Value="False" />
+                            <Condition Binding="{Binding IsUnique}" Value="True" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="Background" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotEqualAllele}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=cbInvert, Path=IsChecked}" Value="True" />
+                            <Condition Binding="{Binding IsUnique}" Value="False" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="Background" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PEqualAllele}" />
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
+            </Style>
+            <SolidColorBrush x:Key="ToolBarHorizontalBackground" Color="#FFEEF5FD"/>
+            <SolidColorBrush x:Key="ToolBarToggleButtonVerticalBackground" Color="#FFEEF5FD"/>
+            <SolidColorBrush x:Key="ToolBarButtonHover" Color="#210080FF"/>
+            <SolidColorBrush x:Key="ToolBarGripper" Color="#FF6D6D6D"/>
+            <Style x:Key="ToolBarVerticalOverflowButtonStyle" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Background" Value="{StaticResource ToolBarToggleButtonVerticalBackground}"/>
+                <Setter Property="MinHeight" Value="0"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0,0,3,3" SnapsToDevicePixels="true">
+                                <Canvas HorizontalAlignment="Right" Height="6" Margin="2,7,2,2" SnapsToDevicePixels="true" VerticalAlignment="Bottom" Width="7">
+                                    <Path Data="M 1.5 1 L 1.5 6" Stroke="White"/>
+                                    <Path Data="M 0.5 0 L 0.5 5" Stroke="{TemplateBinding Foreground}"/>
+                                    <Path Data="M 3.5 0.5 L 7 3.5 L 4 6.5 Z" Fill="White"/>
+                                    <Path Data="M 3 -0.5 L 6 2.5 L 3 5.5 Z" Fill="{TemplateBinding Foreground}"/>
+                                </Canvas>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="true">
+                                    <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="{StaticResource ToolBarGripper}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
+                        <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <SolidColorBrush x:Key="ToolBarVerticalBackground" Color="#FFEEF5FD"/>
+            <SolidColorBrush x:Key="ToolBarToggleButtonHorizontalBackground" Color="#FFEEF5FD"/>
+            <Style x:Key="ToolBarHorizontalOverflowButtonStyle" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Background" Value="{StaticResource ToolBarToggleButtonHorizontalBackground}"/>
+                <Setter Property="MinHeight" Value="0"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0,3,3,0" SnapsToDevicePixels="true">
+                                <Canvas HorizontalAlignment="Right" Height="7" Margin="7,2,2,2" SnapsToDevicePixels="true" VerticalAlignment="Bottom" Width="6">
+                                    <Path Data="M 1 1.5 L 6 1.5" Stroke="White"/>
+                                    <Path Data="M 0 0.5 L 5 0.5" Stroke="{TemplateBinding Foreground}"/>
+                                    <Path Data="M 0.5 4 L 6.5 4 L 3.5 7 Z" Fill="White"/>
+                                    <Path Data="M -0.5 3 L 5.5 3 L 2.5 6 Z" Fill="{TemplateBinding Foreground}"/>
+                                </Canvas>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="true">
+                                    <Setter Property="Background" TargetName="Bd" Value="{StaticResource ToolBarButtonHover}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="{StaticResource ToolBarGripper}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
+                        <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <SolidColorBrush x:Key="ToolBarMenuBorder" Color="#FFB6BDC5"/>
+            <SolidColorBrush x:Key="ToolBarSubMenuBackground" Color="#FFEEF5FD"/>
+            <Style x:Key="ToolBarThumbStyle" TargetType="{x:Type Thumb}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                            <Border Background="Transparent" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                                <Rectangle>
+                                    <Rectangle.Fill>
+                                        <DrawingBrush TileMode="Tile" Viewbox="0,0,4,4" Viewport="0,0,4,4" ViewportUnits="Absolute" ViewboxUnits="Absolute">
+                                            <DrawingBrush.Drawing>
+                                                <DrawingGroup>
+                                                    <GeometryDrawing Brush="White" Geometry="M 1 1 L 1 3 L 3 3 L 3 1 z"/>
+                                                    <GeometryDrawing Brush="{StaticResource ToolBarGripper}" Geometry="M 0 0 L 0 2 L 2 2 L 2 0 z"/>
+                                                </DrawingGroup>
+                                            </DrawingBrush.Drawing>
+                                        </DrawingBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter Property="Cursor" Value="SizeAll"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ToolBarMainPanelBorderStyle" TargetType="{x:Type Border}">
+                <Setter Property="Margin" Value="0,0,11,0"/>
+                <Setter Property="CornerRadius" Value="3,3,3,3"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
+                        <Setter Property="CornerRadius" Value="0,0,0,0"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ToolBarStyleResearch" BasedOn="{StaticResource ToolBarVisible}" TargetType="{x:Type ToolBar}">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToolBar}">
+                            <Grid x:Name="Grid" Margin="3,1,1,1" SnapsToDevicePixels="true">
+                                <Grid x:Name="OverflowGrid" HorizontalAlignment="Right">
+                                    <ToggleButton x:Name="OverflowButton" ClickMode="Press" FocusVisualStyle="{x:Null}" IsChecked="{Binding IsOverflowOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{TemplateBinding HasOverflowItems}" Style="{StaticResource ToolBarHorizontalOverflowButtonStyle}"/>
+                                    <Popup x:Name="OverflowPopup" AllowsTransparency="true" Focusable="false" IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" Placement="Bottom" StaysOpen="false">
+                                        <Themes:SystemDropShadowChrome x:Name="Shdw" Color="Transparent">
+                                            <Border x:Name="ToolBarSubMenuBorder" BorderBrush="{StaticResource ToolBarMenuBorder}" BorderThickness="1" Background="{StaticResource ToolBarSubMenuBackground}" RenderOptions.ClearTypeHint="Enabled">
+                                                <ToolBarOverflowPanel x:Name="PART_ToolBarOverflowPanel" KeyboardNavigation.DirectionalNavigation="Cycle" FocusVisualStyle="{x:Null}" Focusable="true" Margin="2" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" KeyboardNavigation.TabNavigation="Cycle" WrapWidth="200"/>
+                                            </Border>
+                                        </Themes:SystemDropShadowChrome>
+                                    </Popup>
+                                </Grid>
+                                <Border x:Name="MainPanelBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" Style="{StaticResource ToolBarMainPanelBorderStyle}">
+                                    <DockPanel KeyboardNavigation.TabIndex="1" KeyboardNavigation.TabNavigation="Local">
+                                        <Thumb x:Name="ToolBarThumb" Margin="-3,-1,0,0" Padding="6,5,1,6" Style="{StaticResource ToolBarThumbStyle}" Width="10"/>
+                                        <ContentPresenter x:Name="ToolBarHeader" ContentSource="Header" HorizontalAlignment="Center" Margin="4,0,4,0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
+                                        <ToolBarPanel x:Name="PART_ToolBarPanel" IsItemsHost="true" Margin="0,1,2,2" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                                    </DockPanel>
+                                </Border>
                             </Grid>
-                            <Border x:Name="MainPanelBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" Style="{StaticResource ToolBarMainPanelBorderStyle}">
-                                <DockPanel KeyboardNavigation.TabIndex="1" KeyboardNavigation.TabNavigation="Local">
-                                    <Thumb x:Name="ToolBarThumb" Margin="-3,-1,0,0" Padding="6,5,1,6" Style="{StaticResource ToolBarThumbStyle}" Width="10"/>
-                                    <ContentPresenter x:Name="ToolBarHeader" ContentSource="Header" HorizontalAlignment="Center" Margin="4,0,4,0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
-                                    <ToolBarPanel x:Name="PART_ToolBarPanel" IsItemsHost="true" Margin="0,1,2,2" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
-                                </DockPanel>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsOverflowOpen" Value="true">
+                                    <Setter Property="IsEnabled" TargetName="ToolBarThumb" Value="false"/>
+                                </Trigger>
+                                <Trigger Property="Header" Value="{x:Null}">
+                                    <Setter Property="Visibility" TargetName="ToolBarHeader" Value="Collapsed"/>
+                                </Trigger>
+                                <Trigger Property="ToolBarTray.IsLocked" Value="true">
+                                    <Setter Property="Visibility" TargetName="ToolBarThumb" Value="Collapsed"/>
+                                </Trigger>
+                                <Trigger Property="HasDropShadow" SourceName="OverflowPopup" Value="true">
+                                    <Setter Property="Margin" TargetName="Shdw" Value="0,0,5,5"/>
+                                    <Setter Property="SnapsToDevicePixels" TargetName="Shdw" Value="true"/>
+                                    <Setter Property="Color" TargetName="Shdw" Value="#71000000"/>
+                                </Trigger>
+                                <Trigger Property="Orientation" Value="Vertical">
+                                    <Setter Property="Margin" TargetName="Grid" Value="1,3,1,1"/>
+                                    <Setter Property="Style" TargetName="OverflowButton" Value="{StaticResource ToolBarVerticalOverflowButtonStyle}"/>
+                                    <Setter Property="Height" TargetName="ToolBarThumb" Value="10"/>
+                                    <Setter Property="Width" TargetName="ToolBarThumb" Value="Auto"/>
+                                    <Setter Property="Margin" TargetName="ToolBarThumb" Value="-1,-3,0,0"/>
+                                    <Setter Property="Padding" TargetName="ToolBarThumb" Value="5,6,6,1"/>
+                                    <Setter Property="Margin" TargetName="ToolBarHeader" Value="0,0,0,4"/>
+                                    <Setter Property="Margin" TargetName="PART_ToolBarPanel" Value="1,0,2,2"/>
+                                    <Setter Property="DockPanel.Dock" TargetName="ToolBarThumb" Value="Top"/>
+                                    <Setter Property="DockPanel.Dock" TargetName="ToolBarHeader" Value="Top"/>
+                                    <Setter Property="HorizontalAlignment" TargetName="OverflowGrid" Value="Stretch"/>
+                                    <Setter Property="VerticalAlignment" TargetName="OverflowGrid" Value="Bottom"/>
+                                    <Setter Property="Placement" TargetName="OverflowPopup" Value="Right"/>
+                                    <Setter Property="Margin" TargetName="MainPanelBorder" Value="0,0,0,11"/>
+                                    <Setter Property="Background" Value="{StaticResource ToolBarVerticalBackground}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
+                        <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <SolidColorBrush x:Key="CloseBorderBrush" Color="#FF431422" />
+            <LinearGradientBrush x:Key="CloseSubBorderBackground" EndPoint="0,1">
+                <GradientStop Color="#FFE9A99C" Offset="0.0" />
+                <GradientStop Color="#FFDF9487" Offset="0.5" />
+                <GradientStop Color="#FFB8432C" Offset="0.5" />
+                <GradientStop Color="#FFD27E6F" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CloseSubBorderBrush" EndPoint="0,1">
+                <GradientStop Color="#FFF4D3CC" Offset="0.0" />
+                <GradientStop Color="#FFEDC4BD" Offset="0.5" />
+                <GradientStop Color="#FFD99A8E" Offset="0.5" />
+                <GradientStop Color="#FFECC6C0" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CloseDownBorderBrush" EndPoint="0,1">
+                <GradientStop Color="#FFE6CFC3" Offset="0.0" />
+                <GradientStop Color="#FFCCB0A5" Offset="0.5" />
+                <GradientStop Color="#FFB28176" Offset="0.5" />
+                <GradientStop Color="#FFF5EC6A" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CloseUnfocusedBorderBrush" EndPoint="0,1">
+                <GradientStop Color="#FFD1DBE5" Offset="0"/>
+                <GradientStop Color="#FFD1DBE5" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CloseOverBackgroundBrush" EndPoint="0,1">
+                <GradientStop Color="#FFE9A99C" Offset="0.0" />
+                <GradientStop Color="#FFFAA99A" Offset="0.5" />
+                <GradientStop Color="#FFD22302" Offset="0.5" />
+                <GradientStop Color="#FFE5934D" Offset="1.0" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CloseOverBorderBrush" EndPoint="0,1">
+                <GradientStop Color="#FFFDE4E0" Offset="0.0" />
+                <GradientStop Color="#FFFDE4E0" Offset="0.5" />
+                <GradientStop Color="#FFE78977" Offset="0.5" />
+                <GradientStop Color="#FFFAEE6B" Offset="1.0" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="CloseUnfocusedSubBorderBrush" Color="#FF838EA8" />
+            <LinearGradientBrush x:Key="CloseUnfocusedBackgroundBrush" EndPoint="0,1">
+                <GradientStop Color="#FFBDCBDA" Offset="0"/>
+                <GradientStop Color="#FFCEDCEB" Offset="1"/>
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="CloseDownBackgroundBrush" EndPoint="0,1">
+                <GradientStop Color="#FFCFA38B" Offset="0.0" />
+                <GradientStop Color="#FFBE836A" Offset="0.5" />
+                <GradientStop Color="#FF831800" Offset="0.5" />
+                <GradientStop Color="#FFC4954C" Offset="1.0" />
+            </LinearGradientBrush>
+            <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Name="BaseBorder" CornerRadius="2" BorderThickness="1" BorderBrush="{StaticResource CloseBorderBrush}">
+                                <Border Name="Border" CornerRadius="2" BorderThickness="1" Background="{StaticResource CloseSubBorderBackground}" BorderBrush="{StaticResource CloseSubBorderBrush}">
+                                    <Image Width="11" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center" Source="/LiteGL;component/img/Close.png" />
+                                </Border>
                             </Border>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsOverflowOpen" Value="true">
-                                <Setter Property="IsEnabled" TargetName="ToolBarThumb" Value="false"/>
-                            </Trigger>
-                            <Trigger Property="Header" Value="{x:Null}">
-                                <Setter Property="Visibility" TargetName="ToolBarHeader" Value="Collapsed"/>
-                            </Trigger>
-                            <Trigger Property="ToolBarTray.IsLocked" Value="true">
-                                <Setter Property="Visibility" TargetName="ToolBarThumb" Value="Collapsed"/>
-                            </Trigger>
-                            <Trigger Property="HasDropShadow" SourceName="OverflowPopup" Value="true">
-                                <Setter Property="Margin" TargetName="Shdw" Value="0,0,5,5"/>
-                                <Setter Property="SnapsToDevicePixels" TargetName="Shdw" Value="true"/>
-                                <Setter Property="Color" TargetName="Shdw" Value="#71000000"/>
-                            </Trigger>
-                            <Trigger Property="Orientation" Value="Vertical">
-                                <Setter Property="Margin" TargetName="Grid" Value="1,3,1,1"/>
-                                <Setter Property="Style" TargetName="OverflowButton" Value="{StaticResource ToolBarVerticalOverflowButtonStyle}"/>
-                                <Setter Property="Height" TargetName="ToolBarThumb" Value="10"/>
-                                <Setter Property="Width" TargetName="ToolBarThumb" Value="Auto"/>
-                                <Setter Property="Margin" TargetName="ToolBarThumb" Value="-1,-3,0,0"/>
-                                <Setter Property="Padding" TargetName="ToolBarThumb" Value="5,6,6,1"/>
-                                <Setter Property="Margin" TargetName="ToolBarHeader" Value="0,0,0,4"/>
-                                <Setter Property="Margin" TargetName="PART_ToolBarPanel" Value="1,0,2,2"/>
-                                <Setter Property="DockPanel.Dock" TargetName="ToolBarThumb" Value="Top"/>
-                                <Setter Property="DockPanel.Dock" TargetName="ToolBarHeader" Value="Top"/>
-                                <Setter Property="HorizontalAlignment" TargetName="OverflowGrid" Value="Stretch"/>
-                                <Setter Property="VerticalAlignment" TargetName="OverflowGrid" Value="Bottom"/>
-                                <Setter Property="Placement" TargetName="OverflowPopup" Value="Right"/>
-                                <Setter Property="Margin" TargetName="MainPanelBorder" Value="0,0,0,11"/>
-                                <Setter Property="Background" Value="{StaticResource ToolBarVerticalBackground}"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="false">
-                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="true">
-                    <Setter Property="Background" Value="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <SolidColorBrush x:Key="CloseBorderBrush" Color="#FF431422" />
-        <LinearGradientBrush x:Key="CloseSubBorderBackground" EndPoint="0,1">
-            <GradientStop Color="#FFE9A99C" Offset="0.0" />
-            <GradientStop Color="#FFDF9487" Offset="0.5" />
-            <GradientStop Color="#FFB8432C" Offset="0.5" />
-            <GradientStop Color="#FFD27E6F" Offset="1.0" />
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="CloseSubBorderBrush" EndPoint="0,1">
-            <GradientStop Color="#FFF4D3CC" Offset="0.0" />
-            <GradientStop Color="#FFEDC4BD" Offset="0.5" />
-            <GradientStop Color="#FFD99A8E" Offset="0.5" />
-            <GradientStop Color="#FFECC6C0" Offset="1.0" />
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="CloseDownBorderBrush" EndPoint="0,1">
-            <GradientStop Color="#FFE6CFC3" Offset="0.0" />
-            <GradientStop Color="#FFCCB0A5" Offset="0.5" />
-            <GradientStop Color="#FFB28176" Offset="0.5" />
-            <GradientStop Color="#FFF5EC6A" Offset="1.0" />
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="CloseUnfocusedBorderBrush" EndPoint="0,1">
-            <GradientStop Color="#FFD1DBE5" Offset="0"/>
-            <GradientStop Color="#FFD1DBE5" Offset="1"/>
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="CloseOverBackgroundBrush" EndPoint="0,1">
-            <GradientStop Color="#FFE9A99C" Offset="0.0" />
-            <GradientStop Color="#FFFAA99A" Offset="0.5" />
-            <GradientStop Color="#FFD22302" Offset="0.5" />
-            <GradientStop Color="#FFE5934D" Offset="1.0" />
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="CloseOverBorderBrush" EndPoint="0,1">
-            <GradientStop Color="#FFFDE4E0" Offset="0.0" />
-            <GradientStop Color="#FFFDE4E0" Offset="0.5" />
-            <GradientStop Color="#FFE78977" Offset="0.5" />
-            <GradientStop Color="#FFFAEE6B" Offset="1.0" />
-        </LinearGradientBrush>
-        <SolidColorBrush x:Key="CloseUnfocusedSubBorderBrush" Color="#FF838EA8" />
-        <LinearGradientBrush x:Key="CloseUnfocusedBackgroundBrush" EndPoint="0,1">
-            <GradientStop Color="#FFBDCBDA" Offset="0"/>
-            <GradientStop Color="#FFCEDCEB" Offset="1"/>
-        </LinearGradientBrush>
-        <LinearGradientBrush x:Key="CloseDownBackgroundBrush" EndPoint="0,1">
-            <GradientStop Color="#FFCFA38B" Offset="0.0" />
-            <GradientStop Color="#FFBE836A" Offset="0.5" />
-            <GradientStop Color="#FF831800" Offset="0.5" />
-            <GradientStop Color="#FFC4954C" Offset="1.0" />
-        </LinearGradientBrush>
-        <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">
-            <Setter Property="SnapsToDevicePixels" Value="True" />
-            <Setter Property="IsTabStop" Value="False" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type Button}">
-                        <Border Name="BaseBorder" CornerRadius="2" BorderThickness="1" BorderBrush="{StaticResource CloseBorderBrush}">
-                            <Border Name="Border" CornerRadius="2" BorderThickness="1" Background="{StaticResource CloseSubBorderBackground}" BorderBrush="{StaticResource CloseSubBorderBrush}">
-                                <Image Width="11" Height="9" HorizontalAlignment="Center" VerticalAlignment="Center" Source="/LiteGL;component/img/Close.png" />
-                            </Border>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Border" Property="Background" Value="{StaticResource CloseDownBackgroundBrush}" />
-                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource CloseDownBorderBrush}" />
-                            </Trigger>
-                            <Trigger Property="Tag" Value="0">
-                                <Setter TargetName="Border" Property="Background" Value="{StaticResource CloseUnfocusedBackgroundBrush}" />
-                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource CloseUnfocusedBorderBrush}" />
-                                <Setter TargetName="BaseBorder" Property="BorderBrush" Value="{StaticResource CloseUnfocusedSubBorderBrush}" />
-                            </Trigger>
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition Property="IsMouseOver" Value="True" />
-                                    <Condition Property="IsPressed" Value="False" />
-                                </MultiTrigger.Conditions>
-                                <Setter TargetName="Border" Property="Background" Value="{StaticResource CloseOverBackgroundBrush}" />
-                                <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource CloseOverBorderBrush}" />
-                            </MultiTrigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style TargetType="{x:Type local:MdiChild}">
-            <Setter Property="Width" Value="300" />
-            <Setter Property="Height" Value="300" />
-            <Setter Property="MinWidth" Value="150" />
-            <Setter Property="MinHeight" Value="35" />
-            <Setter Property="Background" Value="White" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="{x:Type local:MdiChild}">
-                        <Grid Background="White">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="25"/>
-                                <RowDefinition/>
-                            </Grid.RowDefinitions>
-                            <Border Grid.RowSpan="2"  BorderBrush="Gray" BorderThickness="1" CornerRadius="3" />
-                            <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="0.5" Margin="2" CornerRadius="3">
-                                <ContentControl Content="{TemplateBinding Content}" />
-                            </Border>
-                            <Thumb Name="DragThumb" Height="30" Opacity="1" IsHitTestVisible="True">
-                                <Thumb.Template>
-                                    <ControlTemplate>
-                                        <Grid>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="25"/>
-                                            </Grid.RowDefinitions>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition/>
-                                                <ColumnDefinition Width="22"/>
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock Name="Header" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" 
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Border" Property="Background" Value="{StaticResource CloseDownBackgroundBrush}" />
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource CloseDownBorderBrush}" />
+                                </Trigger>
+                                <Trigger Property="Tag" Value="0">
+                                    <Setter TargetName="Border" Property="Background" Value="{StaticResource CloseUnfocusedBackgroundBrush}" />
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource CloseUnfocusedBorderBrush}" />
+                                    <Setter TargetName="BaseBorder" Property="BorderBrush" Value="{StaticResource CloseUnfocusedSubBorderBrush}" />
+                                </Trigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True" />
+                                        <Condition Property="IsPressed" Value="False" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Border" Property="Background" Value="{StaticResource CloseOverBackgroundBrush}" />
+                                    <Setter TargetName="Border" Property="BorderBrush" Value="{StaticResource CloseOverBorderBrush}" />
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="{x:Type local:MdiChild}">
+                <Setter Property="Width" Value="300" />
+                <Setter Property="Height" Value="300" />
+                <Setter Property="MinWidth" Value="150" />
+                <Setter Property="MinHeight" Value="35" />
+                <Setter Property="Background" Value="White" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type local:MdiChild}">
+                            <Grid Background="White">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="25"/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.RowSpan="2"  BorderBrush="Gray" BorderThickness="1" CornerRadius="3" />
+                                <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="0.5" Margin="2" CornerRadius="3">
+                                    <ContentControl Content="{TemplateBinding Content}" />
+                                </Border>
+                                <Thumb Name="DragThumb" Height="30" Opacity="1" IsHitTestVisible="True">
+                                    <Thumb.Template>
+                                        <ControlTemplate>
+                                            <Grid>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="25"/>
+                                                </Grid.RowDefinitions>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Name="Header" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" 
                                                    Text="{Binding Title, RelativeSource={RelativeSource AncestorType={x:Type local:MdiChild}}}" 
                                                    Margin="10,0" VerticalAlignment="Center"/>
-                                        </Grid>
-                                    </ControlTemplate>
-                                </Thumb.Template>
-                            </Thumb>
-                            <Button x:Name="CloseButton" Width="22" Height="16" Style="{DynamicResource CloseButtonStyle}" Margin="0,4,6,0" HorizontalAlignment="Right">
-                                <Image Source="/LiteGL;component/img/Close.png" />
-                            </Button>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                                <Button x:Name="CloseButton" Width="22" Height="16" Style="{DynamicResource CloseButtonStyle}" Margin="0,4,6,0" HorizontalAlignment="Right">
+                                    <Image Source="/LiteGL;component/img/Close.png" />
+                                </Button>
 
-                            <Thumb Grid.Row="1" Name="ResizeLeft" Width="6" HorizontalAlignment="Left" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />
-                            <Thumb Grid.Row="1" Name="ResizeRight" Width="6" HorizontalAlignment="Right" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />
-                            <Thumb Grid.Row="1" Name="ResizeBottom" Height="6" VerticalAlignment="Bottom" Margin="6,0,6,0" Opacity="0" Cursor="SizeNS" IsHitTestVisible="{TemplateBinding Resizable}" />
-                            <Thumb Grid.Row="1" Name="ResizeTopLeft" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0" Cursor="SizeNWSE" IsHitTestVisible="{TemplateBinding Resizable}" />
-                            <Thumb Grid.Row="1" Name="ResizeTopRight" Width="6" Height="6" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0" Cursor="SizeNESW" IsHitTestVisible="{TemplateBinding Resizable}" />
-                            <Thumb Grid.Row="1" Name="ResizeBottomRight" Width="6" Height="6" HorizontalAlignment="Right" VerticalAlignment="Bottom" Opacity="0" Cursor="SizeNWSE" IsHitTestVisible="{TemplateBinding Resizable}" />
-                            <Thumb Grid.Row="1" Name="ResizeBottomLeft" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Bottom" Opacity="0" Cursor="SizeNESW" IsHitTestVisible="{TemplateBinding Resizable}" />
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
+                                <Thumb Grid.Row="1" Name="ResizeLeft" Width="6" HorizontalAlignment="Left" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />
+                                <Thumb Grid.Row="1" Name="ResizeRight" Width="6" HorizontalAlignment="Right" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />
+                                <Thumb Grid.Row="1" Name="ResizeBottom" Height="6" VerticalAlignment="Bottom" Margin="6,0,6,0" Opacity="0" Cursor="SizeNS" IsHitTestVisible="{TemplateBinding Resizable}" />
+                                <Thumb Grid.Row="1" Name="ResizeTopLeft" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0" Cursor="SizeNWSE" IsHitTestVisible="{TemplateBinding Resizable}" />
+                                <Thumb Grid.Row="1" Name="ResizeTopRight" Width="6" Height="6" HorizontalAlignment="Right" VerticalAlignment="Top" Opacity="0" Cursor="SizeNESW" IsHitTestVisible="{TemplateBinding Resizable}" />
+                                <Thumb Grid.Row="1" Name="ResizeBottomRight" Width="6" Height="6" HorizontalAlignment="Right" VerticalAlignment="Bottom" Opacity="0" Cursor="SizeNWSE" IsHitTestVisible="{TemplateBinding Resizable}" />
+                                <Thumb Grid.Row="1" Name="ResizeBottomLeft" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Bottom" Opacity="0" Cursor="SizeNESW" IsHitTestVisible="{TemplateBinding Resizable}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

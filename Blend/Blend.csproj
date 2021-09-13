@@ -50,7 +50,7 @@
     <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="KnownAssumed.cs" />
+    <Compile Include="KnownAlleged.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -76,7 +76,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LiteGL\LiteGL.csproj">
-      <Project>{10369E7F-C52E-4F2A-A0F5-A2BA5B86CD19}</Project>
+      <Project>{10369e7f-c52e-4f2a-a0f5-a2ba5b86cd19}</Project>
       <Name>LiteGL</Name>
     </ProjectReference>
   </ItemGroup>

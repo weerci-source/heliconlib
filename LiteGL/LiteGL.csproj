@@ -247,6 +247,7 @@
     <Compile Include="CommonSet\ErrorHandling.cs" />
     <Compile Include="CommonSet\Hooks.cs" />
     <Compile Include="CommonSet\IObserverLg.cs" />
+    <Compile Include="CommonSet\PluggersRes.cs" />
     <Compile Include="CommonSet\SC.cs" />
     <Compile Include="CommonSet\Settings.cs" />
     <Compile Include="CommonSet\SettingSerialize.cs" />
@@ -265,6 +266,7 @@
     </Compile>
     <Compile Include="Compute\RelativeVM.cs" />
     <Compile Include="Compute\ResultFormula.cs" />
+    <Compile Include="Converters\LinqExtensions.cs" />
     <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
     <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Data\Fb.cs" />
@@ -427,6 +429,7 @@
     <Page Include="Compute\ComputeStyle.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Page>
     <Page Include="Compute\RelativeView.xaml">
       <SubType>Designer</SubType>
@@ -647,6 +650,9 @@
     <Resource Include="img\Direction.png" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="hel.res">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

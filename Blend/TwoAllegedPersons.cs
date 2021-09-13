@@ -26,12 +26,17 @@ namespace Blend
         
         public bool IsBlend => true;
 
-        public string Name => "BlendWindow_Method1"; 
+        public string Name => "Blend_two_alleged_persons"; 
         
-        private string _Caption = Common.Res.BlendWindow_Method1;
+        private string _Caption = PluggersRes.b_method_two_alleged;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
-        
-        public ObservableCollection<ComputeProfile> Profiles { get; set; }
+
+        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
+        {
+            new ComputeProfile{Capion = PluggersRes.blend_name},
+            new ComputeProfile{Capion = PluggersRes.blend_allaged_person},
+            new ComputeProfile{Capion = PluggersRes.blend_allaged_person},
+        };
 
         public int Count => Profiles.Count();
 
