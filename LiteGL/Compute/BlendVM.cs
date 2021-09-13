@@ -26,7 +26,7 @@ namespace LiteGL.Compute
 
         public ListCollectionView BlendView { get; set; }
 
-        public IEnumerable<IComputeMethod> Methods { get; private set; }
+        public IEnumerable<IComputeMethod> Methods { get; set; }
 
         #endregion
     }

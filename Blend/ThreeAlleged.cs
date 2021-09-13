@@ -1,0 +1,51 @@
+﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Blend
+{
+    /// <summary>
+    /// Смесь 3-х лиц: 3 предполагаемых лица
+    /// </summary>
+    [Export(typeof(IComputeMethod))]
+    public class ThreeAlleged : BaseNotify, IComputeMethod
+    {
+        /// <summary>
+        /// Код расчета, состоящий из следующих частей:
+        /// 1. Метод рачаета: Смесь = 0, Родство 1
+        /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
+        /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
+        /// </summary>
+        public string Code => "0111";
+
+        public bool IsBlend => true;
+
+        public string Name => "b_method_3_alleged";
+
+        private string _Caption = PluggersRes.b_method_3_alleged;
+        public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
+
+        public ObservableCollection<ComputeProfile> Profiles => new ObservableCollection<ComputeProfile>
+        {
+            new ComputeProfile{ Capion = PluggersRes.blend_persons},
+            new ComputeProfile{ Capion = PluggersRes.blend_allaged_person},
+            new ComputeProfile{ Capion = PluggersRes.blend_allaged_person},
+            new ComputeProfile{ Capion = PluggersRes.blend_allaged_person},
+        };
+
+        public int Count => Profiles.Count;
+
+        public double Ord => 40;
+
+        public ComputeTable Compute()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

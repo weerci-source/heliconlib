@@ -45,9 +45,69 @@ namespace LiteGL.CommonSet
         // End of the permanent part of the file
 
         /// <summary>
+        /// A mixture of two persons: 1 known + 1 alleged, Смесь двух лиц: 1 известное + 1 предполагаемое
+        /// </summary>
+        public static string b_method_known_alleged { get; set; } = "Смесь двух лиц: 1 известное + 1 предполагаемое";
+
+        /// <summary>
         /// A mixture of 2 persons: two alleged persons, Смесь 2-х лиц: два предполагаемх лица
         /// </summary>
-        public static string blend_two_alleged_persons { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
+        public static string b_method_two_alleged { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
+
+        /// <summary>
+        /// A mixture of 2 persons: 1 alleged + 1 unknown, Смесь 2-х лиц: 1 предполагаемое + 1 неизвестное
+        /// </summary>
+        public static string b_method_alleged_unknown { get; set; } = "Смесь 2-х лиц: 1 предполагаемое + 1 неизвестное";
+
+        /// <summary>
+        /// A mixture of 3 persons: 3 alleged persons, Смесь 3-х лиц: 3 предполагаемых лица
+        /// </summary>
+        public static string b_method_3_alleged { get; set; } = "Смесь 3-х лиц: 3 предполагаемых лица";
+
+        /// <summary>
+        /// A mixture of 3 persons: 1 known + 2 alleged, Смесь 3-х лиц: 1 известное + 2 предполагаемых
+        /// </summary>
+        public static string b_method_known_2_alleged { get; set; } = "Смесь 3-х лиц: 1 известное + 2 предполагаемых";
+
+        /// <summary>
+        /// A mixture of 3 persons: 1 known + 1 alleged + 1 unknown, Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
+        /// </summary>
+        public static string b_method_known_alleged_unknown { get; set; } = "Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное";
+
+        /// <summary>
+        /// A mixture of 3 persons: 1 alleged + 2 unknown, Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
+        /// </summary>
+        public static string b_method_alleged_2_unknown { get; set; } = "Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных";
+
+        /// <summary>
+        /// A mixture of 3 persons: 2 alleged + 1 unknown, Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
+        /// </summary>
+        public static string b_method_2_alleged_unknown { get; set; } = "Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное";
+
+        /// <summary>
+        /// Allaged , Предполагаемое
+        /// </summary>
+        public static string blend_allaged_person { get; set; } = "Предполагаемое";
+
+        /// <summary>
+        /// Unknown, Неизвестное
+        /// </summary>
+        public static string blend_unknown_person { get; set; } = "Неизвестное";
+
+        /// <summary>
+        /// First person, Первое лицо
+        /// </summary>
+        public static string blend_first_person { get; set; } = "Первое лицо";
+
+        /// <summary>
+        /// Known, Известное
+        /// </summary>
+        public static string blend_known_person { get; set; } = "Известное";
+
+        /// <summary>
+        /// Methods of calculation, Методы расчета
+        /// </summary>
+        public static string blend_methods_name { get; set; } = "Методы расчета";
 
         /// <summary>
         /// Blend, Смесь
@@ -60,11 +120,6 @@ namespace LiteGL.CommonSet
         public static string blend_persons { get; set; } = "Лица";
 
         /// <summary>
-        /// First person, Первое лицо
-        /// </summary>
-        public static string blend_first_person { get; set; } = "Первое лицо";
-
-        /// <summary>
         /// Second person, Второе лицо
         /// </summary>
         public static string blend_second_person { get; set; } = "Второе лицо";
@@ -75,29 +130,14 @@ namespace LiteGL.CommonSet
         public static string blend_third_person { get; set; } = "Третье лицо";
 
         /// <summary>
-        /// Allaged , Предполагаемое
-        /// </summary>
-        public static string blend_allaged_person { get; set; } = "Предполагаемое";
-
-        /// <summary>
-        /// A mixture of two persons: 1 known + 1 alleged, Смесь двух лиц: 1 известное + 1 предполагаемое
-        /// </summary>
-        public static string b_method_known_alleged { get; set; } = "Смесь двух лиц: 1 известное + 1 предполагаемое";
-
-        /// <summary>
         /// A mixture of 2 persons: two alleged persons, Смесь 2-х лиц: два предполагаемх лица
         /// </summary>
-        public static string b_method_two_alleged { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
+        public static string blend_two_alleged_persons { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
 
         /// <summary>
-        /// Known, Известное
+        /// Reporting, Отчетность
         /// </summary>
-        public static string blend_known_person { get; set; } = "Известное";
-
-        /// <summary>
-        /// Methods of calculation, Методы расчета
-        /// </summary>
-        public static string blend_methods_name { get; set; } = "Методы расчета";
+        public static string blend_reports { get; set; } = "Отчетность";
 
     }
 }
