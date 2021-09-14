@@ -26,9 +26,17 @@ namespace LiteGL.Compute
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (DataContext is BlendVM bvm)
+            if (sender is ComboBox cb && DataContext is BlendVM bvm)
             {
-                bvm.SelectProfileCommand.Execute(e);
+                switch (cb.Name)
+                {
+                    case "cbxBlend":
+                        bvm.PersonViews.Skip(1).ToList().ForEach(n => n.Remove(e.AddedItems[0]));
+                        
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }

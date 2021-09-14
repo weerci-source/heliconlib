@@ -21,31 +21,20 @@ namespace LiteGL.Compute
             list.Add(new Profile { Name = "" });
             PersonViews = new List<ListCollectionView>
             {
-                new CollectionViewSource { Source = list }.View as ListCollectionView,
+                new CollectionViewSource { Source = list  }.View as ListCollectionView,
                 new CollectionViewSource { Source = list }.View as ListCollectionView,
                 new CollectionViewSource { Source = list }.View as ListCollectionView,
                 new CollectionViewSource { Source = list }.View as ListCollectionView,
             };
             foreach (ListCollectionView item in PersonViews)
-            {
                 item.CustomSort = new SortProfileView();
-                item.Filter = Filters;
-            };
 
             Methods = computeMethods.OrderBy(n => n.Ord);
         }
 
-        private bool Filters(object obj)
-        {
-            if (obj is Profile p && p.Name == "")
-                return true;
-
-            IEnumerable<Profile> curr = PersonViews.Select(n => (Profile)n.CurrentItem);
-            return !curr.Contains(obj);
-        }
 
         #region Properties
-        public List<ListCollectionView> PersonViews { get; set; } 
+        public List<ListCollectionView> PersonViews { get; set; }
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
         private string _FirstPersonName = PluggersRes.blend_first_person;
@@ -77,8 +66,7 @@ namespace LiteGL.Compute
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
             obj =>
             {
-                foreach (ListCollectionView item in PersonViews)
-                    item.Filter = Filters;
+                
             }));
 
         #endregion
