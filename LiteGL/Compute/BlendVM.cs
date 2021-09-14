@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 using System.Windows.Data;
 
 namespace LiteGL.Compute
@@ -16,28 +17,35 @@ namespace LiteGL.Compute
         public BlendVM(IEnumerable<Profile> profiles, IEnumerable<IComputeMethod> computeMethods) : base(true)
         {
             // Профили для расчета копируются
-            //IEnumerable<Profile> _p = profiles.Select(n => new Profile(n));
-            BlendView = new CollectionViewSource { Source = profiles.ToList() }.View as ListCollectionView;
-            BlendView.CustomSort = new SortProfileView();
-            BlendView.Filter = FilterBlend;
+            List<Profile> list = profiles.ToList();
+            list.Add(new Profile { Name = "" });
+            PersonViews = new List<ListCollectionView>
+            {
+                new CollectionViewSource { Source = list }.View as ListCollectionView,
+                new CollectionViewSource { Source = list }.View as ListCollectionView,
+                new CollectionViewSource { Source = list }.View as ListCollectionView,
+                new CollectionViewSource { Source = list }.View as ListCollectionView,
+            };
+            foreach (ListCollectionView item in PersonViews)
+            {
+                item.CustomSort = new SortProfileView();
+                item.Filter = Filters;
+            };
 
             Methods = computeMethods.OrderBy(n => n.Ord);
         }
 
-        private bool FilterBlend(object obj)
+        private bool Filters(object obj)
         {
-            return obj != null;
+            if (obj is Profile p && p.Name == "")
+                return true;
+
+            IEnumerable<Profile> curr = PersonViews.Select(n => (Profile)n.CurrentItem);
+            return !curr.Contains(obj);
         }
-        #region Helper
-
-        private List<Profile> selected = new List<Profile>();
-
-        #endregion
 
         #region Properties
-
-        public ListCollectionView BlendView { get; set; }
-
+        public List<ListCollectionView> PersonViews { get; set; } 
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
         private string _FirstPersonName = PluggersRes.blend_first_person;
@@ -69,10 +77,8 @@ namespace LiteGL.Compute
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
             obj =>
             {
-                if (obj is Profile p)
-                {
-                    
-                }
+                foreach (ListCollectionView item in PersonViews)
+                    item.Filter = Filters;
             }));
 
         #endregion

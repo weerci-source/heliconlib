@@ -41,7 +41,7 @@ namespace Blend
 
         public int Count => Profiles.Count;
 
-        public double Ord => 70;
+        public double Ord { get; set; } = 70;
 
         public ComputeTable Compute()
         {

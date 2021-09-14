@@ -46,7 +46,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Порядковый номер метода в наборе методов
         /// </summary>
-        double Ord { get; }
+        double Ord { get; set; }
 
         /// <summary>
         /// Расчет вероятности 

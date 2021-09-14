@@ -17,6 +17,19 @@ namespace LiteGL.Converters
         public static ConvertVisibleCompute ConvertVisibleCompute { get; } = new ConvertVisibleCompute();
         public static ConvertEmptyStringToBool ConvertEmptyStringToBool { get; } = new ConvertEmptyStringToBool();
         public static ConvertNullToBool ConvertNullToBool { get; } = new ConvertNullToBool();
+        public static ConvertOrdToChecked ConvertOrdToChecked { get; } = new ConvertOrdToChecked();
+    }
+
+    public class ConvertOrdToChecked : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return System.Convert.ToInt32(value) == 10;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return 0;
+        }
     }
 
     public class ConvertVisibleCompute : IValueConverter
