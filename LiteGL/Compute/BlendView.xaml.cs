@@ -32,16 +32,56 @@ namespace LiteGL.Compute
                 switch (cb.Name)
                 {
                     case "cbxBlend":
-                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(0, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        bvm.SelectProfileCommand.Execute(
+                            new Tuple<int, Profile, Profile>(
+                                0, 
+                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
+                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
                         break;                                                                                                   
                     case "cbxFirst":                                                                                             
-                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(1, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        bvm.SelectProfileCommand.Execute(
+                            new Tuple<int, Profile, Profile>(
+                                1, 
+                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
+                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
                         break;                                                                                                   
                     case "cbxSecond":                                                                                            
-                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(2, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        bvm.SelectProfileCommand.Execute(
+                            new Tuple<int, Profile, Profile>(
+                                2, 
+                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
+                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
                         break;                                                                                                   
                     case "cbxThird":                                                                                             
-                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(3, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        bvm.SelectProfileCommand.Execute(
+                            new Tuple<int, Profile, Profile>(
+                                3, 
+                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
+                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        private void Clear_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn)
+            {
+                switch (btn.Name)
+                {
+                    case "btnBlendClear":
+                        cbxBlend.SelectedIndex = -1;
+                        break;
+                    case "btnFirstClear":
+                        cbxFirst.SelectedIndex = -1;
+                        break;
+                    case "btnSecondClear":
+                        cbxSecond.SelectedIndex = -1;
+                        break;
+                    case "btnThirdClear":
+                        cbxThird.SelectedIndex = -1;
                         break;
                     default:
                         break;

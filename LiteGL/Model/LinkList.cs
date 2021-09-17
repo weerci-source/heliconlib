@@ -42,8 +42,9 @@ namespace LiteGL.Model
                 foreach (ObservableCollection<T> item in items)
                     item.Add(r);
 
-            foreach (ObservableCollection<T> item in items)
-                item.Remove(s);
+            if (s != null)
+                foreach (ObservableCollection<T> item in items)
+                    item.Remove(s);
         }
     }
 }

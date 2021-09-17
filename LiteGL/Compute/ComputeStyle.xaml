@@ -153,7 +153,7 @@
                                             <Button 
                                                 x:Name="MinButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=min}" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Min}" 
                                                 Click="MinButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
