@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,13 +27,21 @@ namespace LiteGL.Compute
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (sender is ComboBox cb && DataContext is BlendVM bvm)
+            if (DataContext is BlendVM bvm && sender is ComboBox cb)
             {
                 switch (cb.Name)
                 {
                     case "cbxBlend":
-                        bvm.PersonViews.Skip(1).ToList().ForEach(n => n.Remove(e.AddedItems[0]));
-                        
+                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(0, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        break;                                                                                                   
+                    case "cbxFirst":                                                                                             
+                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(1, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        break;                                                                                                   
+                    case "cbxSecond":                                                                                            
+                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(2, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
+                        break;                                                                                                   
+                    case "cbxThird":                                                                                             
+                        bvm.SelectProfileCommand.Execute(new Tuple<int, Profile, Profile>(3, e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile, e.AddedItems[0] as Profile));
                         break;
                     default:
                         break;

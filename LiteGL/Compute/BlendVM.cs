@@ -18,23 +18,13 @@ namespace LiteGL.Compute
         {
             // Профили для расчета копируются
             List<Profile> list = profiles.ToList();
-            list.Add(new Profile { Name = "" });
-            PersonViews = new List<ListCollectionView>
-            {
-                new CollectionViewSource { Source = list  }.View as ListCollectionView,
-                new CollectionViewSource { Source = list }.View as ListCollectionView,
-                new CollectionViewSource { Source = list }.View as ListCollectionView,
-                new CollectionViewSource { Source = list }.View as ListCollectionView,
-            };
-            foreach (ListCollectionView item in PersonViews)
-                item.CustomSort = new SortProfileView();
-
+            ProfileList = new LinkList<Profile>(list);
             Methods = computeMethods.OrderBy(n => n.Ord);
         }
 
 
         #region Properties
-        public List<ListCollectionView> PersonViews { get; set; }
+        public LinkList<Profile> ProfileList { get; set; }
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
         private string _FirstPersonName = PluggersRes.blend_first_person;
@@ -66,7 +56,11 @@ namespace LiteGL.Compute
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
             obj =>
             {
-                
+                if (obj is Tuple<int, Profile, Profile> t)
+                {
+                    ProfileList.Select(t.Item1, t.Item2, t.Item3);
+                }
+
             }));
 
         #endregion
