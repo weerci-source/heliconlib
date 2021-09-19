@@ -58,7 +58,7 @@ namespace LiteGL.Compute
             {
                 if (obj is Tuple<int, Profile, Profile> t)
                 {
-                    ProfileList.Select(t.Item1, t.Item2, t.Item3);
+                    ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
                 }
 
             }));
