@@ -7,6 +7,7 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 
@@ -15,6 +16,13 @@ namespace Blend
     [Export(typeof(IHelMenu))]
     public class BlendMenu : IHelMenu
     {
+        private readonly ResourceDictionary _Res = new ResourceDictionary();
+
+        public BlendMenu()
+        {
+            //_Res.Source = new Uri("pack://application:,,,/LiteGL;component/App.xaml", UriKind.Absolute);
+        }
+
         public string Name { get; } = "miCalculate";
 
         private Menu _Menu;
@@ -37,15 +45,34 @@ namespace Blend
                     Header = Common.Res.MainWindow_Mix,
                     Name = "miOpenBlend",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/MixPng.png")) }, 
-                    Command = Common.Routing.GetMainVM().OpenBlendVMCommand
+                    Command = Common.Routing.GetMainVM().OpenBlendVMCommand,
                 });
 
                 return _Menu;
             }
         }
+
+        private Button _Button;
         public Button Button
         {
-            get;
+            get
+            {
+                if (_Button != null)
+                    return _Button;
+                
+                Image image = new Image();
+                image.Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/MixPng.png"));
+
+                _Button = new Button
+                {
+                    Name = "btnBlend",
+                    ToolTip = Common.Res.MainWindow_Mix,
+                    Command = Common.Routing.GetMainVM().OpenBlendVMCommand,
+                    Content = image,
+                };
+
+                return _Button;
+            }
         }
         public int Ord => 30;
     }

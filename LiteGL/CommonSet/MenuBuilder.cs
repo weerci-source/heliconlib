@@ -47,17 +47,16 @@ namespace LiteGL.CommonSet
             if (plugMenu.Button == null)
                 return;
 
-            IEnumerable<Button> buttons = dpActions.Children.OfType<Button>();
-            for (int i = 0; i < buttons.Count(); i++)
+            Button button = dpActions.Children.OfType<Button>().FirstOrDefault(n => n.Name == plugMenu.Button.Name);
+
+            if (button != null)
             {
-                if (plugMenu.Button.Name == buttons.ElementAt(i).Name)
-                {
-                    dpActions.Children.Remove(buttons.ElementAt(i));
-                    dpActions.Children.Insert(i, plugMenu.Button);
-                }
-                else
-                    dpActions.Children.Add(plugMenu.Button);
+                int idx = dpActions.Children.IndexOf(button);
+                dpActions.Children.Remove(button);
+                dpActions.Children.Insert(idx, plugMenu.Button);
             }
+            else
+                dpActions.Children.Add(plugMenu.Button);
         }
     }
 }
