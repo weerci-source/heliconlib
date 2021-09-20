@@ -41,14 +41,14 @@ namespace LiteGL.Model
            
             if (r != null)
             {
-                int i = 0;
-                if (comparer != null && items.ElementAt(0).Count > 0)
-                {
-                    foreach (var item in items.ElementAt(0))
-                        i += comparer.Compare(r, item) > 0 ? 1 : 0;
-                }
                 foreach (ObservableCollection<T> item in items)
-                    item.Insert(i, r);
+                {
+                    int ii = 0;
+                    for (int i = 0; i < item.Count; i++)
+                        ii += comparer.Compare(r, item[i]) > 0 ? 1 : 0;
+
+                    item.Insert(ii, r);
+                }
             };
 
             if (s != null)

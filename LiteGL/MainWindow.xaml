@@ -42,7 +42,10 @@
         <Border Grid.Row="1" Style="{StaticResource BorderMenu}"/>
         <Menu Style="{StaticResource MenuVisible}">
             <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_File}">
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" Command="{Binding NewProjectCommand}" InputGestureText="Ctrl+N">
+                <MenuItem 
+                    Command="{Binding NewProjectCommand}"                     
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
+                    InputGestureText="Ctrl+N">
                     <MenuItem.Icon>
                         <Image Source="img/NewProjectPng.png"/>
                     </MenuItem.Icon>
@@ -118,19 +121,28 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Admin}">
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" Command="{Binding OpenLocusViewCommand}" Visibility="{Binding LocusVisible}">
+            <MenuItem 
+                Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Admin}">
+                <MenuItem 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
+                    Command="{Binding OpenLocusViewCommand}" 
+                    Visibility="{Binding LocusVisible}">
                     <MenuItem.Icon>
                         <Image Source="img/LocusesPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" Command="{Binding ShowExpertWindowCommand}">
+                <MenuItem 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" 
+                    Command="{Binding ShowExpertWindowCommand}">
                     <MenuItem.Icon>
                         <Image Source="img/ExpertPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" Command="{Binding ShowSettingsWindowCommand}" InputGestureText="Ctrl+I">
+                <MenuItem 
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" 
+                    Command="{Binding ShowSettingsWindowCommand}" 
+                    InputGestureText="Ctrl+I">
                     <MenuItem.Icon>
                         <Image Source="img/SettingsPng.png"/>
                     </MenuItem.Icon>

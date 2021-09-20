@@ -22,7 +22,6 @@ namespace LiteGL.Compute
             Methods = computeMethods.OrderBy(n => n.Ord);
         }
 
-
         #region Properties
         public LinkList<Profile> ProfileList { get; set; }
         public IEnumerable<IComputeMethod> Methods { get; set; }

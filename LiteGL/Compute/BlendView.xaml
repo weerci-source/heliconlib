@@ -152,6 +152,7 @@
                     <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
                 </ScrollViewer.Resources>
                 <ItemsControl 
+                    x:Name="icMethods"
                     BorderThickness="0"
                     Margin="0 1"
                     HorizontalContentAlignment="Stretch"

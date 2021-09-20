@@ -170,12 +170,10 @@
                 </Style.Triggers>
             </Style>
             <Style x:Key="MenuVisible" TargetType="{x:Type Menu}" >
+                <Setter Property="Visibility" Value="Visible"/>
                 <Style.Triggers>
                     <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}" Value="False">
                         <Setter Property="Visibility" Value="Collapsed" />
-                    </DataTrigger>
-                    <DataTrigger Binding="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}" Value="True">
-                        <Setter Property="Visibility" Value="Visible" />
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
