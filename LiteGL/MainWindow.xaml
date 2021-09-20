@@ -40,9 +40,15 @@
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
         <Border Grid.Row="1" Style="{StaticResource BorderMenu}"/>
-        <Menu Style="{StaticResource MenuVisible}">
-            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_File}">
+        <Menu 
+            Name="mainMenu"
+            Style="{StaticResource MenuVisible}">
+            <MenuItem 
+                x:Name="miFile"
+                Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_File}"
+                >
                 <MenuItem 
+                    x:Name="miNewProject"
                     Command="{Binding NewProjectCommand}"                     
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
                     InputGestureText="Ctrl+N">
@@ -51,6 +57,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem 
+                    x:Name="miLoadProject"
                     Command="{Binding LoadProjectCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" 
                     InputGestureText="Ctrl+O">
@@ -59,6 +66,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem 
+                    x:Name="miSaveProject"
                     Command="{Binding SaveProjectCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" 
                     InputGestureText="Ctrl+S">
@@ -68,6 +76,7 @@
                 </MenuItem>
                 <Separator />
                 <MenuItem 
+                    x:Name="miClose"
                     Command="{Binding CloseMainWindowCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Close}" 
                     InputGestureText="Alt+F4">
@@ -76,45 +85,60 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Action}">
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" Command="{Binding OpenGeneTableCommand}" InputGestureText="Ctrl+G">
+            <MenuItem 
+                x:Name="miAction"
+                Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Action}">
+                <MenuItem 
+                    x:Name="miOpenGenTable"
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" 
+                    Command="{Binding OpenGeneTableCommand}" InputGestureText="Ctrl+G">
                     <MenuItem.Icon>
                         <Image Source="img/TableOfGenoTypePng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" Command="{Binding OpenCompareCommand}" InputGestureText="Ctrl+F">
+                <MenuItem 
+                    x:Name="miOpenCompare"
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" 
+                    Command="{Binding OpenCompareCommand}" InputGestureText="Ctrl+F">
                     <MenuItem.Icon>
                         <Image Source="img/CompareProfilePng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_ExportExpert}" Command="{Binding ExportToFileCommand}" >
+                <MenuItem 
+                    x:Name="miOpenExpert"
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_ExportExpert}" 
+                    Command="{Binding ExportToFileCommand}" >
                     <MenuItem.Icon>
                         <Image Source="/img/exportToFile.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" Command="{Binding ExportToExcelCommand}" >
+                <MenuItem 
+                    x:Name="miExpertToCard"
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_ExportToCard}" 
+                    Command="{Binding ExportToExcelCommand}" >
                     <MenuItem.Icon>
                         <Image Source="/img/ExportToExcel.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
             <MenuItem 
+                x:Name="miCalculate"
                 Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}"
-                Visibility="{Binding IsReseacheable, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}">
+                >
                 <MenuItem 
+                    x:Name="miOpenCognation"
                     Command="{Binding OpenCognationCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" 
-                    Visibility="{Binding RelativePlugs.Count, Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
                     InputGestureText="Ctrl+R">
                     <MenuItem.Icon>
                         <Image Source="img/CognationPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem 
+                    x:Name="miOpenBlend"
                     Command="{Binding OpenBlendCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" 
-                    Visibility="{Binding BlendPluggs.Count , Converter={x:Static cnv:Converters.ConvertVisibleCompute}}"
                     InputGestureText="Ctrl+B">
                     <MenuItem.Icon>
                         <Image Source="img/MixPng.png"/>
@@ -122,8 +146,10 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem 
+                x:Name="miAdmin"
                 Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Admin}">
                 <MenuItem 
+                    x:Name="miOpenLocuses"
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
                     Command="{Binding OpenLocusViewCommand}" 
                     Visibility="{Binding LocusVisible}">
@@ -132,6 +158,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem 
+                    x:Name="miOpenExperts"
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" 
                     Command="{Binding ShowExpertWindowCommand}">
                     <MenuItem.Icon>
@@ -140,6 +167,7 @@
                 </MenuItem>
                 <Separator />
                 <MenuItem 
+                    x:Name="miSettings"
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" 
                     Command="{Binding ShowSettingsWindowCommand}" 
                     InputGestureText="Ctrl+I">
@@ -148,14 +176,23 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}">
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LookHelp}" Command="{Binding HelpCommand}" CommandParameter="about">
+            <MenuItem 
+                x:Name="miHelp"
+                Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}">
+                <MenuItem 
+                    x:Name="miOpenHelp"
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LookHelp}" 
+                    Command="{Binding HelpCommand}" 
+                    CommandParameter="about">
                     <MenuItem.Icon>
                         <Image Source="img/HelpPng.png"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_About}" Command="{Binding OpenAboutBoxCommand}"/>
+                <MenuItem 
+                    x:Name="miOpenAbout"
+                    Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_About}" 
+                    Command="{Binding OpenAboutBoxCommand}"/>
             </MenuItem>
         </Menu>
         <Grid Grid.Row="2" >
@@ -288,88 +325,144 @@
                     <Setter Property="Orientation" Value="Vertical"/>
                 </Style>
             </ToolBar.Resources>
-            <DockPanel Height="22">
+            <DockPanel 
+                x:Name="dpActions"
+                Height="22">
                 <DockPanel.Resources>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
                 </DockPanel.Resources>
-                <Button x:Name="btnNewProject" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" Command="{Binding NewProjectCommand}" 
+                <Button 
+                    x:Name="btnNewProject" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
+                    Command="{Binding NewProjectCommand}" 
                     Style="{StaticResource btnNewProjectVisible}">
                     <Image Source="img/NewProjectPng.png" />
                 </Button>
-                <Button x:Name="btnLoadProject" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" Command="{Binding LoadProjectCommand}" 
+                <Button 
+                    x:Name="btnLoadProject" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" 
+                    Command="{Binding LoadProjectCommand}" 
                     Style="{StaticResource btnLoadProjectVisible}">
                     <Image Source="img/OpenProjectPng.png" />
                 </Button>
-                <Button x:Name="btnSaveProject" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" Command="{Binding SaveProjectCommand}"
+                <Button 
+                    x:Name="btnSaveProject" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" 
+                    Command="{Binding SaveProjectCommand}"
                     Style="{StaticResource btnSaveProjectVisible}">
                     <Image Source="img/SaveProjectPng.png" />
                 </Button>
                 <Separator x:Name="spProject" Style="{StaticResource groupProjectVisible}"/>
-                <Button x:Name="btnOpenProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" Command="{Binding OpenProjectProfileForm}" 
+                <Button 
+                    x:Name="btnOpenProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" 
+                    Command="{Binding OpenProjectProfileForm}" 
                     Style="{StaticResource btnOpenProfileVisible}">
                     <Image Source="img/OpenFolder_16x.png"/>
                 </Button>
-                <Button x:Name="btnLoadProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Command="{Binding LoadProfileCommand}" 
+                <Button 
+                    x:Name="btnLoadProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" 
+                    Command="{Binding LoadProfileCommand}" 
                     Style="{StaticResource btnLoadProfileVisible}">
                     <Image Source="img/Down_16.png" />
                 </Button>
-                <Button x:Name="btnAddProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" Command="{Binding AddProfileCommand}"
+                <Button 
+                    x:Name="btnAddProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" 
+                    Command="{Binding AddProfileCommand}"
                     Style="{StaticResource btnAddProfileVisible}">
                     <Image Source="img/Add_16.png" />
                 </Button>
-                <Button x:Name="btnEditProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Command="{Binding EditProfileCommand}"
+                <Button 
+                    x:Name="btnEditProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" 
+                    Command="{Binding EditProfileCommand}"
                     Style="{StaticResource btnEditProfileVisible}">
                     <Image Source="img/Edit_16.png" />
                 </Button>
-                <Button x:Name="btnDeleteProfile" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" Click="MenuItem_Click" 
+                <Button 
+                    x:Name="btnDeleteProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" 
+                    Click="MenuItem_Click" 
                     Style="{StaticResource btnDeleteProfileVisible}" IsEnabled="{Binding IsSelectedProfile}">
                     <Image Source="img/Delete_16.png" />
                 </Button>
                 <Separator x:Name="spProfile" Style="{StaticResource groupProfileVisible}"/>
-                <Button x:Name="btnGenTable" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" Command="{Binding OpenGeneTableCommand}"
+                <Button 
+                    x:Name="btnGenTable" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" 
+                    Command="{Binding OpenGeneTableCommand}"
                     Style="{StaticResource btnGenTableVisible}">
                     <Image Source="img/TableOfGenoTypePng.png" />
                 </Button>
-                <Button x:Name="btnCompare" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" Command="{Binding OpenCompareCommand}"
+                <Button 
+                    x:Name="btnCompare" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" 
+                    Command="{Binding OpenCompareCommand}"
                     Style="{StaticResource btnCompareVisible}">
                     <Image Source="img/CompareProfilePng.png" />
                 </Button>
                 <Separator x:Name="spAction" Style="{StaticResource groupActionsVisible}"/>
-                <Button x:Name="btnCognation" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" Command="{Binding OpenCognationCommand}"
+                <Button 
+                    x:Name="btnCognation" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" 
+                    Command="{Binding OpenCognationCommand}"
                     Style="{StaticResource btnCognationVisible}">
                     <Image Source="img/CognationPng.png" />
                 </Button>
-                <Button x:Name="btnBlend" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" Command="{Binding OpenBlendCommand}"
-                Style="{StaticResource btnBlendVisible}">
+                <Button 
+                    x:Name="btnBlend" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" 
+                    Command="{Binding OpenBlendCommand}"
+                    Style="{StaticResource btnBlendVisible}">
                     <Image Source="img/MixPng.png" />
                 </Button>
                 <Separator x:Name="spResearch" Style="{StaticResource groupResearchVisible}"/>
-                <Button x:Name="btnLocus" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" Command="{Binding OpenLocusViewCommand}"
+                <Button 
+                    x:Name="btnLocus" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
+                    Command="{Binding OpenLocusViewCommand}"
                     Visibility="{Binding LocusVisible}">
                     <Image Source="img/LocusesPng.png" />
                 </Button>
-                <Button x:Name="btnExpert" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" Command="{Binding ShowExpertWindowCommand}"
+                <Button 
+                    x:Name="btnExpert" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" 
+                    Command="{Binding ShowExpertWindowCommand}"
                     Style="{StaticResource btnExpertButtonVisible}">
                     <Image Source="img/ExpertPng.png" />
                 </Button>
                 <Separator x:Name="spAdmin" Style="{StaticResource groupAdminVisible}" />
-                <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" Command="{Binding ShowSettingsWindowCommand}"
+                <Button 
+                    x:Name="btnSettings"
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" 
+                    Command="{Binding ShowSettingsWindowCommand}"
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/SettingsPng.png" />
                 </Button>
                 <Separator x:Name="spExport" Style="{StaticResource groupExportVisible}" />
-                <Button x:Name="btnExportToFile" 
-                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardExportToFile}" Command="{Binding ExportToFileCommand}"
+                <Button 
+                    x:Name="btnExportToFile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardExportToFile}" 
+                    Command="{Binding ExportToFileCommand}"
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/exportToFile.png" />
                 </Button>
-                <Button x:Name="btnExportToCard" 
-                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" Command="{Binding ExportToExcelCommand}"
+                <Button 
+                    x:Name="btnExportToCard" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" 
+                    Command="{Binding ExportToExcelCommand}"
                     Style="{StaticResource btnSettingsVisible}">
                     <Image Source="img/ExportToExcel.png" />
                 </Button>
-                <Button ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" HorizontalAlignment="Right" Margin="0,0,-10,0"
-                    Style="{StaticResource btnHelpVisible}" VerticalAlignment="Bottom" Command="{Binding HelpCommand}">
+                <Button 
+                    x:Name="btnHelp"
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" 
+                    HorizontalAlignment="Right" 
+                    Margin="0,0,-10,0"
+                    Command="{Binding HelpCommand}"
+                    Style="{StaticResource btnHelpVisible}" VerticalAlignment="Bottom">
                     <Image Source="img/HelpPng.png" />
                 </Button>
             </DockPanel>

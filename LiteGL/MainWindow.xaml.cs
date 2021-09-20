@@ -23,9 +23,13 @@ namespace LiteGL
     {
         private readonly FixList profileFl;
         private CompositionContainer _container;
-        
+
         [ImportMany(typeof(IComputeMethod))]
-        private IEnumerable<Lazy<IComputeMethod>> _pluggers;
+        private IEnumerable<IComputeMethod> _ComputeMethods;
+
+        [ImportMany(typeof(IHelMenu))]
+        private IEnumerable<IHelMenu> _HelMenu;
+
 
         public MainWindow()
         {
@@ -40,6 +44,8 @@ namespace LiteGL
         {
             try
             {
+                if (!Directory.Exists("plugs"))
+                    return;
 
 #if DEBUG
                 string[] connectors = Directory.GetDirectories("plugs");
@@ -57,11 +63,17 @@ namespace LiteGL
 
                 if (DataContext is MainVM mv)
                 {
-                    foreach (Lazy<IComputeMethod> plug in _pluggers)
-                        if (plug.Value.IsBlend)
-                            mv.BlendPluggs.Add(plug.Value);
+                    foreach (IComputeMethod plug in _ComputeMethods)
+                        if (plug.IsBlend)
+                            mv.BlendPluggs.Add(plug);
                         else
-                            mv.RelativePlugs.Add(plug.Value);
+                            mv.RelativePlugs.Add(plug);
+
+                    foreach (IHelMenu plug in _HelMenu)
+                    {
+                        MenuBuilder.MixMenu(mainMenu, plug);
+                        MenuBuilder.MixButton(dpActions, plug);
+                    }
                 }
             }
             catch (Exception)

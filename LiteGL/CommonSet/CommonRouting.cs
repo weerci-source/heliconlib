@@ -261,6 +261,10 @@ namespace LiteGL.CommonSet
                 return dc.Dialogs;
             return null;
         }
+        public MainVM GetMainVM()
+        {
+            return (MainVM)Application.Current.MainWindow.DataContext;
+        }
 
         public bool MessageConfirm(bool confirm, string caption, string message, ObservableCollection<IDialogViewModel> dialogs)
         {
