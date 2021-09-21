@@ -12,6 +12,14 @@ namespace LiteGL.Compute
     /// </summary>
     public class ComputeTable : BaseNotify
     {
+
+        public ComputeTable()
+        {
+            if (ComputeMethod == null)
+                Reason = Common.Res.BlendWindow_Reason8;
+
+        }
+
         #region Properties
 
         /// <summary>
@@ -105,9 +113,8 @@ namespace LiteGL.Compute
 
         public void SetMethod(IComputeMethod cm)
         {
-            CheckReason();
-
             ComputeMethod = cm;
+            CheckReason();
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
         }

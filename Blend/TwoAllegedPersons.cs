@@ -52,6 +52,9 @@ namespace Blend
 
         public void Compute(ComputeTable ct)
         {
+            if (ct.Reason != string.Empty)
+                return;
+
             try
             {
                 // Расчет ведется только по общим локусам, поэтому удаляем все не повторяющиеся

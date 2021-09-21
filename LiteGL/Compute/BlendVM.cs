@@ -70,7 +70,7 @@ namespace LiteGL.Compute
                 {
                     ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
                     ComputeTable.SetProfiles(t.Item1, t.Item3);
-                    ComputeTable.ComputeMethod.Compute(ComputeTable);                    
+                    ComputeTable.ComputeMethod?.Compute(ComputeTable);                    
                 }
 
             }));

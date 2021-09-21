@@ -171,6 +171,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <RadioButton 
+                                Tag="{Binding Name}"
                                 Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectMethodCommand}"
                                 CommandParameter="{Binding}"
                                 GroupName="Method_calc">

@@ -1,4 +1,5 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,9 @@ namespace LiteGL.Compute
         public BlendView()
         {
             InitializeComponent();
+            string tagName = "Blend_two_alleged_persons";
+            IEnumerable<RadioButton> elements = Common.Routing.FindVisualChildren<RadioButton>(this).Where(x => x.Tag != null);
+            MessageBox.Show(elements.Select(n => n.Tag.ToString()).Aggregate((n, next) => n + "\r\n" + next));
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -88,5 +92,6 @@ namespace LiteGL.Compute
                 }
             }
         }
+
     }
 }
