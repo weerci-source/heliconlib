@@ -35,15 +35,19 @@ namespace Blend
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person},
-            new ComputeProfile{ Caption = string.Empty},
+            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person}
         };
 
-        public int Count => Profiles.Count;
+        public int Count => Profiles.Count();
 
         public double Ord { get; set; } = 30;
 
-        public ComputeTable Compute()
+        public bool CheckInclude(ComputeTable ct)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Compute(ComputeTable ct)
         {
             throw new NotImplementedException();
         }

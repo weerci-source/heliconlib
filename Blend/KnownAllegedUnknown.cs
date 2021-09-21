@@ -43,7 +43,12 @@ namespace Blend
 
         public double Ord { get; set; } = 60;
 
-        public ComputeTable Compute()
+        public bool CheckInclude(ComputeTable ct)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void Compute(ComputeTable ct)
         {
             throw new NotImplementedException();
         }

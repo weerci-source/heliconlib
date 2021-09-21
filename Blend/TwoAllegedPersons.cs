@@ -44,35 +44,44 @@ namespace Blend
 
         public double Ord { get; set; } = 10;
 
-        public ComputeTable Compute()
+        public bool CheckInclude(ComputeTable ct)
         {
-            ComputeTable result = new ComputeTable();
+            ct.Reason = ComputeCommon.BlendIsConsistOf(Profiles[0].Profile.Locuses, Profiles[1].Profile.Locuses, Profiles[2].Profile.Locuses);
+            return ct.Reason == string.Empty;
+        }
+
+        public void Compute(ComputeTable ct)
+        {
             try
             {
-                // Проверка наличия всех необходимых профилей для расчета
-                if (!ComputeCommon.CheckSelectedPersons(Profiles, result))
-                    return result;
+                // Расчет ведется только по общим локусам, поэтому удаляем все не повторяющиеся
+                ct.ClearNonSharedLocuses();
 
-                // Удаление из расчета всех нерасчетных локусов
-                foreach (ComputeProfile item in Profiles)
-                {
-                    item.Profile.Locuses = item.Profile.Locuses.Where(n => n.AllowCalc).Where(n => n.Allelies.Count() > 0).LocusOrder();
-                }
+                // Генотипы лиц должны составлять генотип смеси
+                if (!CheckInclude(ct))
+                    return;
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.PminEx(Profiles);
 
-                // Генотипы лиц должны составлять генотип смеси
-                if (!ComputeCommon.BlendIsConsistOf(result, Profiles[0].Profile.Locuses, Profiles[1].Profile.Locuses, Profiles[2].Profile.Locuses))
-                    return result;
 
-                return result;
+                //foreach (var item in Includ.CheckAndGetCommonLocuses(listFaces))
+                //{
+                //    res.Add(CalcMethod._403131(item));
+
+                //    if (res.Diff > 2)
+                //        throw new ResearchException(Common.Res.ResearchError_AlleleNotMarched);
+                //}
+
+
+                //return result;
             }
             catch (Exception e)
             {
-                return new ComputeTable { Reason = e.Message };
+                ct.Reason = e.Message;
             }
         }
+
     }
 }

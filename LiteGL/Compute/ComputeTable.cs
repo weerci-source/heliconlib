@@ -1,42 +1,34 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Converters;
+using LiteGL.Model;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LiteGL.Compute
 {
     /// <summary>
     /// Интерфейс итоговой таблицы расчета
     /// </summary>
-    public class ComputeTable
+    public class ComputeTable : BaseNotify
     {
-        public ComputeTable()
-        {
-            Reason = Common.Res.BlendWindow_Reason8;
-        }
-
-        /// <summary>
-        /// Flag indicating that the calculation was completed successfully
-        /// </summary>
-        public bool IsAborted => !string.IsNullOrEmpty(Reason);
-        
-        /// <summary>
-        /// A message string containing information about the reasons for not performing the calculation
-        /// </summary>
-        public string Reason { get; set; }
-
-        /// <summary>
-        /// Применяемый метод расчета
-        /// </summary>
-        public IComputeMethod ComputeMethod { get; set; }
+        #region Properties
 
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
         /// </summary>
-        public bool IsBlend { get; set; } = true;
+        public bool IsBlend => ComputeMethod == null || ComputeMethod.IsBlend;
+
+        private string _Reason;
+        /// <summary>
+        /// A message string containing information about the reasons for not performing the calculation
+        /// </summary>
+        public string Reason { get => _Reason; set { _Reason = value; OnPropertyChanged("Reason"); } }
 
         /// <summary>
-        /// Список лиц, участвующих в расчете
+        /// Применяемый метод расчета
         /// </summary>
-        public List<ComputeProfile> ComputeProfiles { get; set; } = new List<ComputeProfile>();
+        public IComputeMethod ComputeMethod { get; private set;}
 
         /// <summary>
         /// Поакзывает, что расчет содержит значения для отношения гипотез
@@ -67,7 +59,7 @@ namespace LiteGL.Compute
         /// Результат прямой гипотезы
         /// </summary>
         public double Direct { get; set; }
-        
+
         /// <summary>
         /// 1 / Direct
         /// </summary>
@@ -77,7 +69,12 @@ namespace LiteGL.Compute
         /// Результат обратной гипотезы
         /// </summary>
         public double Reverse { get; set; }
-        
+
+        public void ClearNonSharedLocuses()
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// 1 / Reverse
         /// </summary>
@@ -88,6 +85,54 @@ namespace LiteGL.Compute
         /// Direct / Reverse
         /// </summary>
         public double LR => Direct / Reverse;
+
+        #endregion
+
+        #region Methods
+        public void SetProfiles(int idx, Profile cp)
+        {
+            if (ComputeMethod == null)
+                return;
+
+            // Копирование профиля
+            ComputeMethod.Profiles[idx].Profile = new Profile(cp);
+
+            // Удаление из расчета всех нерасчетных локусов
+            ComputeMethod.Profiles[idx].Profile.Locuses = ComputeMethod.Profiles[idx].Profile.Locuses.Where(n => n.AllowCalc).Where(n => n.Allelies.Count() > 0).LocusOrder();
+
+            CheckReason();
+        }
+
+        public void SetMethod(IComputeMethod cm)
+        {
+            CheckReason();
+
+            ComputeMethod = cm;
+            OnPropertyChanged("ComputeMethod");
+            OnPropertyChanged("IsBlend");
+        }
+
+        #endregion
+
+
+        #region Helper
+
+        private void CheckReason()
+        {
+            Reason = string.Empty;
+
+            // Метод должен быть выбран
+            if (ComputeMethod == null)
+                Reason = Common.Res.BlendWindow_Reason8;
+
+            // Все профили должны быть заполнены
+            for (int i = 0; i < ComputeMethod.Profiles.Count; i++)
+                if (ComputeMethod.Profiles[i] == null)
+                    Reason = Common.Res.BlendWindow_Reason2;
+        }
+
+        #endregion
+
 
     }
 }

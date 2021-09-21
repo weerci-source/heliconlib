@@ -39,7 +39,7 @@ namespace LiteGL.Compute
         /// <param name="l_p2">second assumed person</param>
         /// <param name="l_p3">third assumed person</param>
         /// <returns></returns>
-        public static bool BlendIsConsistOf(ComputeTable result, IEnumerable<Locus> l_b, IEnumerable<Locus> l_p1, IEnumerable<Locus> l_p2, IEnumerable<Locus> l_p3 = null)
+        public static string BlendIsConsistOf(IEnumerable<Locus> l_b, IEnumerable<Locus> l_p1, IEnumerable<Locus> l_p2, IEnumerable<Locus> l_p3 = null)
         {
             foreach (Locus blend_item in l_b)
             {
@@ -48,13 +48,9 @@ namespace LiteGL.Compute
                 IEnumerable<string> a_3 = l_p3?.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
                 IEnumerable<string> mix = (a_3 != null) ? a_1.Union(a_2).Union(a_3) : a_1.Union(a_2);
                 if (!blend_item.Allelies.Select(n => n.Name).OrderBy(n => n).SequenceEqual(mix.OrderBy(n => n)))
-                {
-                    result.Reason = Common.Res.BlendWindow_Reason4;
-                    return false;
-                }
+                    return Common.Res.BlendWindow_Reason4;
             }
-            result.Reason = string.Empty;
-            return true;
+            return string.Empty;
         }
 
     }

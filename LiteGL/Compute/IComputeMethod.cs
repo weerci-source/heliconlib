@@ -20,12 +20,12 @@ namespace LiteGL.Compute
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
         string Code { get; }
-        
+
         /// <summary>
         /// Показывает, ялвяется ли метод итерфейса предназначенным для расчета смесей
         /// </summary>
         bool IsBlend { get; }
-        
+
         /// <summary>
         /// Имя метода расчета
         /// </summary>
@@ -34,7 +34,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
-        string Caption {  get; set; }
+        string Caption { get; set; }
 
         ObservableCollection<ComputeProfile> Profiles { get; }
 
@@ -51,8 +51,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Расчет вероятности 
         /// </summary>
-        /// <returns></returns>
-        ComputeTable Compute();
+        void Compute(ComputeTable ct);
+
+        /// <summary>
+        /// Проверка на совпадение локсов
+        /// </summary>
+        bool CheckInclude(ComputeTable ct);
     }
 
     public class ComputeProfile
@@ -66,5 +70,7 @@ namespace LiteGL.Compute
         /// Профиль
         /// </summary>
         public Profile Profile { get; set; }
+    
     }
+
 }
