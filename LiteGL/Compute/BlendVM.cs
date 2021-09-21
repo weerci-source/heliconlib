@@ -35,6 +35,9 @@ namespace LiteGL.Compute
         private string _ThirdPersonName = PluggersRes.blend_third_person;
         public string ThirdPersonName { get => _ThirdPersonName; set { _ThirdPersonName = value; OnPropertyChanged("ThirdPersonName"); } }
 
+        private ComputeTable _ComputeTable;
+        public ComputeTable ComputeTable { get => _ComputeTable; set { _ComputeTable = value; OnPropertyChanged("ComputeTable"); } }
+       
         #endregion
 
         #region Commands
@@ -48,6 +51,7 @@ namespace LiteGL.Compute
                     FirstPersonName = cm.Profiles[1].Caption;
                     SecondPersonName = cm.Profiles[2].Caption;
                     ThirdPersonName = cm.Profiles[3].Caption;
+                    ComputeTable = cm.Compute();
                 }
             }));
 
