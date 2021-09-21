@@ -67,7 +67,7 @@ namespace LiteGL.Compute
 
         private void Clear_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn)
+            if (sender is Button btn && DataContext is BlendVM dt)
             {
                 switch (btn.Name)
                 {

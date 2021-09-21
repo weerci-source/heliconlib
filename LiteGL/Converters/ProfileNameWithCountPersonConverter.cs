@@ -14,25 +14,29 @@ namespace LiteGL.Converters
     public static class Converters
     {
         public static ProfileNameWithCountPersonConverter ProfileNameWithCountPersonConverter { get; } = new ProfileNameWithCountPersonConverter();
-        public static ConvertVisibleCompute ConvertVisibleCompute { get; } = new ConvertVisibleCompute();
+
+        /// <summary>
+        /// Converts int to visible, if int is greater than zero, then visible, otherwise collapsed
+        /// </summary>
+        public static ConvertIntToVisible ConvertIntToVisible { get; } = new ConvertIntToVisible();
+
+        /// <summary>
+        /// Converts bool to visible, if bool, then visible, otherwise collapsed
+        /// </summary>
+        public static ConvertBoolToVisible ConvertBoolToVisible { get; } = new ConvertBoolToVisible();
+
+        /// <summary>
+        /// Converts string to bool, if string is empty or null, then return false, otherwise true
+        /// </summary>
         public static ConvertEmptyStringToBool ConvertEmptyStringToBool { get; } = new ConvertEmptyStringToBool();
+
+        /// <summary>
+        /// Converts null to bool, if value is null, then return false, otherwise true
+        /// </summary>
         public static ConvertNullToBool ConvertNullToBool { get; } = new ConvertNullToBool();
-        public static ConvertOrdToChecked ConvertOrdToChecked { get; } = new ConvertOrdToChecked();
     }
 
-    public class ConvertOrdToChecked : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return System.Convert.ToInt32(value) == 10;
-        }
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            return 0;
-        }
-    }
-
-    public class ConvertVisibleCompute : IValueConverter
+    public class ConvertIntToVisible : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
@@ -45,7 +49,17 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
-
+    public class ConvertBoolToVisible : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (bool)value ? Visibility.Visible : Visibility.Collapsed;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
     public class ConvertEmptyStringToBool : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

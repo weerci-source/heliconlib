@@ -1,0 +1,61 @@
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LiteGL.Compute
+{
+    public class ComputeCommon
+    {
+        /// <summary>
+        /// Checks the availability of all the profiles necessary for the calculation
+        /// </summary>
+        /// <param name="profiles">Collection of computed profiles</param>
+        /// <param name="result">Results table</param>
+        /// <returns>True if all necessary profiles is available</returns>
+        public static bool CheckSelectedPersons(ObservableCollection<ComputeProfile> profiles, ComputeTable result)
+        {
+            foreach (ComputeProfile item in profiles)
+            {
+                if (item.Profile == null)
+                {
+                    result.Reason = Common.Res.BlendWindow_Reason2;
+                    return false;
+                }
+            }
+            result.Reason = string.Empty;
+            return true;
+        }
+
+        /// <summary>
+        /// The studied mixture should consist of the same loci and alleles as the two assumed persons
+        /// </summary>
+        /// <param name="l_b">blend</param>
+        /// <param name="l_p1">first assumed person</param>
+        /// <param name="l_p2">second assumed person</param>
+        /// <param name="l_p3">third assumed person</param>
+        /// <returns></returns>
+        public static bool BlendIsConsistOf(ComputeTable result, IEnumerable<Locus> l_b, IEnumerable<Locus> l_p1, IEnumerable<Locus> l_p2, IEnumerable<Locus> l_p3 = null)
+        {
+            foreach (Locus blend_item in l_b)
+            {
+                IEnumerable<string> a_1 = l_p1.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
+                IEnumerable<string> a_2 = l_p2.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
+                IEnumerable<string> a_3 = l_p3?.FirstOrDefault(n => n.Id == blend_item.Id).Allelies.Select(n => n.Name);
+                IEnumerable<string> mix = (a_3 != null) ? a_1.Union(a_2).Union(a_3) : a_1.Union(a_2);
+                if (!blend_item.Allelies.Select(n => n.Name).OrderBy(n => n).SequenceEqual(mix.OrderBy(n => n)))
+                {
+                    result.Reason = Common.Res.BlendWindow_Reason4;
+                    return false;
+                }
+            }
+            result.Reason = string.Empty;
+            return true;
+        }
+
+    }
+}

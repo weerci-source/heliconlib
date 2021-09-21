@@ -262,6 +262,7 @@
       <DependentUpon>BlendView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Compute\BlendVM.cs" />
+    <Compile Include="Compute\ComputeCommon.cs" />
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
     <Compile Include="Compute\ComputeTable.cs" />

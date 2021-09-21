@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using LiteGL.CommonSet;
+using System.Collections.Generic;
 
 namespace LiteGL.Compute
 {
@@ -7,6 +8,21 @@ namespace LiteGL.Compute
     /// </summary>
     public class ComputeTable
     {
+        public ComputeTable()
+        {
+            Reason = Common.Res.BlendWindow_Reason8;
+        }
+
+        /// <summary>
+        /// Flag indicating that the calculation was completed successfully
+        /// </summary>
+        public bool IsAborted => !string.IsNullOrEmpty(Reason);
+        
+        /// <summary>
+        /// A message string containing information about the reasons for not performing the calculation
+        /// </summary>
+        public string Reason { get; set; }
+
         /// <summary>
         /// Применяемый метод расчета
         /// </summary>
@@ -45,31 +61,33 @@ namespace LiteGL.Compute
         /// <summary>
         /// Количество локусов, в которых не совпадают аллели
         /// </summary>
-        int Diff { get; set; }
+        public int Diff { get; set; }
 
         /// <summary>
         /// Результат прямой гипотезы
         /// </summary>
-        double Direct { get; set; }
+        public double Direct { get; set; }
+        
         /// <summary>
         /// 1 / Direct
         /// </summary>
-        double InvertDirect => 1 / Direct;
+        public double InvertDirect => 1 / Direct;
 
         /// <summary>
         /// Результат обратной гипотезы
         /// </summary>
-        double Reverse { get; set; }
+        public double Reverse { get; set; }
+        
         /// <summary>
         /// 1 / Reverse
         /// </summary>
-        double InvertReverse => 1 / Reverse;
+        public double InvertReverse => 1 / Reverse;
 
         /// <summary>
         /// Отношение вероятностей 
         /// Direct / Reverse
         /// </summary>
-        double LR => Direct / Reverse;
+        public double LR => Direct / Reverse;
 
     }
 }

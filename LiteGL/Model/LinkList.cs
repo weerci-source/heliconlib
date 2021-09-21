@@ -33,27 +33,27 @@ namespace LiteGL.Model
         /// Select element and remove this from all observable collection expected current
         /// </summary>
         /// <param name="idx">Index curretn collection</param>
-        /// <param name="r">If the selected item exists it is added to the lists of all collections</param>
-        /// <param name="s">Becomes the selected item and is removed from the available items lists</param>
-        public void Select(int idx, T r, T s, IComparer<T> comparer = null)
+        /// <param name="removed">If the selected item exists it is added to the lists of all collections</param>
+        /// <param name="added">Becomes the selected item and is removed from the available items lists</param>
+        public void Select(int idx, T removed, T added, IComparer<T> comparer = null)
         {
             IEnumerable<ObservableCollection<T>> items = _Items.Where(n => n != _Items[idx]);
            
-            if (r != null)
+            if (removed != null)
             {
                 foreach (ObservableCollection<T> item in items)
                 {
                     int ii = 0;
                     for (int i = 0; i < item.Count; i++)
-                        ii += comparer.Compare(r, item[i]) > 0 ? 1 : 0;
+                        ii += comparer.Compare(removed, item[i]) > 0 ? 1 : 0;
 
-                    item.Insert(ii, r);
+                    item.Insert(ii, removed);
                 }
             };
 
-            if (s != null)
+            if (added != null)
                 foreach (ObservableCollection<T> item in items)
-                    item.Remove(s);
+                    item.Remove(added);
         }
     }
 }

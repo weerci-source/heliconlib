@@ -7,7 +7,7 @@
         xmlns:local="clr-namespace:LiteGL.Compute"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
         xmlns:cnv="clr-namespace:LiteGL.Converters"
-        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib" d:DataContext="{d:DesignInstance Type=local:BlendVM}"
         mc:Ignorable="d"
         Title="{Binding Caption}"
         WindowStyle="None"
@@ -46,7 +46,10 @@
                         Height="22"
                         IsEnabled="{Binding ElementName=cbxBlend, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                         VerticalAlignment="Center"
-                        Click="Clear_Click">
+                        Click="Clear_Click"
+                        Command="{Binding UnSelectProfileCommand}"
+                        CommandParameter="0"
+                        >
                         <Image
                             Source="/LiteGL;component/img/Delete.png"/>
                     </Button>
@@ -81,7 +84,10 @@
                             Height="22"
                             IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
-                            Click="Clear_Click">
+                            Click="Clear_Click"
+                            Command="{Binding UnSelectProfileCommand}"
+                            CommandParameter="1"
+                            >
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -107,7 +113,9 @@
                             Height="22"
                             IsEnabled="{Binding ElementName=cbxSecond, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
-                            Click="Clear_Click">
+                            Click="Clear_Click"
+                            Command="{Binding UnSelectProfileCommand}"
+                            CommandParameter="2">
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -135,7 +143,10 @@
                             Height="22"
                             IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
-                            Click="Clear_Click">
+                            Click="Clear_Click"
+                            Command="{Binding UnSelectProfileCommand}"
+                            CommandParameter="3"
+                            >
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -189,12 +200,27 @@
                 </Button>
             </StackPanel>
         </GroupBox>
+        <StackPanel 
+            Grid.Row="1" 
+            Grid.ColumnSpan="3"
+            Visibility="{Binding ComputeTable.IsAborted, Converter={x:Static cnv:Converters.ConvertBoolToVisible}}" 
+            Panel.ZIndex="100" 
+            Height="27" 
+            Background="#FFEBEBEB"  
+            VerticalAlignment="Top" 
+            Margin="9,30,9,0">
+            <TextBlock 
+                Text="{Binding ComputeTable.Reason}" 
+                HorizontalAlignment="Center" 
+                Margin="6"/>
+        </StackPanel>
+
         <ListView 
             x:Name="lvLocuses" 
-            ItemsSource="{Binding PresenterView}" 
+            ItemsSource="{Binding ComputeTable}" 
             Grid.Row="2" 
             Margin="4" 
-            Grid.ColumnSpan="3" />
-
+            Grid.ColumnSpan="3">
+        </ListView>
     </Grid>
 </Window>

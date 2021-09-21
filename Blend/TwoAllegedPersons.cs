@@ -36,7 +36,6 @@ namespace Blend
             new ComputeProfile{Caption = PluggersRes.blend_name},
             new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = string.Empty},    
         };
 
         public int Count => Profiles.Count();
@@ -45,7 +44,27 @@ namespace Blend
 
         public ComputeTable Compute()
         {
-            throw new NotImplementedException();
+            ComputeTable result = new ComputeTable();
+            try
+            {
+                // Проверка наличия всех необходимых профилей для расчета
+                if (!ComputeCommon.CheckSelectedPersons(Profiles, result))
+                    return result;
+                
+                // Удаление из расчета всех нерасчетных локусов
+
+                // Правка частот локусов, если выбран расчет по Pmin
+
+                // Генотипы лиц должны составлять генотип смеси
+                if (!ComputeCommon.BlendIsConsistOf(result, Profiles[0].Profile.Locuses, Profiles[1].Profile.Locuses, Profiles[2].Profile.Locuses))
+                    return result;
+
+                return result;
+            }
+            catch (Exception e)
+            {
+                return new ComputeTable { Reason = e.Message };
+            }
         }
     }
 }
