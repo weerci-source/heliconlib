@@ -15,5 +15,10 @@ namespace LiteGL.Converters
             return new ObservableCollection<Profile>(((IEnumerable<Profile>)source).OrderBy(n => n, new SortProfileLinq()));
         }
 
+        public static ObservableCollection<Locus> LocusOrder<T>(this IEnumerable<T> source)
+        {
+            return new ObservableCollection<Locus>(((IEnumerable<Locus>)source).OrderBy(n => n, new SortLocusesLinq()));
+        }
+
     }
 }

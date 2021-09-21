@@ -1,5 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
+using LiteGL.Research;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -50,10 +52,16 @@ namespace Blend
                 // Проверка наличия всех необходимых профилей для расчета
                 if (!ComputeCommon.CheckSelectedPersons(Profiles, result))
                     return result;
-                
+
                 // Удаление из расчета всех нерасчетных локусов
+                foreach (ComputeProfile item in Profiles)
+                {
+                    item.Profile.Locuses = item.Profile.Locuses.Where(n => n.AllowCalc).Where(n => n.Allelies.Count() > 0).LocusOrder();
+                }
 
                 // Правка частот локусов, если выбран расчет по Pmin
+                if (Common.Settings.Pmin)
+                    CorrectData.PminEx(Profiles);
 
                 // Генотипы лиц должны составлять генотип смеси
                 if (!ComputeCommon.BlendIsConsistOf(result, Profiles[0].Profile.Locuses, Profiles[1].Profile.Locuses, Profiles[2].Profile.Locuses))

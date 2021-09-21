@@ -164,6 +164,14 @@ namespace LiteGL.Model
         public string Panel { get; set; }
         #endregion
 
+        public static int Ordering(Locus a, Locus b)
+        {
+            int result = b.AllowCalc.CompareTo(a.AllowCalc); //OrderByDescending - first b, then a
+            if (result == 0)
+                result = a.Ord.CompareTo(b.Ord);
+            return result;
+        }
+
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>
@@ -200,6 +208,17 @@ namespace LiteGL.Model
             int hashLocusId = locus.Id.GetHashCode();
 
             return hashLocusId ^ hashLocusName;
+        }
+    }
+
+    /// <summary>
+    /// Comparer for locus for Linq extention
+    /// </summary>
+    public class SortLocusesLinq : IComparer<Locus>
+    {
+        public int Compare(Locus x, Locus y)
+        {
+            return Locus.Ordering(x, y);
         }
     }
 
