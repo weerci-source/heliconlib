@@ -34,6 +34,13 @@ namespace LiteGL.Converters
         /// Converts null to bool, if value is null, then return false, otherwise true
         /// </summary>
         public static ConvertNullToBool ConvertNullToBool { get; } = new ConvertNullToBool();
+
+        /// <summary>
+        /// Converts string to Visiable, if string is empty or null, then return Collapsed, otherwise Visiable
+        /// </summary>
+        public static ConvertEmptyStringToVisible ConvertEmptyStringToVisible { get; } = new ConvertEmptyStringToVisible();
+
+        public static ConverCompMethodToWidth ConverCompMethodToWidth { get; } = new ConverCompMethodToWidth();
     }
 
     public class ConvertIntToVisible : IValueConverter
@@ -71,6 +78,17 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
+    public class ConvertEmptyStringToVisible : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (string)value == string.Empty ? Visibility.Collapsed : Visibility.Visible;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
     public class ConvertNullToBool : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -82,7 +100,23 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
-
+    public class ConverCompMethodToWidth : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            switch ((string)value)
+            {
+                case "Blend_two_alleged_persons":
+                    return 0;
+                default:
+                    return 150;
+            }
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
 
 public class ProfileNameWithCountPersonConverter : IValueConverter

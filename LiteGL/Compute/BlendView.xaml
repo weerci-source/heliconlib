@@ -7,8 +7,11 @@
         xmlns:local="clr-namespace:LiteGL.Compute"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
         xmlns:cnv="clr-namespace:LiteGL.Converters"
+        xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
         Loaded="Window_Loaded"
-        xmlns:sys="clr-namespace:System;assembly=mscorlib" d:DataContext="{d:DesignInstance Type=local:BlendVM}"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib" 
+        d:DataContext="{d:DesignInstance Type=local:BlendVM}"
+        xmlns:gh="clr-namespace:LiteGL.Frames"        
         mc:Ignorable="d"
         Title="{Binding Caption}"
         WindowStyle="None"
@@ -27,6 +30,7 @@
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <GroupBox
+            x:Name="gbBlend"
             Header="{x:Static cs:PluggersRes.blend_name}"
             Margin="4,0">
             <StackPanel >
@@ -66,6 +70,7 @@
                         <ColumnDefinition/>
                     </Grid.ColumnDefinitions>
                     <TextBlock 
+                        x:Name="tbFirstPerson"
                         Text="{Binding FirstPersonName}" 
                         VerticalAlignment="Center"/>
                     <DockPanel Grid.Column="1" >
@@ -94,11 +99,12 @@
                         </Button>
                     </DockPanel>
                     <TextBlock 
+                        x:Name="tbSecondPerson"
                         Text="{Binding SecondPersonName}" 
                         Grid.Row="1" 
                         VerticalAlignment="Center"/>
                     <DockPanel Grid.Row="1" Grid.Column="1" >
-                    <ComboBox
+                        <ComboBox
                         Name="cbxSecond"
                         ItemsSource="{Binding ProfileList[2]}" 
                         Margin="1" 
@@ -204,7 +210,7 @@
         <StackPanel 
             Grid.Row="1" 
             Grid.ColumnSpan="3"
-            Visibility="{Binding ComputeTable.IsAborted, Converter={x:Static cnv:Converters.ConvertBoolToVisible}}" 
+            Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertEmptyStringToVisible}}" 
             Panel.ZIndex="100" 
             Height="27" 
             Background="#FFEBEBEB"  
@@ -215,13 +221,112 @@
                 HorizontalAlignment="Center" 
                 Margin="6"/>
         </StackPanel>
-
         <ListView 
             x:Name="lvLocuses" 
-            ItemsSource="{Binding ComputeTable}" 
+            ItemsSource="{Binding ComputeTable.Items}" 
             Grid.Row="2" 
             Margin="4" 
             Grid.ColumnSpan="3">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                <Grid>
+                                    <GridViewRowPresenter/>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn 
+                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
+                        DisplayMemberBinding="{Binding Direct.Locus.Name}" 
+                        Width="100"/>
+                    <GridViewColumn 
+                        Header="{Binding ElementName=gbBlend, Path=Header}" 
+                        Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <gh:FrameCompare ItemsSource="{Binding Direct.BlendAllelies}" Grid.Column="1" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ElementName=tbFirstPerson, Path=Text}" 
+                        Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <gh:FrameCompare ItemsSource="{Binding Direct.FirstAllelies}" Grid.Column="1" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ElementName=tbSecondPerson, Path=Text}" 
+                        Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <gh:FrameCompare ItemsSource="{Binding Direct.SecondAllelies}" Grid.Column="1" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ElementName=tbThird, Path=Text}" 
+                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <gh:FrameCompare ItemsSource="{Binding Direct.ThirdAllelies}" Grid.Column="1" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_FreqAllele}"
+                        Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <toolkit:RichTextBox 
+                                    Text="{Binding Direct.FreqAllelies}" 
+                                    Style="{StaticResource RichEditor}">
+                                    <toolkit:RichTextBox.TextFormatter>
+                                        <toolkit:RtfFormatter/>
+                                    </toolkit:RichTextBox.TextFormatter>
+                                </toolkit:RichTextBox>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_DirectHypo}" 
+                        Width="150" >
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <toolkit:RichTextBox 
+                                    Text="{Binding Direct.ResultFormula.Formula}" 
+                                    Style="{StaticResource RichEditor}">
+                                    <toolkit:RichTextBox.TextFormatter>
+                                        <toolkit:RtfFormatter />
+                                    </toolkit:RichTextBox.TextFormatter>
+                                </toolkit:RichTextBox>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_ResultD_1}" 
+                        Width="150">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
         </ListView>
     </Grid>
 </Window>

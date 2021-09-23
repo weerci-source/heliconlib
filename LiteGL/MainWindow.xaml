@@ -123,7 +123,7 @@
                 </MenuItem>
             </MenuItem>
             <MenuItem 
-                x:Name="miCalculate"
+                Name="miCalculate"
                 Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Counting}"
                 >
                 <MenuItem 
@@ -136,7 +136,7 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem 
-                    x:Name="miOpenBlend"
+                    Name="miOpenBlend"
                     Command="{Binding OpenBlendCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" 
                     InputGestureText="Ctrl+B">

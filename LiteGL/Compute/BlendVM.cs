@@ -87,6 +87,12 @@ namespace LiteGL.Compute
 
             }));
 
+        private RelayCommand _ToWordCommand;
+        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+            obj =>
+            { 
+            
+            }));
         #endregion
     }
 }

@@ -94,7 +94,10 @@ namespace Blend
                         Direct = new ComputeRow
                         {
                             Locus = item,
-                            ResearchAllelies = item.Allelies,
+                            BlendAllelies = item.Allelies,
+                            FirstAllelies = l1.Allelies,
+                            SecondAllelies = l2.Allelies,
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf),
                             ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 2)
                         }
                     });

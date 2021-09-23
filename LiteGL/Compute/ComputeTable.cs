@@ -83,14 +83,6 @@ namespace LiteGL.Compute
         public double Reverse { get; set; }
 
         /// <summary>
-        /// Удаляются все не повторяющиеся в каждом из профилей локусы
-        /// </summary>
-        public void ClearNonSharedLocuses()
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
         /// 1 / Reverse
         /// </summary>
         public double InvertReverse => 1 / Reverse;

@@ -31,15 +31,35 @@ namespace LiteGL.Compute
         public bool IsMutant { get; set; }
 
         /// <summary>
-        /// Общие аллели локуса для вычисляемых лиц 
+        /// Список мутированных аллелей
         /// </summary>
         public List<Allele> MutantAllele { get; set; }
 
         /// <summary>
-        /// Список аллелей по которым ведется расчет
+        /// Список аллелей смеси по которым ведется расчет
         /// </summary>
-        public IEnumerable<Allele> ResearchAllelies {  get; set; } = new List<Allele>();
+        public IEnumerable<Allele> BlendAllelies {  get; set; } = new List<Allele>();
 
+        /// <summary>
+        /// Список аллелей первого лица
+        /// </summary>
+        public IEnumerable<Allele> FirstAllelies { get; set; } = new List<Allele>();
+
+        /// <summary>
+        /// Список аллелей второго лица
+        /// </summary>
+        public IEnumerable<Allele> SecondAllelies { get; set; } = new List<Allele>();
+
+        /// <summary>
+        /// Список аллелей третьего лица
+        /// </summary>
+        public IEnumerable<Allele> ThirdAllelies { get; set; } = new List<Allele>();
+
+        /// <summary>
+        /// Частоты аллелей
+        /// </summary>
+        public string FreqAllelies { get; set; }
+        
         /// <summary>
         /// Результат вычисления гипотезы для локуса и формула расчета
         /// </summary>
