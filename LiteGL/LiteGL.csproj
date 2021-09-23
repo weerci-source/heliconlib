@@ -247,6 +247,7 @@
     <Compile Include="CommonSet\CommonRes.cs" />
     <Compile Include="CommonSet\CommonRouting.cs" />
     <Compile Include="CommonSet\CommonSettings.cs" />
+    <Compile Include="CommonSet\ComputeOut.cs" />
     <Compile Include="CommonSet\ErrorHandling.cs" />
     <Compile Include="CommonSet\IHelMenu.cs" />
     <Compile Include="CommonSet\Hooks.cs" />

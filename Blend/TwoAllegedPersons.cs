@@ -89,18 +89,20 @@ namespace Blend
                         return;
                     }
 
-                    //ct.Add(new ComputeRow
-                    //{
-                    //    Locus = item,
-                    //    ResearchAllelies = item.Allelies,
-                    //    //ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 2)
-                    //});
+                    ct.Add(new ComputeRows
+                    {
+                        Direct = new ComputeRow
+                        {
+                            Locus = item,
+                            ResearchAllelies = item.Allelies,
+                            ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 2)
+                        }
+                    });
 
-                    //if (ct.Diff > 2)
-                    //    throw new ResearchException(Common.Res.ResearchError_AlleleNotMarched);
+                    if (ct.Diff > 2)
+                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
-
             }
             catch (Exception e)
             {

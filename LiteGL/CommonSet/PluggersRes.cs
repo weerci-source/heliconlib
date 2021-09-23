@@ -139,5 +139,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string blend_reports { get; set; } = "Отчетность";
 
+        /// <summary>
+        /// Calculation is impossible - more than 3 mismatched alleles, Расчет невозможен - более 3 несовпадающих аллелей
+        /// </summary>
+        public static string researcherror_allelenotmarched { get; set; } = "Расчет невозможен - более 3 несовпадающих аллелей";
+
     }
 }

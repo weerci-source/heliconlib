@@ -56,6 +56,10 @@ namespace LiteGL.Compute
         public void Add(ComputeRows rows)
         {
             Items.Add(rows);
+            Diff = rows.Direct.IsMutant ? Diff++ : Diff;
+            Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
+            if (rows.Reverse != null)
+                Reverse *= rows.Reverse.ResultFormula.Result;
         }
 
         /// <summary>
@@ -100,22 +104,25 @@ namespace LiteGL.Compute
         #endregion
 
         #region Methods
-        public void SetProfiles(int idx, Profile cp)
+        public bool SetProfiles(int idx, Profile cp)
         {
             if (ComputeMethod == null)
-                return;
-
+            {
+                Reason = Common.Res.BlendWindow_Reason8;
+                return false;
+            }
+            
             ComputeMethod.Profiles[idx].Profile = cp;
 
-            CheckReason();
+            return CheckReason();
         }
 
-        public void SetMethod(IComputeMethod cm)
+        public bool SetMethod(IComputeMethod cm)
         {
             ComputeMethod = cm;
-            CheckReason();
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
+            return CheckReason();
         }
 
         #endregion
@@ -123,7 +130,7 @@ namespace LiteGL.Compute
 
         #region Helper
 
-        private void CheckReason()
+        private bool CheckReason()
         {
             Reason = string.Empty;
 
@@ -133,8 +140,13 @@ namespace LiteGL.Compute
 
             // Все профили должны быть заполнены
             for (int i = 0; i < ComputeMethod.Profiles.Count; i++)
-                if (ComputeMethod.Profiles[i] == null)
+                if (ComputeMethod.Profiles[i].Profile == null)
+                { 
                     Reason = Common.Res.BlendWindow_Reason2;
+                    break;
+                }
+
+            return Reason == string.Empty;
         }
 
         #endregion

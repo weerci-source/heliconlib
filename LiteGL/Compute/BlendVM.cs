@@ -56,8 +56,9 @@ namespace LiteGL.Compute
                     FirstPersonName = cm.Profiles[1].Caption;
                     SecondPersonName = cm.Profiles[2].Caption;
                     ThirdPersonName = cm.Count > 3 ? cm.Profiles[3].Caption : string.Empty;
-                    ComputeTable.SetMethod(cm);
-                    cm.Compute(ComputeTable);
+                    if (ComputeTable.SetMethod(cm))
+                        cm.Compute(ComputeTable);
+
                 }
             }));
 
@@ -68,8 +69,8 @@ namespace LiteGL.Compute
                 if (obj is Tuple<int, Profile, Profile> t)
                 {
                     ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                    ComputeTable.SetProfiles(t.Item1, t.Item3);
-                    ComputeTable.ComputeMethod?.Compute(ComputeTable);                    
+                    if (ComputeTable.SetProfiles(t.Item1, t.Item3))
+                        ComputeTable.ComputeMethod?.Compute(ComputeTable);
                 }
 
             }));
@@ -80,8 +81,8 @@ namespace LiteGL.Compute
             {
                 if (obj is int idx)
                 {
-                    ComputeTable.SetProfiles(idx, null);
-                    ComputeTable.ComputeMethod.Compute(ComputeTable);
+                    if (ComputeTable.SetProfiles(idx, null))
+                        ComputeTable.ComputeMethod.Compute(ComputeTable);
                 }
 
             }));
