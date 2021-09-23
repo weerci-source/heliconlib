@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
+using LiteGL.Model;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -25,11 +26,11 @@ namespace Blend
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
         public string Code => "011";
-        
+
         public bool IsBlend => true;
 
-        public string Name => "Blend_two_alleged_persons"; 
-        
+        public string Name => "Blend_two_alleged_persons";
+
         private string _Caption = PluggersRes.b_method_two_alleged;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
 
@@ -57,28 +58,49 @@ namespace Blend
 
             try
             {
-                // Расчет ведется только по общим локусам, поэтому удаляем все не повторяющиеся
-                ct.ClearNonSharedLocuses();
-
-                // Генотипы лиц должны составлять генотип смеси
-                if (!CheckInclude(ct))
-                    return;
+                // Копирование профилей
+                IEnumerable<Profile> profiles = Profiles.Select(n => new Profile(n.Profile));
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
-                    CorrectData.PminEx(Profiles);
+                    CorrectData.Pmin(profiles.ToList());
 
 
-                //foreach (var item in Includ.CheckAndGetCommonLocuses(listFaces))
-                //{
-                //    res.Add(CalcMethod._403131(item));
+                foreach (Locus item in profiles.ElementAt(0).Locuses/*Расчет ведется по смеси*/)
+                {
+                    // Удаление не расчетных локусов
+                    if (!item.AllowCalc || item.Allelies.Count == 0)
+                        continue;
 
-                //    if (res.Diff > 2)
-                //        throw new ResearchException(Common.Res.ResearchError_AlleleNotMarched);
-                //}
+                    Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+                    Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
+                    // Расчет ведется только по общим локсам
+                    if (l1 == null || l2 == null)
+                        continue;
 
-                //return result;
+                    // Генотипы лиц должны составлять генотип смеси
+                    IEnumerable<string> a_item = item.Allelies.Select(n => n.Name);
+                    IEnumerable<string> a1 = l1.Allelies.Select(n => n.Name);
+                    IEnumerable<string> a2 = l2.Allelies.Select(n => n.Name);
+                    if (!a_item.OrderBy(n => n).SequenceEqual(a1.Union(a2).OrderBy(n => n)))
+                    {
+                        ct.Reason = Common.Res.BlendWindow_Reason4;
+                        return;
+                    }
+
+                    //ct.Add(new ComputeRow
+                    //{
+                    //    Locus = item,
+                    //    ResearchAllelies = item.Allelies,
+                    //    //ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 2)
+                    //});
+
+                    //if (ct.Diff > 2)
+                    //    throw new ResearchException(Common.Res.ResearchError_AlleleNotMarched);
+
+                }
+
             }
             catch (Exception e)
             {

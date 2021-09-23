@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.ViewModels;
 using System;
@@ -16,9 +17,7 @@ namespace LiteGL.Compute
 
         public BlendVM(IEnumerable<Profile> profiles, IEnumerable<IComputeMethod> computeMethods) : base(true)
         {
-            // Профили для расчета копируются
-            List<Profile> list = profiles.ToList();
-            ProfileList = new LinkList<Profile>(list);
+            ProfileList = new LinkList<Profile>(profiles);
             Methods = computeMethods.OrderBy(n => n.Ord);
             ComputeTable = new ComputeTable();
         }

@@ -78,6 +78,9 @@ namespace LiteGL.Compute
         /// </summary>
         public double Reverse { get; set; }
 
+        /// <summary>
+        /// Удаляются все не повторяющиеся в каждом из профилей локусы
+        /// </summary>
         public void ClearNonSharedLocuses()
         {
             throw new NotImplementedException();
@@ -102,11 +105,7 @@ namespace LiteGL.Compute
             if (ComputeMethod == null)
                 return;
 
-            // Копирование профиля
-            ComputeMethod.Profiles[idx].Profile = new Profile(cp);
-
-            // Удаление из расчета всех нерасчетных локусов
-            ComputeMethod.Profiles[idx].Profile.Locuses = ComputeMethod.Profiles[idx].Profile.Locuses.Where(n => n.AllowCalc).Where(n => n.Allelies.Count() > 0).LocusOrder();
+            ComputeMethod.Profiles[idx].Profile = cp;
 
             CheckReason();
         }

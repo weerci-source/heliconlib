@@ -7,6 +7,7 @@
         xmlns:local="clr-namespace:LiteGL.Compute"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
         xmlns:cnv="clr-namespace:LiteGL.Converters"
+        Loaded="Window_Loaded"
         xmlns:sys="clr-namespace:System;assembly=mscorlib" d:DataContext="{d:DesignInstance Type=local:BlendVM}"
         mc:Ignorable="d"
         Title="{Binding Caption}"
@@ -172,8 +173,7 @@
                         <DataTemplate>
                             <RadioButton 
                                 Tag="{Binding Name}"
-                                Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectMethodCommand}"
-                                CommandParameter="{Binding}"
+                                Checked="RadioButton_Checked"
                                 GroupName="Method_calc">
                                 <TextBlock 
                                     Text="{Binding Caption}"/>

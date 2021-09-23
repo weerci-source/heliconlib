@@ -24,10 +24,8 @@ namespace LiteGL.Compute
         public BlendView()
         {
             InitializeComponent();
-            string tagName = "Blend_two_alleged_persons";
-            IEnumerable<RadioButton> elements = Common.Routing.FindVisualChildren<RadioButton>(this).Where(x => x.Tag != null);
-            MessageBox.Show(elements.Select(n => n.Tag.ToString()).Aggregate((n, next) => n + "\r\n" + next));
         }
+
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -93,5 +91,18 @@ namespace LiteGL.Compute
             }
         }
 
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            Common.Routing.FindVisualChildren<RadioButton>(this).FirstOrDefault(x => x.Tag != null && x.Tag.ToString() == "Blend_two_alleged_persons").IsChecked = true;
+        }
+
+        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && DataContext is BlendVM dc)
+            {
+                dc.SelectMethodCommand.Execute(rb.DataContext);
+            }
+
+        }
     }
 }
