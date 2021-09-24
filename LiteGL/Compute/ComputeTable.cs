@@ -126,6 +126,7 @@ namespace LiteGL.Compute
         public bool SetMethod(IComputeMethod cm)
         {
             ComputeMethod = cm;
+            
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
             return CheckReason();

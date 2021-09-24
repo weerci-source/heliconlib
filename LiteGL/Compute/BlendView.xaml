@@ -259,7 +259,7 @@
                                 <Setter.Value>
                                     <ControlTemplate TargetType="{x:Type ListViewItem}">
                                         <DockPanel 
-                                            Height="25" 
+                                            Height="24" 
                                             Width="{Binding ElementName=lvLocuses, Converter={x:Static cnv:Converters.ConvertMethodToTotalWidth}}"
                                             Background="#FFEBEBEB" 
                                             Margin="3" 
@@ -268,6 +268,7 @@
                                                 Text="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Inverse}"
                                                 VerticalAlignment="Center" 
                                                 HorizontalAlignment="Left"
+                                                Margin="3,0"
                                                 FontSize="14"/>
                                             <TextBlock 
                                                 Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.ComputeTable.InvertDirect, StringFormat={}{0:E3}}" 
