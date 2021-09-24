@@ -60,7 +60,7 @@ namespace Blend
                     CorrectData.Pmin(profiles.ToList());
 
 
-                foreach (Locus item in profiles.ElementAt(0).Locuses/*Расчет ведется по смеси*/)
+                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по смеси*/)
                 {
                     // Удаление не расчетных локусов
                     if (!item.AllowCalc || item.Allelies.Count == 0)

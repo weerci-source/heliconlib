@@ -260,6 +260,9 @@
       <DependentUpon>BlendView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Compute\BlendVM.cs" />
+    <Compile Include="Compute\ComputeAlleleFrame.xaml.cs">
+      <DependentUpon>ComputeAlleleFrame.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Compute\ComputeCommon.cs" />
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
@@ -428,6 +431,10 @@
       <DependentUpon>TrialView.xaml</DependentUpon>
     </Compile>
     <Page Include="Compute\BlendView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Compute\ComputeAlleleFrame.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

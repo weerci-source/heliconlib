@@ -1,4 +1,5 @@
-﻿using LiteGL.Compute;
+﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -40,7 +41,16 @@ namespace LiteGL.Converters
         /// </summary>
         public static ConvertEmptyStringToVisible ConvertEmptyStringToVisible { get; } = new ConvertEmptyStringToVisible();
 
+        /// <summary>
+        /// Convert name of method and name of filed to with for grid control
+        /// </summary>
         public static ConverCompMethodToWidth ConverCompMethodToWidth { get; } = new ConverCompMethodToWidth();
+
+        /// <summary>
+        /// Convert name of method and name of filed to caption for grid control
+        /// </summary>
+        public static ConverCompMethodToCaption ConverCompMethodToCaption { get; } = new ConverCompMethodToCaption();
+
     }
 
     public class ConvertIntToVisible : IValueConverter
@@ -104,10 +114,31 @@ namespace LiteGL.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            switch ((string)value)
+            string method = (string)value;
+            string field = (string)parameter;
+
+            switch (method)
             {
                 case "Blend_two_alleged_persons":
-                    return 0;
+                    if (field == "fldThird")
+                        return 0;
+                    else
+                        break;
+                default:
+                    break;
+            }
+            switch (field)
+            {
+                case "fldThird":
+                case "fldSecond":
+                case "fldFirst":
+                    return 105;
+                case "fldFreq":
+                    return 150;
+                case "fldFormula":
+                    return 210;
+                case "fldResult":
+                    return 110;
                 default:
                     return 150;
             }
@@ -117,6 +148,35 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
+    public class ConverCompMethodToCaption : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string method = (string)value;
+            string field = (string)parameter;
+
+            switch (method)
+            {
+                case "Blend_two_alleged_persons":
+                    switch (field)
+                    {
+                        case "fldResult":
+                            return Common.Res.CompareWindow_Result;
+                        case "fldFormula":
+                            return Common.Res.CompareWindow_Formula;
+                        default:
+                            return string.Empty;
+                    }
+                default:
+                    return string.Empty;
+            }
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
 }
 
 public class ProfileNameWithCountPersonConverter : IValueConverter

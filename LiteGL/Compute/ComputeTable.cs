@@ -32,7 +32,18 @@ namespace LiteGL.Compute
         /// <summary>
         /// A message string containing information about the reasons for not performing the calculation
         /// </summary>
-        public string Reason { get => _Reason; set { _Reason = value; OnPropertyChanged("Reason"); } }
+        public string Reason 
+        { 
+            get => _Reason; 
+            set 
+            { 
+                _Reason = value;
+                if (value != string.Empty)
+                    Items.Clear();
+                
+                OnPropertyChanged("Reason"); 
+            } 
+        }
 
         /// <summary>
         /// Применяемый метод расчета
@@ -100,6 +111,7 @@ namespace LiteGL.Compute
         #region Methods
         public bool SetProfiles(int idx, Profile cp)
         {
+            
             if (ComputeMethod == null)
             {
                 Reason = Common.Res.BlendWindow_Reason8;

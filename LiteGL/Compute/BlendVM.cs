@@ -60,7 +60,6 @@ namespace LiteGL.Compute
                     ThirdPersonName = cm.Count > 3 ? cm.Profiles[3].Caption : string.Empty;
                     if (ComputeTable.SetMethod(cm))
                         cm.Compute(ComputeTable);
-
                 }
             }));
 

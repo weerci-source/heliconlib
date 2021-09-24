@@ -85,7 +85,12 @@
                     VerticalAlignment="Top" Margin="9,30,9,0">
             <TextBlock Text="{Binding ShowReasonText}" HorizontalAlignment="Center" Margin="6"/>
         </StackPanel>
-        <ListView x:Name="lvLocuses" ItemsSource="{Binding PresenterView}" Grid.Row="2" Margin="5" Grid.ColumnSpan="2" >
+        <ListView 
+            x:Name="lvLocuses" 
+            ItemsSource="{Binding PresenterView}" 
+            Grid.Row="2" 
+            Margin="5" 
+            Grid.ColumnSpan="2" >
             <ListView.ItemContainerStyle >
                 <Style TargetType="ListViewItem">
                     <Style.Triggers>
