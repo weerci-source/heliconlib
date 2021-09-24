@@ -23,12 +23,12 @@ namespace Blend
             for (int i = 0; i < alleles.Length; i++)
                 if (i < alleles.Length - 1)
                     sb.Append(format == OutFormat.Rtf ?
-                            $@"\fs23\i p\i0{{\sub {alleles[i].Name}}}=\fs19 {alleles[i].Freq}; " :
+                            $@"\fs23{{\i p}}{{\i0\sub {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}; " :
                             $"P{alleles[i].Name}={alleles[i].Freq}; "
                             );
                 else
                     sb.Append(format == OutFormat.Rtf ?
-                        $@"\fs23\i p\i0{{\sub {alleles[i].Name}}}=\fs19 {alleles[i].Freq}" :
+                        $@"\fs23{{\i p}}{{\i0\sub {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}" :
                         $"P{alleles[i].Name}={alleles[i].Freq}"
                         );
             return sb.ToString();

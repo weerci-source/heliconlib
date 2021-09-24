@@ -1,10 +1,5 @@
 ﻿using LiteGL.Model;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LiteGL.Compute
 {
@@ -53,10 +48,6 @@ namespace LiteGL.Compute
         /// </summary>
         void Compute(ComputeTable ct);
 
-        /// <summary>
-        /// Проверка на совпадение локсов
-        /// </summary>
-        bool CheckInclude(ComputeTable ct);
     }
 
     public class ComputeProfile
@@ -70,7 +61,7 @@ namespace LiteGL.Compute
         /// Профиль
         /// </summary>
         public Profile Profile { get; set; }
-    
+
     }
 
 }

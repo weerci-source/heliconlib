@@ -195,6 +195,7 @@
             Header="{x:Static cs:PluggersRes.blend_reports}">
             <StackPanel>
                 <CheckBox 
+                    x:Name="cbInvert"
                     Margin="4"
                     Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}"/>
                 <Button 
@@ -251,7 +252,10 @@
                         Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <gh:FrameCompare ItemsSource="{Binding Direct.BlendAllelies}" Grid.Column="1" VerticalAlignment="Center"/>
+                                <gh:FrameCompare 
+                                    ItemsSource="{Binding Direct.BlendAllelies}" 
+                                    Grid.Column="1" 
+                                    VerticalAlignment="Center"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>

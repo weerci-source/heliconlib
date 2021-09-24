@@ -3,6 +3,7 @@ using LiteGL.Converters;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace LiteGL.Compute
@@ -46,7 +47,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Строки таблицы
         /// </summary>
-        public List<ComputeRows> Items { get; set; } = new List<ComputeRows>();
+        public ObservableCollection<ComputeRows> Items { get; set; } = new ObservableCollection<ComputeRows>();
 
         /// <summary>
         /// Добавление локусов в итоговую таблицу расчета
@@ -60,6 +61,7 @@ namespace LiteGL.Compute
             Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
             if (rows.Reverse != null)
                 Reverse *= rows.Reverse.ResultFormula.Result;
+            //OnPropertyChanged("Items");
         }
 
         /// <summary>

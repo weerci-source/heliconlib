@@ -45,12 +45,6 @@ namespace Blend
 
         public double Ord { get; set; } = 10;
 
-        public bool CheckInclude(ComputeTable ct)
-        {
-            ct.Reason = ComputeCommon.BlendIsConsistOf(Profiles[0].Profile.Locuses, Profiles[1].Profile.Locuses, Profiles[2].Profile.Locuses);
-            return ct.Reason == string.Empty;
-        }
-
         public void Compute(ComputeTable ct)
         {
             if (ct.Reason != string.Empty)

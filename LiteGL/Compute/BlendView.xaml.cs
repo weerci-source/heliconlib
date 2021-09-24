@@ -36,28 +36,28 @@ namespace LiteGL.Compute
                     case "cbxBlend":
                         bvm.SelectProfileCommand.Execute(
                             new Tuple<int, Profile, Profile>(
-                                0, 
+                                0,
                                 e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
                                 e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;                                                                                                   
-                    case "cbxFirst":                                                                                             
+                        break;
+                    case "cbxFirst":
                         bvm.SelectProfileCommand.Execute(
                             new Tuple<int, Profile, Profile>(
-                                1, 
+                                1,
                                 e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
                                 e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;                                                                                                   
-                    case "cbxSecond":                                                                                            
+                        break;
+                    case "cbxSecond":
                         bvm.SelectProfileCommand.Execute(
                             new Tuple<int, Profile, Profile>(
-                                2, 
+                                2,
                                 e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
                                 e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;                                                                                                   
-                    case "cbxThird":                                                                                             
+                        break;
+                    case "cbxThird":
                         bvm.SelectProfileCommand.Execute(
                             new Tuple<int, Profile, Profile>(
-                                3, 
+                                3,
                                 e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
                                 e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
                         break;

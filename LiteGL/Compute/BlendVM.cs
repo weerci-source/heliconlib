@@ -18,6 +18,8 @@ namespace LiteGL.Compute
         public BlendVM(IEnumerable<Profile> profiles, IEnumerable<IComputeMethod> computeMethods) : base(true)
         {
             ProfileList = new LinkList<Profile>(profiles);
+            foreach (IComputeMethod item in computeMethods)
+                item.Profiles.ToList().ForEach(n => n.Profile = null);
             Methods = computeMethods.OrderBy(n => n.Ord);
             ComputeTable = new ComputeTable();
         }
