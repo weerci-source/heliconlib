@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 
 namespace LiteGL.Converters
@@ -51,6 +52,9 @@ namespace LiteGL.Converters
         /// </summary>
         public static ConverCompMethodToCaption ConverCompMethodToCaption { get; } = new ConverCompMethodToCaption();
 
+        public static ConvertOutFormatToValue ConvertOutFormatToValue { get; } = new ConvertOutFormatToValue();
+
+        public static ConvertMethodToTotalWidth ConvertMethodToTotalWidth { get; } = new ConvertMethodToTotalWidth();
     }
 
     public class ConvertIntToVisible : IValueConverter
@@ -177,6 +181,50 @@ namespace LiteGL.Converters
         }
     }
 
+    public class ConvertOutFormatToValue : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            string method = (string)value;
+            string field = (string)parameter;
+
+            switch (method)
+            {
+                case "Blend_two_alleged_persons":
+                    switch (field)
+                    {
+                        case "fldResult":
+                            return Common.Res.CompareWindow_Result;
+                        case "fldFormula":
+                            return Common.Res.CompareWindow_Formula;
+                        default:
+                            return string.Empty;
+                    }
+                default:
+                    return string.Empty;
+            }
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+
+    }
+
+    public class ConvertMethodToTotalWidth : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            ListView lv = (ListView)value;
+            GridView gv = lv.View as GridView;
+            return gv.Columns.Select(n => n.Width).Aggregate((n, next) => n + next);
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    
 }
 
 public class ProfileNameWithCountPersonConverter : IValueConverter

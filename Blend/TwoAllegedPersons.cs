@@ -98,8 +98,27 @@ namespace Blend
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
-
                 }
+
+                ct.Add(new ComputeRows
+                {
+                    Direct = new ComputeRow
+                    {
+                        OutFormat = "Direct",
+                        ResultFormula = new ResultFormula { Result = 1}
+                    }
+                });
+
+                ct.Add(new ComputeRows
+                {
+                    Direct = new ComputeRow
+                    {
+                        OutFormat = "InvertDirect",
+                        ResultFormula = new ResultFormula { Result = 1 }
+                    }
+                });
+
+                
             }
             catch (Exception e)
             {

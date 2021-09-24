@@ -64,6 +64,10 @@ namespace LiteGL.Compute
         /// Результат вычисления гипотезы для локуса и формула расчета
         /// </summary>
         public ResultFormula ResultFormula { get; set; }
+        
+        /// <summary>
+        /// Поле отображающее формат строки, используется для формирования итоговых значений
+        /// </summary>
         public object OutFormat { get; set; }
     }
 

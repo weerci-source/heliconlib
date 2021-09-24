@@ -228,6 +228,58 @@
             Grid.ColumnSpan="3">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Direct.OutFormat}" Value="Direct">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                        <DockPanel 
+                                            Width="{Binding ElementName=lvLocuses, Converter={x:Static cnv:Converters.ConvertMethodToTotalWidth}}"
+                                            Height="25" 
+                                            Background="#FFEBEBEB" 
+                                            HorizontalAlignment="Left"
+                                            Margin="3">
+                                            <TextBlock 
+                                                Text="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Total}"
+                                                VerticalAlignment="Center" 
+                                                HorizontalAlignment="Left"
+                                                FontSize="14"/>
+                                            <TextBlock 
+                                                Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.ComputeTable.Direct, StringFormat={}{0:E3}}" 
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Right"
+                                                Margin="3,0"/>
+                                        </DockPanel>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>                            
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Direct.OutFormat}" Value="InvertDirect">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                        <DockPanel 
+                                            Height="25" 
+                                            Width="{Binding ElementName=lvLocuses, Converter={x:Static cnv:Converters.ConvertMethodToTotalWidth}}"
+                                            Background="#FFEBEBEB" 
+                                            Margin="3" 
+                                            HorizontalAlignment="Left">
+                                            <TextBlock 
+                                                Text="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Inverse}"
+                                                VerticalAlignment="Center" 
+                                                HorizontalAlignment="Left"
+                                                FontSize="14"/>
+                                            <TextBlock 
+                                                Text="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.ComputeTable.InvertDirect, StringFormat={}{0:E3}}" 
+                                                VerticalAlignment="Center"
+                                                HorizontalAlignment="Right"
+                                                Margin="3,0"/>
+                                        </DockPanel>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type ListViewItem}">
