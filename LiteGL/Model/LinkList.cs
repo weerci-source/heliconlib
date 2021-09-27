@@ -6,6 +6,8 @@ namespace LiteGL.Model
 {
     public class LinkList<T>
     {
+        private List<ObservableCollection<T>> _Items { get; set; }
+        public List<T> Currents { get; private set; }
 
         public LinkList(IEnumerable<T> ts)
         {
@@ -17,9 +19,16 @@ namespace LiteGL.Model
                 new ObservableCollection<T>(ts),
                 new ObservableCollection<T>(ts)
             };
-        }
 
-        private List<ObservableCollection<T>> _Items { get; set; }
+            Currents = new List<T>
+            {
+                default,
+                default,
+                default,
+                default,
+                default,
+            };
+        }
 
         public ObservableCollection<T> this[int idx]
         {
@@ -52,8 +61,13 @@ namespace LiteGL.Model
             };
 
             if (added != null)
+            {
                 foreach (ObservableCollection<T> item in items)
                     item.Remove(added);
+                Currents[idx] = added;
+            }
+            else
+                Currents[idx] = default;
         }
     }
 }

@@ -47,6 +47,8 @@ namespace Blend
 
         public void Compute(ComputeTable ct)
         {
+            ct.Clear();
+
             if (ct.Reason != string.Empty)
                 return;
 

@@ -39,7 +39,7 @@ namespace LiteGL.Compute
             { 
                 _Reason = value;
                 if (value != string.Empty)
-                    Items.Clear();
+                    Clear();
                 
                 OnPropertyChanged("Reason"); 
             } 
@@ -53,7 +53,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Поакзывает, что расчет содержит значения для отношения гипотез
         /// </summary>
-        public bool IsLR { get; set; }
+        public bool IsLR { get; set; } = false;
 
         /// <summary>
         /// Строки таблицы
@@ -78,12 +78,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Количество локусов, в которых не совпадают аллели
         /// </summary>
-        public int Diff { get; set; }
+        public int Diff { get; set; } = 0;
 
         /// <summary>
         /// Результат прямой гипотезы
         /// </summary>
-        public double Direct { get; set; }
+        public double Direct { get; set; } = 0;
 
         /// <summary>
         /// 1 / Direct
@@ -109,6 +109,7 @@ namespace LiteGL.Compute
         #endregion
 
         #region Methods
+        
         public bool SetProfiles(int idx, Profile cp)
         {
             
@@ -123,13 +124,23 @@ namespace LiteGL.Compute
             return CheckReason();
         }
 
-        public bool SetMethod(IComputeMethod cm)
+        public bool SetMethod(IComputeMethod cm, LinkList<Profile> profiles)
         {
             ComputeMethod = cm;
-            
+            for (int i = 0; i < ComputeMethod.Count; i++)
+                ComputeMethod.Profiles[i].Profile = profiles.Currents[i];
+
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
             return CheckReason();
+        }
+
+        public void Clear()
+        {
+            Items.Clear();
+            Direct = 0;
+            Reverse = 0;
+            Diff = 0;
         }
 
         #endregion

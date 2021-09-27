@@ -58,7 +58,7 @@ namespace LiteGL.Compute
                     FirstPersonName = cm.Profiles[1].Caption;
                     SecondPersonName = cm.Profiles[2].Caption;
                     ThirdPersonName = cm.Count > 3 ? cm.Profiles[3].Caption : string.Empty;
-                    if (ComputeTable.SetMethod(cm))
+                    if (ComputeTable.SetMethod(cm, ProfileList))
                         cm.Compute(ComputeTable);
                 }  
             }));

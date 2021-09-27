@@ -31,7 +31,7 @@ namespace Blend
         private string _Caption = PluggersRes.b_method_3_alleged;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
 
-        public ObservableCollection<ComputeProfile> Profiles => new ObservableCollection<ComputeProfile>
+        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
