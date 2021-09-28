@@ -21,7 +21,7 @@ namespace LiteGL.Compute
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
             Methods = computeMethods.OrderBy(n => n.Ord);
-            ComputeTable = new ComputeTable();
+            ComputeTable = new ComputeTable(Methods.ElementAt(0));
         }
 
         #region Properties

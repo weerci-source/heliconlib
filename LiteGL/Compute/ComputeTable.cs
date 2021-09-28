@@ -14,11 +14,10 @@ namespace LiteGL.Compute
     public class ComputeTable : BaseNotify
     {
 
-        public ComputeTable()
+        public ComputeTable(IComputeMethod computeMethod)
         {
-            if (ComputeMethod == null)
-                Reason = Common.Res.BlendWindow_Reason8;
-
+            ComputeMethod = computeMethod;
+            ComputeTableChanaged();
         }
 
         #region Properties
@@ -26,7 +25,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
         /// </summary>
-        public bool IsBlend => ComputeMethod == null || ComputeMethod.IsBlend;
+        public bool IsBlend => ComputeMethod.IsBlend;
 
         private string _Reason;
         /// <summary>
@@ -48,12 +47,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Применяемый метод расчета
         /// </summary>
-        public IComputeMethod ComputeMethod { get; private set;}
+        public IComputeMethod ComputeMethod { get; set; }
 
         /// <summary>
         /// Поакзывает, что расчет содержит значения для отношения гипотез
         /// </summary>
-        public bool IsLR { get; set; } = false;
+        public bool IsLR => ComputeMethod.IsLR;
 
         /// <summary>
         /// Строки таблицы
@@ -130,9 +129,15 @@ namespace LiteGL.Compute
             for (int i = 0; i < ComputeMethod.Count; i++)
                 ComputeMethod.Profiles[i].Profile = profiles.Currents[i];
 
+            ComputeTableChanaged();
+            return CheckReason();
+        }
+
+        private void ComputeTableChanaged()
+        {
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
-            return CheckReason();
+            OnPropertyChanged("IsLR");
         }
 
         public void Clear()
@@ -144,7 +149,6 @@ namespace LiteGL.Compute
         }
 
         #endregion
-
 
         #region Helper
 

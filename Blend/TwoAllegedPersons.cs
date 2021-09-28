@@ -29,6 +29,8 @@ namespace Blend
 
         public bool IsBlend => true;
 
+        public bool IsLR => false;
+
         public string Name => "Blend_two_alleged_persons";
 
         private string _Caption = PluggersRes.b_method_two_alleged;

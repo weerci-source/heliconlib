@@ -22,6 +22,11 @@ namespace LiteGL.Compute
         bool IsBlend { get; }
 
         /// <summary>
+        /// Поакзывает, что расчет содержит значения для отношения гипотез
+        /// </summary>
+        bool IsLR { get; }
+
+        /// <summary>
         /// Имя метода расчета
         /// </summary>
         string Name { get; }

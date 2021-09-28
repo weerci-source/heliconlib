@@ -124,6 +124,9 @@ namespace LiteGL.Converters
             switch (method)
             {
                 case "Blend_two_alleged_persons":
+                case "b_method_known_alleged":
+                case "b_method_known_2_alleged":
+                case "b_method_3_alleged":
                     if (field == "fldThird")
                         return 0;
                     else
@@ -138,7 +141,7 @@ namespace LiteGL.Converters
                 case "fldFirst":
                     return 105;
                 case "fldFreq":
-                    return 150;
+                    return 155;
                 case "fldFormula":
                     return 210;
                 case "fldResult":
@@ -162,6 +165,9 @@ namespace LiteGL.Converters
             switch (method)
             {
                 case "Blend_two_alleged_persons":
+                case "b_method_known_alleged":
+                case "b_method_known_2_alleged":
+                case "b_method_3_alleged":
                     switch (field)
                     {
                         case "fldResult":
