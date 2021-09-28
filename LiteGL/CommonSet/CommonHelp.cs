@@ -29,6 +29,7 @@ namespace LiteGL.CommonSet
         public string Synonym = "synonim_id.html";
         public string Card = "card_id.html";
         public string SelectProfile = "Select_profile_id.html";
+        public string SelectProfile3m = "Select_profile_id3m.html";
         public string Compare = "compare_id.html";
         public string Blend = "blend_id.html";
         public string Cognation = "relation_id.html";
