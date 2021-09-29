@@ -126,11 +126,16 @@ namespace LiteGL.Converters
                 case "Blend_two_alleged_persons":
                 case "b_method_known_alleged":
                 case "b_method_known_2_alleged":
-                case "b_method_3_alleged":
-                    if (field == "fldThird")
-                        return 0;
-                    else
-                        break;
+                    switch (field)
+                    {
+                        case "fldThird":
+                        case "fldRevers":
+                        case "fldReversFormula":
+                            return 0;
+                        default:
+                            break;
+                    }
+                    break;
                 default:
                     break;
             }
@@ -143,6 +148,7 @@ namespace LiteGL.Converters
                 case "fldFreq":
                     return 155;
                 case "fldFormula":
+                case "fldReversFormula":
                     return 210;
                 case "fldResult":
                     return 110;
@@ -174,6 +180,23 @@ namespace LiteGL.Converters
                             return Common.Res.CompareWindow_Result;
                         case "fldFormula":
                             return Common.Res.CompareWindow_Formula;
+                        default:
+                            return string.Empty;
+                    }
+                case "b_method_alleged_unknown":
+                case "b_method_alleged_2_unknown":
+                case "b_method_known_alleged_unknown":
+                case "b_method_2_alleged_unknown":
+                    switch (field)
+                    {
+                        case "fldResult":
+                            return Common.Res.CompareWindow_ResultD_1;
+                        case "fldFormula":
+                            return Common.Res.CompareWindow_DirectF;
+                        case "fldRevers":
+                            return Common.Res.CompareWindow_ReverseF;
+                        case "fldReversFormula":
+                            return Common.Res.CompareWindow_ResultR_1;
                         default:
                             return string.Empty;
                     }

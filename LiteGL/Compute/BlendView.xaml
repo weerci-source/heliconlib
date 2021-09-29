@@ -377,6 +377,21 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldReversFormula}"
+                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldReversFormula}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <toolkit:RichTextBox 
+                                    Text="{Binding Reverse.ResultFormula.Formula}" 
+                                    Style="{StaticResource RichEditor}">
+                                    <toolkit:RichTextBox.TextFormatter>
+                                        <toolkit:RtfFormatter />
+                                    </toolkit:RichTextBox.TextFormatter>
+                                </toolkit:RichTextBox>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldResult}"
                         Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldResult}">
                         <GridViewColumn.CellTemplate>
@@ -384,6 +399,19 @@
                                 <DockPanel>
                                     <StackPanel>
                                         <TextBlock Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldRevers}"
+                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldRevers}">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
                                     </StackPanel>
                                 </DockPanel>
                             </DataTemplate>
