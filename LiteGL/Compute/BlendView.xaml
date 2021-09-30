@@ -5,12 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:local="clr-namespace:LiteGL.Compute"
+        xmlns:convert="clr-namespace:LiteGL.Compute.Converters"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
         xmlns:cnv="clr-namespace:LiteGL.Converters"
         xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
         Loaded="Window_Loaded"
-        xmlns:sys="clr-namespace:System;assembly=mscorlib" 
-        d:DataContext="{d:DesignInstance Type=local:BlendVM}"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib" d:DataContext="{d:DesignInstance Type=local:BlendVM}"
         mc:Ignorable="d"
         Title="{Binding Caption}"
         WindowStyle="None"
@@ -18,6 +18,11 @@
         Height="550" Width="1100" 
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         >
+    <Window.Resources>
+        <convert:MethodToCaption x:Key="cnvToCaption"/>
+        <convert:MethodToEnabled x:Key="cnvToEnabled"/>
+        <convert:MethodToWidth x:Key="cnvToWidth"/>
+    </Window.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
             <RowDefinition Height="130"/>
@@ -70,7 +75,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock 
                         x:Name="tbFirstPerson"
-                        Text="{Binding FirstPersonName}" 
+                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFirstName}" 
                         VerticalAlignment="Center"/>
                     <DockPanel Grid.Column="1" >
                         <ComboBox 
@@ -99,17 +104,18 @@
                     </DockPanel>
                     <TextBlock 
                         x:Name="tbSecondPerson"
-                        Text="{Binding SecondPersonName}" 
+                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmSecondName}" 
                         Grid.Row="1" 
                         VerticalAlignment="Center"/>
                     <DockPanel Grid.Row="1" Grid.Column="1" >
                         <ComboBox
-                        Name="cbxSecond"
-                        ItemsSource="{Binding ProfileList[2]}" 
-                        Margin="1" 
-                        Height="22" Width="191"
-                        DisplayMemberPath="Name" 
-                        SelectionChanged="ComboBox_SelectionChanged"
+                            Name="cbxSecond"
+                            ItemsSource="{Binding ProfileList[2]}" 
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=prmSecondCmbx}"
+                            Margin="1" 
+                            Height="22" Width="191"
+                            DisplayMemberPath="Name" 
+                            SelectionChanged="ComboBox_SelectionChanged"
                         />
                         <Button
                             x:Name="btnSecondClear"
@@ -128,7 +134,7 @@
                     </DockPanel>
                     <TextBlock 
                         x:Name="tbThird"
-                        Text="{Binding ThirdPersonName}" 
+                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmThirdName}"
                         Grid.Row="2" 
                         VerticalAlignment="Center"/>
                     <DockPanel Grid.Row="2" Grid.Column="1" >
@@ -139,7 +145,7 @@
                             Margin="1" 
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
-                            IsEnabled="{Binding ElementName=tbThird, Path=Text, Converter={x:Static cnv:Converters.ConvertEmptyStringToBool}}" 
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=prmThirdCmbx}" 
                             />
                         <Button
                             x:Name="btnThirdClear"
@@ -155,7 +161,6 @@
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
-
                     </DockPanel>
                 </Grid>
             </StackPanel>
@@ -252,7 +257,7 @@
                                         </DockPanel>
                                     </ControlTemplate>
                                 </Setter.Value>
-                            </Setter>                            
+                            </Setter>
                         </DataTrigger>
                         <DataTrigger Binding="{Binding Direct.OutFormat}" Value="InvertDirect">
                             <Setter Property="Template">
@@ -311,8 +316,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ElementName=tbFirstPerson, Path=Text}" 
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldFirst}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFirstName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFirst}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <local:ComputeAlleleFrame 
@@ -323,8 +328,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ElementName=tbSecondPerson, Path=Text}" 
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldSecond}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmSecondName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldSecond}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <local:ComputeAlleleFrame 
@@ -335,8 +340,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ElementName=tbThird, Path=Text}" 
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldThird}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmThirdName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldThird}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <local:ComputeAlleleFrame 
@@ -348,7 +353,7 @@
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_FreqAllele}"
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldFreq}">
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFreq}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <toolkit:RichTextBox 
@@ -362,8 +367,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldFormula}"
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldFormula}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldFormula}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFormula}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <toolkit:RichTextBox 
@@ -377,8 +382,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldReversFormula}"
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldReversFormula}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldReversFormula}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldReversFormula}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <toolkit:RichTextBox 
@@ -392,8 +397,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldResult}"
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldResult}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldResult}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldResult}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <DockPanel>
@@ -405,8 +410,8 @@
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToCaption}, ConverterParameter=fldRevers}"
-                        Width="{Binding ComputeTable.ComputeMethod.Name, Converter={x:Static cnv:Converters.ConverCompMethodToWidth}, ConverterParameter=fldRevers}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldRevers}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldRevers}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <DockPanel>

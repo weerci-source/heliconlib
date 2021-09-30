@@ -125,10 +125,24 @@ namespace LiteGL.Converters
             {
                 case "Blend_two_alleged_persons":
                 case "b_method_known_alleged":
-                case "b_method_known_2_alleged":
                     switch (field)
                     {
                         case "fldThird":
+                        case "fldRevers":
+                        case "fldReversFormula":
+                            return 0;
+                        default:
+                            break;
+                    }
+                    break;
+                case "b_method_alleged_unknown":
+                    if (field == "fldThird")
+                            return 0;
+                    break;
+                case "b_method_3_alleged":
+                case "b_method_known_2_alleged":
+                    switch (field)
+                    {
                         case "fldRevers":
                         case "fldReversFormula":
                             return 0;
@@ -194,9 +208,9 @@ namespace LiteGL.Converters
                         case "fldFormula":
                             return Common.Res.CompareWindow_DirectF;
                         case "fldRevers":
-                            return Common.Res.CompareWindow_ReverseF;
-                        case "fldReversFormula":
                             return Common.Res.CompareWindow_ResultR_1;
+                        case "fldReversFormula":
+                            return Common.Res.CompareWindow_ReverseF;
                         default:
                             return string.Empty;
                     }

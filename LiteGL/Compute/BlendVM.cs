@@ -33,15 +33,6 @@ namespace LiteGL.Compute
         /// </summary>
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
-        private string _FirstPersonName = PluggersRes.blend_first_person;
-        public string FirstPersonName { get => _FirstPersonName; set { _FirstPersonName = value; OnPropertyChanged("FirstPersonName"); } }
-
-        private string _SecondPersonName = PluggersRes.blend_second_person;
-        public string SecondPersonName { get => _SecondPersonName; set { _SecondPersonName = value; OnPropertyChanged("SecondPersonName"); } }
-
-        private string _ThirdPersonName = PluggersRes.blend_third_person;
-        public string ThirdPersonName { get => _ThirdPersonName; set { _ThirdPersonName = value; OnPropertyChanged("ThirdPersonName"); } }
-
         private ComputeTable _ComputeTable;
         public ComputeTable ComputeTable { get => _ComputeTable; set { _ComputeTable = value; OnPropertyChanged("ComputeTable"); } }
 
@@ -55,9 +46,6 @@ namespace LiteGL.Compute
             {
                 if (obj is IComputeMethod cm)
                 {
-                    FirstPersonName = cm.Profiles[1].Caption;
-                    SecondPersonName = cm.Profiles[2].Caption;
-                    ThirdPersonName = cm.Count > 3 ? cm.Profiles[3].Caption : string.Empty;
                     if (ComputeTable.SetMethod(cm, ProfileList))
                         cm.Compute(ComputeTable);
                 }  

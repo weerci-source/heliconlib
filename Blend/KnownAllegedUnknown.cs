@@ -14,7 +14,7 @@ namespace Blend
     /// Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    class KnownAllegedUnknown : BaseNotify, IComputeMethod
+    public class KnownAllegedUnknown : BaseNotify, IComputeMethod
     {
         /// <summary>
         /// Код расчета, состоящий из следующих частей:

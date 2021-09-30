@@ -267,6 +267,9 @@
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
     <Compile Include="Compute\ComputeTable.cs" />
+    <Compile Include="Compute\Converters\MethodToCaption.cs" />
+    <Compile Include="Compute\Converters\MethodToEnabled.cs" />
+    <Compile Include="Compute\Converters\MethodToWidth.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
