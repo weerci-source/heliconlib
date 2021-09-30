@@ -1,10 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Data;
 
 namespace LiteGL.Compute.Converters
@@ -29,23 +25,23 @@ namespace LiteGL.Compute.Converters
                 case "fldRevers":
                     return Common.Res.CompareWindow_ResultR_1;
                 case "fldResult":
-                    switch (method.Name)
+                    switch (method.Type)
                     {
-                        case "Blend_two_alleged_persons":
-                        case "b_method_known_alleged":
-                        case "b_method_known_2_alleged":
-                        case "b_method_3_alleged":
+                        case ComputeType.b_allaged_alleged:
+                        case ComputeType.b_known_alleged:
+                        case ComputeType.b_known_alleged_alleged:
+                        case ComputeType.b_alleged_alleged_alleged:
                             return Common.Res.CompareWindow_Result;
                         default:
                             return Common.Res.CompareWindow_ResultD_1;
                     }
                 case "fldFormula":
-                    switch (method.Name)
+                    switch (method.Type)
                     {
-                        case "Blend_two_alleged_persons":
-                        case "b_method_known_alleged":
-                        case "b_method_known_2_alleged":
-                        case "b_method_3_alleged":
+                        case ComputeType.b_allaged_alleged:
+                        case ComputeType.b_known_alleged:
+                        case ComputeType.b_known_alleged_alleged:
+                        case ComputeType.b_alleged_alleged_unknown:
                             return Common.Res.CompareWindow_Formula;
                         default:
                             return Common.Res.CompareWindow_DirectF;

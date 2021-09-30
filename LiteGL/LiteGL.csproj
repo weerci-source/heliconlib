@@ -269,6 +269,7 @@
     <Compile Include="Compute\ComputeTable.cs" />
     <Compile Include="Compute\Converters\MethodToCaption.cs" />
     <Compile Include="Compute\Converters\MethodToEnabled.cs" />
+    <Compile Include="Compute\Converters\MethodToVisible.cs" />
     <Compile Include="Compute\Converters\MethodToWidth.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">

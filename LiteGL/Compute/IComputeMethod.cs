@@ -29,7 +29,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Имя метода расчета
         /// </summary>
-        string Name { get; }
+        ComputeType Type { get; }
 
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
@@ -67,6 +67,42 @@ namespace LiteGL.Compute
         /// </summary>
         public Profile Profile { get; set; }
 
+    }
+
+    public enum ComputeType
+    {
+        /// <summary>
+        /// Смесь двух лиц: два предполагаемых лица
+        /// </summary>
+        b_allaged_alleged,
+        /// <summary>
+        /// Смесь двух лиц: одно известное, одно предполагаемое
+        /// </summary>
+        b_known_alleged,
+        /// <summary>
+        /// Смесь двух лиц: одно предполагаемое, одно неизвестное
+        /// </summary>
+        b_alleged_unknown,
+        /// <summary>
+        /// Смесь трех лиц: три предполагаемых лица
+        /// </summary>
+        b_alleged_alleged_alleged,
+        /// <summary>
+        /// Смесь трех лиц: одно известное и два предполагаемых
+        /// </summary>
+        b_known_alleged_alleged,
+        /// <summary>
+        /// Смесь трех лиц: известное, предполагаемое и неизвестное
+        /// </summary>
+        b_known_alleged_unknown,
+        /// <summary>
+        /// Смесь трех лиц: предполагаемое и два неизвестных
+        /// </summary>
+        b_alleged_unknown_unknown,
+        /// <summary>
+        /// Смесь трех лиц: два предполагаемых и одно неизвестное
+        /// </summary>
+        b_alleged_alleged_unknown
     }
 
 }

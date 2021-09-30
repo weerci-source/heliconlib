@@ -30,9 +30,9 @@ namespace Blend
 
         public bool IsLR => false;
 
-        public string Name => "b_method_known_alleged";
+        public ComputeType Type => ComputeType.b_known_alleged;
 
-        private string _Caption = PluggersRes.b_method_known_alleged;
+        private string _Caption = Common.Res.BlendWindow_Method2;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>

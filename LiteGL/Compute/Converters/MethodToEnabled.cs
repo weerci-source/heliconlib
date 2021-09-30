@@ -15,18 +15,28 @@ namespace LiteGL.Compute.Converters
             IComputeMethod method = (IComputeMethod)value;
             string field = (string)parameter;
 
-            switch (method.Name)
+            switch (method.Type)
             {
-                case "b_method_alleged_unknown":
+                case ComputeType.b_alleged_unknown:
                     switch (field)
                     {
+                        case "prmThirdCmbx":
                         case "prmSecondCmbx":
                             return false;
                         default:
                             return true;
                     }
-                case "b_method_2_alleged_unknown":
-                case "b_method_known_alleged_unknown":
+                case ComputeType.b_known_alleged:
+                case ComputeType.b_allaged_alleged:
+                    switch (field)
+                    {
+                        case "prmThirdCmbx":
+                            return false;
+                        default:
+                            return true; ;
+                    }
+                case ComputeType.b_alleged_alleged_unknown:
+                case ComputeType.b_known_alleged_alleged:
                     switch (field)
                     {
                         case "prmThirdCmbx":

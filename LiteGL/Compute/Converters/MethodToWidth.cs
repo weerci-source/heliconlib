@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Data;
 
 namespace LiteGL.Compute.Converters
@@ -16,10 +12,10 @@ namespace LiteGL.Compute.Converters
             string field = (string)parameter;
             int DEF = 150;
 
-            switch (method.Name)
+            switch (method.Type)
             {
-                case "Blend_two_alleged_persons":
-                case "b_method_known_alleged":
+                case ComputeType.b_allaged_alleged:
+                case ComputeType.b_known_alleged:
                     switch (field)
                     {
                         case "fldThird":
@@ -29,12 +25,12 @@ namespace LiteGL.Compute.Converters
                         default:
                             return DEF;
                     }
-                case "b_method_alleged_unknown":
+                case ComputeType.b_alleged_unknown:
                     if (field == "fldThird" || field == "fldSecond")
                         return 0;
                     return DEF;
-                case "b_method_3_alleged":
-                case "b_method_known_2_alleged":
+                case ComputeType.b_alleged_alleged_alleged:
+                case ComputeType.b_known_alleged_alleged:
                     switch (field)
                     {
                         case "fldRevers":

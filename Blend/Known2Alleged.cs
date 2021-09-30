@@ -28,7 +28,7 @@ namespace Blend
 
         public bool IsLR => false;
 
-        public string Name => "b_method_known_2_alleged";
+        public ComputeType Type => ComputeType.b_known_alleged_alleged;
 
         private string _Caption = PluggersRes.b_method_known_2_alleged;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }

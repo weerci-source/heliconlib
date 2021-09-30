@@ -22,6 +22,7 @@
         <convert:MethodToCaption x:Key="cnvToCaption"/>
         <convert:MethodToEnabled x:Key="cnvToEnabled"/>
         <convert:MethodToWidth x:Key="cnvToWidth"/>
+        <convert:MethodToVisible x:Key="cnvToVisible"/>
     </Window.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -96,8 +97,7 @@
                             VerticalAlignment="Center"
                             Click="Clear_Click"
                             Command="{Binding UnSelectProfileCommand}"
-                            CommandParameter="1"
-                            >
+                            CommandParameter="1">
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -145,14 +145,15 @@
                             Margin="1" 
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
-                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=prmThirdCmbx}" 
-                            />
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmThirdCmbx}"
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=prmThirdCmbx}"/>
                         <Button
                             x:Name="btnThirdClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmThirdCmbx}"
                             IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
@@ -181,7 +182,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <RadioButton 
-                                Tag="{Binding Name}"
+                                Tag="{Binding Type}"
                                 Checked="RadioButton_Checked"
                                 GroupName="Method_calc">
                                 <TextBlock 

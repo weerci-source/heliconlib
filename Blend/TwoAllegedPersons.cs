@@ -31,7 +31,7 @@ namespace Blend
 
         public bool IsLR => false;
 
-        public string Name => "Blend_two_alleged_persons";
+        public ComputeType Type => ComputeType.b_allaged_alleged;
 
         private string _Caption = PluggersRes.b_method_two_alleged;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
