@@ -12,6 +12,18 @@ namespace LiteGL.Compute.Converters
             IComputeMethod method = (IComputeMethod)value;
             string field = (string)parameter;
 
+            if (field == "prmLrTotal")
+                switch (method.Type)
+                {
+                    case ComputeType.b_alleged_unknown:
+                    case ComputeType.b_known_alleged_unknown:
+                    case ComputeType.b_alleged_unknown_unknown:
+                    case ComputeType.b_alleged_alleged_unknown:
+                        return Visibility.Visible;
+                    default:
+                        return Visibility.Collapsed;
+                }
+
             switch (method.Type)
             {
                 case ComputeType.b_allaged_alleged:

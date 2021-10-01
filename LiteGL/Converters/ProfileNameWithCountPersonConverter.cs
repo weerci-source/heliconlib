@@ -18,11 +18,6 @@ namespace LiteGL.Converters
         public static ProfileNameWithCountPersonConverter ProfileNameWithCountPersonConverter { get; } = new ProfileNameWithCountPersonConverter();
 
         /// <summary>
-        /// Converts int to visible, if int is greater than zero, then visible, otherwise collapsed
-        /// </summary>
-        public static ConvertIntToVisible ConvertIntToVisible { get; } = new ConvertIntToVisible();
-
-        /// <summary>
         /// Converts bool to visible, if bool, then visible, otherwise collapsed
         /// </summary>
         public static ConvertBoolToVisible ConvertBoolToVisible { get; } = new ConvertBoolToVisible();
@@ -42,34 +37,11 @@ namespace LiteGL.Converters
         /// </summary>
         public static ConvertEmptyStringToVisible ConvertEmptyStringToVisible { get; } = new ConvertEmptyStringToVisible();
 
-        /// <summary>
-        /// Convert name of method and name of filed to with for grid control
-        /// </summary>
-        public static ConverCompMethodToWidth ConverCompMethodToWidth { get; } = new ConverCompMethodToWidth();
-
-        /// <summary>
-        /// Convert name of method and name of filed to caption for grid control
-        /// </summary>
-        public static ConverCompMethodToCaption ConverCompMethodToCaption { get; } = new ConverCompMethodToCaption();
-
         public static ConvertOutFormatToValue ConvertOutFormatToValue { get; } = new ConvertOutFormatToValue();
 
         public static ConvertMethodToTotalWidth ConvertMethodToTotalWidth { get; } = new ConvertMethodToTotalWidth();
     }
 
-    public class ConvertIntToVisible : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if (value is int key)
-                return key > 0 ? Visibility.Visible : Visibility.Collapsed;
-            return Visibility.Collapsed;
-        }
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
     public class ConvertBoolToVisible : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -114,116 +86,6 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
-    public class ConverCompMethodToWidth : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            string method = (string)value;
-            string field = (string)parameter;
-
-            switch (method)
-            {
-                case "Blend_two_alleged_persons":
-                case "b_method_known_alleged":
-                    switch (field)
-                    {
-                        case "fldThird":
-                        case "fldRevers":
-                        case "fldReversFormula":
-                            return 0;
-                        default:
-                            break;
-                    }
-                    break;
-                case "b_method_alleged_unknown":
-                    if (field == "fldThird")
-                            return 0;
-                    break;
-                case "b_method_3_alleged":
-                case "b_method_known_2_alleged":
-                    switch (field)
-                    {
-                        case "fldRevers":
-                        case "fldReversFormula":
-                            return 0;
-                        default:
-                            break;
-                    }
-                    break;
-                default:
-                    break;
-            }
-            switch (field)
-            {
-                case "fldThird":
-                case "fldSecond":
-                case "fldFirst":
-                    return 105;
-                case "fldFreq":
-                    return 155;
-                case "fldFormula":
-                case "fldReversFormula":
-                    return 210;
-                case "fldResult":
-                    return 110;
-                default:
-                    return 150;
-            }
-        }
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
-    public class ConverCompMethodToCaption : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            string method = (string)value;
-            string field = (string)parameter;
-
-            switch (method)
-            {
-                case "Blend_two_alleged_persons":
-                case "b_method_known_alleged":
-                case "b_method_known_2_alleged":
-                case "b_method_3_alleged":
-                    switch (field)
-                    {
-                        case "fldResult":
-                            return Common.Res.CompareWindow_Result;
-                        case "fldFormula":
-                            return Common.Res.CompareWindow_Formula;
-                        default:
-                            return string.Empty;
-                    }
-                case "b_method_alleged_unknown":
-                case "b_method_alleged_2_unknown":
-                case "b_method_known_alleged_unknown":
-                case "b_method_2_alleged_unknown":
-                    switch (field)
-                    {
-                        case "fldResult":
-                            return Common.Res.CompareWindow_ResultD_1;
-                        case "fldFormula":
-                            return Common.Res.CompareWindow_DirectF;
-                        case "fldRevers":
-                            return Common.Res.CompareWindow_ResultR_1;
-                        case "fldReversFormula":
-                            return Common.Res.CompareWindow_ReverseF;
-                        default:
-                            return string.Empty;
-                    }
-                default:
-                    return string.Empty;
-            }
-        }
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
-
     public class ConvertOutFormatToValue : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

@@ -87,7 +87,7 @@ namespace Blend
                         return;
                     }
 
-                    ct.Add(new ComputeRows
+                    ct.Add(new ComputeRows(ct)
                     {
                         Direct = new ComputeRow
                         {
@@ -104,22 +104,16 @@ namespace Blend
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
                 }
 
-                ct.Add(new ComputeRows
+                ct.Add(new ComputeRows(ct)
                 {
-                    Direct = new ComputeRow
-                    {
-                        OutFormat = "Direct",
-                        ResultFormula = new ResultFormula { Result = 1}
-                    }
+                    obj1 = "Last",
+                    obj2 = "First"
                 });
 
-                ct.Add(new ComputeRows
+                ct.Add(new ComputeRows(ct)
                 {
-                    Direct = new ComputeRow
-                    {
-                        OutFormat = "InvertDirect",
-                        ResultFormula = new ResultFormula { Result = 1 }
-                    }
+                    obj1 = "Last",
+                    obj2 = "Second"
                 });
 
                 

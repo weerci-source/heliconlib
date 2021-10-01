@@ -67,11 +67,13 @@ namespace LiteGL.Compute
         public void Add(ComputeRows rows)
         {
             Items.Add(rows);
+            if (rows.Direct == null)
+                return;
+
             Diff = rows.Direct.IsMutant ? Diff++ : Diff;
             Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
             if (rows.Reverse != null)
                 Reverse *= rows.Reverse.ResultFormula.Result;
-            //OnPropertyChanged("Items");
         }
 
         /// <summary>

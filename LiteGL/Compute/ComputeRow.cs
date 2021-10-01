@@ -5,8 +5,20 @@ namespace LiteGL.Compute
 {
     public class ComputeRows
     {
+        public ComputeRows(ComputeTable parent)
+        {
+            Parent = parent;
+        }
+
+        /// <summary>
+        /// Родителькая таблица, которой принадлежит запись
+        /// </summary>
+        public ComputeTable Parent { get; set; }
         public ComputeRow Direct { get; set; }
         public ComputeRow Reverse {  get; set; }
+
+        public object obj1 { get; set; }
+        public object obj2 { get; set; }
     }
 
     /// <summary>
@@ -65,10 +77,6 @@ namespace LiteGL.Compute
         /// </summary>
         public ResultFormula ResultFormula { get; set; }
         
-        /// <summary>
-        /// Поле отображающее формат строки, используется для формирования итоговых значений
-        /// </summary>
-        public object OutFormat { get; set; }
     }
 
 }

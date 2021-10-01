@@ -107,7 +107,7 @@ namespace Blend
                             cr.ResultFormula = UniBlend.Calc(u, item.Allelies, 1);
                     }
 
-                    ct.Add(new ComputeRows
+                    ct.Add(new ComputeRows(ct)
                     {
                         Direct = cr
                     });
@@ -116,22 +116,16 @@ namespace Blend
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
                 }
 
-                ct.Add(new ComputeRows
+                ct.Add(new ComputeRows(ct)
                 {
-                    Direct = new ComputeRow
-                    {
-                        OutFormat = "Direct",
-                        ResultFormula = new ResultFormula { Result = 1 }
-                    }
+                    obj1 = "Last",
+                    obj2 = "First"
                 });
 
-                ct.Add(new ComputeRows
+                ct.Add(new ComputeRows(ct)
                 {
-                    Direct = new ComputeRow
-                    {
-                        OutFormat = "InvertDirect",
-                        ResultFormula = new ResultFormula { Result = 1 }
-                    }
+                    obj1 = "Last",
+                    obj2 = "Second"
                 });
 
 

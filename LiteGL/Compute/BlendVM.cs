@@ -9,6 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Input;
 
 namespace LiteGL.Compute
 {
@@ -46,8 +47,16 @@ namespace LiteGL.Compute
             {
                 if (obj is IComputeMethod cm)
                 {
-                    if (ComputeTable.SetMethod(cm, ProfileList))
-                        cm.Compute(ComputeTable);
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        if (ComputeTable.SetMethod(cm, ProfileList))
+                            cm.Compute(ComputeTable);
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
                 }  
             }));
 
@@ -57,9 +66,17 @@ namespace LiteGL.Compute
             {
                 if (obj is Tuple<int, Profile, Profile> t)
                 {
-                    ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                    if (ComputeTable.SetProfiles(t.Item1, t.Item3))
-                        ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
+                        if (ComputeTable.SetProfiles(t.Item1, t.Item3))
+                            ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
                 }
 
             }));
