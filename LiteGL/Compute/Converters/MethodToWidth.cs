@@ -25,7 +25,13 @@ namespace LiteGL.Compute.Converters
                         default:
                             return DEF;
                     }
+                case ComputeType.b_known_alleged_unknown:
+                case ComputeType.b_alleged_alleged_unknown:
+                    if (field == "fldThird")
+                        return 0;
+                    return DEF;
                 case ComputeType.b_alleged_unknown:
+                case ComputeType.b_alleged_unknown_unknown:
                     if (field == "fldThird" || field == "fldSecond")
                         return 0;
                     return DEF;

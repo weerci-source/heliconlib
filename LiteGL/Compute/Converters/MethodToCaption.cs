@@ -29,8 +29,8 @@ namespace LiteGL.Compute.Converters
                     {
                         case ComputeType.b_allaged_alleged:
                         case ComputeType.b_known_alleged:
-                        case ComputeType.b_known_alleged_alleged:
                         case ComputeType.b_alleged_alleged_alleged:
+                        case ComputeType.b_known_alleged_alleged:
                             return Common.Res.CompareWindow_Result;
                         default:
                             return Common.Res.CompareWindow_ResultD_1;
@@ -40,8 +40,8 @@ namespace LiteGL.Compute.Converters
                     {
                         case ComputeType.b_allaged_alleged:
                         case ComputeType.b_known_alleged:
+                        case ComputeType.b_alleged_alleged_alleged:
                         case ComputeType.b_known_alleged_alleged:
-                        case ComputeType.b_alleged_alleged_unknown:
                             return Common.Res.CompareWindow_Formula;
                         default:
                             return Common.Res.CompareWindow_DirectF;
