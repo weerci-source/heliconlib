@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 
 namespace LiteGL.Compute
 {
@@ -17,10 +18,17 @@ namespace LiteGL.Compute
         public ComputeTable(IComputeMethod computeMethod)
         {
             ComputeMethod = computeMethod;
+
+            IsVisible = new IsVisible(computeMethod);
+
             ComputeTableChanaged();
         }
 
         #region Properties
+
+        public IsVisible IsVisible { get; private set; }
+
+        public IsEnabled IsEnabled { get; private set; }
 
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
@@ -31,23 +39,33 @@ namespace LiteGL.Compute
         /// <summary>
         /// A message string containing information about the reasons for not performing the calculation
         /// </summary>
-        public string Reason 
-        { 
-            get => _Reason; 
-            set 
-            { 
+        public string Reason
+        {
+            get => _Reason;
+            set
+            {
                 _Reason = value;
                 if (value != string.Empty)
                     Clear();
-                
-                OnPropertyChanged("Reason"); 
-            } 
+
+                OnPropertyChanged("Reason");
+            }
         }
 
+        private IComputeMethod _ComputeMethod;
         /// <summary>
         /// Применяемый метод расчета
         /// </summary>
-        public IComputeMethod ComputeMethod { get; set; }
+        public IComputeMethod ComputeMethod
+        {
+            get => _ComputeMethod;
+            set
+            {
+                _ComputeMethod = value;
+                IsVisible = new IsVisible(value); OnPropertyChanged("IsVisible");
+                IsEnabled = new IsEnabled(value); OnPropertyChanged("IsEnabled");
+            }
+        }
 
         /// <summary>
         /// Поакзывает, что расчет содержит значения для отношения гипотез
@@ -110,16 +128,16 @@ namespace LiteGL.Compute
         #endregion
 
         #region Methods
-        
+
         public bool SetProfiles(int idx, Profile cp)
         {
-            
+
             if (ComputeMethod == null)
             {
                 Reason = Common.Res.BlendWindow_Reason8;
                 return false;
             }
-            
+
             ComputeMethod.Profiles[idx].Profile = cp;
 
             return CheckReason();
@@ -165,7 +183,7 @@ namespace LiteGL.Compute
             // Все профили должны быть заполнены
             for (int i = 0; i < ComputeMethod.Profiles.Count; i++)
                 if (ComputeMethod.Profiles[i].Profile == null)
-                { 
+                {
                     Reason = Common.Res.BlendWindow_Reason2;
                     break;
                 }
@@ -177,4 +195,44 @@ namespace LiteGL.Compute
 
 
     }
+
+    public class IsVisible
+    {
+        private IComputeMethod _ComputeMethod;
+
+        public IsVisible(IComputeMethod cm)
+        {
+            _ComputeMethod = cm;
+        }
+
+        public Visibility this[int idx]
+        {
+            get
+            {
+                return idx < _ComputeMethod.Count ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+    }
+
+    public class IsEnabled
+    {
+        private IComputeMethod _ComputeMethod;
+
+        public IsEnabled(IComputeMethod cm)
+        {
+            _ComputeMethod = cm;
+        }
+
+        public bool this[int idx]
+        {
+            get
+            {
+                if (idx >= _ComputeMethod.Count)
+                    return false;
+
+                return _ComputeMethod.Profiles[idx].Caption != PluggersRes.blend_unknown_person;
+            }
+        }
+    }
+
 }

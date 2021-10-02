@@ -295,6 +295,14 @@ namespace LiteGL.CommonSet
                     yield return childOfChild;
             }
         }
+
+        /// <summary>
+        /// Задается ширина по умолчанию для столбцов таблицы расчетов ComputeTable
+        /// </summary>
+        public List<int> CalcWidth = new List<int>
+        {
+            100, 110, 105, 105, 105, 150, 210, 210, 110, 110
+        };
     }
 
     public class FixList

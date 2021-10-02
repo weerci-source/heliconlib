@@ -1,12 +1,8 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Blend
 {
@@ -37,6 +33,8 @@ namespace Blend
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
+            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person},
+            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person},
         };
 
         public int Count => Profiles.Count;

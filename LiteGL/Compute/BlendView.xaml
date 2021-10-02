@@ -147,7 +147,8 @@
                             Margin="1" 
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmThirdCmbx}"
+                            Visibility="{Binding ComputeTable.IsVisible[3]}"
+                            IsEnabled="{Binding ComputeTable.IsEnabled[3]}"
                             />
                         <Button
                             x:Name="btnThirdClear"
@@ -155,7 +156,7 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmThirdCmbx}"
+                            Visibility="{Binding ComputeTable.IsVisible[3]}"
                             IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
