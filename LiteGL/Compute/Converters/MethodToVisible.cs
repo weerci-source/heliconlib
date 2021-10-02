@@ -28,7 +28,8 @@ namespace LiteGL.Compute.Converters
             {
                 case ComputeType.b_allaged_alleged:
                 case ComputeType.b_known_alleged:
-                case ComputeType.b_alleged_unknown:
+                case ComputeType.b_alleged_alleged_unknown:
+                case ComputeType.b_known_alleged_unknown:
                     switch (field)
                     {
                         case "prmThirdCmbx":
@@ -36,6 +37,17 @@ namespace LiteGL.Compute.Converters
                         default:
                             return Visibility.Visible;
                     }
+                case ComputeType.b_alleged_unknown:
+                case ComputeType.b_alleged_unknown_unknown:
+                    switch (field)
+                    {
+                        case "prmSecondCmbx":
+                        case "prmThirdCmbx":
+                            return Visibility.Collapsed;
+                        default:
+                            return Visibility.Visible;
+                    }
+
                 default:
                     return Visibility.Visible;
             }

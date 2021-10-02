@@ -7,8 +7,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Blend
 {
@@ -95,18 +93,8 @@ namespace Blend
                         FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf),
                     };
 
-                    if (item.Allelies.Count == 1)// Гомозиготный локус, все аллели от известного лица
-                        cr.ResultFormula = UniBlend.Calc(null, item.Allelies, 1);
-                    else
-                    {
-                        // Аллели извесного лица совпадают с аллелями смеси - все аллели от известного лица
-                        var u = item.Allelies.Except(l1.Allelies, new AlleleIdNameComparer()); ;
-                        if (u.Count() == 0)
-                            cr.ResultFormula = UniBlend.Calc(null, item.Allelies, 1);
-                        else
-                            cr.ResultFormula = UniBlend.Calc(u, item.Allelies, 1);
-                    }
-
+                    UniCalc.c_known_alleged(cr);
+                    
                     ct.Add(new ComputeRows(ct)
                     {
                         Direct = cr

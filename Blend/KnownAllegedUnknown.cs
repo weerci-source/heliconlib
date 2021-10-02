@@ -38,11 +38,9 @@ namespace Blend
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_known_person},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person},
         };
 
         public int Count => Profiles.Count;
-
         public double Ord { get; set; } = 60;
 
         public bool CheckInclude(ComputeTable ct)

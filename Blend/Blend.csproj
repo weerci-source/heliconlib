@@ -74,6 +74,7 @@
     <Compile Include="TwoAllegedPersons.cs" />
     <Compile Include="TwoAllegedUnknown.cs" />
     <Compile Include="UniBlend.cs" />
+    <Compile Include="UniCalc.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>

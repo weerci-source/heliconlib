@@ -1,14 +1,8 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Converters;
-using LiteGL.Model;
+﻿using LiteGL.Model;
 using LiteGL.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Controls;
-using System.Windows.Data;
 using System.Windows.Input;
 
 namespace LiteGL.Compute
@@ -57,7 +51,7 @@ namespace LiteGL.Compute
                     {
                         Mouse.OverrideCursor = Cursors.Arrow;
                     }
-                }  
+                }
             }));
 
         private RelayCommand _SelectProfileCommand;
@@ -96,8 +90,8 @@ namespace LiteGL.Compute
         private RelayCommand _ToWordCommand;
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
-            { 
-            
+            {
+
             }));
         #endregion
     }

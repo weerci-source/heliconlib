@@ -17,7 +17,7 @@ namespace LiteGL.Compute.Converters
                 case "prmFirstName":
                     return method.Profiles[1].Caption;
                 case "prmSecondName":
-                    return method.Profiles[2].Caption;
+                    return method.Count > 2 ? method.Profiles[2].Caption : string.Empty;
                 case "prmThirdName":
                     return method.Count > 3 ? method.Profiles[3].Caption : string.Empty;
                 case "fldReversFormula":

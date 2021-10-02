@@ -1,12 +1,12 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Model;
+using LiteGL.Research;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Blend
 {
@@ -33,26 +33,101 @@ namespace Blend
         private string _Caption = PluggersRes.b_method_alleged_unknown;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
 
-        public ObservableCollection<ComputeProfile> Profiles => new ObservableCollection<ComputeProfile>
+        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person}
         };
 
         public int Count => Profiles.Count();
 
         public double Ord { get; set; } = 30;
 
-        public bool CheckInclude(ComputeTable ct)
-        {
-            throw new NotImplementedException();
-        }
-
         public void Compute(ComputeTable ct)
         {
-            throw new NotImplementedException();
+            ct.Clear();
+
+            if (ct.Reason != string.Empty)
+                return;
+
+            try
+            {
+                // Копирование профилей
+                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+
+                // Правка частот локусов, если выбран расчет по Pmin
+                if (Common.Settings.Pmin)
+                    CorrectData.Pmin(profiles.ToList());
+
+
+                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по смеси*/)
+                {
+                    // Удаление не расчетных локусов
+                    if (!item.AllowCalc || item.Allelies.Count == 0)
+                        continue;
+
+                    Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+
+                    // Расчет ведется только по общим локсам
+                    if (l1 == null)
+                        continue;
+
+                    // Генотипы лиц должны составлять генотип смеси
+                    IEnumerable<string> a_item = item.Allelies.Select(n => n.Name);
+                    IEnumerable<string> a1 = l1.Allelies.Select(n => n.Name);
+                    if (!a_item.OrderBy(n => n).SequenceEqual(a1.OrderBy(n => n)))
+                    {
+                        ct.Reason = Common.Res.BlendWindow_Reason4;
+                        return;
+                    }
+
+                    ComputeRows cr = new ComputeRows(ct)
+                    {
+                        Direct = new ComputeRow
+                        {
+                            Locus = item,
+                            BlendAllelies = item.Allelies,
+                            FirstAllelies = l1.Allelies,
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf)
+                        },
+                        Reverse = new ComputeRow
+                        {
+                            Locus = item,
+                            BlendAllelies = item.Allelies,
+                            FirstAllelies = l1.Allelies,
+                            SecondAllelies = item.Allelies.Except(l1.Allelies, new AlleleIdNameComparer()),
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf)
+                        }
+                    };
+
+                    UniCalc.c_known_alleged(cr.Direct);
+                    cr.Reverse.ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 2);
+                    ct.Add(cr);
+
+                    if (ct.Diff > 2)
+                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
+                }
+
+                ct.Add(new ComputeRows(ct)
+                {
+                    obj1 = "Last",
+                    obj2 = "First"
+                });
+
+                ct.Add(new ComputeRows(ct)
+                {
+                    obj1 = "Last",
+                    obj2 = "Second"
+                });
+
+
+            }
+            catch (Exception e)
+            {
+                ct.Reason = e.Message;
+            }
         }
+
 
     }
 }
