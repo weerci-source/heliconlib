@@ -89,23 +89,48 @@ namespace Blend
                         return;
                     }
 
+                    //  Рх(a / а); Рх(аb / аb); Рх(аbc / аbc); Рх(abcd / abcd); Рх(abcde / abcde); Рх(abcdef / abcdef)
+                    ComputeRow cr = new ComputeRow
+                    {
+                        Locus = item,
+                        BlendAllelies = item.Allelies,
+                        FirstAllelies = l1.Allelies,
+                        SecondAllelies = l2.Allelies,
+                        ThirdAllelies = l3.Allelies,
+                        FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf),
+                    };
+
+                    switch (item.Allelies.Count)
+                    {
+                        // Гомозиготный локус - все аллели от известного лица
+                        case 1:
+                            cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 2);
+                            break;
+                        case 2:
+                            {
+                                var u = item.Allelies.Except(cr.FirstAllelies, new AlleleIdNameComparer());
+                                if (u.Count() == 0)
+                                    cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 2);
+                                else
+                                    cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 2);
+                                break;
+                            }
+                        default:
+                            {
+                                var u = item.Allelies.Except(cr.FirstAllelies, new AlleleIdNameComparer());
+                                cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 2);
+                                break;
+                            }
+                    }
+
                     ct.Add(new ComputeRows(ct)
                     {
-                        //  Рх(a / а); Рх(аb / аb); Рх(аbc / аbc); Рх(abcd / abcd); Рх(abcde / abcde); Рх(abcdef / abcdef)
-                        Direct = new ComputeRow
-                        {
-                            Locus = item,
-                            BlendAllelies = item.Allelies,
-                            FirstAllelies = l1.Allelies,
-                            SecondAllelies = l2.Allelies,
-                            ThirdAllelies = l3.Allelies,
-                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf),
-                            ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 3)
-                        }
+                        Direct = cr
                     });
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
+
                 }
 
                 ct.Add(new ComputeRows(ct)
@@ -113,14 +138,11 @@ namespace Blend
                     obj1 = "Last",
                     obj2 = "First"
                 });
-
                 ct.Add(new ComputeRows(ct)
                 {
                     obj1 = "Last",
                     obj2 = "Second"
                 });
-
-
             }
             catch (Exception e)
             {
@@ -129,6 +151,6 @@ namespace Blend
 
         }
     }
-    }
-
 }
+
+

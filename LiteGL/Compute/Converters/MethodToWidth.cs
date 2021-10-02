@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Data;
 
@@ -10,7 +11,6 @@ namespace LiteGL.Compute.Converters
         {
             IComputeMethod method = (IComputeMethod)value;
             string field = (string)parameter;
-            int DEF = 150;
 
             switch (method.Type)
             {
@@ -23,18 +23,18 @@ namespace LiteGL.Compute.Converters
                         case "fldReversFormula":
                             return 0;
                         default:
-                            return DEF;
+                            return fieldWidth[field];
                     }
                 case ComputeType.b_known_alleged_unknown:
                 case ComputeType.b_alleged_alleged_unknown:
                     if (field == "fldThird")
                         return 0;
-                    return DEF;
+                    return fieldWidth[field];
                 case ComputeType.b_alleged_unknown:
                 case ComputeType.b_alleged_unknown_unknown:
                     if (field == "fldThird" || field == "fldSecond")
                         return 0;
-                    return DEF;
+                    return fieldWidth[field];
                 case ComputeType.b_alleged_alleged_alleged:
                 case ComputeType.b_known_alleged_alleged:
                     switch (field)
@@ -43,10 +43,10 @@ namespace LiteGL.Compute.Converters
                         case "fldReversFormula":
                             return 0;
                         default:
-                            return DEF;
+                            return fieldWidth[field];
                     }
                 default:
-                    return DEF;
+                    return fieldWidth[field];
             }
         }
 
@@ -54,5 +54,19 @@ namespace LiteGL.Compute.Converters
         {
             throw new NotImplementedException();
         }
+
+        private Dictionary<string, int> fieldWidth = new Dictionary<string, int>
+        {
+            { "fldLocuses", 100 },
+            { "fldBlend", 110 },
+            { "fldFirst", 105 },
+            { "fldSecond", 105 },
+            { "fldThird", 105 },
+            { "fldFreq", 150 },
+            { "fldFormula", 210 },
+            { "fldReversFormula", 210 },
+            { "fldResult", 110 },
+            { "fldRevers", 210 },
+        };
     }
 }

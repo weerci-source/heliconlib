@@ -16,7 +16,6 @@ namespace LiteGL.Compute.Converters
             ComputeRows method = (ComputeRows)value;
             string field = (string)parameter;
 
-
             switch (field)
             {
                 case "totalCaption":

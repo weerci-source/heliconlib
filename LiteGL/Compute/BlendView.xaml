@@ -273,7 +273,7 @@
                                                 <Border Background= "#FFEBEBEB" Grid.Column="9" Margin="0,3,0,0">
                                                     <TextBlock 
                                                         Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalSecondResult}" 
-                                                        Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmLrTotal}"
+                                                        Visibility="{Binding Parent.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmLrTotal}"
                                                         VerticalAlignment="Center" Margin="1,0"/>
                                                 </Border>
                                             </Grid>
@@ -299,10 +299,10 @@
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
                         DisplayMemberBinding="{Binding Direct.Locus.Name}" 
-                        Width="100"/>
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldLocuses}"/>
                     <GridViewColumn 
                         Header="{Binding ElementName=gbBlend, Path=Header}" 
-                        Width="150">
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldBlend}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <local:ComputeAlleleFrame
