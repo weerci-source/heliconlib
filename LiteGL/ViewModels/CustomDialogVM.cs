@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -44,6 +45,12 @@ namespace LiteGL.ViewModels
         }
 
         #endregion Commands
+
+        /// <summary>
+        /// Interaction for calling in view
+        /// </summary>
+        private InteractionMsg _InteractionMsg;
+        public InteractionMsg InteractionMsg { get => _InteractionMsg; set { _InteractionMsg = value; OnPropertyChanged("InteractionMsg"); } }
 
         public MessageBoxResult Result { get; set; }
 

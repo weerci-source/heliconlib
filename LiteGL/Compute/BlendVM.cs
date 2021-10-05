@@ -44,6 +44,7 @@ namespace LiteGL.Compute
                     Mouse.OverrideCursor = Cursors.Wait;
                     try
                     {
+                        InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
                         if (ComputeTable.SetMethod(cm, ProfileList))
                             cm.Compute(ComputeTable);
                     }

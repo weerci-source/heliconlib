@@ -1,31 +1,54 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
 
 namespace LiteGL.Compute
 {
     /// <summary>
     /// Логика взаимодействия для BlendView.xaml
     /// </summary>
-    public partial class BlendView : Window
+    public partial class BlendView : BaseWindow
     {
         public BlendView()
         {
             InitializeComponent();
         }
 
+        public override void InteractionExecute(InteractionMsg interactionMsg)
+        {
+            base.InteractionExecute(interactionMsg);
+            switch (interactionMsg.Name)
+            {
+                case "ChangeMethod":
+                    if (interactionMsg.obj1 is IComputeMethod cm)
+                    {
+                        int unk = cm.Profiles.Count(n => n.IsUnknown);
+                        if (unk == 0)
+                            return;
+
+                        int cnt = cm.Count - unk;
+                        switch (cnt)
+                        {
+                            case 1:
+                                cbxThird.SelectedIndex = -1;
+                                cbxThird.SelectedIndex = -1;
+                                break;
+                            case 2:
+                                cbxSecond.SelectedIndex = -1;
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+
+        }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {

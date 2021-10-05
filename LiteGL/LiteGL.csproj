@@ -256,6 +256,7 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
+    <Compile Include="Compute\BaseWindow.cs" />
     <Compile Include="Compute\BlendView.xaml.cs">
       <DependentUpon>BlendView.xaml</DependentUpon>
     </Compile>
@@ -273,6 +274,8 @@
     <Compile Include="Compute\Converters\MethodToWidth.cs" />
     <Compile Include="Compute\Converters\TableToTotal.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
+    <Compile Include="Compute\InteractionBehavior.cs" />
+    <Compile Include="Compute\InteractionMsg.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
     </Compile>

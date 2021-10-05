@@ -67,6 +67,11 @@ namespace LiteGL.Compute
         /// </summary>
         public Profile Profile { get; set; }
 
+        /// <summary>
+        /// Флаг показывает, что профиль является профилем неизвестного лица
+        /// </summary>
+        public bool IsUnknown { get; set; } = false;
+
     }
 
     public enum ComputeType

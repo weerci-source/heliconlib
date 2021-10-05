@@ -33,8 +33,8 @@ namespace Blend
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person},
+            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
+            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
         };
 
         public int Count => Profiles.Count;
