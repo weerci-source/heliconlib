@@ -12,6 +12,10 @@ namespace LiteGL.ViewModels.Tests
     [TestClass()]
     public class BlendVMETests
     {
+
+        /// <summary>
+        /// Тестирование правильности расчетов смеси
+        /// </summary>
         [TestMethod()]
         public void BlendTest()
         {
@@ -198,6 +202,7 @@ namespace LiteGL.ViewModels.Tests
             #endregion
 
             #region 3 blend
+            
             profiles = Fb.Profile.LoadFromFile("GE-291 Genotypes Table.txt");
 
             // Не выбран метод расчета 
@@ -319,5 +324,18 @@ namespace LiteGL.ViewModels.Tests
             Assert.AreEqual("3,570E-045", res[res.Count - 1].DirectR.ToString("E3"));
             Assert.AreEqual("2,801E+044", res[res.Count - 1].DirectRR.ToString("E3"));
         }
+
+        /// <summary>
+        /// Check 6 alleies issue 19 https://gitlab.com/weerci/heliconlib/-/issues
+        /// </summary>
+        [TestMethod]
+        public void SixAlleleTest()
+        {
+            var profiles = Fb.Profile.LoadFromFile("958.txt");
+            var cnt = profiles.First(n => n.Name == "958").Locuses.First(n=>n.Name == "D12S391").Allelies.Count();
+
+            Assert.AreEqual(6, cnt);
+        }
+
     }
 }

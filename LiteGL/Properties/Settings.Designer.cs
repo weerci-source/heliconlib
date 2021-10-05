@@ -12,7 +12,7 @@ namespace LiteGL.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "15.9.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "16.10.0.0")]
     internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
         
         private static Settings defaultInstance = ((Settings)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Settings())));
@@ -29,6 +29,28 @@ namespace LiteGL.Properties {
         public int PASS_LENGTH {
             get {
                 return ((int)(this["PASS_LENGTH"]));
+            }
+        }
+        
+        [global::System.Configuration.ApplicationScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("2")]
+        public int DB_VER {
+            get {
+                return ((int)(this["DB_VER"]));
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute(@"update filestruct set listposition = 'Sample Name,Run Name,Panel,Marker,Dye,Allele 1,Allele 2,Allele 3,Allele 4,Allele 5,Allele 6,Allele#1,Allele#2,Allele#3,Allele#4,Allele#5,Allele#6,AE Reason For Change 1,AE Reason For Change 2,AE Reason For Change 3,AE Reason For Change 4,AE Reason For Change 5,ADO,ME,BIN,AN,BD,CC,OVL,GQ,UD1,UD4,UD5,UD7'
+where id = 19;")]
+        public string UPDATE_2 {
+            get {
+                return ((string)(this["UPDATE_2"]));
+            }
+            set {
+                this["UPDATE_2"] = value;
             }
         }
     }

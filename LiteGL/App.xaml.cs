@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.View;
 using LiteGL.ViewModels;
@@ -24,7 +25,9 @@ private void Application_Startup(object sender, StartupEventArgs e)
             {
                 Hooks.SetHook();
                 Common.Res.Load();
+                Fb.UpdateDb();
                 SC.Run();
+
             }
             catch (System.Exception err)
             {
