@@ -91,7 +91,7 @@ namespace LiteGL.Compute
             Diff = rows.Direct.IsMutant ? Diff++ : Diff;
             Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
             if (rows.Reverse != null)
-                Reverse *= rows.Reverse.ResultFormula.Result;
+                Reverse = Reverse == 0 ? rows.Reverse.ResultFormula.Result : Reverse * rows.Reverse.ResultFormula.Result;
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace LiteGL.Compute
                 Reason = Common.Res.BlendWindow_Reason8;
 
             // Все профили должны быть заполнены
-            for (int i = 0; i < ComputeMethod.Profiles.Count; i++)
+            for (int i = 0; i < ComputeMethod.Profiles.Where(n=>!n.IsUnknown).Count(); i++)
                 if (ComputeMethod.Profiles[i].Profile == null)
                 {
                     Reason = Common.Res.BlendWindow_Reason2;

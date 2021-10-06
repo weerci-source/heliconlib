@@ -15,7 +15,7 @@ namespace LiteGL.Compute
         /// </summary>
         public ComputeTable Parent { get; set; }
         public ComputeRow Direct { get; set; }
-        public ComputeRow Reverse {  get; set; }
+        public ComputeRow Reverse { get; set; }
 
         public object obj1 { get; set; }
         public object obj2 { get; set; }

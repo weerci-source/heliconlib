@@ -47,7 +47,7 @@ namespace LiteGL.Compute.Converters
                     if (method.obj2 is string s && s == "First")
                         return method.Parent.Reverse.ToString("E3");
                     else
-                        return method.Parent.InvertReverse.ToString("E3");
+                        return method.Parent.LR.ToString("E3");
                     }
                 default:
                     return string.Empty;

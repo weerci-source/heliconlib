@@ -73,12 +73,12 @@ namespace Blend
                     if (l1 == null)
                         continue;
 
-                    // Генотипы лиц должны составлять генотип смеси
+                    // Генотип предполагаемого лица должен входить в генотип смеси
                     IEnumerable<string> a_item = item.Allelies.Select(n => n.Name);
                     IEnumerable<string> a1 = l1.Allelies.Select(n => n.Name);
-                    if (!a_item.OrderBy(n => n).SequenceEqual(a1.OrderBy(n => n)))
+                    if (a1.Except(a_item).Count() > 0)
                     {
-                        ct.Reason = Common.Res.BlendWindow_Reason4;
+                        ct.Reason = Common.Res.BlendWindow_Reason5;
                         return;
                     }
 
