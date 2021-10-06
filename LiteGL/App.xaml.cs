@@ -3,10 +3,7 @@ using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.View;
 using LiteGL.ViewModels;
-using System;
 using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace LiteGL
@@ -18,7 +15,7 @@ namespace LiteGL
     /// </summary>
     public partial class App : Application
     {
-private void Application_Startup(object sender, StartupEventArgs e)
+        private void Application_Startup(object sender, StartupEventArgs e)
         {
             // Загружаются ресурсы
             try
