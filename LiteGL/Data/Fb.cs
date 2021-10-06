@@ -1,6 +1,8 @@
+using LiteGL.Model;
 using System.Data;
 using System.Data.SQLite;
 using System.IO;
+using System.Windows;
 
 namespace LiteGL.Data
 {
@@ -39,7 +41,32 @@ namespace LiteGL.Data
                 int rows = cmd.ExecuteNonQuery();
             }
         }
-               
+        
+        public static void UpdateDb()
+        {
+            VersionDb verDb = Fb.Dictionary.GetVersionSrcDb(Fb.Connect);
+            int verRes = Properties.Settings.Default.DB_VER;
+            if (verRes < verDb.Ver || verRes == verDb.Ver)
+                return;
+
+            string strUpdate = Properties.Settings.Default.UPDATE_2;
+            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
+            {
+                using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
+                {
+
+                    cmd.CommandText = strUpdate;
+                    int res = cmd.ExecuteNonQuery();
+
+                    cmd.CommandText = "insert into db (id, crc) values(@id, @crc)";
+                    cmd.Parameters.Add("@id", DbType.Int32).Value = verRes;
+                    cmd.Parameters.Add("@crc", DbType.String).Value = verDb.Src;
+                    cmd.ExecuteNonQuery();
+                }
+                ft.Commit();
+            }
+        }
+
     }
 
 }

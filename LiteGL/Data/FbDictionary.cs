@@ -74,6 +74,35 @@ namespace LiteGL.Data
         }
 
         /// <summary>
+        /// Возвращает версию базы данных и ее src код
+        /// </summary>
+        /// <returns></returns>
+        public VersionDb GetVersionSrcDb(SQLiteConnection connect)
+        {
+            VersionDb res = new VersionDb();
+            try
+            {
+                using (LglCommand cmd = new LglCommand(connect.CreateCommand()))
+                {
+                    cmd.CommandText = "select max(id), crc from db";
+
+                    SQLiteDataReader r = cmd.ExecuteReader();
+                    while (r.Read())
+                        res = new VersionDb
+                        {
+                            Ver = Convert.ToInt32(r[2]),
+                            Src = r[3].ToString()
+                        };
+                }
+                return res;
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
         /// Выгружает из базы данных шаблон отчета
         /// </summary>
         /// <param name="name">Имя шаблона отчета</param>

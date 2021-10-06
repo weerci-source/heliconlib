@@ -147,7 +147,7 @@ namespace LiteGL.ViewModels
         public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
             obj =>
             {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile);
+                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile3m);
             }));
 
         #endregion

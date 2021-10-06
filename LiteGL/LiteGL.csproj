@@ -331,6 +331,7 @@
     <Compile Include="Model\Project.cs" />
     <Compile Include="Model\RangeExcel.cs" />
     <Compile Include="Model\Synonym.cs" />
+    <Compile Include="Model\VersionDb.cs" />
     <Compile Include="Reports\MarkerReport.cs" />
     <Compile Include="Reports\ReportTemplates.cs" />
     <Compile Include="Reports\ReportToExcel.cs" />

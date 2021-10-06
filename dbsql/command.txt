@@ -1,6 +1,0 @@
-.mode column
-.header on -- форматирование запроса
-
-last_insert_rowid() - значение последнего сгенерированного столбца;
-select * from sqlite_master order by type; - получение описания всех объектов базы
-.read file.sql - импорт данных в таблицы базы

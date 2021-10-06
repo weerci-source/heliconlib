@@ -436,9 +436,11 @@ namespace LiteGL.CommonSet
         private string _SettingsWindow_NewModer;
         private string _SettingsWindows_TempAllele;
         private string _SettingsWindows_DeleteAllTempAllele;
+        private int _VersionDb;
 
         #region public
 
+        public int VersionDb { get => _VersionDb; set { _VersionDb = value; OnPropertyChanged("VersionDb"); } }
         public string SettingsWindows_DeleteAllTempAllele { get => _SettingsWindows_DeleteAllTempAllele; private set { _SettingsWindows_DeleteAllTempAllele = value; OnPropertyChanged("SettingsWindows_DeleteAllTempAllele"); } }
         public string SettingsWindows_TempAllele { get => _SettingsWindows_TempAllele; private set { _SettingsWindows_TempAllele = value; OnPropertyChanged("SettingsWindows_TempAllele"); } }
         public string ProfileWindow_ImportExpert { get => _ImportExpert; private set { _ImportExpert = value; OnPropertyChanged("ImportExpert"); } }
@@ -649,6 +651,7 @@ namespace LiteGL.CommonSet
         public void Load()
         {
             Dictionary<string, string> res = Fb.Dictionary.LoadResources(Common.Settings.Lang);
+            VersionDb = Fb.Dictionary.GetVersionDb(Fb.Connect);
 
             AdminPswd_Confirm = res["AdminPswd_Confirm"];
             AdminUser = res["AdminUser"];
