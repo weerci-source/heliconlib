@@ -74,7 +74,7 @@ namespace Blend
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
                     // Расчет ведется только по общим локсам
-                    if (l1 == null)
+                    if (l1 == null || l2 == null)
                         continue;
 
                     // Генотип предполагаемых лиц должен входить в генотип смеси

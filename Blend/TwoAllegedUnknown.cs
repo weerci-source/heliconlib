@@ -1,5 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Model;
+using LiteGL.Research;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -45,14 +47,92 @@ namespace Blend
 
         public double Ord { get; set; } = 70;
 
-        public bool CheckInclude(ComputeTable ct)
-        {
-            throw new NotImplementedException();
-        }
-
         public void Compute(ComputeTable ct)
         {
-            throw new NotImplementedException();
+            ct.Clear();
+
+            if (ct.Reason != string.Empty)
+                return;
+
+            try
+            {
+                // Копирование профилей
+                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+
+                // Правка частот локусов, если выбран расчет по Pmin
+                if (Common.Settings.Pmin)
+                    CorrectData.Pmin(profiles.ToList());
+
+
+                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по смеси*/)
+                {
+                    // Удаление не расчетных локусов
+                    if (!item.AllowCalc || item.Allelies.Count == 0)
+                        continue;
+
+                    Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+                    Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
+
+                    // Расчет ведется только по общим локусам
+                    if (l1 == null || l2 == null)
+                        continue;
+
+                    // Генотип предполагаемых лиц должен входить в генотип смеси
+                    IEnumerable<string> a_item = item.Allelies.Select(n => n.Name);
+                    IEnumerable<string> a1 = l1.Allelies.Select(n => n.Name);
+                    IEnumerable<string> a2 = l2.Allelies.Select(n => n.Name);
+                    if (a1.Except(a_item).Count() > 0 || a2.Except(a_item).Count() > 0)
+                    {
+                        ct.Reason = Common.Res.BlendWindow_Reason5;
+                        return;
+                    }
+
+                    ComputeRows cr = new ComputeRows(ct)
+                    {
+                        Direct = new ComputeRow
+                        {
+                            Locus = item,
+                            BlendAllelies = item.Allelies,
+                            FirstAllelies = l1.Allelies,
+                            SecondAllelies = l2.Allelies,
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf)
+                        },
+                        Reverse = new ComputeRow
+                        {
+                            Locus = item,
+                            BlendAllelies = item.Allelies,
+                            FirstAllelies = l1.Allelies,
+                            SecondAllelies = l2.Allelies,
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf)
+                        }
+                    };
+
+                    UniCalc.c_known_alleged_unknown(cr.Direct);
+                    cr.Reverse.ResultFormula = UniBlend.Calc(cr.Reverse.BlendAllelies, cr.Reverse.BlendAllelies, 3);
+                    ct.Add(cr);
+
+                    if (ct.Diff > 2)
+                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
+                }
+
+                ct.Add(new ComputeRows(ct)
+                {
+                    obj1 = "Last",
+                    obj2 = "First"
+                });
+
+                ct.Add(new ComputeRows(ct)
+                {
+                    obj1 = "Last",
+                    obj2 = "Second"
+                });
+
+
+            }
+            catch (Exception e)
+            {
+                ct.Reason = e.Message;
+            }
         }
     }
 }
