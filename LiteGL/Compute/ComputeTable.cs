@@ -78,6 +78,11 @@ namespace LiteGL.Compute
         public bool IsPP => ComputeMethod.IsPP;
 
         /// <summary>
+        /// Показывает необходимость отображать вероятность прямой гипотезы
+        /// </summary>
+        public bool IsP { get; set; } = true;
+
+        /// <summary>
         /// Строки таблицы
         /// </summary>
         public ObservableCollection<ComputeRows> Items { get; set; } = new ObservableCollection<ComputeRows>();
@@ -164,6 +169,8 @@ namespace LiteGL.Compute
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
             OnPropertyChanged("IsLR");
+            OnPropertyChanged("IsP");
+            OnPropertyChanged("IsPP");
         }
 
         public void Clear()

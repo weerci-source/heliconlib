@@ -159,5 +159,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_faces { get; set; } = "Лица";
 
+        /// <summary>
+        /// P - probability of a random match, P – вероятность случайного совпадения
+        /// </summary>
+        public static string r_method_option_p { get; set; } = "P – вероятность случайного совпадения";
+
+        /// <summary>
+        /// LR - likelihood ratio, LR – отношение правдоподобия
+        /// </summary>
+        public static string r_method_option_lr { get; set; } = "LR – отношение правдоподобия";
+
+        /// <summary>
+        /// PP - probability of identity/kinship, PP – вероятность идентичности /родства
+        /// </summary>
+        public static string r_method_option_pp { get; set; } = "PP – вероятность идентичности /родства";
+
     }
 }

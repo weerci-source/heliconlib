@@ -28,9 +28,9 @@ namespace Blend
 
         public bool IsBlend => true;
 
-        public bool IsLR => true;
+        public bool IsLR { get; set; } = true;
 
-        public bool IsPP => false;
+        public bool IsPP { get; set; } = false;
 
         public ComputeType Type => ComputeType.b_alleged_unknown_unknown;
 

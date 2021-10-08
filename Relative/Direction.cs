@@ -30,9 +30,9 @@ namespace Relative
 
         public bool IsBlend => false;
 
-        public bool IsLR => false;
+        public bool IsLR { get; set; } = false;
 
-        public bool IsPP => true;
+        public bool IsPP { get; set; } = true;
 
         public ComputeType Type => ComputeType.r_direct;
 

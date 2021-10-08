@@ -30,12 +30,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Показывает, что расчет содержит значения для отношения гипотез
         /// </summary>
-        bool IsLR { get; }
+        bool IsLR { get; set; }
 
         /// <summary>
         /// Показывает, что расчет содержит PP – вероятность идентичности /родства
         /// </summary>
-        bool IsPP { get; }
+        bool IsPP { get; set; }
 
         /// <summary>
         /// Имя метода расчета

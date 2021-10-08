@@ -244,18 +244,28 @@
             Header="{x:Static cs:PluggersRes.blend_reports}">
             <StackPanel>
                 <CheckBox 
-                    x:Name="cbInvert"
-                    IsChecked="True"
+                    x:Name="cbP"
+                    IsChecked="{Binding ComputeTable.IsP}"
                     Margin="4"
-                    Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}"/>
-                <StackPanel Orientation="Horizontal">
+                    Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
+                <CheckBox 
+                    x:Name="cbLR"
+                    IsChecked="{Binding ComputeTable.IsLR}"
+                    Margin="4"
+                    Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
+                <CheckBox 
+                    x:Name="cbPP"
+                    IsChecked="{Binding ComputeTable.IsPP}"
+                    Margin="4"
+                    Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
+                <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 
                         Margin="4 1" 
                         Command="{Binding ToWordCommand}" 
                         HorizontalAlignment="Left" 
                         ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
                         Width="35">
-                        <Image Source="/LiteGL;component/img/Word_48.png" />
+                            <Image Source="/LiteGL;component/img/Word_48.png" />
                     </Button>
                     <Button 
                         Margin="4 1" 

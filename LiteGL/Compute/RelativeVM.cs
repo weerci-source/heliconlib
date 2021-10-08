@@ -50,7 +50,6 @@ namespace LiteGL.Compute
                 Dialogs.Add(compareVM);
             }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
-
         private RelayCommand _ToWordCommand;
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
