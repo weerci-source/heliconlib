@@ -39,7 +39,17 @@ namespace LiteGL.Compute
         {
             if (sender.GetWindow() is Window win)
             {
-                Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, win.Name);
+                switch (win.Name)
+                {
+                    case "winBlendView":
+                        Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Blend);
+                        break;
+                    case "winRelativeView":
+                        Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Cognation);
+                        break;
+                    default:
+                        break;
+                }
             }
         }
         void UserMessageClick(object sender, RoutedEventArgs e)

@@ -18,6 +18,7 @@
         Title="{Binding Caption}"
         WindowStyle="None"
         Style="{StaticResource HelWindowStyle}"
+        x:Name="winBlendView"
         Height="550" Width="1100" 
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         >
