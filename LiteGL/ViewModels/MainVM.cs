@@ -240,8 +240,26 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма исследования родства
         /// </summary>
-        private RelayCommand _OpenCognationCommand;
-        public RelayCommand OpenCognationCommand => _OpenCognationCommand ?? (_OpenCognationCommand = new RelayCommand(
+        private RelayCommand _OpenRelativeVMCommand;
+        public RelayCommand OpenRelativeVMCommand => _OpenRelativeVMCommand ?? (_OpenRelativeVMCommand = new RelayCommand(
+            obj =>
+            {
+                new RelativeVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), RelativePlugs)
+                {
+                    Caption = Common.Res.CognationWindow_Title,
+
+                    OnCancel = (sender) =>
+                    {
+                        sender.Close();
+                    }
+                }.Show(this.Dialogs);
+            }, obj => ProjectNotEmpty));
+
+        /// <summary>
+        /// Открывается форма исследования родства
+        /// </summary>
+        private RelayCommand _OpenCognationVMCommand;
+        public RelayCommand OpenCognationVMCommand => _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new RelayCommand(
             obj =>
             {
                 _ = new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))

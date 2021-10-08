@@ -82,6 +82,7 @@ namespace LiteGL.Compute
 
     public enum ComputeType
     {
+        #region blend
         /// <summary>
         /// Смесь двух лиц: два предполагаемых лица
         /// </summary>
@@ -113,7 +114,18 @@ namespace LiteGL.Compute
         /// <summary>
         /// Смесь трех лиц: два предполагаемых и одно неизвестное
         /// </summary>
-        b_alleged_alleged_unknown
+        b_alleged_alleged_unknown,
+        
+        #endregion
+
+        #region Relative
+        /// <summary>
+        /// Прямой метод расчета
+        /// </summary>
+        r_direct,
+
+
+        #endregion
     }
 
 }

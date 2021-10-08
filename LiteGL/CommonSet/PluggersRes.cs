@@ -144,5 +144,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string researcherror_allelenotmarched { get; set; } = "Расчет невозможен - более 3 несовпадающих аллелей";
 
+        /// <summary>
+        /// Direct identification, Прямая идентификация
+        /// </summary>
+        public static string r_method_direct { get; set; } = "Прямая идентификация";
+
+        /// <summary>
+        /// Child, Ребенок
+        /// </summary>
+        public static string r_child { get; set; } = "Ребенок";
+
     }
 }

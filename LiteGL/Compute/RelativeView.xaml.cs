@@ -17,11 +17,16 @@ namespace LiteGL.Compute
     /// <summary>
     /// Логика взаимодействия для RelativeView.xaml
     /// </summary>
-    public partial class RelativeView : Window
+    public partial class RelativeView : BaseWindow
     {
         public RelativeView()
         {
             InitializeComponent();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
