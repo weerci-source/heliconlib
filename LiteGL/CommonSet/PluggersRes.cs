@@ -154,5 +154,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_child { get; set; } = "Ребенок";
 
+        /// <summary>
+        /// Faces, Лица
+        /// </summary>
+        public static string r_faces { get; set; } = "Лица";
+
     }
 }

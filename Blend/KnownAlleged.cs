@@ -30,6 +30,8 @@ namespace Blend
 
         public bool IsLR => false;
 
+        public bool IsPP => false;
+
         public ComputeType Type => ComputeType.b_known_alleged;
 
         private string _Caption = Common.Res.BlendWindow_Method2;

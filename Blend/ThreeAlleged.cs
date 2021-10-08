@@ -30,6 +30,8 @@ namespace Blend
 
         public bool IsLR => false;
 
+        public bool IsPP => false;
+
         public ComputeType Type => ComputeType.b_alleged_alleged_alleged;
 
         private string _Caption = PluggersRes.b_method_3_alleged;

@@ -92,7 +92,7 @@ namespace LiteGL.Compute
 
         private void Clear_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is Button btn && DataContext is BlendVM dt)
+            if (sender is Button btn)
             {
                 switch (btn.Name)
                 {
@@ -125,7 +125,6 @@ namespace LiteGL.Compute
             {
                 dc.SelectMethodCommand.Execute(rb.DataContext);
             }
-
         }
     }
 }

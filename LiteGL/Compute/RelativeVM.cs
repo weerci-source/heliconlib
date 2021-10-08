@@ -1,8 +1,11 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using LiteGL.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Input;
 
 namespace LiteGL.Compute
 {
@@ -31,6 +34,79 @@ namespace LiteGL.Compute
 
         #endregion
 
+        #region Command
+
+        private RelayCommand _CompareCommand;
+        public RelayCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new RelayCommand(
+            obj =>
+            {
+                List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
+                CompareVM compareVM = new CompareVM(false)
+                {
+                    Caption = Common.Res.MainWindow_Compare,
+                    Profiles = new ObservableCollection<Profile>(profiles)
+                };
+                compareVM.SelectProfile(profiles);
+                Dialogs.Add(compareVM);
+            }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
+
+
+        private RelayCommand _ToWordCommand;
+        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+            obj =>
+            {
+                ComputeReports.Blend(ComputeTable);
+            }, obj => ComputeTable.Items.Count > 0));
+
+        private RelayCommand _SelectMethodCommand;
+        public RelayCommand SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new RelayCommand(
+            obj =>
+            {
+                if (obj is IComputeMethod cm)
+                {
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
+                        if (ComputeTable.SetMethod(cm, ProfileList))
+                            cm.Compute(ComputeTable);
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
+                }
+            }));
+
+        private RelayCommand _SelectProfileCommand;
+        public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
+            obj =>
+            {
+                if (obj is Tuple<int, Profile, Profile> t)
+                {
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
+                        if (ComputeTable.SetProfiles(t.Item1, t.Item3))
+                            ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
+                }
+
+            }));
+
+
+        private RelayCommand _UnSelectProfileCommand;
+        public RelayCommand UnSelectProfileCommand => _UnSelectProfileCommand ?? (_UnSelectProfileCommand = new RelayCommand(
+            obj =>
+            {
+            }));
+
+        #endregion
 
     }
 }

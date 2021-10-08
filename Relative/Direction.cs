@@ -32,6 +32,8 @@ namespace Relative
 
         public bool IsLR => false;
 
+        public bool IsPP => true;
+
         public ComputeType Type => ComputeType.r_direct;
 
         private string _Caption = PluggersRes.r_method_direct;

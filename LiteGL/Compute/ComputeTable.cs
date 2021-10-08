@@ -73,6 +73,11 @@ namespace LiteGL.Compute
         public bool IsLR => ComputeMethod.IsLR;
 
         /// <summary>
+        /// PP – вероятность идентичности /родства
+        /// </summary>
+        public bool IsPP => ComputeMethod.IsPP;
+
+        /// <summary>
         /// Строки таблицы
         /// </summary>
         public ObservableCollection<ComputeRows> Items { get; set; } = new ObservableCollection<ComputeRows>();

@@ -14,12 +14,16 @@ namespace LiteGL.Compute.Converters
 
             switch (field)
             {
+                case "prmZeroName":
+                    return method.Profiles[0].Caption;
                 case "prmFirstName":
-                    return method.Profiles[1].Caption;
+                    return method.Count > 1 ? method.Profiles[1].Caption: string.Empty;
                 case "prmSecondName":
                     return method.Count > 2 ? method.Profiles[2].Caption : string.Empty;
                 case "prmThirdName":
                     return method.Count > 3 ? method.Profiles[3].Caption : string.Empty;
+                case "prmFourthName":
+                    return method.Count > 4 ? method.Profiles[4].Caption : string.Empty;
                 case "fldReversFormula":
                     return Common.Res.CompareWindow_ReverseF;
                 case "fldRevers":
