@@ -1,10 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using LiteGL.CommonSet;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace LiteGL.Model
 {
-    public class LinkList<T>
+    public class LinkList<T> : BaseNotify
     {
         private List<ObservableCollection<T>> _Items { get; set; }
         public ObservableCollection<T> Currents { get; private set; }
@@ -68,6 +69,8 @@ namespace LiteGL.Model
             }
             else
                 Currents[idx] = default;
+            
+            //OnPropertyChanged("Currents");
         }
     }
 }
