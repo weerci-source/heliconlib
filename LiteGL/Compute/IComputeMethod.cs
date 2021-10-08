@@ -1,4 +1,5 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using System.Collections.ObjectModel;
 
 namespace LiteGL.Compute
@@ -15,6 +16,11 @@ namespace LiteGL.Compute
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
         string Code { get; }
+
+        /// <summary>
+        /// Код расчета в перечислении для отчетов и констант
+        /// </summary>
+        NC CodeNC { get; } 
 
         /// <summary>
         /// Показывает, ялвяется ли метод итерфейса предназначенным для расчета смесей

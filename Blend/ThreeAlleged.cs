@@ -24,6 +24,8 @@ namespace Blend
         /// </summary>
         public string Code => "0111";
 
+        public NC CodeNC => NC.blend_sss;
+
         public bool IsBlend => true;
 
         public bool IsLR => false;
@@ -87,9 +89,10 @@ namespace Blend
                         return;
                     }
 
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies, l3.Allelies });
+
                     ct.Add(new ComputeRows(ct)
                     {
-                        //  Рх(a / а); Рх(аb / аb); Рх(аbc / аbc); Рх(abcd / abcd); Рх(abcde / abcde); Рх(abcdef / abcdef)
                         Direct = new ComputeRow
                         {
                             Locus = item,

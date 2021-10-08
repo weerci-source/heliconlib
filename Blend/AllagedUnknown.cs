@@ -26,6 +26,8 @@ namespace Blend
         /// </summary>
         public string Code => "013";
 
+        public NC CodeNC => NC.blend_su;
+
         public bool IsBlend => true;
 
         public bool IsLR => true;
@@ -84,6 +86,7 @@ namespace Blend
                         return;
                     }
 
+                    // Отмечаются общие аллели
                     ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
 
                     ComputeRows cr = new ComputeRows(ct)

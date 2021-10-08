@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using LiteGL.ViewModels;
+using MegaC.Reports;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -55,7 +56,7 @@ namespace LiteGL.Compute
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
             {
-
+                ComputeReports.Blend(ComputeTable);
             }, obj => ComputeTable.Items.Count > 0));
 
         private RelayCommand _SelectMethodCommand;

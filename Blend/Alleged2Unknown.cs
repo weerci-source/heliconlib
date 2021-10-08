@@ -24,6 +24,8 @@ namespace Blend
         /// </summary>
         public string Code => "0133";
 
+        public NC CodeNC => NC.blend_suu;
+
         public bool IsBlend => true;
 
         public bool IsLR => true;
@@ -82,6 +84,8 @@ namespace Blend
                         ct.Reason = Common.Res.BlendWindow_Reason5;
                         return;
                     }
+
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
 
                     ComputeRows cr = new ComputeRows(ct)
                     {

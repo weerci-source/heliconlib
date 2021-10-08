@@ -69,8 +69,6 @@ namespace LiteGL.Model
             }
             else
                 Currents[idx] = default;
-            
-            //OnPropertyChanged("Currents");
         }
     }
 }
