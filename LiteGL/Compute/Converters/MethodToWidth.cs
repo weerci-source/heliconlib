@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Windows.Data;
+using System.Windows.Controls;
 
 namespace LiteGL.Compute.Converters
 {
@@ -9,6 +11,15 @@ namespace LiteGL.Compute.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
+            // Вычисляем ширину по всем столбцам
+            if (parameter == null)
+            {
+                if (value is ListView lv)
+                    if (lv.View is GridView gv)
+                        return gv.Columns.Select(n=>n.Width).Aggregate((n, next) => n + next);
+                return 0;
+            }
+
             IComputeMethod method = (IComputeMethod)value;
             string field = (string)parameter;
 

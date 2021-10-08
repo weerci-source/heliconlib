@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Converters;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
@@ -53,5 +54,17 @@ namespace LiteGL.Compute
             return string.Empty;
         }
 
+        public static void SetIsMatchedProperty(List<IEnumerable<Allele>> alleles)
+        {
+            // First profile is blend
+            foreach (Allele item in alleles[0])
+                foreach (IEnumerable<Allele> selected in alleles.Skip(1))
+                    foreach (Allele allele in selected)
+                        if (allele.Id == item.Id)
+                        { 
+                            allele.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
+                            item.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
+                        }
+        }
     }
 }

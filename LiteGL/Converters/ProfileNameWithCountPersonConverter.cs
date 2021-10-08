@@ -40,6 +40,8 @@ namespace LiteGL.Converters
         public static ConvertOutFormatToValue ConvertOutFormatToValue { get; } = new ConvertOutFormatToValue();
 
         public static ConvertMethodToTotalWidth ConvertMethodToTotalWidth { get; } = new ConvertMethodToTotalWidth();
+
+        public static AccessLevelToVisibilityConverter AccessLevelToVisibilityConverter { get; } = new AccessLevelToVisibilityConverter();
     }
 
     public class ConvertBoolToVisible : IValueConverter
@@ -113,7 +115,6 @@ namespace LiteGL.Converters
         {
             throw new NotImplementedException();
         }
-
     }
 
     public class ConvertMethodToTotalWidth : IValueConverter
@@ -129,7 +130,25 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
-    
+    public class AccessLevelToVisibilityConverter : IMultiValueConverter
+    {
+        //<MultiBinding Converter = "{x:Static cnv:Converters.AccessLevelToVisibilityConverter}" >
+        //    <Binding RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=ListView}"/>
+        //    <Binding RelativeSource = "{RelativeSource Mode=FindAncestor, AncestorType=ListViewItem}" />
+        //</ MultiBinding >
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            return values.All(v => (v is bool && (bool)v))
+                ? Visibility.Visible
+                : Visibility.Hidden;
+        }
+
+        public object[] ConvertBack(
+            object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        {
+            throw new NotSupportedException();
+        }
+    }
 }
 
 public class ProfileNameWithCountPersonConverter : IValueConverter
@@ -146,5 +165,6 @@ public class ProfileNameWithCountPersonConverter : IValueConverter
     {
         return DependencyProperty.UnsetValue;
     }
+    
 }
 

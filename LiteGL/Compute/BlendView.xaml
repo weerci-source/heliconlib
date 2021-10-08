@@ -20,6 +20,16 @@
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         >
     <Window.Resources>
+        <Style TargetType="Border" x:Key="brListViewItemValue">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Margin" Value="0 3 0 0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IndexAccount}" Value="0">
+                    <Setter Property="Background" Value="#FFF0F0F0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <convert:MethodToCaption x:Key="cnvToCaption"/>
         <convert:MethodToEnabled x:Key="cnvToEnabled"/>
         <convert:MethodToWidth x:Key="cnvToWidth"/>
@@ -205,6 +215,7 @@
             <StackPanel>
                 <CheckBox 
                     x:Name="cbInvert"
+                    IsChecked="True"
                     Margin="4"
                     Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}"/>
                 <Button 
@@ -258,23 +269,25 @@
                                                     <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
                                                     <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
                                                 </Grid.ColumnDefinitions>
-                                                <Border Background= "#FFEBEBEB" Grid.Column="0" Grid.ColumnSpan="2" Height="25" Margin="0,3,0,0">
+                                                <Border Background= "LightGray" Grid.Column="0" Grid.ColumnSpan="2" Height="25" Margin="0,3,0,0">
                                                     <TextBlock 
                                                         Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalCaption}" 
-                                                        VerticalAlignment="Center" Margin="3, 0" FontSize="14"/>
+                                                        VerticalAlignment="Center" 
+                                                        Margin="12, 0" 
+                                                        FontSize="14"/>
                                                 </Border>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="2"/>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="3"/>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="4"/>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="5"/>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="6"/>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="7"/>
-                                                <Border Background= "#FFEBEBEB" Margin="0,3,0,0" Grid.Column="8" >
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="2"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="3"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="4"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="5"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="6"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="7"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="8" >
                                                     <TextBlock 
                                                         Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalFirstResult}" 
                                                         VerticalAlignment="Center" Margin="1,0"/>
                                                 </Border>
-                                                <Border Background= "#FFEBEBEB" Grid.Column="9" Margin="0,3,0,0">
+                                                <Border Background= "LightGray" Grid.Column="9" Margin="0,3,0,0">
                                                     <TextBlock 
                                                         Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalSecondResult}" 
                                                         Visibility="{Binding Parent.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmLrTotal}"
@@ -290,8 +303,97 @@
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="{x:Type ListViewItem}">
-                                <Grid>
-                                    <GridViewRowPresenter/>
+                                <Grid Margin="5 1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[0].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[1].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[2].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[3].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[4].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[5].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[6].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Style="{StaticResource brListViewItemValue}">
+                                        <TextBlock 
+                                            Margin="12 0 0 0"
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Direct.Locus.Name}"/>
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame
+                                            ItemsSource="{Binding Direct.BlendAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="2" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.FirstAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="3" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.SecondAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="4" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.ThirdAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="5" Style="{StaticResource brListViewItemValue}">
+                                        <toolkit:RichTextBox 
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Direct.FreqAllelies}" 
+                                            Style="{StaticResource RichEditor}">
+                                                    <toolkit:RichTextBox.TextFormatter>
+                                                        <toolkit:RtfFormatter/>
+                                                    </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
+                                    </Border>
+                                    <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
+                                        <toolkit:RichTextBox 
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Direct.ResultFormula.Formula}" 
+                                            Style="{StaticResource RichEditor}">
+                                                    <toolkit:RichTextBox.TextFormatter>
+                                                        <toolkit:RtfFormatter />
+                                                    </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
+                                    </Border>
+                                    <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
+                                        <toolkit:RichTextBox 
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Reverse.ResultFormula.Formula}" 
+                                            Style="{StaticResource RichEditor}">
+                                                    <toolkit:RichTextBox.TextFormatter>
+                                                        <toolkit:RtfFormatter />
+                                                    </toolkit:RichTextBox.TextFormatter>
+                                                </toolkit:RichTextBox>
+                                    </Border>
+                                    <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
+                                        <DockPanel>
+                                            <StackPanel>
+                                                <TextBlock 
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
+                                        <DockPanel>
+                                            <StackPanel>
+                                                <TextBlock 
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
                                 </Grid>
                             </ControlTemplate>
                         </Setter.Value>
@@ -302,126 +404,42 @@
                 <GridView>
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
-                        DisplayMemberBinding="{Binding Direct.Locus.Name}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldLocuses}"/>
                     <GridViewColumn 
                         Header="{Binding ElementName=gbBlend, Path=Header}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldBlend}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <local:ComputeAlleleFrame
-                                    ItemsSource="{Binding Direct.BlendAllelies}" 
-                                    Grid.Column="1" 
-                                    VerticalAlignment="Center"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFirstName}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFirst}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <local:ComputeAlleleFrame 
-                                    ItemsSource="{Binding Direct.FirstAllelies}" 
-                                    Grid.Column="1" 
-                                    VerticalAlignment="Center"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmSecondName}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldSecond}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <local:ComputeAlleleFrame 
-                                    ItemsSource="{Binding Direct.SecondAllelies}" 
-                                    Grid.Column="1" 
-                                    VerticalAlignment="Center"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmThirdName}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldThird}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <local:ComputeAlleleFrame 
-                                    ItemsSource="{Binding Direct.ThirdAllelies}" 
-                                    Grid.Column="1" 
-                                    VerticalAlignment="Center"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_FreqAllele}"
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFreq}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <toolkit:RichTextBox 
-                                    Text="{Binding Direct.FreqAllelies}" 
-                                    Style="{StaticResource RichEditor}">
-                                    <toolkit:RichTextBox.TextFormatter>
-                                        <toolkit:RtfFormatter/>
-                                    </toolkit:RichTextBox.TextFormatter>
-                                </toolkit:RichTextBox>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldFormula}"
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFormula}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <toolkit:RichTextBox 
-                                    Text="{Binding Direct.ResultFormula.Formula}" 
-                                    Style="{StaticResource RichEditor}">
-                                    <toolkit:RichTextBox.TextFormatter>
-                                        <toolkit:RtfFormatter />
-                                    </toolkit:RichTextBox.TextFormatter>
-                                </toolkit:RichTextBox>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldReversFormula}"
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldReversFormula}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <toolkit:RichTextBox 
-                                    Text="{Binding Reverse.ResultFormula.Formula}" 
-                                    Style="{StaticResource RichEditor}">
-                                    <toolkit:RichTextBox.TextFormatter>
-                                        <toolkit:RtfFormatter />
-                                    </toolkit:RichTextBox.TextFormatter>
-                                </toolkit:RichTextBox>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldResult}"
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldResult}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <DockPanel>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
-                                    </StackPanel>
-                                </DockPanel>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldRevers}"
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldRevers}">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <DockPanel>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
-                                    </StackPanel>
-                                </DockPanel>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                 </GridView>
             </ListView.View>

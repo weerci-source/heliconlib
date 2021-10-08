@@ -45,5 +45,24 @@ namespace LiteGL.Converters
             return (bool)element.GetValue(IsMinMaxButtonProperty);
         }
 
+        /// <summary>
+        /// The allele is 
+        /// </summary>
+        public static readonly DependencyProperty IsMatchedAlleleProperty = DependencyProperty.RegisterAttached(
+            "IsMatchedAllele",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false)
+        );
+        public static void SetIsMatchedAllele(UIElement element, bool value)
+        {
+            element.SetValue(IsMatchedAlleleProperty, value);
+        }
+        public static bool GetIsMatchedAllele(UIElement element)
+        {
+            return (bool)element.GetValue(IsMatchedAlleleProperty);
+        }
+
+
     }
 }

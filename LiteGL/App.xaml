@@ -8,6 +8,7 @@
              xmlns:Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero"        
              DispatcherUnhandledException="Application_DispatcherUnhandledException"
              xmlns:local="clr-namespace:LiteGL.mdi"
+             xmlns:ext="clr-namespace:LiteGL.Converters"
              Exit="Application_Exit"
              Startup="Application_Startup">
     <Application.Resources>
@@ -374,6 +375,28 @@
                 <Setter Property="Margin" Value="3,0,0,0"/>
                 <Setter Property="Height" Value="15"/>
                 <Setter Property="MinWidth" Value="22"/>
+            </Style>
+            <Style x:Key="BorderForMatchedAllele" TargetType="Border" BasedOn="{StaticResource BorderForAllele}">
+                <Style.Triggers>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=cbInvert, Path=IsChecked}" Value="True" />
+                            <Condition Binding="{Binding Path=(ext:WpfExtensions.IsMatchedAllele)}" Value="True" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="Background" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PEqualAllele}" />
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding ElementName=cbInvert, Path=IsChecked}" Value="False" />
+                            <Condition Binding="{Binding Path=(ext:WpfExtensions.IsMatchedAllele)}" Value="False" />
+                        </MultiDataTrigger.Conditions>
+                        <MultiDataTrigger.Setters>
+                            <Setter Property="Background" Value="{Binding Source={x:Static cmn:Common.Settings}, Path=PNotEqualAllele}"/>
+                        </MultiDataTrigger.Setters>
+                    </MultiDataTrigger>
+                </Style.Triggers>
             </Style>
             <Style x:Key="BorderForEqualAllele" TargetType="Border" BasedOn="{StaticResource BorderForAllele}">
                 <Style.Triggers>

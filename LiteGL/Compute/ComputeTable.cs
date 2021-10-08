@@ -84,6 +84,7 @@ namespace LiteGL.Compute
         /// </summary>
         public void Add(ComputeRows rows)
         {
+            rows.Index = Items.Count();
             Items.Add(rows);
             if (rows.Direct == null)
                 return;

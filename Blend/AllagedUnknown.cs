@@ -1,11 +1,13 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Linq;
 
 namespace Blend
@@ -81,6 +83,8 @@ namespace Blend
                         ct.Reason = Common.Res.BlendWindow_Reason5;
                         return;
                     }
+
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
 
                     ComputeRows cr = new ComputeRows(ct)
                     {

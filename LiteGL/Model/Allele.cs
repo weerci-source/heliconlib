@@ -20,6 +20,7 @@ namespace LiteGL.Model
             Unknown = allele.Unknown;
         }
 
+
         public Allele() { }
 
         private string name;

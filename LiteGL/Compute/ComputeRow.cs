@@ -5,6 +5,16 @@ namespace LiteGL.Compute
 {
     public class ComputeRows
     {
+        /// <summary>
+        /// Порядковый номер записи в наборе 
+        /// </summary>
+        public int Index { get; set; }
+
+        /// <summary>
+        /// Чередование строк 0 - 1
+        /// </summary>
+        public int IndexAccount => Index % 2;
+
         public ComputeRows(ComputeTable parent)
         {
             Parent = parent;
