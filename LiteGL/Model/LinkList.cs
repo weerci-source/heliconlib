@@ -7,7 +7,7 @@ namespace LiteGL.Model
     public class LinkList<T>
     {
         private List<ObservableCollection<T>> _Items { get; set; }
-        public List<T> Currents { get; private set; }
+        public ObservableCollection<T> Currents { get; private set; }
 
         public LinkList(IEnumerable<T> ts)
         {
@@ -20,7 +20,7 @@ namespace LiteGL.Model
                 new ObservableCollection<T>(ts)
             };
 
-            Currents = new List<T>
+            Currents = new ObservableCollection<T>
             {
                 default,
                 default,

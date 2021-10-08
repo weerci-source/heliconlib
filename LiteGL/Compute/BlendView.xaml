@@ -4,6 +4,8 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+        xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
+		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         xmlns:local="clr-namespace:LiteGL.Compute"
         local:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
         xmlns:convert="clr-namespace:LiteGL.Compute.Converters"
@@ -29,7 +31,6 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-
         <convert:MethodToCaption x:Key="cnvToCaption"/>
         <convert:MethodToEnabled x:Key="cnvToEnabled"/>
         <convert:MethodToWidth x:Key="cnvToWidth"/>
@@ -218,14 +219,25 @@
                     IsChecked="True"
                     Margin="4"
                     Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}"/>
-                <Button 
-                    Margin="4 1" 
-                    Command="{Binding ToWordCommand}" 
-                    HorizontalAlignment="Left" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
-                    Width="35">
-                    <Image Source="/LiteGL;component/img/Word_48.png" />
-                </Button>
+                <StackPanel Orientation="Horizontal">
+                    <Button 
+                        Margin="4 1" 
+                        Command="{Binding ToWordCommand}" 
+                        HorizontalAlignment="Left" 
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
+                        Width="35">
+                            <Image Source="/LiteGL;component/img/Word_48.png" />
+                    </Button>
+                    <Button 
+                        Margin="4 1" 
+                        Command="{Binding CompareCommand}" 
+                        HorizontalAlignment="Left" 
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" 
+                        Width="35">
+                        <Image Source="/LiteGL;component/img/CompareProfilePng.png" />
+                    </Button>
+
+                </StackPanel>
             </StackPanel>
         </GroupBox>
         <StackPanel 
@@ -351,9 +363,9 @@
                                             VerticalAlignment="Center"
                                             Text="{Binding Direct.FreqAllelies}" 
                                             Style="{StaticResource RichEditor}">
-                                                    <toolkit:RichTextBox.TextFormatter>
-                                                        <toolkit:RtfFormatter/>
-                                                    </toolkit:RichTextBox.TextFormatter>
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter/>
+                                            </toolkit:RichTextBox.TextFormatter>
                                         </toolkit:RichTextBox>
                                     </Border>
                                     <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
@@ -361,9 +373,9 @@
                                             VerticalAlignment="Center"
                                             Text="{Binding Direct.ResultFormula.Formula}" 
                                             Style="{StaticResource RichEditor}">
-                                                    <toolkit:RichTextBox.TextFormatter>
-                                                        <toolkit:RtfFormatter />
-                                                    </toolkit:RichTextBox.TextFormatter>
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter />
+                                            </toolkit:RichTextBox.TextFormatter>
                                         </toolkit:RichTextBox>
                                     </Border>
                                     <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
@@ -371,10 +383,10 @@
                                             VerticalAlignment="Center"
                                             Text="{Binding Reverse.ResultFormula.Formula}" 
                                             Style="{StaticResource RichEditor}">
-                                                    <toolkit:RichTextBox.TextFormatter>
-                                                        <toolkit:RtfFormatter />
-                                                    </toolkit:RichTextBox.TextFormatter>
-                                                </toolkit:RichTextBox>
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter />
+                                            </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
                                     </Border>
                                     <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel>

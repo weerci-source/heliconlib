@@ -1,7 +1,9 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using LiteGL.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
 
@@ -34,6 +36,27 @@ namespace LiteGL.Compute
         #endregion
 
         #region Commands
+
+        private RelayCommand _CompareCommand;
+        public RelayCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new RelayCommand(
+            obj =>
+            {
+                List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
+                CompareVM compareVM = new CompareVM(false)
+                {
+                    Caption = Common.Res.MainWindow_Compare,
+                    Profiles = new ObservableCollection<Profile>(profiles)
+                };
+                compareVM.SelectProfile(profiles);
+                Dialogs.Add(compareVM);
+            }, obj => ProfileList.Currents.Count == 0));
+
+        private RelayCommand _ToWordCommand;
+        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+            obj =>
+            {
+
+            }, obj => ComputeTable.Items.Count > 0));
 
         private RelayCommand _SelectMethodCommand;
         public RelayCommand SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new RelayCommand(
@@ -88,12 +111,6 @@ namespace LiteGL.Compute
 
             }));
 
-        private RelayCommand _ToWordCommand;
-        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
-            obj =>
-            {
-
-            }));
         #endregion
     }
 }
