@@ -17,13 +17,24 @@
         Title="{Binding Caption}"
         WindowStyle="None"
         Style="{StaticResource HelWindowStyle}"
+        xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
         x:Name="winRelativeView"
         Height="550" Width="1100" 
         WindowStartupLocation="CenterOwner" 
         ShowInTaskbar="False"
         >
     <Window.Resources>
+        <Style TargetType="Border" x:Key="brListViewItemValue">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Margin" Value="0 3 0 0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IndexAccount}" Value="0">
+                    <Setter Property="Background" Value="#FFF0F0F0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
         <convert:MethodToCaption x:Key="cnvToCaption"/>
+        <convert:MethodToWidth x:Key="cnvToWidth"/>
     </Window.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -39,25 +50,24 @@
             x:Name="gbRelation"
             Header="{x:Static cs:PluggersRes.r_faces}"
             Margin="4,0">
-            <StackPanel >
-                <Grid Margin="4,2,0,0" >
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="28"/>
-                        <RowDefinition Height="28"/>
-                        <RowDefinition Height="28"/>
-                        <RowDefinition Height="28"/>
-                        <RowDefinition Height="28"/>
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="110"/>
-                        <ColumnDefinition/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock 
+            <Grid >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                    <RowDefinition Height="28"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock 
                         x:Name="tbZeroPerson"
                         Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmZeroName}" 
                         VerticalAlignment="Center"/>
-                    <DockPanel Grid.Column="1" >
-                        <ComboBox 
+                <DockPanel Grid.Column="1" >
+                    <ComboBox 
                             Name="cbxZero"
                             ItemsSource="{Binding ProfileList[0]}" 
                             Margin="1" 
@@ -65,7 +75,7 @@
                             SelectionChanged="ComboBox_SelectionChanged"
                             Height="22" Width="191"
                         />
-                        <Button
+                    <Button
                             x:Name="btnZeroClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
                             HorizontalAlignment="Right"
@@ -76,17 +86,17 @@
                             Click="Clear_Click"
                             Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="1">
-                            <Image
+                        <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
-                        </Button>
-                    </DockPanel>
-                    <TextBlock 
+                    </Button>
+                </DockPanel>
+                <TextBlock 
                         x:Name="tbFirstPerson"
                         Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFirstName}" 
                         Grid.Row="1" 
                         VerticalAlignment="Center"/>
-                    <DockPanel Grid.Row="1" Grid.Column="1" >
-                        <ComboBox
+                <DockPanel Grid.Row="1" Grid.Column="1" >
+                    <ComboBox
                             Name="cbxFirst"
                             ItemsSource="{Binding ProfileList[1]}" 
                             Visibility="{Binding ComputeTable.IsVisible[1]}"
@@ -96,7 +106,7 @@
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
                         />
-                        <Button
+                    <Button
                             x:Name="btnFirstClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
                             HorizontalAlignment="Right"
@@ -108,17 +118,17 @@
                             Click="Clear_Click"
                             Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="2">
-                            <Image
+                        <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
-                        </Button>
-                    </DockPanel>
-                    <TextBlock 
+                    </Button>
+                </DockPanel>
+                <TextBlock 
                         x:Name="tbSecond"
                         Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmSecondName}"
                         Grid.Row="2" 
                         VerticalAlignment="Center"/>
-                    <DockPanel Grid.Row="2" Grid.Column="1" >
-                        <ComboBox 
+                <DockPanel Grid.Row="2" Grid.Column="1" >
+                    <ComboBox 
                             Name="cbxSecond"
                             ItemsSource="{Binding ProfileList[2]}"
                             Height="22" Width="191"
@@ -128,7 +138,7 @@
                             Visibility="{Binding ComputeTable.IsVisible[2]}"
                             IsEnabled="{Binding ComputeTable.IsEnabled[2]}"
                             />
-                        <Button
+                    <Button
                             x:Name="btnSecondClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
                             HorizontalAlignment="Right"
@@ -140,17 +150,17 @@
                             Click="Clear_Click"
                             Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="3">
-                            <Image
+                        <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
-                        </Button>
-                    </DockPanel>                    
-                    <TextBlock 
+                    </Button>
+                </DockPanel>
+                <TextBlock 
                         x:Name="tbThird"
                         Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmThirdName}"
                         Grid.Row="3" 
                         VerticalAlignment="Center"/>
-                    <DockPanel Grid.Row="3" Grid.Column="1" >
-                        <ComboBox 
+                <DockPanel Grid.Row="3" Grid.Column="1" >
+                    <ComboBox 
                             Name="cbxThird"
                             ItemsSource="{Binding ProfileList[3]}"
                             Height="22" Width="191"
@@ -160,7 +170,7 @@
                             Visibility="{Binding ComputeTable.IsVisible[3]}"
                             IsEnabled="{Binding ComputeTable.IsEnabled[3]}"
                             />
-                        <Button
+                    <Button
                             x:Name="btnThirdClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
                             HorizontalAlignment="Right"
@@ -172,17 +182,17 @@
                             Click="Clear_Click"
                             Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="3">
-                            <Image
+                        <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
-                        </Button>
-                    </DockPanel>
-                    <TextBlock 
+                    </Button>
+                </DockPanel>
+                <TextBlock 
                         x:Name="tbFourth"
                         Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFourthName}"
                         Grid.Row="4" 
                         VerticalAlignment="Center"/>
-                    <DockPanel Grid.Row="4" Grid.Column="1" >
-                        <ComboBox 
+                <DockPanel Grid.Row="4" Grid.Column="1" >
+                    <ComboBox 
                             Name="cbxFourth"
                             ItemsSource="{Binding ProfileList[4]}"
                             Height="22" Width="191"
@@ -192,7 +202,7 @@
                             Visibility="{Binding ComputeTable.IsVisible[4]}"
                             IsEnabled="{Binding ComputeTable.IsEnabled[4]}"
                             />
-                        <Button
+                    <Button
                             x:Name="btnFourthClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
                             HorizontalAlignment="Right"
@@ -204,12 +214,11 @@
                             Click="Clear_Click"
                             Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="3">
-                            <Image
+                        <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
-                        </Button>
-                    </DockPanel>
-                </Grid>
-            </StackPanel>
+                    </Button>
+                </DockPanel>
+            </Grid>
         </GroupBox>
         <GroupBox 
             Grid.Column="1" 
@@ -245,18 +254,18 @@
             <StackPanel>
                 <CheckBox 
                     x:Name="cbP"
+                    Margin="4 1"
                     IsChecked="{Binding ComputeTable.IsP}"
-                    Margin="4"
                     Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
                 <CheckBox 
                     x:Name="cbLR"
+                    Margin="4 1"
                     IsChecked="{Binding ComputeTable.IsLR}"
-                    Margin="4"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
                 <CheckBox 
                     x:Name="cbPP"
                     IsChecked="{Binding ComputeTable.IsPP}"
-                    Margin="4"
+                    Margin="4 1"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 
@@ -265,7 +274,7 @@
                         HorizontalAlignment="Left" 
                         ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
                         Width="35">
-                            <Image Source="/LiteGL;component/img/Word_48.png" />
+                        <Image Source="/LiteGL;component/img/Word_48.png" />
                     </Button>
                     <Button 
                         Margin="4 1" 
@@ -279,5 +288,221 @@
                 </StackPanel>
             </StackPanel>
         </GroupBox>
+        <StackPanel 
+            Grid.Row="1" 
+            Grid.ColumnSpan="3"
+            Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertEmptyStringToVisible}}" 
+            Panel.ZIndex="100" 
+            Height="27" 
+            Background="#FFEBEBEB"  
+            VerticalAlignment="Top" 
+            Margin="9,30,9,0">
+            <TextBlock 
+                Text="{Binding ComputeTable.Reason}" 
+                HorizontalAlignment="Center" 
+                Margin="6"/>
+        </StackPanel>
+        <ListView 
+            x:Name="lvLocuses" 
+            ItemsSource="{Binding ComputeTable.Items}" 
+            Grid.Row="2" 
+            Margin="4" 
+            Grid.ColumnSpan="3">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding obj1}" Value="Last">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                        <Grid>
+                                            <Grid Margin="5,1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[0].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[1].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[2].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[3].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[4].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[5].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[6].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Background= "LightGray" Grid.Column="0" Grid.ColumnSpan="2" Height="25" Margin="0,3,0,0">
+                                                    <TextBlock 
+                                                        Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalCaption}" 
+                                                        VerticalAlignment="Center" 
+                                                        Margin="12, 0" 
+                                                        FontSize="14"/>
+                                                </Border>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="2"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="3"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="4"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="5"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="6"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="7"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="8" >
+                                                    <TextBlock 
+                                                        Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalFirstResult}" 
+                                                        VerticalAlignment="Center" Margin="1,0"/>
+                                                </Border>
+                                                <Border Background= "LightGray" Grid.Column="9" Margin="0,3,0,0">
+                                                    <TextBlock 
+                                                        Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalSecondResult}" 
+                                                        Visibility="{Binding Parent.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmLrTotal}"
+                                                        VerticalAlignment="Center" Margin="1,0"/>
+                                                </Border>
+                                            </Grid>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                <Grid Margin="5 1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[0].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[1].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[2].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[3].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[4].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[5].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[6].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Style="{StaticResource brListViewItemValue}">
+                                        <TextBlock 
+                                            Margin="12 0 0 0"
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Direct.Locus.Name}"/>
+                                    </Border>
+                                    <Border Grid.Column="1" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame
+                                            ItemsSource="{Binding Direct.BlendAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="2" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.FirstAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="3" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.SecondAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="4" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.ThirdAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="5" Style="{StaticResource brListViewItemValue}">
+                                        <toolkit:RichTextBox 
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Direct.FreqAllelies}" 
+                                            Style="{StaticResource RichEditor}">
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter/>
+                                            </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
+                                    </Border>
+                                    <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
+                                        <toolkit:RichTextBox 
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Direct.ResultFormula.Formula}" 
+                                            Style="{StaticResource RichEditor}">
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter />
+                                            </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
+                                    </Border>
+                                    <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
+                                        <toolkit:RichTextBox 
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Reverse.ResultFormula.Formula}" 
+                                            Style="{StaticResource RichEditor}">
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter />
+                                            </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
+                                    </Border>
+                                    <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
+                                        <DockPanel>
+                                            <StackPanel>
+                                                <TextBlock 
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                    <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
+                                        <DockPanel>
+                                            <StackPanel>
+                                                <TextBlock 
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </Border>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn 
+                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldLocuses}"/>
+                    <GridViewColumn 
+                        Header="{Binding ElementName=gbBlend, Path=Header}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldBlend}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFirstName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFirst}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmSecondName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldSecond}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmThirdName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldThird}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_FreqAllele}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFreq}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldFormula}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFormula}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldReversFormula}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldReversFormula}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldResult}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldResult}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=fldRevers}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldRevers}">
+                    </GridViewColumn>
+                </GridView>
+            </ListView.View>
+        </ListView>
     </Grid>
 </local:BaseWindow>

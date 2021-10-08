@@ -85,7 +85,7 @@ namespace LiteGL.CommonSet
         public static string b_method_2_alleged_unknown { get; set; } = "Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное";
 
         /// <summary>
-        /// Allaged , Предполагаемое
+        /// Alleged , Предполагаемое
         /// </summary>
         public static string blend_allaged_person { get; set; } = "Предполагаемое";
 
@@ -173,6 +173,26 @@ namespace LiteGL.CommonSet
         /// PP - probability of identity/kinship, PP – вероятность идентичности /родства
         /// </summary>
         public static string r_method_option_pp { get; set; } = "PP – вероятность идентичности /родства";
+
+        /// <summary>
+        /// Known parent, Известный родитель
+        /// </summary>
+        public static string r_known_parent_name { get; set; } = "Известный родитель";
+
+        /// <summary>
+        /// Alleged parent, Предполагаемый родитель
+        /// </summary>
+        public static string r_alleged_parent_name { get; set; } = "Предполагаемый родитель";
+
+        /// <summary>
+        /// Grandmother/Grandfather, Бабушка/Дедушка
+        /// </summary>
+        public static string r_grandparent_name { get; set; } = "Бабушка/Дедушка";
+
+        /// <summary>
+        /// Brother/Sister, Брат/Сестра
+        /// </summary>
+        public static string r_brother_name { get; set; } = "Брат/Сестра";
 
     }
 }

@@ -70,12 +70,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Поакзывает, что расчет содержит значения для отношения гипотез
         /// </summary>
-        public bool IsLR => ComputeMethod.IsLR;
+        public bool IsLR { get => ComputeMethod.IsLR; set { ComputeMethod.IsLR = value; } }
 
         /// <summary>
         /// PP – вероятность идентичности /родства
         /// </summary>
-        public bool IsPP => ComputeMethod.IsPP;
+        public bool IsPP { get => ComputeMethod.IsPP; set { ComputeMethod.IsPP = value; } } 
 
         /// <summary>
         /// Показывает необходимость отображать вероятность прямой гипотезы

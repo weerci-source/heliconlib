@@ -30,7 +30,7 @@ namespace Relative
 
         public bool IsBlend => false;
 
-        public bool IsLR { get; set; } = false;
+        public bool IsLR { get; set; } = true;
 
         public bool IsPP { get; set; } = true;
 
