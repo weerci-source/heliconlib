@@ -215,17 +215,13 @@
             Margin="4 0"
             Header="{x:Static cs:PluggersRes.blend_reports}">
             <StackPanel>
-                <CheckBox 
-                    x:Name="cbInvert"
-                    IsChecked="True"
-                    Margin="4"
-                    Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}"/>
                 <StackPanel Orientation="Horizontal">
                     <Button 
-                        Margin="4 1" 
+                        Margin="4 4" 
                         Command="{Binding ToWordCommand}" 
                         HorizontalAlignment="Left" 
                         ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
+                        Height="35"
                         Width="35">
                             <Image Source="/LiteGL;component/img/Word_48.png" />
                     </Button>
@@ -234,6 +230,7 @@
                         Command="{Binding CompareCommand}" 
                         HorizontalAlignment="Left" 
                         ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" 
+                        Height="35"
                         Width="35">
                         <Image Source="/LiteGL;component/img/CompareProfilePng.png" />
                     </Button>
