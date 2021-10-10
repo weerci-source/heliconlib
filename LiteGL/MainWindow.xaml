@@ -6,7 +6,7 @@
         xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
 		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
-        xmlns:mdi="clr-namespace:LiteGL.mdi"
+        xmlns:mdi="clr-namespace:LiteGL.mdi" d:DataContext="{d:DesignInstance Type=dlgs:MainVM}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
