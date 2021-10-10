@@ -44,6 +44,14 @@ namespace Relative
             new ComputeProfile{ Caption = PluggersRes.r_child}
         };
 
+        public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
+        {
+            new ComputeOptions { Caption = PluggersRes.r_method_option_p, Value = true},
+            new ComputeOptions { Caption = PluggersRes.r_method_option_lr, Value = false},
+            new ComputeOptions { Caption = PluggersRes.r_method_option_pp, Value = false},
+        };
+
+
         public int Count => Profiles.Count();
 
         public double Ord { get; set; } = 10;

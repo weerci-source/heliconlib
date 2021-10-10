@@ -28,16 +28,6 @@ namespace LiteGL.Compute
         bool IsBlend { get; }
 
         /// <summary>
-        /// Показывает, что расчет содержит значения для отношения гипотез
-        /// </summary>
-        bool IsLR { get; set; }
-
-        /// <summary>
-        /// Показывает, что расчет содержит PP – вероятность идентичности /родства
-        /// </summary>
-        bool IsPP { get; set; }
-
-        /// <summary>
         /// Имя метода расчета
         /// </summary>
         ComputeType Type { get; }
@@ -48,6 +38,14 @@ namespace LiteGL.Compute
         string Caption { get; set; }
 
         ObservableCollection<ComputeProfile> Profiles { get; }
+
+        /// <summary>
+        /// Настройки расчета:
+        /// Options[0]: P – вероятность случайного совпадения
+        /// Options[1]: LR – отношение правдоподобия
+        /// Options[2]: PP – вероятность идентичности /родства
+        /// </summary>
+        ObservableCollection<ComputeOptions> Options { get; }
 
         /// <summary>
         /// Количество профилей в коллекции Profiles
@@ -83,6 +81,19 @@ namespace LiteGL.Compute
         /// </summary>
         public bool IsUnknown { get; set; } = false;
 
+    }
+
+    public class ComputeOptions
+    {
+        /// <summary>
+        /// Название опции расчета: P – вероятность случайного совпадения, LR – отношение правдоподобия, PP – вероятность идентичности /родства
+        /// </summary>
+        public string Caption { get; set; }
+
+        /// <summary>
+        /// Если true - считать, false - не считать
+        /// </summary>
+        public bool Value { get; set; }
     }
 
     public enum ComputeType

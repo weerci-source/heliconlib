@@ -26,9 +26,20 @@ namespace LiteGL.Compute
 
         #region Properties
 
+        /// <summary>
+        /// Возвращает видимость профиля при обращении к нему через индексатор 
+        /// </summary>
         public IsVisible IsVisible { get; private set; }
 
         public IsEnabled IsEnabled { get; private set; }
+
+        /// <summary>
+        /// Возвращает видимость опций расчета, при обращении к ним через индексатор
+        /// Options[0]: P – вероятность случайного совпадения
+        /// Options[1]: LR – отношение правдоподобия
+        /// Options[2]: PP – вероятность идентичности /родства
+        /// </summary>
+        public IsVisibleOption HasOption { get; private set; }
 
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
@@ -64,23 +75,9 @@ namespace LiteGL.Compute
                 _ComputeMethod = value;
                 IsVisible = new IsVisible(value); OnPropertyChanged("IsVisible");
                 IsEnabled = new IsEnabled(value); OnPropertyChanged("IsEnabled");
+                HasOption = new IsVisibleOption(value); OnPropertyChanged("IsVisibleOption");
             }
         }
-
-        /// <summary>
-        /// Поакзывает, что расчет содержит значения для отношения гипотез
-        /// </summary>
-        public bool IsLR { get => ComputeMethod.IsLR; set { ComputeMethod.IsLR = value; } }
-
-        /// <summary>
-        /// PP – вероятность идентичности /родства
-        /// </summary>
-        public bool IsPP { get => ComputeMethod.IsPP; set { ComputeMethod.IsPP = value; } } 
-
-        /// <summary>
-        /// Показывает необходимость отображать вероятность прямой гипотезы
-        /// </summary>
-        public bool IsP { get; set; } = true;
 
         /// <summary>
         /// Строки таблицы
@@ -244,6 +241,23 @@ namespace LiteGL.Compute
                     return false;
 
                 return _ComputeMethod.Profiles[idx].Caption != PluggersRes.blend_unknown_person;
+            }
+        }
+    }
+
+    public class IsVisibleOption
+    {
+        private IComputeMethod _ComputeMethod;
+        public IsVisibleOption(IComputeMethod cm)
+        {
+            _ComputeMethod = cm;
+        }
+
+        public bool this[int idx]
+        {
+            get
+            {
+                return idx <= _ComputeMethod.Options.Count - 1;
             }
         }
     }

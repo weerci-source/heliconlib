@@ -134,7 +134,7 @@ namespace LiteGL.Compute
 
         private static string getTableBlend(ComputeTable computeTable)
         {
-            if (computeTable.Items.Count > 0 && computeTable.IsLR)
+            if (computeTable.Items.Count > 0 && computeTable.HasOption[1])
             {
                 string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1000

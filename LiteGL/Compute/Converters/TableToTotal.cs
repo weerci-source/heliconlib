@@ -24,7 +24,7 @@ namespace LiteGL.Compute.Converters
                             return Common.Res.CompareWindow_Total;
                         else
                         {
-                            if (method.Parent.IsLR)
+                            if (method.Parent.HasOption[1])
                                 return Common.Res.CompareWindow_ResultLR_1;
                             else
                                 return Common.Res.CompareWindow_Inverse;
@@ -36,7 +36,7 @@ namespace LiteGL.Compute.Converters
                             return method.Parent.Direct.ToString("E3");
                         else
                         {
-                            if (method.Parent.IsLR)
+                            if (method.Parent.HasOption[1])
                                 return string.Empty;
                             else
                                 return method.Parent.InvertDirect.ToString("E3");

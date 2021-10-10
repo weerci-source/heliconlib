@@ -30,10 +30,6 @@ namespace Blend
 
         public bool IsBlend => true;
 
-        public bool IsLR { get; set; } = true;
-
-        public bool IsPP { get; set; } = false;
-
         public ComputeType Type => ComputeType.b_alleged_alleged_unknown;
 
         private string _Caption = PluggersRes.b_method_2_alleged_unknown;
@@ -45,6 +41,12 @@ namespace Blend
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true}
+        };
+
+        public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
+        {
+            new ComputeOptions { Caption = PluggersRes.r_method_option_p, Value = true},
+            new ComputeOptions { Caption = PluggersRes.r_method_option_lr, Value = true}
         };
 
         public int Count => Profiles.Count;
