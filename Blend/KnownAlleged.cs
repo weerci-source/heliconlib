@@ -30,8 +30,7 @@ namespace Blend
 
         public ComputeType Type => ComputeType.b_known_alleged;
 
-        private string _Caption = Common.Res.BlendWindow_Method2;
-        public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
+        public string Caption => Common.Res.BlendWindow_Method2;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
@@ -48,7 +47,7 @@ namespace Blend
 
         public int Count => Profiles.Count;
 
-        public double Ord { get; set; } = 20;
+        public double Ord => 1;
 
         public void Compute(ComputeTable ct)
         {

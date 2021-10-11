@@ -32,8 +32,7 @@ namespace Blend
 
         public ComputeType Type => ComputeType.b_known_alleged_unknown;
 
-        private string _Caption = PluggersRes.b_method_known_alleged_unknown;
-        public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
+        public string Caption => PluggersRes.b_method_known_alleged_unknown;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
@@ -50,7 +49,7 @@ namespace Blend
         };
 
         public int Count => Profiles.Count;
-        public double Ord { get; set; } = 60;
+        public double Ord => 5;
 
 
         public void Compute(ComputeTable ct)

@@ -35,7 +35,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
-        string Caption { get; set; }
+        string Caption { get; }
 
         ObservableCollection<ComputeProfile> Profiles { get; }
 
@@ -55,7 +55,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Порядковый номер метода в наборе методов
         /// </summary>
-        double Ord { get; set; }
+        double Ord { get; }
 
         /// <summary>
         /// Расчет вероятности 
@@ -139,7 +139,10 @@ namespace LiteGL.Compute
         /// Прямой метод расчета
         /// </summary>
         r_direct,
-
+        /// <summary>
+        /// Ребенок и один предполагаемый родитель
+        /// </summary>
+        r_child_alleged
 
         #endregion
     }

@@ -7,8 +7,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Relative
 {
@@ -30,14 +28,9 @@ namespace Relative
 
         public bool IsBlend => false;
 
-        public bool IsLR { get; set; } = true;
-
-        public bool IsPP { get; set; } = true;
-
         public ComputeType Type => ComputeType.r_direct;
 
-        private string _Caption = PluggersRes.r_method_direct;
-        public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
+        public string Caption => PluggersRes.r_method_direct;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
@@ -47,14 +40,13 @@ namespace Relative
         public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
         {
             new ComputeOptions { Caption = PluggersRes.r_method_option_p, Value = true},
-            new ComputeOptions { Caption = PluggersRes.r_method_option_lr, Value = false},
-            new ComputeOptions { Caption = PluggersRes.r_method_option_pp, Value = false},
+            new ComputeOptions { Caption = PluggersRes.r_method_option_lr, Value = false}
         };
 
 
         public int Count => Profiles.Count();
 
-        public double Ord { get; set; } = 10;
+        public double Ord => 100;
 
         public void Compute(ComputeTable ct)
         {
@@ -84,8 +76,6 @@ namespace Relative
                     obj1 = "Last",
                     obj2 = "Second"
                 });
-
-
             }
             catch (Exception e)
             {

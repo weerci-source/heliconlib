@@ -39,7 +39,8 @@ namespace LiteGL.Compute
         /// Options[1]: LR – отношение правдоподобия
         /// Options[2]: PP – вероятность идентичности /родства
         /// </summary>
-        public IsVisibleOption HasOption { get; private set; }
+        public HasOption HasOption { get; private set; }
+        public VisibleOptions VisibleOptions { get; private set; }
 
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
@@ -75,7 +76,8 @@ namespace LiteGL.Compute
                 _ComputeMethod = value;
                 IsVisible = new IsVisible(value); OnPropertyChanged("IsVisible");
                 IsEnabled = new IsEnabled(value); OnPropertyChanged("IsEnabled");
-                HasOption = new IsVisibleOption(value); OnPropertyChanged("IsVisibleOption");
+                HasOption = new HasOption(value); OnPropertyChanged("HasOption");
+                VisibleOptions = new VisibleOptions(value); OnPropertyChanged("VisibleOptions");
             }
         }
 
@@ -245,10 +247,10 @@ namespace LiteGL.Compute
         }
     }
 
-    public class IsVisibleOption
+    public class HasOption
     {
         private IComputeMethod _ComputeMethod;
-        public IsVisibleOption(IComputeMethod cm)
+        public HasOption(IComputeMethod cm)
         {
             _ComputeMethod = cm;
         }
@@ -262,4 +264,20 @@ namespace LiteGL.Compute
         }
     }
 
+    public class VisibleOptions
+    {
+        private IComputeMethod _ComputeMethod;
+        public VisibleOptions(IComputeMethod cm)
+        {
+            _ComputeMethod = cm;
+        }
+
+        public Visibility this[int idx]
+        {
+            get
+            {
+                return new HasOption(_ComputeMethod)[idx] ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+    }
 }

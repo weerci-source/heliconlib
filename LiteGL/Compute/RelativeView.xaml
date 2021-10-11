@@ -42,8 +42,8 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="350"/>
-            <ColumnDefinition Width="430"/>
+            <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="400"/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <GroupBox
@@ -59,7 +59,7 @@
                     <RowDefinition Height="28"/>
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="163"/>
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <TextBlock 
@@ -252,20 +252,24 @@
             Margin="4 0"
             Header="{x:Static cs:PluggersRes.blend_reports}">
             <StackPanel>
-                <CheckBox 
-                    x:Name="cbP"
+                <RadioButton 
+                    x:Name="rbP"
+                    GroupName="gnOptions"
                     Margin="4 1"
-                    IsChecked="{Binding ComputeTable.IsP}"
+                    IsChecked="True"
+                    Visibility="{Binding ComputeTable.VisibleOptions[0]}"
                     Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
-                <CheckBox 
-                    x:Name="cbLR"
+                <RadioButton 
+                    x:Name="rbLR"
                     Margin="4 1"
-                    IsChecked="{Binding ComputeTable.IsLR}"
+                    GroupName="gnOptions"
+                    Visibility="{Binding ComputeTable.VisibleOptions[1]}"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
-                <CheckBox 
-                    x:Name="cbPP"
-                    IsChecked="{Binding ComputeTable.IsPP}"
+                <RadioButton 
+                    x:Name="rbPP"
+                    GroupName="gnOptions"
                     Margin="4 1"
+                    Visibility="{Binding ComputeTable.VisibleOptions[2]}"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 
@@ -466,7 +470,7 @@
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldLocuses}"/>
                     <GridViewColumn 
-                        Header="{Binding ElementName=gbBlend, Path=Header}" 
+                        Header="{Binding ElementName=gbRelation, Path=Header}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldBlend}">
                     </GridViewColumn>
                     <GridViewColumn 

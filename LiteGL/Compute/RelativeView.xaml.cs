@@ -99,7 +99,7 @@ namespace LiteGL.Compute
 
         private void RadioButton_Checked(object sender, RoutedEventArgs e)
         {
-            if (sender is RadioButton rb && DataContext is BlendVM dc)
+            if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
                 dc.SelectMethodCommand.Execute(rb.DataContext);
             }
