@@ -35,6 +35,7 @@
         </Style>
         <convert:MethodToCaption x:Key="cnvToCaption"/>
         <convert:MethodToWidth x:Key="cnvToWidth"/>
+        <convert:ComputeTableToTotal x:Key="cnvToTotal"/>
     </Window.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -379,6 +380,7 @@
                                         <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
                                         <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
                                         <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+                                        <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[10].Width}"/>
                                     </Grid.ColumnDefinitions>
                                     <Border Grid.Column="0" Style="{StaticResource brListViewItemValue}">
                                         <TextBlock 
@@ -411,6 +413,12 @@
                                             VerticalAlignment="Center"/>
                                     </Border>
                                     <Border Grid.Column="5" Style="{StaticResource brListViewItemValue}">
+                                        <local:ComputeAlleleFrame 
+                                            ItemsSource="{Binding Direct.FourthAllelies}" 
+                                            Grid.Column="1" 
+                                            VerticalAlignment="Center"/>
+                                    </Border>
+                                    <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
                                         <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
                                             Text="{Binding Direct.FreqAllelies}" 
@@ -420,7 +428,7 @@
                                             </toolkit:RichTextBox.TextFormatter>
                                         </toolkit:RichTextBox>
                                     </Border>
-                                    <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
+                                    <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
                                         <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
                                             Text="{Binding Direct.ResultFormula.Formula}" 
@@ -430,7 +438,7 @@
                                             </toolkit:RichTextBox.TextFormatter>
                                         </toolkit:RichTextBox>
                                     </Border>
-                                    <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
+                                    <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
                                         <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
                                             Text="{Binding Reverse.ResultFormula.Formula}" 
@@ -440,7 +448,7 @@
                                             </toolkit:RichTextBox.TextFormatter>
                                         </toolkit:RichTextBox>
                                     </Border>
-                                    <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
+                                    <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel>
                                             <StackPanel>
                                                 <TextBlock 
@@ -449,7 +457,7 @@
                                             </StackPanel>
                                         </DockPanel>
                                     </Border>
-                                    <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
+                                    <Border Grid.Column="10" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel>
                                             <StackPanel>
                                                 <TextBlock 
@@ -484,6 +492,10 @@
                     <GridViewColumn 
                         Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmThirdName}" 
                         Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldThird}">
+                    </GridViewColumn>
+                    <GridViewColumn 
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFourthName}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=fldFourth}">
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_FreqAllele}"

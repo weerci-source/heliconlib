@@ -88,13 +88,37 @@ namespace LiteGL.Compute
         /// <summary>
         /// Название опции расчета: P – вероятность случайного совпадения, LR – отношение правдоподобия, PP – вероятность идентичности /родства
         /// </summary>
-        public string Caption { get; set; }
+        public string Caption 
+        { 
+            get
+            {
+                switch (Type)
+                {
+                    case ComputeOptionType.lr:
+                        return PluggersRes.r_method_option_lr;
+                    case ComputeOptionType.pp:
+                        return PluggersRes.r_method_option_pp;
+                    default:
+                        return PluggersRes.r_method_direct;
+                }
+            } 
+        }
+
+        public ComputeOptionType Type {get; set;}
 
         /// <summary>
         /// Если true - считать, false - не считать
         /// </summary>
         public bool Value { get; set; }
     }
+
+    public enum ComputeOptionType
+    {
+        p,
+        lr,
+        pp
+    }
+
 
     public enum ComputeType
     {

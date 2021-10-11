@@ -78,6 +78,11 @@ namespace LiteGL.Compute
         public IEnumerable<Allele> ThirdAllelies { get; set; } = new List<Allele>();
 
         /// <summary>
+        /// Список аллелей третьего лица
+        /// </summary>
+        public IEnumerable<Allele> FourthAllelies { get; set; } = new List<Allele>();
+
+        /// <summary>
         /// Частоты аллелей
         /// </summary>
         public string FreqAllelies { get; set; }

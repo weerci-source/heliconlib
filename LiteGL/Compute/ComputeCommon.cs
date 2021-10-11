@@ -66,5 +66,10 @@ namespace LiteGL.Compute
                             item.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
                         }
         }
+    
+        public static ComputeOptionType SelectedOptions(IComputeMethod cm)
+        {
+            return cm.Options.FirstOrDefault(n => n.Value == true).Type;
+        }
     }
 }

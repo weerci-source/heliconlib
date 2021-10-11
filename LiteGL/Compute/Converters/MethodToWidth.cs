@@ -56,6 +56,31 @@ namespace LiteGL.Compute.Converters
                         default:
                             return fieldWidth[field];
                     }
+                case ComputeType.r_direct:
+                    switch (field)
+                    {
+                        case "fldSecond":
+                        case "fldThird":
+                        case "fldFourth":
+                            return 0;
+                        default:
+                            break;
+                    }
+                    switch (ComputeCommon.SelectedOptions(method))
+                    {
+                        case ComputeOptionType.p:
+                            switch (field)
+                            {
+                                case "fldRevers":
+                                case "fldReversFormula":
+                                    return 0;
+                                default:
+                                    return fieldWidth[field];
+                            }
+                        default:
+                            return fieldWidth[field];
+                    }
+                    break;
                 default:
                     return fieldWidth[field];
             }
@@ -73,6 +98,7 @@ namespace LiteGL.Compute.Converters
             { "fldFirst", 105 },
             { "fldSecond", 105 },
             { "fldThird", 105 },
+            { "fldFourth", 105 },
             { "fldFreq", 150 },
             { "fldFormula", 210 },
             { "fldReversFormula", 210 },

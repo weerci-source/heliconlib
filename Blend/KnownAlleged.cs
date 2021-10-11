@@ -41,7 +41,7 @@ namespace Blend
 
         public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
         {
-            new ComputeOptions { Caption = PluggersRes.r_method_option_p, Value = true}
+            new ComputeOptions { Type = ComputeOptionType.p, Value = true}
         };
 
 

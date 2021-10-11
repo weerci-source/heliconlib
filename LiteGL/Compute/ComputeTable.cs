@@ -87,24 +87,6 @@ namespace LiteGL.Compute
         public ObservableCollection<ComputeRows> Items { get; set; } = new ObservableCollection<ComputeRows>();
 
         /// <summary>
-        /// Добавление локусов в итоговую таблицу расчета
-        /// <param name="rd">Локус расчета прямой гипотезы</param>
-        /// <param name="rr">Локус расчета обратной гипотезы</param>
-        /// </summary>
-        public void Add(ComputeRows rows)
-        {
-            rows.Index = Items.Count();
-            Items.Add(rows);
-            if (rows.Direct == null)
-                return;
-
-            Diff = rows.Direct.IsMutant ? Diff++ : Diff;
-            Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
-            if (rows.Reverse != null)
-                Reverse = Reverse == 0 ? rows.Reverse.ResultFormula.Result : Reverse * rows.Reverse.ResultFormula.Result;
-        }
-
-        /// <summary>
         /// Количество локусов, в которых не совпадают аллели
         /// </summary>
         public int Diff { get; set; } = 0;
@@ -138,6 +120,24 @@ namespace LiteGL.Compute
         #endregion
 
         #region Methods
+        
+        /// <summary>
+        /// Добавление локусов в итоговую таблицу расчета
+        /// <param name="rd">Локус расчета прямой гипотезы</param>
+        /// <param name="rr">Локус расчета обратной гипотезы</param>
+        /// </summary>
+        public void Add(ComputeRows rows)
+        {
+            rows.Index = Items.Count();
+            Items.Add(rows);
+            if (rows.Direct == null)
+                return;
+
+            Diff = rows.Direct.IsMutant ? Diff++ : Diff;
+            Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
+            if (rows.Reverse != null)
+                Reverse = Reverse == 0 ? rows.Reverse.ResultFormula.Result : Reverse * rows.Reverse.ResultFormula.Result;
+        }
 
         public bool SetProfiles(int idx, Profile cp)
         {
@@ -167,9 +167,6 @@ namespace LiteGL.Compute
         {
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");
-            OnPropertyChanged("IsLR");
-            OnPropertyChanged("IsP");
-            OnPropertyChanged("IsPP");
         }
 
         public void Clear()
@@ -204,7 +201,6 @@ namespace LiteGL.Compute
         }
 
         #endregion
-
 
     }
 
