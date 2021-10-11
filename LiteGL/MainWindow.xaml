@@ -12,7 +12,8 @@
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
-        Title="{Binding Caption}" Height="680" Width="940" WindowStartupLocation="CenterScreen">
+        Title="{cmn:TestR NC=direct, Caption=int, HHH=200}" 
+        Height="{cmn:TestR HHH=200}" Width="940" WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Command="{Binding NewProjectCommand}" Key="N" Modifiers="Control"/>
         <KeyBinding Command="{Binding LoadProjectCommand}" Key="O" Modifiers="Control"/>
