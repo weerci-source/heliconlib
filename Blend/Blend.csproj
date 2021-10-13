@@ -51,8 +51,12 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AllagedUnknown.cs" />
+    <Compile Include="Alleged2Unknown.cs" />
     <Compile Include="BlendMenu.cs" />
     <Compile Include="ComputeOut.cs" />
+    <Compile Include="Known2Alleged.cs" />
+    <Compile Include="KnownAlleged.cs" />
+    <Compile Include="KnownAllegedUnknown.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -66,6 +70,9 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="ThreeAlleged.cs" />
+    <Compile Include="TwoAllegedPersons.cs" />
+    <Compile Include="TwoAllegedUnknown.cs" />
     <Compile Include="UniBlend.cs" />
     <Compile Include="UniCalc.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
