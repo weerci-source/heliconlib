@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.Compute;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +10,21 @@ namespace LiteGL.Converters
 {
     public static class WpfExtensions
     {
+        public static readonly DependencyProperty MethodProperty = DependencyProperty.RegisterAttached(
+            "Method",
+            typeof(IComputeMethod),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata()
+        );
+        public static void SetMethod(UIElement element, IComputeMethod value)
+        {
+            element.SetValue(MethodProperty, value);
+        }
+        public static IComputeMethod GetMethod(UIElement element)
+        {
+            return (IComputeMethod)element.GetValue(MethodProperty);
+        }
+
         /// <summary>
         /// The button is close button
         /// </summary>

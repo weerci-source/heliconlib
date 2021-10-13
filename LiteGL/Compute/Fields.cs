@@ -23,7 +23,7 @@ namespace LiteGL.Compute
         #region Properties
 
         /// <summary>
-        /// Mthod of computing
+        /// Method of computing
         /// </summary>
         public IComputeMethod Method { get; set; }
 

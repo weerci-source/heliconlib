@@ -91,7 +91,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock 
                         x:Name="tbFirstPerson"
-                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=prmFirstName}" 
+                        Text="{local:Fields Method={x:Static cnv:WpfExtensions.Method={Binding ComputeTable.ComputeMethod} }, Field=First, Result=Caption}" 
                         VerticalAlignment="Center"/>
                     <DockPanel Grid.Column="1" >
                         <ComboBox 

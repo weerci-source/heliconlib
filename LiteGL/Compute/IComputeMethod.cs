@@ -8,7 +8,7 @@ namespace LiteGL.Compute
     /// <summary>
     /// Метод расчета
     /// </summary>
-    public interface IComputeMethod
+    public interface IComputeMethod 
     {
         /// <summary>
         /// Код расчета, состоящий из следующих частей:
