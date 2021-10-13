@@ -1,10 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Data;
 
 namespace LiteGL.Compute.Converters
@@ -24,7 +21,7 @@ namespace LiteGL.Compute.Converters
                             return Common.Res.CompareWindow_Total;
                         else
                         {
-                            if (method.Parent.HasOption[1])
+                            if (method.Parent.ComputeMethod.IsVisible("LR") == Visibility.Visible)
                                 return Common.Res.CompareWindow_ResultLR_1;
                             else
                                 return Common.Res.CompareWindow_Inverse;
@@ -36,18 +33,18 @@ namespace LiteGL.Compute.Converters
                             return method.Parent.Direct.ToString("E3");
                         else
                         {
-                            if (method.Parent.HasOption[1])
+                            if (method.Parent.ComputeMethod.IsVisible("LR") == Visibility.Visible)
                                 return string.Empty;
                             else
                                 return method.Parent.InvertDirect.ToString("E3");
                         }
                     }
                 case "totalSecondResult":
-                    { 
-                    if (method.obj2 is string s && s == "First")
-                        return method.Parent.Reverse.ToString("E3");
-                    else
-                        return method.Parent.LR.ToString("E3");
+                    {
+                        if (method.obj2 is string s && s == "First")
+                            return method.Parent.Reverse.ToString("E3");
+                        else
+                            return method.Parent.LR.ToString("E3");
                     }
                 default:
                     return string.Empty;

@@ -138,13 +138,15 @@ namespace Blend
             }
         }
 
-        public string FieldCaption(Field field)
+        public string FieldCaption(string field)
         {
             switch (field)
             {
-                case Field.Formula:
+                case "Second":
+                    return PluggersRes.blend_unknown_person;
+                case "Formula":
                     return Common.Res.CompareWindow_DirectF;
-                case Field.Result:
+                case "Result":
                     return Common.Res.CompareWindow_ResultD_1;
                 default:
                     Fields.Caption.TryGetValue(field, out string str);
@@ -152,26 +154,26 @@ namespace Blend
             }
         }
 
-        public bool IsEnabled(Field field)
+        public bool IsEnabled(string field)
         {
-            return field != Field.Second;
+            return field != "Second";
         }
 
-        public Visibility IsVisible(Field field)
+        public Visibility IsVisible(string field)
         {
             switch (field)
             {
-                case Field.Locus:
-                case Field.Zero:
-                case Field.First:
-                case Field.Second:
-                case Field.Freq:
-                case Field.Formula:
-                case Field.Result:
-                case Field.ReversFormula:
-                case Field.Revers:
-                case Field.LR:
-                case Field.P:
+                case "Locus":
+                case "Zero":
+                case "First":
+                case "Second":
+                case "Freq":
+                case "Formula":
+                case "Result":
+                case "ReversFormula":
+                case "Revers":
+                case "LR":
+                case "P":
                     return Visibility.Visible;
                 default:
                     return Visibility.Collapsed;

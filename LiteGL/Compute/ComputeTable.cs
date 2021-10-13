@@ -19,28 +19,10 @@ namespace LiteGL.Compute
         {
             ComputeMethod = computeMethod;
 
-            IsVisible = new IsVisible(computeMethod);
-
             ComputeTableChanaged();
         }
 
         #region Properties
-
-        /// <summary>
-        /// Возвращает видимость профиля при обращении к нему через индексатор 
-        /// </summary>
-        public IsVisible IsVisible { get; private set; }
-
-        public IsEnabled IsEnabled { get; private set; }
-
-        /// <summary>
-        /// Возвращает видимость опций расчета, при обращении к ним через индексатор
-        /// Options[0]: P – вероятность случайного совпадения
-        /// Options[1]: LR – отношение правдоподобия
-        /// Options[2]: PP – вероятность идентичности /родства
-        /// </summary>
-        public HasOption HasOption { get; private set; }
-        public VisibleOptions VisibleOptions { get; private set; }
 
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
@@ -74,10 +56,6 @@ namespace LiteGL.Compute
             set
             {
                 _ComputeMethod = value;
-                IsVisible = new IsVisible(value); OnPropertyChanged("IsVisible");
-                IsEnabled = new IsEnabled(value); OnPropertyChanged("IsEnabled");
-                HasOption = new HasOption(value); OnPropertyChanged("HasOption");
-                VisibleOptions = new VisibleOptions(value); OnPropertyChanged("VisibleOptions");
             }
         }
 
@@ -204,76 +182,5 @@ namespace LiteGL.Compute
 
     }
 
-    public class IsVisible
-    {
-        private IComputeMethod _ComputeMethod;
-
-        public IsVisible(IComputeMethod cm)
-        {
-            _ComputeMethod = cm;
-        }
-
-        public Visibility this[int idx]
-        {
-            get
-            {
-                return idx < _ComputeMethod.Count ? Visibility.Visible : Visibility.Collapsed;
-            }
-        }
-    }
-
-    public class IsEnabled
-    {
-        private IComputeMethod _ComputeMethod;
-
-        public IsEnabled(IComputeMethod cm)
-        {
-            _ComputeMethod = cm;
-        }
-
-        public bool this[int idx]
-        {
-            get
-            {
-                if (idx >= _ComputeMethod.Count)
-                    return false;
-
-                return _ComputeMethod.Profiles[idx].Caption != PluggersRes.blend_unknown_person;
-            }
-        }
-    }
-
-    public class HasOption
-    {
-        private IComputeMethod _ComputeMethod;
-        public HasOption(IComputeMethod cm)
-        {
-            _ComputeMethod = cm;
-        }
-
-        public bool this[int idx]
-        {
-            get
-            {
-                return idx <= _ComputeMethod.Options.Count - 1;
-            }
-        }
-    }
-
-    public class VisibleOptions
-    {
-        private IComputeMethod _ComputeMethod;
-        public VisibleOptions(IComputeMethod cm)
-        {
-            _ComputeMethod = cm;
-        }
-
-        public Visibility this[int idx]
-        {
-            get
-            {
-                return new HasOption(_ComputeMethod)[idx] ? Visibility.Visible : Visibility.Collapsed;
-            }
-        }
-    }
+    
 }

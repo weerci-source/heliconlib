@@ -13,42 +13,7 @@ namespace LiteGL.Compute.Converters
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             IComputeMethod method = (IComputeMethod)value;
-            string field = (string)parameter;
-
-            switch (method.Type)
-            {
-                case ComputeType.b_alleged_unknown:
-                case ComputeType.b_alleged_unknown_unknown:
-                    switch (field)
-                    {
-                        case "prmThirdCmbx":
-                        case "prmSecondCmbx":
-                            return false;
-                        default:
-                            return true;
-                    }
-                case ComputeType.b_known_alleged:
-                case ComputeType.b_allaged_alleged:
-                    switch (field)
-                    {
-                        case "prmThirdCmbx":
-                            return false;
-                        default:
-                            return true; ;
-                    }
-                case ComputeType.b_alleged_alleged_unknown:
-                case ComputeType.b_known_alleged_unknown:
-                    switch (field)
-                    {
-                        case "prmThirdCmbx":
-                            return false;
-                        default:
-                            return true;
-                    }
-                default:
-                    return true;
-            }
-
+            return method.IsEnabled((string)parameter);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

@@ -254,7 +254,6 @@
     <Compile Include="CommonSet\SC.cs" />
     <Compile Include="CommonSet\Settings.cs" />
     <Compile Include="CommonSet\SettingSerialize.cs" />
-    <Compile Include="CommonSet\TestR.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
     <Compile Include="Compute\BaseWindow.cs" />

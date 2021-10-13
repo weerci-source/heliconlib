@@ -116,7 +116,7 @@ namespace LiteGL.Compute
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Common.Routing.FindVisualChildren<RadioButton>(this).FirstOrDefault(x => x.Tag != null && x.Tag.ToString() == "b_allaged_alleged").IsChecked = true;
+            Common.Routing.FindVisualChildren<RadioButton>(this).FirstOrDefault(x => x.Tag != null && x.Tag.ToString() == "b_alleged_unknown").IsChecked = true;
         }
 
         private void RadioButton_Checked(object sender, RoutedEventArgs e)

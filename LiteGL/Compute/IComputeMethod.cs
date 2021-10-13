@@ -38,9 +38,9 @@ namespace LiteGL.Compute
         /// </summary>
         string Caption { get; }
 
-        Visibility IsVisible(Field field);
-        bool IsEnabled(Field field);
-        string FieldCaption(Field field);
+        Visibility IsVisible(string field);
+        bool IsEnabled(string field);
+        string FieldCaption(string field);
 
 
         ObservableCollection<ComputeProfile> Profiles { get; }
