@@ -173,7 +173,11 @@ namespace LiteGL.Compute
         /// <summary>
         /// Ребенок и один предполагаемый родитель
         /// </summary>
-        r_child_alleged
+        r_child_alleged,
+        /// <summary>
+        /// Ребенок и два предполагаемых родителя
+        /// </summary>
+        r_alleged_alleged,
 
         #endregion
     }
