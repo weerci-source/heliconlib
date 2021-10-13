@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
+using System.Windows;
 
 namespace Blend
 {
@@ -137,6 +138,44 @@ namespace Blend
             }
         }
 
+        public string FieldCaption(Field field)
+        {
+            switch (field)
+            {
+                case Field.Formula:
+                    return Common.Res.CompareWindow_DirectF;
+                case Field.Result:
+                    return Common.Res.CompareWindow_ResultD_1;
+                default:
+                    Fields.Caption.TryGetValue(field, out string str);
+                    return str;
+            }
+        }
 
+        public bool IsEnabled(Field field)
+        {
+            return field != Field.Second;
+        }
+
+        public Visibility IsVisible(Field field)
+        {
+            switch (field)
+            {
+                case Field.Locus:
+                case Field.Zero:
+                case Field.First:
+                case Field.Second:
+                case Field.Freq:
+                case Field.Formula:
+                case Field.Result:
+                case Field.ReversFormula:
+                case Field.Revers:
+                case Field.LR:
+                case Field.P:
+                    return Visibility.Visible;
+                default:
+                    return Visibility.Collapsed;
+            }
+        }
     }
 }
