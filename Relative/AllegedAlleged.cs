@@ -12,7 +12,7 @@ using System.Windows;
 namespace Relative
 {
     [Export(typeof(IComputeMethod))]
-    public class dAllegeddAlleged : BaseNotify, IComputeMethod
+    public class AllegeddAlleged : BaseNotify, IComputeMethod
     {
         /// <summary>
         /// Код расчета, состоящий из следующих частей:
@@ -33,7 +33,7 @@ namespace Relative
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
+            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
             new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
         };
 
@@ -116,6 +116,8 @@ namespace Relative
                 case "Formula":
                 case "Result":
                 case "P":
+                case "LR":
+                case "PP":
                     return Visibility.Visible;
                 default:
                     return Visibility.Collapsed;
