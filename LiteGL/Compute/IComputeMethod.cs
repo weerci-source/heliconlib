@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using System.Collections.ObjectModel;
+using System.Windows;
 
 namespace LiteGL.Compute
 {
@@ -36,6 +37,11 @@ namespace LiteGL.Compute
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
         string Caption { get; }
+
+        Visibility IsVisible(Field field);
+        bool IsEnabled(Field field);
+        string FieldCaption(Field field);
+
 
         ObservableCollection<ComputeProfile> Profiles { get; }
 
@@ -118,6 +124,7 @@ namespace LiteGL.Compute
         lr,
         pp
     }
+
 
 
     public enum ComputeType

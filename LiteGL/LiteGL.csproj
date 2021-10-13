@@ -275,6 +275,7 @@
     <Compile Include="Compute\Converters\MethodToVisible.cs" />
     <Compile Include="Compute\Converters\MethodToWidth.cs" />
     <Compile Include="Compute\Converters\TableToTotal.cs" />
+    <Compile Include="Compute\Fields.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\InteractionBehavior.cs" />
     <Compile Include="Compute\InteractionMsg.cs" />
