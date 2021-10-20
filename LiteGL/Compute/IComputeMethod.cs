@@ -38,7 +38,18 @@ namespace LiteGL.Compute
         /// </summary>
         string Caption { get; }
 
+        /// <summary>
+        /// Определяет видимость поля
+        /// </summary>
+        /// <param name="field"></param>
+        /// <returns></returns>
         Visibility IsVisible(string field);
+
+        /// <summary>
+        /// Если есть неизвестный 
+        /// </summary>
+        /// <param name="field"></param>
+        /// <returns></returns>
         bool IsEnabled(string field);
         string FieldCaption(string field);
 
@@ -178,6 +189,11 @@ namespace LiteGL.Compute
         /// Ребенок и два предполагаемых родителя
         /// </summary>
         r_alleged_alleged,
+
+        /// <summary>
+        /// Два ребенка и один предполагаемый родитель
+        /// </summary>
+        r_child_child_alleged,
 
         #endregion
     }

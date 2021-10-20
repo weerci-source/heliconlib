@@ -66,11 +66,12 @@
                     <ColumnDefinition/>
                 </Grid.ColumnDefinitions>
                 <DockPanel Grid.ColumnSpan="2">
-                    <TextBlock 
-                        x:Name="tbZeroPerson"
-                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Zero}" 
-                        VerticalAlignment="Center"/>
-                    <ComboBox 
+                    <DockPanel Width="355">
+                        <TextBlock 
+                            x:Name="tbZeroPerson"
+                            Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Zero}" 
+                            VerticalAlignment="Center"/>
+                        <ComboBox 
                             Name="cbxZero"
                             ItemsSource="{Binding ProfileList[0]}" 
                             HorizontalAlignment="Right"
@@ -78,8 +79,9 @@
                             DisplayMemberPath="Name"
                             SelectionChanged="ComboBox_SelectionChanged"
                             Height="22" 
-                            Width="265"
-                        />
+                            Width="280"
+                            />
+                    </DockPanel>
                     <Button
                             x:Name="btnZeroClear"
                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"

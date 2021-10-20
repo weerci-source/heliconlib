@@ -194,5 +194,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_brother_name { get; set; } = "Брат/Сестра";
 
+        /// <summary>
+        /// Two children and one alleged parent, Два ребенка и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_alleged { get; set; } = "Два ребенка и один предполагаемый родитель";
+
     }
 }
