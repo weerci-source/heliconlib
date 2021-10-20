@@ -232,7 +232,7 @@ namespace LiteGL.CommonSet
         /// <summary>
         /// The child, the grandmother (grandfather) and the verified parent of the child, Ребенок, бабушка (дедушка) и проверяемый родитель ребенка
         /// </summary>
-        public static string r_grand_verifed { get; set; } = "Ребенок, бабушка (дедушка) и проверяемый родитель ребенка";
+        public static string r_child_grand_verifed { get; set; } = "Ребенок, бабушка (дедушка) и проверяемый родитель ребенка";
 
         /// <summary>
         /// Verified parent, Проверяемый родитель

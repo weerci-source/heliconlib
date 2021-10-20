@@ -22,23 +22,21 @@ namespace Relative
         /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
-        public string Code => "100011";
+        public string Code => "1020";
 
-        public NC CodeNC => NC.cognition_ccсss;
+        public NC CodeNC => NC.cognition_cgv;
 
         public bool IsBlend => false;
 
-        public ComputeType Type => ComputeType.r_child_child_child_alleged_alleged;
+        public ComputeType Type => ComputeType.r_child_grand_verifed;
 
-        public string Caption => PluggersRes.r_child_child_child_alleged_alleged;
+        public string Caption => PluggersRes.r_child_grand_verifed;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_grand_verifed},
-            new ComputeProfile{ Caption = PluggersRes.r_},
-            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
-            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
+            new ComputeProfile{ Caption = PluggersRes.r_child_grand_verifed},
+            new ComputeProfile{ Caption = PluggersRes.r_verified_name},
         };
 
         public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
