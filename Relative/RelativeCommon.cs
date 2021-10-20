@@ -15,5 +15,6 @@ namespace Relative
         public const int CKA_ORD = 104;
         public const int CCKA_ORD = 105;
         public const int CAA_ORD = 106;
+        public const int CСAA_ORD = 107;
     }
 }
