@@ -46,7 +46,7 @@ namespace LiteGL.Compute
         Visibility IsVisible(string field);
 
         /// <summary>
-        /// Если есть неизвестный 
+        /// Если есть неизвестное лицо - возвращает false
         /// </summary>
         /// <param name="field"></param>
         /// <returns></returns>
@@ -189,12 +189,18 @@ namespace LiteGL.Compute
         /// Ребенок и два предполагаемых родителя
         /// </summary>
         r_alleged_alleged,
-
         /// <summary>
         /// Два ребенка и один предполагаемый родитель
         /// </summary>
         r_child_child_alleged,
-
+        /// <summary>
+        /// Три ребенка и один предполагаемый родитель
+        /// </summary>
+        r_child_child_child_alleged,
+        /// <summary>
+        /// Ребенок, один известный и один предполагаемый родитель
+        /// </summary>
+        r_child_known_alleged,
         #endregion
     }
 

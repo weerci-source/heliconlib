@@ -49,9 +49,11 @@
     <Compile Include="AllegedAlleged.cs" />
     <Compile Include="ChildAlleged.cs" />
     <Compile Include="ChildChildAlleged.cs" />
+    <Compile Include="ChildChildChildAlleged.cs" />
     <Compile Include="Direction.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RelativeMenu.cs" />
+    <Compile Include="ChildKnownAlleged.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LiteGL\LiteGL.csproj">

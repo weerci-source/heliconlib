@@ -138,11 +138,14 @@ namespace LiteGL.CommonSet
         /// Ребенок, известный и предполагаемый родитель
         /// </summary>
         cognition_ks,
-
         /// <summary>
         /// Два ребенка и один предполагаемый родитель
         /// </summary>
         cognition_ccs,
+        /// <summary>
+        /// Три ребенка и один предполагаемый родитель
+        /// </summary>
+        cognition_cccs,
         #endregion
 
         #region Blend const
