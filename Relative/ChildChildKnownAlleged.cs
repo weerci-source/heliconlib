@@ -7,12 +7,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
 
 namespace Relative
 {
     [Export(typeof(IComputeMethod))]
-    public class AllegeddAlleged : BaseNotify, IComputeMethod
+    public class ChildChildKnownAlleged : BaseNotify, IComputeMethod
     {
         /// <summary>
         /// Код расчета, состоящий из следующих частей:
@@ -20,33 +22,33 @@ namespace Relative
         /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
         /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
         /// </summary>
-        public string Code => "1011";
+        public string Code => "10021";
 
         public NC CodeNC => NC.cognition_ss;
 
         public bool IsBlend => false;
 
-        public ComputeType Type => ComputeType.r_alleged_alleged;
+        public ComputeType Type => ComputeType.r_child_child_known_alleged;
 
-        public string Caption => Common.Res.CognationPresenter_MethodTwoTwoProspective;
+        public string Caption => PluggersRes.r_child_child_known_alleged;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
+            new ComputeProfile{ Caption = PluggersRes.r_child},
+            new ComputeProfile{ Caption = PluggersRes.r_child_child_known_alleged},
             new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
         };
 
         public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
         {
             new ComputeOptions { Type = ComputeOptionType.p, Value = true},
-            new ComputeOptions { Type = ComputeOptionType.lr, Value = false},
             new ComputeOptions { Type = ComputeOptionType.pp, Value = false}
         };
 
         public int Count => Profiles.Count();
 
-        public double Ord => 102;
+        public double Ord => RelativeCommon.CCKA_ORD;
 
         public void Compute(ComputeTable ct)
         {
@@ -88,10 +90,10 @@ namespace Relative
             switch (field)
             {
                 case "Zero":
-                    return PluggersRes.r_child;
                 case "First":
-                    return PluggersRes.r_alleged_parent_name;
                 case "Second":
+                    return PluggersRes.r_child;
+                case "Third":
                     return PluggersRes.r_alleged_parent_name;
                 default:
                     Fields.Caption.TryGetValue(field, out string str);
@@ -112,6 +114,7 @@ namespace Relative
                 case "Zero":
                 case "First":
                 case "Second":
+                case "Third":
                 case "Freq":
                 case "Formula":
                 case "Result":
@@ -123,5 +126,6 @@ namespace Relative
                     return Visibility.Collapsed;
             }
         }
+
     }
 }

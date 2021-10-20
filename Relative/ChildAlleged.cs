@@ -44,7 +44,7 @@ namespace Relative
 
         public int Count => Profiles.Count();
 
-        public double Ord => 101;
+        public double Ord => RelativeCommon.CA_ORD;
 
         public void Compute(ComputeTable ct)
         {

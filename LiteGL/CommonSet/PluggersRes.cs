@@ -195,9 +195,9 @@ namespace LiteGL.CommonSet
         public static string r_brother_name { get; set; } = "Брат/Сестра";
 
         /// <summary>
-        /// Two children and one alleged parent, Два ребенка и один предполагаемый родитель
+        /// Two children and one alleged parent, Двое детей и один предполагаемый родитель
         /// </summary>
-        public static string r_child_child_alleged { get; set; } = "Два ребенка и один предполагаемый родитель";
+        public static string r_child_child_alleged { get; set; } = "Двое детей и один предполагаемый родитель";
 
         /// <summary>
         /// Three children and one alleged parent, Трое детей и один предполагаемый родитель
@@ -208,6 +208,16 @@ namespace LiteGL.CommonSet
         /// Child, one known and one alleged parent, Ребенок, один известный и один предполагаемый родитель
         /// </summary>
         public static string r_child_known_alleged { get; set; } = "Ребенок, один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// Two children, one known and one alleged parent, Двое детей, один известный и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_known_alleged { get; set; } = "Двое детей, один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// Child and two alleged parents, Ребенок и два предполагаемых родителя
+        /// </summary>
+        public static string r_child_alleged_alleged { get; set; } = "Ребенок и два предполагаемых родителя";
 
     }
 }

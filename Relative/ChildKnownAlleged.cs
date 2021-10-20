@@ -46,7 +46,7 @@ namespace Relative
 
         public int Count => Profiles.Count();
 
-        public double Ord => 105;
+        public double Ord => RelativeCommon.CKA_ORD;
 
         public void Compute(ComputeTable ct)
         {
