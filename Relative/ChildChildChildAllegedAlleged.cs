@@ -49,7 +49,7 @@ namespace Relative
 
         public int Count => Profiles.Count();
 
-        public double Ord => RelativeCommon.CСAA_ORD;
+        public double Ord => RelativeCommon.CCCAA_ORD;
 
         public void Compute(ComputeTable ct)
         {

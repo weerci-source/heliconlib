@@ -202,9 +202,13 @@ namespace LiteGL.Compute
         /// </summary>
         r_child_known_alleged,
         /// <summary>
-        /// Два ребенка, один известный и один предполагаемый родитель
+        /// Двое детей, один известный и один предполагаемый родитель
         /// </summary>
         r_child_child_known_alleged,
+        /// <summary>
+        /// Трое детей, один исзвествный и один предполагаемый родитель
+        /// </summary>
+        r_child_child_child_known_alleged,
         /// <summary>
         /// Двое детей и два предполагаемых родителя
         /// </summary>
@@ -214,9 +218,13 @@ namespace LiteGL.Compute
         /// </summary>
         r_child_child_child_alleged_alleged,
         /// <summary>
-        /// 
+        /// Ребенок, бабушка(дудушка), проверяемый родитель
         /// </summary>
         r_child_grand_verifed,
+        /// <summary>
+        /// Ребенок, известный родитель, бабушка(дедушка), проверяемый родитель
+        /// </summary>
+        r_child_known_grand_verified,
         #endregion
     }
 

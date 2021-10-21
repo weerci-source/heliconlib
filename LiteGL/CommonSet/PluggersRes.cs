@@ -239,5 +239,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_verified_name { get; set; } = "Проверяемый родитель";
 
+        /// <summary>
+        /// A child, one known parent, a grandparent and a verifiable parent of a child, Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка
+        /// </summary>
+        public static string r_child_known_grand_verified { get; set; } = "Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка";
+
+        /// <summary>
+        /// Tree children, one known and one alleged parent, Трое детей, один известный и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_child_known_alleged { get; set; } = "Трое детей, один известный и один предполагаемый родитель";
+
     }
 }

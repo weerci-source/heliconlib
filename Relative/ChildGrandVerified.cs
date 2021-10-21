@@ -7,8 +7,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace Relative
@@ -35,7 +33,7 @@ namespace Relative
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_child_grand_verifed},
+            new ComputeProfile{ Caption = PluggersRes.r_grandparent_name},
             new ComputeProfile{ Caption = PluggersRes.r_verified_name},
         };
 
@@ -47,7 +45,7 @@ namespace Relative
 
         public int Count => Profiles.Count();
 
-        public double Ord => RelativeCommon.CСAA_ORD;
+        public double Ord => RelativeCommon.CGV_ORD;
 
         public void Compute(ComputeTable ct)
         {

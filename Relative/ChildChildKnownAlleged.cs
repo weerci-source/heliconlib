@@ -24,7 +24,7 @@ namespace Relative
         /// </summary>
         public string Code => "10021";
 
-        public NC CodeNC => NC.cognition_ss;
+        public NC CodeNC => NC.cognition_ccks;
 
         public bool IsBlend => false;
 
@@ -36,7 +36,7 @@ namespace Relative
         {
             new ComputeProfile{ Caption = PluggersRes.r_child},
             new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_child_child_known_alleged},
+            new ComputeProfile{ Caption = PluggersRes.r_known_parent_name},
             new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
         };
 
@@ -91,8 +91,9 @@ namespace Relative
             {
                 case "Zero":
                 case "First":
-                case "Second":
                     return PluggersRes.r_child;
+                case "Second":
+                    return PluggersRes.r_known_parent_name;
                 case "Third":
                     return PluggersRes.r_alleged_parent_name;
                 default:
@@ -119,7 +120,6 @@ namespace Relative
                 case "Formula":
                 case "Result":
                 case "P":
-                case "LR":
                 case "PP":
                     return Visibility.Visible;
                 default:
