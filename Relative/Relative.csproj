@@ -52,10 +52,8 @@
     <Compile Include="ChildChildAllegedAlleged.cs" />
     <Compile Include="ChildChildChildAlleged.cs" />
     <Compile Include="ChildChildChildAllegedAlleged.cs" />
-    <Compile Include="ChildChildChildKnownAlleged.cs" />
     <Compile Include="ChildChildKnownAlleged.cs" />
     <Compile Include="ChildGrandVerified.cs" />
-    <Compile Include="ChildKnownGrandVerified.cs" />
     <Compile Include="RelativeCommon.cs" />
     <Compile Include="Direction.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

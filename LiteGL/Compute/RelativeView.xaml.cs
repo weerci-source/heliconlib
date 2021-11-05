@@ -52,7 +52,7 @@ namespace LiteGL.Compute
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (DataContext is BlendVM bvm && sender is ComboBox cb)
+            if (DataContext is RelativeVM bvm && sender is ComboBox cb)
             {
                 switch (cb.Name)
                 {
