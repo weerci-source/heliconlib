@@ -165,6 +165,7 @@ namespace LiteGL.Model
             Freq = allele.Freq;
             LocusId = allele.LocusId;
             IsChecked = false;
+            Unknown = allele.Unknown;
             Ord = allele.Ord;
         }
 

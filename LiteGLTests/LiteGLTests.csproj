@@ -178,6 +178,7 @@
     <Compile Include="Data\FbTests.cs" />
     <Compile Include="Handlers\LocusHandlerTests.cs" />
     <Compile Include="Handlers\ProfileHandlerTests.cs" />
+    <Compile Include="Issues\ZeroIssues.cs" />
     <Compile Include="Model\ProfileStoreTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Reports\ReportsTests.cs" />

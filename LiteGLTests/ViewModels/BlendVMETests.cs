@@ -292,52 +292,5 @@ namespace LiteGL.ViewModels.Tests
            // Assert.AreEqual("3,328E-019", bp[bp.Count - 1].DirectR.ToString("E3"));
             Assert.AreEqual("3,004E+018", bp[bp.Count - 1].DirectRR.ToString("E3"));
         }
-
-        /// <summary>
-        /// Issue #117
-        /// В настройках добавить "галочку" с подписью " Приоритет Рmin"
-        /// По умолчанию "галка" стоит"
-        /// Если галка стоит, то при расчетах, если у аллеля из БД установлена частота меньшая, чем Рмин, то используется значение Рмин.
-        /// Если "галка" снята, то при расчетах известных аллелей из БД используются те частоты, которые внесены в БД, не зависимо от того, меньше ли они Рмин или нет.
-        /// </summary>
-        [TestMethod]
-        public void MinFreqAlleleTest()
-        {
-            Common.Res.Load();
-
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("Smes 2x Genotypes Table.txt");
-
-            Profile smes = profiles.Where(n => n.Name == "Smes").FirstOrDefault();
-            smes.Locuses[0].Allelies[0].Freq = 0.0001;
-            Profile sled1 = profiles.Where(n => n.Name == "sled-1").FirstOrDefault();
-            Profile sled2 = profiles.Where(n => n.Name == "sled-2").FirstOrDefault();
-
-            // Устанавливаем расчет с приоритетом P min
-            Common.Settings.Pmin = true;
-            List<BlendPresenter> res = BlendPresenter.Build(NC.blend_ss, smes, sled1, sled2, null);
-            Assert.AreEqual("2,510E-044", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("3,985E+043", res[res.Count - 1].DirectRR.ToString("E3"));
-
-            // Устанавливаем расчет с приоритетом для частот из базы
-            Common.Settings.Pmin = false;
-            res = BlendPresenter.Build(NC.blend_ss, smes, sled1, sled2, null);
-            Assert.AreEqual("3,570E-045", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("2,801E+044", res[res.Count - 1].DirectRR.ToString("E3"));
-        }
-
-        /// <summary>
-        /// Check 6 alleies issue 19 https://gitlab.com/weerci/heliconlib/-/issues
-        /// </summary>
-        [TestMethod]
-        public void SixAlleleTest()
-        {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("GE-291 Genotypes Table.txt");
-
-             profiles = Fb.Profile.LoadFromFile("958.txt");
-            var cnt = profiles.First(n => n.Name == "958").Locuses.First(n=>n.Name == "D12S391").Allelies.Count();
-
-            Assert.AreEqual(6, cnt);
-        }
-
     }
 }

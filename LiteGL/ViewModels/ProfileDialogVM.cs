@@ -176,6 +176,7 @@ namespace LiteGL.ViewModels
                                 Id = n.Id,
                                 Name = n.Name,
                                 Freq = n.Freq,
+                                Unknown = n.Unknown,
                                 LocusId = n.LocusId
                             }));
 
