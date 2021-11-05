@@ -101,7 +101,7 @@ namespace LiteGL.ViewModels
             {
                 Dialogs.Add(new ProfileFromFile3VM(Project.Profiles.Cast<Profile>().ProfileOrder())
                 {
-                    Caption = Common.Res.ProfileWindow_ExportExpert,
+                    Caption = Common.Res.CardCreateIK,
 
                     OnOk = (sender) =>
                     {
@@ -157,7 +157,7 @@ namespace LiteGL.ViewModels
             {
                 Dialogs.Add(new ProfileFromFileVM(Project.Profiles.Cast<Profile>())
                 {
-                    Caption = Common.Res.ProfileWindow_ExportExpert,
+                    Caption = Common.Res.CardExportToFile,
 
                     OnOk = (sender) =>
                     {
