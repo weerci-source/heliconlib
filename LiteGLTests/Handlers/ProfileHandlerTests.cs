@@ -24,7 +24,7 @@ namespace LiteGLTests.Handlers
             }
 
             Common.Res.Load();
-            Fb.ClearDb();
+          Fb.ClearDb();
         }
 
         [TestMethod()]
@@ -204,11 +204,11 @@ namespace LiteGLTests.Handlers
             Profile p13 = new Profile(p1);
             Profile p14 = new Profile(p1);
 
-            IEnumerable<Profile> res = Profile.CheckAndRenameControlExperts(profiles, new []{ p1, p2 });
+            IEnumerable<Profile> res = Profile.CheckAndRenameControlExperts(profiles, new[] { p1, p2 });
             Assert.AreEqual(1, res.Where(n => n.Name == "Face-1_1").Count());
             Assert.AreEqual(1, res.Where(n => n.Name == "Face-1_2").Count());
 
-            res = Profile.CheckAndRenameControlExperts(profiles, new[] { p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14}) ;
+            res = Profile.CheckAndRenameControlExperts(profiles, new[] { p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14 });
             Assert.AreEqual(1, res.Where(n => n.Name == "Face-1_1").Count());
             Assert.AreEqual(1, res.Where(n => n.Name == "Face-1_14").Count());
         }

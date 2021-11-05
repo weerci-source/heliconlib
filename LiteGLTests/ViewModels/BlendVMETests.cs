@@ -331,7 +331,9 @@ namespace LiteGL.ViewModels.Tests
         [TestMethod]
         public void SixAlleleTest()
         {
-            var profiles = Fb.Profile.LoadFromFile("958.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("GE-291 Genotypes Table.txt");
+
+             profiles = Fb.Profile.LoadFromFile("958.txt");
             var cnt = profiles.First(n => n.Name == "958").Locuses.First(n=>n.Name == "D12S391").Allelies.Count();
 
             Assert.AreEqual(6, cnt);
