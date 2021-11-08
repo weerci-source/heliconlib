@@ -444,19 +444,14 @@
                                             Text="{Binding Direct.ResultFormula.Formula}" 
                                             Style="{StaticResource RichEditor}">
                                             <toolkit:RichTextBox.TextFormatter>
-                                                <toolkit:RtfFormatter />
+                                                <toolkit:RtfFormatter/>
                                             </toolkit:RichTextBox.TextFormatter>
                                         </toolkit:RichTextBox>
                                     </Border>
                                     <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
-                                        <toolkit:RichTextBox 
+                                        <TextBlock 
                                             VerticalAlignment="Center"
-                                            Text="{Binding Reverse.ResultFormula.Formula}" 
-                                            Style="{StaticResource RichEditor}">
-                                            <toolkit:RichTextBox.TextFormatter>
-                                                <toolkit:RtfFormatter />
-                                            </toolkit:RichTextBox.TextFormatter>
-                                        </toolkit:RichTextBox>
+                                            Text="{Binding Reverse.ResultFormula.Formula}"/>
                                     </Border>
                                     <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel>
@@ -468,7 +463,7 @@
                                         </DockPanel>
                                     </Border>
                                     <Border Grid.Column="10" Style="{StaticResource brListViewItemValue}">
-                                        <DockPanel>
+                                        <DockPanel VerticalAlignment="Center">
                                             <StackPanel>
                                                 <TextBlock 
                                                     VerticalAlignment="Center"

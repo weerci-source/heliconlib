@@ -189,7 +189,7 @@ namespace Relative
                 case "Formula":
                 case "Result":
                 case "P":
-                case "LR":
+                //case "LR":
                     return Visibility.Visible;
                 default:
                     return Visibility.Collapsed;
