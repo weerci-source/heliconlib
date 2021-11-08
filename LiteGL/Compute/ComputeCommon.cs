@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace LiteGL.Compute
 {
-    public class ComputeCommon
+    public static class ComputeCommon
     {
         /// <summary>
         /// Checks the availability of all the profiles necessary for the calculation
@@ -73,6 +73,38 @@ namespace LiteGL.Compute
     
         public static ComputeOptionType SelectedOptions(IComputeMethod cm)
         {
+            return cm.Options.FirstOrDefault(n => n.Value == true).Type;
+        }
+
+        /// <summary>
+        /// Задает способ расчета (P, LR, PP)
+        /// </summary>
+        /// <param name="cm">Метод расчета</param>
+        /// <param name="ct">Способ расчета</param>
+        public static void SetOptions(IComputeMethod cm, ComputeOptionType ct)
+        {
+            if (cm == null)
+                return;
+
+            ComputeOptions option = cm.Options.FirstOrDefault(n => n.Type == ct);
+            if (option == null)
+                return;
+            
+             
+            cm.Options.ToList().ForEach(n => n.Value = false);
+            option.Value = true;
+        }
+
+        /// <summary>
+        /// Возвращает выбранный способ расчета
+        /// </summary>
+        /// <param name="cm">Метод расчета</param>
+        /// <returns>Способ расчета</returns>
+        public static ComputeOptionType GetOption(IComputeMethod cm)
+        {
+            if (cm == null)
+                return ComputeOptionType.p;
+
             return cm.Options.FirstOrDefault(n => n.Value == true).Type;
         }
     }

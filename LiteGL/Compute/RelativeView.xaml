@@ -267,15 +267,16 @@
                     x:Name="rbP"
                     GroupName="gnOptions"
                     Margin="4 1"
-                    Checked="gnOptions_Checked"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=P}"
+                    Command="{Binding SelectLRCommand}"
+                    CommandParameter="{x:Static local:ComputeOptionType.p}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeOptionType.p}}"
                     Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
                 <RadioButton 
                     x:Name="rbLR"
                     Margin="4 1"
                     GroupName="gnOptions"
                     Command="{Binding SelectLRCommand}"
-                    CommandParameter="rbLR"
+                    CommandParameter="{x:Static local:ComputeOptionType.lr}"
                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=LR}"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
                 <RadioButton 
@@ -283,7 +284,7 @@
                     GroupName="gnOptions"
                     Margin="4 1"
                     Command="{Binding SelectLRCommand}"
-                    CommandParameter="rbPP"
+                    CommandParameter="{x:Static local:ComputeOptionType.pp}"
                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=PP}"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">

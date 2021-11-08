@@ -189,13 +189,8 @@ namespace Relative
                 case "Formula":
                 case "Result":
                 case "P":
-                    return Visibility.Visible;
                 case "LR":
-                    ComputeOptions res = Options.FirstOrDefault(n => n.Type == ComputeOptionType.lr);
-                    if (res == null)
-                        return Visibility.Collapsed;
-
-                    return res.Value ? Visibility.Visible : Visibility.Collapsed;
+                    return Visibility.Visible;
                 default:
                     return Visibility.Collapsed;
             }

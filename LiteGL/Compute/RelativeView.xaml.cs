@@ -106,12 +106,5 @@ namespace LiteGL.Compute
             }
         }
 
-        private void gnOptions_Checked(object sender, RoutedEventArgs e)
-        {
-            if (sender is RadioButton rb && DataContext is RelativeVM dc)
-            {
-                dc.SelectLRCommand.Execute(rb.Name);
-            }
-        }
     }
 }
