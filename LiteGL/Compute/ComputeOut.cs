@@ -60,6 +60,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Ребенок и один предполагаемый родитель
         /// </summary>
+        /// <param name="a">Первый аллель</param>
+        /// <param name="b">Второй аллель (если гомозиготен - тогда null)</param>
+        /// <param name="format">Формат вывода строки</param>
+        /// <param name="withHeader">True - если для формата rtf требуется заголовок начала строки, если выходная строка встраивается в 
+        /// уже существующий документ - False</param>
+        /// <returns>Строка в формате Rtf или Excel</returns>
         public static string CAP(Allele a, Allele b, OutFormat format, bool withHeader = false)
         {
             StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
@@ -75,6 +81,19 @@ namespace LiteGL.Compute
                     $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)}))" :
                     $"(P{a.Name}+P{b.Name})*(2-(P{a.Name}+P{b.Name}))"
                     );
+
+            return sb.ToString();
+        }
+
+        public static string CAP_R(Allele a, Allele b)
+        {
+            StringBuilder sb = new StringBuilder();
+            if (b == null)
+                //(pa * (2 – pa))^2
+                sb.Append($@"{pn(a.Name)}(2-{pn(a.Name)}){pq(2)}");
+            else
+                //2pa * (2 - pa) * pb(2 - pb) - 2pa* pb*2pa* pb
+                sb.Append($@"2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}");
 
             return sb.ToString();
         }

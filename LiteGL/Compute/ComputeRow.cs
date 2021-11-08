@@ -24,7 +24,15 @@ namespace LiteGL.Compute
         /// Родителькая таблица, которой принадлежит запись
         /// </summary>
         public ComputeTable Parent { get; set; }
+        
+        /// <summary>
+        /// Прямая гипотеза
+        /// </summary>
         public ComputeRow Direct { get; set; }
+        
+        /// <summary>
+        /// Обратная гипотеза
+        /// </summary>
         public ComputeRow Reverse { get; set; }
 
         public object obj1 { get; set; }
