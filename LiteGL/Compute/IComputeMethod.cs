@@ -1,32 +1,18 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using System.Collections.ObjectModel;
-using System.Windows;
 
 namespace LiteGL.Compute
 {
     /// <summary>
     /// Метод расчета
     /// </summary>
-    public interface IComputeMethod 
+    public interface IComputeMethod
     {
         /// <summary>
-        /// Код расчета, состоящий из следующих частей:
-        /// 1. Метод рачаета: Смесь = 0, Родство 1
-        /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
-        /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
+        /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
-        string Code { get; }
-
-        /// <summary>
-        /// Код расчета в перечислении для отчетов и констант
-        /// </summary>
-        NC CodeNC { get; } 
-
-        /// <summary>
-        /// Показывает, ялвяется ли метод итерфейса предназначенным для расчета смесей
-        /// </summary>
-        bool IsBlend { get; }
+        string Caption { get; }
 
         /// <summary>
         /// Имя метода расчета
@@ -34,26 +20,8 @@ namespace LiteGL.Compute
         ComputeType Type { get; }
 
         /// <summary>
-        /// Название метода, отображаемое в интерфейсе пользователя
+        /// Профили участвующие в расчете
         /// </summary>
-        string Caption { get; }
-
-        /// <summary>
-        /// Определяет видимость поля
-        /// </summary>
-        /// <param name="field"></param>
-        /// <returns></returns>
-        Visibility IsVisible(string field);
-
-        /// <summary>
-        /// Если есть неизвестное лицо - возвращает false
-        /// </summary>
-        /// <param name="field"></param>
-        /// <returns></returns>
-        bool IsEnabled(string field);
-        string FieldCaption(string field);
-
-
         ObservableCollection<ComputeProfile> Profiles { get; }
 
         /// <summary>
@@ -65,9 +33,9 @@ namespace LiteGL.Compute
         ObservableCollection<ComputeOptions> Options { get; }
 
         /// <summary>
-        /// Количество профилей в коллекции Profiles
+        /// Поля участвующие в расчете
         /// </summary>
-        int Count { get; }
+        ObservableCollection<ComputeFields> Fields { get; }
 
         /// <summary>
         /// Порядковый номер метода в наборе методов
@@ -105,8 +73,8 @@ namespace LiteGL.Compute
         /// <summary>
         /// Название опции расчета: P – вероятность случайного совпадения, LR – отношение правдоподобия, PP – вероятность идентичности /родства
         /// </summary>
-        public string Caption 
-        { 
+        public string Caption
+        {
             get
             {
                 switch (Type)
@@ -118,10 +86,10 @@ namespace LiteGL.Compute
                     default:
                         return PluggersRes.r_method_direct;
                 }
-            } 
+            }
         }
 
-        public ComputeOptionType Type {get; set;}
+        public ComputeOptionType Type { get; set; }
 
         /// <summary>
         /// Если true - считать, false - не считать
@@ -173,7 +141,7 @@ namespace LiteGL.Compute
         /// Смесь трех лиц: два предполагаемых и одно неизвестное
         /// </summary>
         b_alleged_alleged_unknown,
-        
+
         #endregion
 
         #region Relative

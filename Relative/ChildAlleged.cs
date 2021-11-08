@@ -18,21 +18,9 @@ namespace Relative
     [Export(typeof(IComputeMethod))]
     public class ChildAlleged : BaseNotify, IComputeMethod
     {
-        /// <summary>
-        /// Код расчета, состоящий из следующих частей:
-        /// 1. Метод рачаета: Смесь = 0, Родство 1
-        /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
-        /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
-        /// </summary>
-        public string Code => "101";
-
-        public NC CodeNC => NC.cognition_s;
-
-        public bool IsBlend => false;
+        public string Caption => Common.Res.CognationPresenter_MethodOneParent;
 
         public ComputeType Type => ComputeType.r_child_alleged;
-
-        public string Caption => Common.Res.CognationPresenter_MethodOneParent;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
@@ -46,7 +34,25 @@ namespace Relative
             new ComputeOptions { Type = ComputeOptionType.lr, Value = false}
         };
 
-        public int Count => Profiles.Count();
+        public ObservableCollection<ComputeFields> Fields
+        {
+            get
+            {
+                ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
+                switch (opt)
+                {
+                    case ComputeOptionType.lr:
+                        return new ObservableCollection<ComputeFields>{
+                            ComputeFields.Locus, ComputeFields.Zero, ComputeFields.First, ComputeFields.Freq, ComputeFields.Formula, ComputeFields.Result,
+                            ComputeFields.ReversFormula, ComputeFields.Revers, ComputeFields.LR, ComputeFields.P
+                        };
+                    default:
+                        return new ObservableCollection<ComputeFields>{
+                            ComputeFields.Locus, ComputeFields.Zero, ComputeFields.First, ComputeFields.Freq, ComputeFields.Formula, ComputeFields.Result, ComputeFields.P
+                        };
+                }
+            }
+        }
 
         public double Ord => RelativeCommon.CA_ORD;
 
@@ -158,42 +164,5 @@ namespace Relative
             }
         }
 
-        public string FieldCaption(string field)
-        {
-
-            switch (field)
-            {
-                case "Zero":
-                    return PluggersRes.r_child;
-                case "First":
-                    return PluggersRes.r_alleged_parent_name;
-                default:
-                    Fields.Caption.TryGetValue(field, out string str);
-                    return str;
-            }
-        }
-
-        public bool IsEnabled(string field)
-        {
-            return true;
-        }
-
-        public Visibility IsVisible(string field)
-        {
-            switch (field)
-            {
-                case "Locus":
-                case "Zero":
-                case "First":
-                case "Freq":
-                case "Formula":
-                case "Result":
-                case "P":
-                case "LR":
-                    return Visibility.Visible;
-                default:
-                    return Visibility.Collapsed;
-            }
-        }
     }
 }

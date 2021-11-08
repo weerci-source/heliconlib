@@ -69,7 +69,7 @@
                     <DockPanel Width="355">
                         <TextBlock 
                             x:Name="tbZeroPerson"
-                            Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Zero}" 
+                            Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Zero}}" 
                             VerticalAlignment="Center"/>
                         <ComboBox 
                             Name="cbxZero"
@@ -99,16 +99,16 @@
                 </DockPanel>
                 <TextBlock 
                     x:Name="tbFirstPerson"
-                    Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=First}" 
-                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=First}"    
+                    Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.First}}" 
+                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.First}}"    
                     Grid.Row="1" 
                     VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="1" Grid.Column="1" >
                     <ComboBox
                             Name="cbxFirst"
                             ItemsSource="{Binding ProfileList[1]}" 
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=First}"
-                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=First}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.First}}"
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter={x:Static local:ComputeFields.First}}"
                             Margin="1" 
                             Height="22" Width="191"
                             DisplayMemberPath="Name" 
@@ -120,7 +120,7 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=First}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.First}}"
                             IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
@@ -132,8 +132,8 @@
                 </DockPanel>
                 <TextBlock 
                         x:Name="tbSecond"
-                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Second}"
-                        Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Second}"
+                        Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Second}}"
+                        Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Second}}"
                         Grid.Row="2" 
                         VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="2" Grid.Column="1" >
@@ -144,8 +144,8 @@
                             Margin="1" 
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Second}"
-                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=Second}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Second}}"
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter={x:Static local:ComputeFields.Second}}"
                             />
                     <Button
                             x:Name="btnSecondClear"
@@ -153,7 +153,7 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Second}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Second}}"
                             IsEnabled="{Binding ElementName=cbxSecond, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
@@ -165,8 +165,8 @@
                 </DockPanel>
                 <TextBlock 
                    x:Name="tbThird"
-                   Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Third}"
-                   Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Third}"
+                   Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Third}}"
+                   Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Third}}"
                    Grid.Row="3" 
                    VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="3" Grid.Column="1" >
@@ -177,8 +177,8 @@
                             Margin="1" 
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Third}"
-                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=Third}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Third}}"
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter={x:Static local:ComputeFields.Third}}"
                             />
                     <Button
                             x:Name="btnThirdClear"
@@ -186,7 +186,7 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Third}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Third}}"
                             IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
@@ -198,8 +198,8 @@
                 </DockPanel>
                 <TextBlock 
                     x:Name="tbFourth"
-                    Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Fourth}"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Fourth}"
+                    Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Fourth}}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Fourth}}"
                     Grid.Row="4" 
                     VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="4" Grid.Column="1" >
@@ -210,8 +210,8 @@
                             Margin="1" 
                             DisplayMemberPath="Name" 
                             SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Fourth}"
-                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter=Fourth}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Fourth}}"
+                            IsEnabled="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToEnabled}, ConverterParameter={x:Static local:ComputeFields.Fourth}}"
                             />
                     <Button
                             x:Name="btnFourthClear"
@@ -219,7 +219,7 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
-                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=Fourth}"
+                            Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeFields.Fourth}}"
                             IsEnabled="{Binding ElementName=cbxFourth, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
@@ -277,7 +277,7 @@
                     GroupName="gnOptions"
                     Command="{Binding SelectLRCommand}"
                     CommandParameter="{x:Static local:ComputeOptionType.lr}"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=LR}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeOptionType.lr}}"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
                 <RadioButton 
                     x:Name="rbPP"
@@ -285,7 +285,7 @@
                     Margin="4 1"
                     Command="{Binding SelectLRCommand}"
                     CommandParameter="{x:Static local:ComputeOptionType.pp}"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=PP}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeOptionType.pp}}"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 
@@ -488,46 +488,46 @@
                 <GridView>
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Locus}"/>
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Locus}}"/>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Zero}"  
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Zero}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Zero}}"  
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Zero}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=First}" 
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=First}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.First}}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.First}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Second}" 
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Second}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Second}}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Second}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Third}" 
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Third}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Third}}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Third}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Fourth}" 
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Fourth}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Fourth}}" 
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Fourth}}">
                     </GridViewColumn>
                     <GridViewColumn 
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_FreqAllele}"
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Freq}">
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Freq}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Formula}"
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Formula}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Formula}}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Formula}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=ReversFormula}"
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=ReversFormula}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.ReversFormula}}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.ReversFormula}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Result}"
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Result}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Result}}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Result}}">
                     </GridViewColumn>
                     <GridViewColumn 
-                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter=Revers}"
-                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter=Revers}">
+                        Header="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Revers}}"
+                        Width="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToWidth}, ConverterParameter={x:Static local:ComputeFields.Revers}}">
                     </GridViewColumn>
                 </GridView>
             </ListView.View>

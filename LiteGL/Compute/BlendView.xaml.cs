@@ -29,7 +29,7 @@ namespace LiteGL.Compute
                         if (unk == 0)
                             return;
 
-                        int cnt = cm.Count - unk;
+                        int cnt = cm.Profiles.Count - unk;
                         switch (cnt)
                         {
                             case 1:

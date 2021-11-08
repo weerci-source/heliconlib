@@ -70,7 +70,12 @@ namespace LiteGL.Compute
                             item.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
                         }
         }
-    
+
+        /// <summary>
+        /// Возвращает выбранный способ расчета
+        /// </summary>
+        /// <param name="cm">Метод расчета</param>
+        /// <returns>Способ расчета</returns>
         public static ComputeOptionType SelectedOptions(IComputeMethod cm)
         {
             return cm.Options.FirstOrDefault(n => n.Value == true).Type;
@@ -96,16 +101,27 @@ namespace LiteGL.Compute
         }
 
         /// <summary>
-        /// Возвращает выбранный способ расчета
+        /// Определяет является ли метод расчета методом для смеси
         /// </summary>
         /// <param name="cm">Метод расчета</param>
-        /// <returns>Способ расчета</returns>
-        public static ComputeOptionType GetOption(IComputeMethod cm)
+        /// <returns>True - если смесь</returns>
+        public static bool IsBlend(IComputeMethod cm)
         {
-            if (cm == null)
-                return ComputeOptionType.p;
-
-            return cm.Options.FirstOrDefault(n => n.Value == true).Type;
+            switch (cm.Type)
+            {
+                case ComputeType.b_allaged_alleged:
+                case ComputeType.b_known_alleged:
+                case ComputeType.b_alleged_unknown:
+                case ComputeType.b_alleged_alleged_alleged:
+                case ComputeType.b_known_alleged_alleged:
+                case ComputeType.b_known_alleged_unknown:
+                case ComputeType.b_alleged_unknown_unknown:
+                case ComputeType.b_alleged_alleged_unknown:
+                    return true;
+                default:
+                    return false;
+            }
         }
+
     }
 }

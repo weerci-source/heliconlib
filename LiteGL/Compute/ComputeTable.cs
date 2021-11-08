@@ -27,7 +27,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Если вычисляется смесь - true, иначе - false
         /// </summary>
-        public bool IsBlend => ComputeMethod.IsBlend;
+        public bool IsBlend => ComputeCommon.IsBlend(ComputeMethod);
 
         private string _Reason;
         /// <summary>
@@ -135,7 +135,7 @@ namespace LiteGL.Compute
         {
             ComputeMethod = cm;
             if (CheckReason())
-                for (int i = 0; i < ComputeMethod.Count; i++)
+                for (int i = 0; i < ComputeMethod.Profiles.Count; i++)
                     ComputeMethod.Profiles[i].Profile = profiles.Currents[i];
 
             ComputeTableChanaged();

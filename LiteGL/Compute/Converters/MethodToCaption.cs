@@ -10,7 +10,7 @@ namespace LiteGL.Compute.Converters
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             IComputeMethod method = (IComputeMethod)value;
-            return method.FieldCaption((string)parameter);
+            return Fields.Caption[(ComputeFields)parameter];
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

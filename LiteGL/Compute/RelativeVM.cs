@@ -95,7 +95,6 @@ namespace LiteGL.Compute
                         Mouse.OverrideCursor = Cursors.Arrow;
                     }
                 }
-
             }));
 
         private RelayCommand _SelectLRCommand;
