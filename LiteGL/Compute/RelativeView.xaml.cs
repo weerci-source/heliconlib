@@ -20,6 +20,7 @@ namespace LiteGL.Compute
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
+            rbP.IsChecked = true;
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)
@@ -102,6 +103,14 @@ namespace LiteGL.Compute
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
                 dc.SelectMethodCommand.Execute(rb.DataContext);
+            }
+        }
+
+        private void gnOptions_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && DataContext is RelativeVM dc)
+            {
+                dc.SelectLRCommand.Execute(rb.Name);
             }
         }
     }

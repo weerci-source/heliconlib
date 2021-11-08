@@ -32,6 +32,8 @@ namespace LiteGL.Compute
         private ComputeTable _ComputeTable;
         public ComputeTable ComputeTable { get => _ComputeTable; set { _ComputeTable = value; OnPropertyChanged("ComputeTable"); } }
 
+        private string _MethodOptions { get; set; } = "rbP";
+
         #endregion
 
         #region Command
@@ -67,7 +69,7 @@ namespace LiteGL.Compute
                     try
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
-                        if (ComputeTable.SetMethod(cm, ProfileList))
+                        if (ComputeTable.SetMethod(FindMethod(cm), ProfileList))
                             cm.Compute(ComputeTable);
                     }
                     finally
@@ -76,6 +78,19 @@ namespace LiteGL.Compute
                     }
                 }
             }));
+
+        private IComputeMethod FindMethod(IComputeMethod cm)
+        {
+            switch (_MethodOptions)
+            {
+                case "rbLR":
+                    return Methods.FirstOrDefault(n => n.GetType().ToString() == cm.GetType().ToString() + "_LR");
+                case "rbPP":
+                    return Methods.FirstOrDefault(n => n.GetType().ToString() == cm.GetType().ToString() + "_PP");
+                default:
+                    return cm;
+            }
+        }
 
         private RelayCommand _SelectProfileCommand;
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
@@ -98,6 +113,16 @@ namespace LiteGL.Compute
 
             }));
 
+        private RelayCommand _SelectLRCommand;
+        public RelayCommand SelectLRCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
+            obj =>
+            {
+                if (obj is string methodOptions)
+                {
+                    _MethodOptions = methodOptions;
+                    SelectMethodCommand.Execute(ComputeTable.ComputeMethod);
+                }
+            }));
 
         private RelayCommand _UnSelectProfileCommand;
         public RelayCommand UnSelectProfileCommand => _UnSelectProfileCommand ?? (_UnSelectProfileCommand = new RelayCommand(

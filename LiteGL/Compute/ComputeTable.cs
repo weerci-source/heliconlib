@@ -98,7 +98,7 @@ namespace LiteGL.Compute
         #endregion
 
         #region Methods
-        
+
         /// <summary>
         /// Добавление локусов в итоговую таблицу расчета
         /// <param name="rd">Локус расчета прямой гипотезы</param>
@@ -134,8 +134,9 @@ namespace LiteGL.Compute
         public bool SetMethod(IComputeMethod cm, LinkList<Profile> profiles)
         {
             ComputeMethod = cm;
-            for (int i = 0; i < ComputeMethod.Count; i++)
-                ComputeMethod.Profiles[i].Profile = profiles.Currents[i];
+            if (CheckReason())
+                for (int i = 0; i < ComputeMethod.Count; i++)
+                    ComputeMethod.Profiles[i].Profile = profiles.Currents[i];
 
             ComputeTableChanaged();
             return CheckReason();
@@ -162,7 +163,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Проверка того, что смесь выбрана и все необходимые профили внесены
         /// </summary>
-        /// <returns></returns>
+        /// <returns>True - если нет ошибок</returns>
         private bool CheckReason()
         {
             Reason = string.Empty;
@@ -172,7 +173,7 @@ namespace LiteGL.Compute
                 Reason = Common.Res.BlendWindow_Reason8;
 
             // Все профили должны быть заполнены
-            for (int i = 0; i < ComputeMethod.Profiles.Where(n=>!n.IsUnknown).Count(); i++)
+            for (int i = 0; i < ComputeMethod.Profiles.Where(n => !n.IsUnknown).Count(); i++)
                 if (ComputeMethod.Profiles[i].Profile == null)
                 {
                     Reason = Common.Res.BlendWindow_Reason2;
@@ -186,5 +187,5 @@ namespace LiteGL.Compute
 
     }
 
-    
+
 }

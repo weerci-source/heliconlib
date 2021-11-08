@@ -237,7 +237,6 @@
                         Width="35">
                         <Image Source="/LiteGL;component/img/CompareProfilePng.png" />
                     </Button>
-
                 </StackPanel>
             </StackPanel>
         </GroupBox>

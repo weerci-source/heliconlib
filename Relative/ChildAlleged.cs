@@ -3,12 +3,12 @@ using LiteGL.Compute;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
-using lc = LiteGL.Compute;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Windows;
+using lc = LiteGL.Compute;
 
 namespace Relative
 {
@@ -116,7 +116,7 @@ namespace Relative
                         };
                     }
                     else // Локус гетерозиготный
-                    { 
+                    {
                         directRow.ResultFormula = new ResultFormula
                         {
                             Result = (pa + pb) * (2 - (pa + pb)),
@@ -189,8 +189,13 @@ namespace Relative
                 case "Formula":
                 case "Result":
                 case "P":
-                //case "LR":
                     return Visibility.Visible;
+                case "LR":
+                    ComputeOptions res = Options.FirstOrDefault(n => n.Type == ComputeOptionType.lr);
+                    if (res == null)
+                        return Visibility.Collapsed;
+
+                    return res.Value ? Visibility.Visible : Visibility.Collapsed;
                 default:
                     return Visibility.Collapsed;
             }

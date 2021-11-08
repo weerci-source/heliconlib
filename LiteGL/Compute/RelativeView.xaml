@@ -267,19 +267,23 @@
                     x:Name="rbP"
                     GroupName="gnOptions"
                     Margin="4 1"
-                    IsChecked="True"
+                    Checked="gnOptions_Checked"
                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=P}"
                     Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
                 <RadioButton 
                     x:Name="rbLR"
                     Margin="4 1"
                     GroupName="gnOptions"
+                    Command="{Binding SelectLRCommand}"
+                    CommandParameter="rbLR"
                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=LR}"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
                 <RadioButton 
                     x:Name="rbPP"
                     GroupName="gnOptions"
                     Margin="4 1"
+                    Command="{Binding SelectLRCommand}"
+                    CommandParameter="rbPP"
                     Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=PP}"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
@@ -343,6 +347,7 @@
                                                     <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
                                                     <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
                                                     <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+                                                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[10].Width}"/>
                                                 </Grid.ColumnDefinitions>
                                                 <Border Background= "LightGray" Grid.Column="0" Grid.ColumnSpan="2" Height="25" Margin="0,3,0,0">
                                                     <TextBlock 
@@ -357,12 +362,13 @@
                                                 <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="5"/>
                                                 <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="6"/>
                                                 <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="7"/>
-                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="8" >
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="8"/>
+                                                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="9" >
                                                     <TextBlock 
                                                         Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalFirstResult}" 
                                                         VerticalAlignment="Center" Margin="1,0"/>
                                                 </Border>
-                                                <Border Background= "LightGray" Grid.Column="9" Margin="0,3,0,0">
+                                                <Border Background= "LightGray" Grid.Column="10" Margin="0,3,0,0">
                                                     <TextBlock 
                                                         Text="{Binding Path=., Converter={StaticResource cnvToTotal}, ConverterParameter=totalSecondResult}" 
                                                         Visibility="{Binding Parent.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter=prmLrTotal}"
