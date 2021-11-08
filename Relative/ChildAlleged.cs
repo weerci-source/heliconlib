@@ -3,6 +3,7 @@ using LiteGL.Compute;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
+using lc = LiteGL.Compute;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
@@ -11,6 +12,9 @@ using System.Windows;
 
 namespace Relative
 {
+    /// <summary>
+    /// Метод расчета: ребенок и один предполагаемый родитель
+    /// </summary>
     [Export(typeof(IComputeMethod))]
     public class ChildAlleged : BaseNotify, IComputeMethod
     {
@@ -61,6 +65,61 @@ namespace Relative
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
+                
+                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
+                {
+                    // Удаление не расчетных локусов или локусов с отсутствующими аллелями
+                    if (!item.AllowCalc || item.Allelies.Count == 0)
+                        continue;
+
+                    Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+
+                    // Расчет ведется только по общим локусам
+                    if (l1 == null)
+                        continue;
+
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
+
+                    ComputeRow cr = new ComputeRow
+                    {
+                        Locus = item,
+                        BlendAllelies = item.Allelies,
+                        FirstAllelies = l1.Allelies,
+                        FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf),
+                    };
+
+                    //switch (item.Allelies.Count)
+                    //{
+                    //    // Гомозиготный локус - все аллели от известного лица
+                    //    case 1:
+                    //        cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 2);
+                    //        break;
+                    //    case 2:
+                    //        {
+                    //            var u = item.Allelies.Except(cr.FirstAllelies, new AlleleIdNameComparer());
+                    //            if (u.Count() == 0)
+                    //                cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 2);
+                    //            else
+                    //                cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 2);
+                    //            break;
+                    //        }
+                    //    default:
+                    //        {
+                    //            var u = item.Allelies.Except(cr.FirstAllelies, new AlleleIdNameComparer());
+                    //            cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 2);
+                    //            break;
+                    //        }
+                    //}
+
+                    ct.Add(new ComputeRows(ct)
+                    {
+                        Direct = cr
+                    });
+
+                    if (ct.Diff > 2)
+                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
+
+                }
 
                 ct.Add(new ComputeRows(ct)
                 {
@@ -112,7 +171,6 @@ namespace Relative
                 case "Result":
                 case "P":
                 case "LR":
-                case "PP":
                     return Visibility.Visible;
                 default:
                     return Visibility.Collapsed;

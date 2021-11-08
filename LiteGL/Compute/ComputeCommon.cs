@@ -33,7 +33,7 @@ namespace LiteGL.Compute
         }
 
         /// <summary>
-        /// The studied mixture should consist of the same loci and alleles as the two assumed persons
+        /// Каждый локус смеси должен состоять только из аллелей имеющихся в следах
         /// </summary>
         /// <param name="l_b">blend</param>
         /// <param name="l_p1">first assumed person</param>

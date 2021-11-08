@@ -62,7 +62,7 @@ namespace LiteGL.Converters
         }
 
         /// <summary>
-        /// The allele is 
+        /// An extension for the allele class showing that the allele is at the locus of the mixture
         /// </summary>
         public static readonly DependencyProperty IsMatchedAlleleProperty = DependencyProperty.RegisterAttached(
             "IsMatchedAllele",

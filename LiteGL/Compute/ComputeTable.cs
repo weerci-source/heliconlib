@@ -159,6 +159,10 @@ namespace LiteGL.Compute
 
         #region Helper
 
+        /// <summary>
+        /// Проверка того, что смесь выбрана и все необходимые профили внесены
+        /// </summary>
+        /// <returns></returns>
         private bool CheckReason()
         {
             Reason = string.Empty;

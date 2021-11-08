@@ -8,8 +8,11 @@ using System.Linq;
 
 namespace LiteGL.ViewModels.Tests
 {
+    /// <summary>
+    /// Класс проверки расчета родства
+    /// </summary>
     [TestClass()]
-    public class CognationVMTests
+    public class ResearchCognationTests
     {
         [TestMethod()]
         public void CognationVMTest()

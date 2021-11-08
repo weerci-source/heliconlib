@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using lc = LiteGL.Compute;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -98,7 +99,7 @@ namespace Blend
                             Locus = item,
                             BlendAllelies = item.Allelies,
                             FirstAllelies = l1.Allelies,
-                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf)
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                         },
                         Reverse = new ComputeRow
                         {
@@ -106,7 +107,7 @@ namespace Blend
                             BlendAllelies = item.Allelies,
                             FirstAllelies = l1.Allelies,
                             SecondAllelies = item.Allelies.Except(l1.Allelies, new AlleleIdNameComparer()),
-                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf)
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                         }
                     };
 

@@ -17,28 +17,12 @@ namespace Relative
         /// </summary>
         public const int CA_ORD = 101;
         /// <summary>
-        /// Двое детей и один предполагаемый родитель
+        /// Ребенок и два предполагаемых родителя
         /// </summary>
-        public const int CCA_ORD = 102;
-        /// <summary>
-        /// Трое детей и один предполагаемый родитель
-        /// </summary>
-        public const int CCCA_ORD = 103;
+        public const int CAA_ORD = 102;
         /// <summary>
         /// Ребенок, один известный и один предполагаемый родитель
         /// </summary>
-        public const int CKA_ORD = 104;
-        /// <summary>
-        /// Двое детей, один исзвестынй и один предполагаемый родитель
-        /// </summary>
-        public const int CCKA_ORD = 105;
-        /// <summary>
-        /// Трое детей, один известный и один предполагаемый родитель
-        /// </summary>
-        public const int CCCKA_ORD = 106;
-        public const int CAA_ORD = 107;
-        public const int CСAA_ORD = 108;
-        public const int CCCAA_ORD = 109;
-        public const int CGV_ORD = 110;
+        public const int CKA_ORD = 103;
     }
 }

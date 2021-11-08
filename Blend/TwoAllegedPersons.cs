@@ -3,6 +3,7 @@ using LiteGL.Compute;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
+using lc = LiteGL.Compute;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
@@ -100,7 +101,7 @@ namespace Blend
                             BlendAllelies = item.Allelies,
                             FirstAllelies = l1.Allelies,
                             SecondAllelies = l2.Allelies,
-                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), OutFormat.Rtf),
+                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf),
                             ResultFormula = UniBlend.Calc(item.Allelies, item.Allelies, 2)
                         }
                     });

@@ -9,8 +9,11 @@ using System.Windows.Controls;
 
 namespace LiteGL.ViewModels.Tests
 {
+    /// <summary>
+    /// Класс проверки расчета смесей
+    /// </summary>
     [TestClass()]
-    public class BlendVMETests
+    public class ResearchBlendTests
     {
 
         /// <summary>

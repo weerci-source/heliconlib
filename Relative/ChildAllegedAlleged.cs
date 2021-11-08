@@ -11,6 +11,9 @@ using System.Windows;
 
 namespace Relative
 {
+    /// <summary>
+    /// Метод расчета: ребенок и два предполагаемых родителеля
+    /// </summary>
     [Export(typeof(IComputeMethod))]
     public class ChildAllegeddAlleged : BaseNotify, IComputeMethod
     {
@@ -117,7 +120,6 @@ namespace Relative
                 case "Result":
                 case "P":
                 case "LR":
-                case "PP":
                     return Visibility.Visible;
                 default:
                     return Visibility.Collapsed;
