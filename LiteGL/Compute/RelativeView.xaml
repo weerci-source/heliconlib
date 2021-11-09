@@ -449,26 +449,28 @@
                                         </toolkit:RichTextBox>
                                     </Border>
                                     <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
-                                        <TextBlock 
+                                        <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
-                                            Text="{Binding Reverse.ResultFormula.Formula}"/>
+                                            Text="{Binding Reverse.ResultFormula.Formula}" 
+                                            Style="{StaticResource RichEditor}">
+                                            <toolkit:RichTextBox.TextFormatter>
+                                                <toolkit:RtfFormatter/>
+                                            </toolkit:RichTextBox.TextFormatter>
+                                        </toolkit:RichTextBox>
+                                        
                                     </Border>
                                     <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel>
-                                            <StackPanel>
-                                                <TextBlock 
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
-                                            </StackPanel>
+                                            <TextBlock 
+                                                VerticalAlignment="Center"
+                                                Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
                                         </DockPanel>
                                     </Border>
                                     <Border Grid.Column="10" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel VerticalAlignment="Center">
-                                            <StackPanel>
-                                                <TextBlock 
-                                                    VerticalAlignment="Center"
-                                                    Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
-                                            </StackPanel>
+                                            <TextBlock 
+                                                VerticalAlignment="Center"
+                                                Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
                                         </DockPanel>
                                     </Border>
                                 </Grid>
