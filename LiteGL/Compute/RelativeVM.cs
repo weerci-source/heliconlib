@@ -103,9 +103,16 @@ namespace LiteGL.Compute
             {
                 if (obj is ComputeOptionType cot)
                 {
-                    ComputeCommon.SetOptions(ComputeTable.ComputeMethod, cot);
-                    ComputeTable.ComputeTableChanaged();
-                    ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        ComputeCommon.SetOptions(ComputeTable.ComputeMethod, cot);
+                        ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
                 }
             }));
 
