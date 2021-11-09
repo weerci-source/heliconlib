@@ -9,7 +9,6 @@
 		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         local:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
         xmlns:local="clr-namespace:LiteGL.Compute"
-        xmlns:convert="clr-namespace:LiteGL.Compute.Converters"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
         xmlns:cnv="clr-namespace:LiteGL.Converters"
         Loaded="Window_Loaded"
@@ -33,11 +32,6 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-        <convert:MethodToCaption x:Key="cnvToCaption"/>
-        <convert:MethodToWidth x:Key="cnvToWidth"/>
-        <convert:MethodToEnabled x:Key="cnvToEnabled"/>
-        <convert:MethodToVisible x:Key="cnvToVisible"/>
-        <convert:ComputeTableToTotal x:Key="cnvToTotal"/>
     </Window.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -269,7 +263,7 @@
                     Margin="4 1"
                     Command="{Binding SelectLRCommand}"
                     CommandParameter="{x:Static local:ComputeOptionType.p}"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeOptionType.p}}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvOptionToVisible}, ConverterParameter={x:Static local:ComputeOptionType.p}}"
                     Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
                 <RadioButton 
                     x:Name="rbLR"
@@ -277,7 +271,7 @@
                     GroupName="gnOptions"
                     Command="{Binding SelectLRCommand}"
                     CommandParameter="{x:Static local:ComputeOptionType.lr}"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeOptionType.lr}}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvOptionToVisible}, ConverterParameter={x:Static local:ComputeOptionType.lr}}"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
                 <RadioButton 
                     x:Name="rbPP"
@@ -285,7 +279,7 @@
                     Margin="4 1"
                     Command="{Binding SelectLRCommand}"
                     CommandParameter="{x:Static local:ComputeOptionType.pp}"
-                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToVisible}, ConverterParameter={x:Static local:ComputeOptionType.pp}}"
+                    Visibility="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvOptionToVisible}, ConverterParameter={x:Static local:ComputeOptionType.pp}}"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 
@@ -304,7 +298,6 @@
                         Width="35">
                         <Image Source="/LiteGL;component/img/CompareProfilePng.png" />
                     </Button>
-
                 </StackPanel>
             </StackPanel>
         </GroupBox>

@@ -9,6 +9,7 @@
              DispatcherUnhandledException="Application_DispatcherUnhandledException"
              xmlns:local="clr-namespace:LiteGL.mdi"
              xmlns:ext="clr-namespace:LiteGL.Converters"
+             xmlns:convert="clr-namespace:LiteGL.Compute.Converters"
              Exit="Application_Exit"
              Startup="Application_Startup">
     <Application.Resources>
@@ -41,6 +42,13 @@
             <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
             <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
             <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
+            
+            <convert:MethodToCaption x:Key="cnvToCaption"/>
+            <convert:MethodToWidth x:Key="cnvToWidth"/>
+            <convert:MethodToEnabled x:Key="cnvToEnabled"/>
+            <convert:MethodToVisible x:Key="cnvToVisible"/>
+            <convert:ComputeTableToTotal x:Key="cnvToTotal"/>
+            <convert:OptionsToVisible x:Key="cnvOptionToVisible"/>
 
             <Style x:Key="RichEditor" TargetType="RichTextBox">
                 <Setter Property="IsReadOnly" Value="True" />

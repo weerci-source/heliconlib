@@ -104,6 +104,7 @@ namespace LiteGL.Compute
                 if (obj is ComputeOptionType cot)
                 {
                     ComputeCommon.SetOptions(ComputeTable.ComputeMethod, cot);
+                    ComputeTable.ComputeTableChanaged();
                 }
             }));
 

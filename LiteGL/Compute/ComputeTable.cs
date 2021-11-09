@@ -142,7 +142,7 @@ namespace LiteGL.Compute
             return CheckReason();
         }
 
-        private void ComputeTableChanaged()
+        public void ComputeTableChanaged()
         {
             OnPropertyChanged("ComputeMethod");
             OnPropertyChanged("IsBlend");

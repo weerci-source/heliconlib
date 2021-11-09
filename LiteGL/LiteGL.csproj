@@ -274,6 +274,7 @@
     <Compile Include="Compute\Converters\MethodToEnabled.cs" />
     <Compile Include="Compute\Converters\MethodToVisible.cs" />
     <Compile Include="Compute\Converters\MethodToWidth.cs" />
+    <Compile Include="Compute\Converters\OptionsToVisible.cs" />
     <Compile Include="Compute\Converters\TableToTotal.cs" />
     <Compile Include="Compute\Fields.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
