@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
+using System.Windows;
 using lc = LiteGL.Compute;
 
 namespace Relative
@@ -43,21 +44,14 @@ namespace Relative
             new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
         };
 
-        public Options Options { get; } = new ObservableCollection<ComputeOptions>
-        {
-            new ComputeOptions { Type = ComputeOptionType.p, Value = true},
-            new ComputeOptions { Type = ComputeOptionType.lr, Value = false}
-        };
+        public Options Options => _Options.Items.Where(n=>n.Visible != Visibility.Collapsed);
 
         public Fields Fields
         {
             get
             {
                 ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
-                if (opt == ComputeOptionType.p)
-                    return _P;
-                else
-                    return _LR;
+                return opt == ComputeOptionType.P ? _P : _LR;
             }
         }
 

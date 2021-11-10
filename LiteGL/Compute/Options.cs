@@ -46,6 +46,11 @@ namespace LiteGL.Compute
             {ComputeOptionType.PP, new Options{ Caption = PluggersRes.r_method_option_pp, Type = ComputeOptionType.PP, Value = false, Visible = Visibility.Visible} },
         };
 
+        /// <summary>
+        /// Возвращает список всех способов расчета
+        /// </summary>
+        public IEnumerable<Options> Items => _Options.Select(n => n.Value);
+
         public Options this[ComputeOptionType cot] => _Options[cot];
         
     }
