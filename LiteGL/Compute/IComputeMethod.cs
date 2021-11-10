@@ -30,12 +30,12 @@ namespace LiteGL.Compute
         /// Options[1]: LR – отношение правдоподобия
         /// Options[2]: PP – вероятность идентичности /родства
         /// </summary>
-        ObservableCollection<ComputeOptions> Options { get; }
+        Options Options { get; }
 
         /// <summary>
         /// Поля участвующие в расчете
         /// </summary>
-        ObservableCollection<ComputeFields> Fields { get; }
+        Fields Fields { get; }
 
         /// <summary>
         /// Порядковый номер метода в наборе методов
@@ -97,15 +97,7 @@ namespace LiteGL.Compute
         public bool Value { get; set; }
     }
 
-    public enum ComputeOptionType
-    {
-        p,
-        lr,
-        pp
-    }
-
-
-
+   
     public enum ComputeType
     {
         #region blend

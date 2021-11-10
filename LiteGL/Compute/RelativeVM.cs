@@ -116,12 +116,7 @@ namespace LiteGL.Compute
                 }
             }));
 
-        private RelayCommand _UnSelectProfileCommand;
-        public RelayCommand UnSelectProfileCommand => _UnSelectProfileCommand ?? (_UnSelectProfileCommand = new RelayCommand(
-            obj =>
-            {
-            }));
-
+       
         #endregion
 
     }

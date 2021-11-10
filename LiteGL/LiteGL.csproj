@@ -280,6 +280,7 @@
     <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\InteractionBehavior.cs" />
     <Compile Include="Compute\InteractionMsg.cs" />
+    <Compile Include="Compute\Options.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
     </Compile>

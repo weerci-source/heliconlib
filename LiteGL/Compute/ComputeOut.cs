@@ -72,7 +72,7 @@ namespace LiteGL.Compute
             if (b == null)
                 //pa * (2 – pa) 
                 sb.Append(format == OutFormat.Rtf ?
-                    $@"{pn(a.Name)}(2-{pn(a.Name)})" :
+                    $@"{pn(a.Name)}*(2-{pn(a.Name)})" :
                     $"P{a.Name}*(2-P{a.Name})"
                     );
             else
@@ -90,10 +90,10 @@ namespace LiteGL.Compute
             StringBuilder sb = new StringBuilder();
             if (b == null)
                 //(pa * (2 – pa))^2
-                sb.Append($@"{pn(a.Name)}(2-{pn(a.Name)}){pq(2)}");
+                sb.Append($@"{pn(a.Name)}*(2-{pn(a.Name)}){pq(2)}");
             else
                 //2pa * (2 - pa) * pb(2 - pb) - 2pa* pb*2pa* pb
-                sb.Append($@"2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}");
+                sb.Append($@"2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}*(2-{pn(b.Name)})-2*{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}");
 
             return sb.ToString();
         }
@@ -107,13 +107,13 @@ namespace LiteGL.Compute
             if (b == null)
                 //(pa * (2 – pa))^2
                 sb.Append(format == OutFormat.Rtf ?
-                    $@"({pn(a.Name)}(2-{pn(a.Name)})){pq(2)}" :
+                    $@"({pn(a.Name)}*(2-{pn(a.Name)})){pq(2)}" :
                     $"(P{a.Name}*(2-P{a.Name}))^2"
                     );
             else
                 //2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
                 sb.Append(format == OutFormat.Rtf ?
-                    $@"2{pn(a.Name)}(2-{pn(a.Name)})*{pn(b.Name)}(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}" :
+                    $@"2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}*(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}" :
                     $"2*P{a.Name}(2-P{a.Name})*P{b.Name}(2-P{b.Name})-2*P{a.Name}*P{b.Name}*2P{a.Name}*P{b.Name}"
                     );
 

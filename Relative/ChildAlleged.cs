@@ -17,6 +17,22 @@ namespace Relative
     [Export(typeof(IComputeMethod))]
     public class ChildAlleged : BaseNotify, IComputeMethod
     {
+        public ChildAlleged()
+        {
+            _P = new Fields();
+            _P.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+            _LR = new Fields();
+            _LR.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
+
+            _Options = new Options();
+            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP });
+        }
+
+        private Fields _P;
+        private Fields _LR;
+        private Options _Options;
+
         public string Caption => Common.Res.CognationPresenter_MethodOneParent;
 
         public ComputeType Type => ComputeType.r_child_alleged;
@@ -27,29 +43,21 @@ namespace Relative
             new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
         };
 
-        public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
+        public Options Options { get; } = new ObservableCollection<ComputeOptions>
         {
             new ComputeOptions { Type = ComputeOptionType.p, Value = true},
             new ComputeOptions { Type = ComputeOptionType.lr, Value = false}
         };
 
-        public ObservableCollection<ComputeFields> Fields
+        public Fields Fields
         {
             get
             {
                 ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
-                switch (opt)
-                {
-                    case ComputeOptionType.lr:
-                        return new ObservableCollection<ComputeFields>{
-                            ComputeFields.Locus, ComputeFields.Zero, ComputeFields.First, ComputeFields.Freq, ComputeFields.Formula, ComputeFields.Result,
-                            ComputeFields.ReversFormula, ComputeFields.Revers, ComputeFields.LR, ComputeFields.P
-                        };
-                    default:
-                        return new ObservableCollection<ComputeFields>{
-                            ComputeFields.Locus, ComputeFields.Zero, ComputeFields.First, ComputeFields.Freq, ComputeFields.Formula, ComputeFields.Result, ComputeFields.P
-                        };
-                }
+                if (opt == ComputeOptionType.p)
+                    return _P;
+                else
+                    return _LR;
             }
         }
 
