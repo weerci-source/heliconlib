@@ -96,7 +96,7 @@ namespace Relative
                         FirstAllelies = l1.Allelies,
                     };
 
-                    if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.p)
+                    if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
                     {
                         calc_P(directRow);
                         ct.Add(new ComputeRows(ct)

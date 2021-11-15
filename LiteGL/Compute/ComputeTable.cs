@@ -16,6 +16,7 @@ namespace LiteGL.Compute
     {
 
         #region Properties
+
         private string _Reason;
         /// <summary>
         /// A message string containing information about the reasons for not performing the calculation

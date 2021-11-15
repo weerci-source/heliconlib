@@ -70,8 +70,8 @@ namespace LiteGL.Compute
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
                         CurrentMethod = cm;
-                        if (ComputeTable.SetMethod(cm, ProfileList))
-                            cm.Compute(ComputeTable);
+                        _SetMethod();
+                        CurrentMethod.Compute(ComputeTable);
                     }
                     finally
                     {
@@ -79,6 +79,12 @@ namespace LiteGL.Compute
                     }
                 }
             }));
+
+        private void _SetMethod()
+        {
+            for (int i = 0; i < CurrentMethod.Profiles.Count; i++)
+                CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
+        }
 
         private RelayCommand _SelectProfileCommand;
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
@@ -90,8 +96,8 @@ namespace LiteGL.Compute
                     try
                     {
                         ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                        if (ComputeTable.SetProfiles(t.Item1, t.Item3))
-                            ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                        _SetProfile(t.Item1, t.Item3);
+                        CurrentMethod.Compute(ComputeTable);
                     }
                     finally
                     {
@@ -99,6 +105,11 @@ namespace LiteGL.Compute
                     }
                 }
             }));
+
+        private void _SetProfile(int idx, Profile cp)
+        {
+            CurrentMethod.Profiles[idx].Profile = cp;
+        }
 
         private RelayCommand _SelectLRCommand;
         public RelayCommand SelectLRCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
@@ -109,8 +120,8 @@ namespace LiteGL.Compute
                     Mouse.OverrideCursor = Cursors.Wait;
                     try
                     {
-                        ComputeCommon.SetOptions(ComputeTable.ComputeMethod, cot);
-                        ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                        ComputeCommon.SetOptions(CurrentMethod, cot);
+                        CurrentMethod?.Compute(ComputeTable);
                     }
                     finally
                     {
