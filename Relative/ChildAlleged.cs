@@ -21,6 +21,8 @@ namespace Relative
         public ChildAlleged()
         {
             _P = new Fields();
+            _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _P[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
             _P.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
 
             _LR = new Fields();
@@ -56,6 +58,7 @@ namespace Relative
         }
 
         public double Ord => RelativeCommon.CA_ORD;
+
 
         public void Compute(ComputeTable ct)
         {
@@ -113,13 +116,13 @@ namespace Relative
                     {
                         Locus = new Locus { Name = Common.Res.CompareWindow_Total },
                         DirectResult = ct.Direct,
-                        obj1 = "First",
+                        obj1 = "Last",
                     });
                     ct.Add(new ComputeRow
                     {
                         Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
                         DirectResult = ct.InvertDirect,
-                        obj1 = "Second",
+                        obj1 = "Last",
                     });
                 }
                 else

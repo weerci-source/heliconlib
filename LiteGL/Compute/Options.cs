@@ -11,7 +11,7 @@ namespace LiteGL.Compute
     /// <summary>
     /// Способы расчета (P, LR, PP)
     /// </summary>
-    public class Options
+    public class Option
     {
         /// <summary>
         /// Наименование способа расчета
@@ -31,8 +31,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Показывает доступность для метод данного способа расчета    
         /// </summary>
-        public Visibility Visible { get; set; } = Visibility.Collapsed;
+        public Visibility Visible { get; set; } = Visibility.Visible;
 
+    }
+
+    public class Options
+    {
         /// <summary>
         /// Скрывается или показывается определенная опция расчета
         /// </summary>
@@ -44,27 +48,27 @@ namespace LiteGL.Compute
                 _Options[item].Visible = Visibility.Collapsed;
         }
 
-        private static Dictionary<ComputeOptionType, Options> _Options = new Dictionary<ComputeOptionType, Options>
+        private Dictionary<ComputeOptionType, Option> _Options = new Dictionary<ComputeOptionType, Option>
         {
-            {ComputeOptionType.P, new Options{ Caption = PluggersRes.r_method_direct, Type = ComputeOptionType.P, Value = true, Visible = Visibility.Visible} },
-            {ComputeOptionType.LR, new Options{ Caption = PluggersRes.r_method_option_lr, Type = ComputeOptionType.LR, Value = false, Visible = Visibility.Visible} },
-            {ComputeOptionType.PP, new Options{ Caption = PluggersRes.r_method_option_pp, Type = ComputeOptionType.PP, Value = false, Visible = Visibility.Visible} },
+            {ComputeOptionType.P, new Option{ Caption = PluggersRes.r_method_direct, Type = ComputeOptionType.P, Value = true} },
+            {ComputeOptionType.LR, new Option{ Caption = PluggersRes.r_method_option_lr, Type = ComputeOptionType.LR, Value = false} },
+            {ComputeOptionType.PP, new Option{ Caption = PluggersRes.r_method_option_pp, Type = ComputeOptionType.PP, Value = false} },
         };
 
         /// <summary>
         /// Возвращает список всех доступных способов расчета
         /// </summary>
-        public IEnumerable<Options> Items => _Options.Select(n => n.Value).Where(n=>n.Visible == Visibility.Visible);
+        public IEnumerable<Option> Items => _Options.Select(n => n.Value).Where(n => n.Visible == Visibility.Visible);
 
-        public Options this[ComputeOptionType cot]
+        public Option this[ComputeOptionType cot]
         {
             get
-            { 
-                _Options.TryGetValue(cot, out Options options);
+            {
+                _Options.TryGetValue(cot, out Option options);
                 return options;
             }
         }
-        
+
     }
 
     /// <summary>
