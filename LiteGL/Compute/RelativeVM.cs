@@ -16,11 +16,14 @@ namespace LiteGL.Compute
             ProfileList = new LinkList<Profile>(profiles);
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
+            
             Methods = computeMethods.OrderBy(n => n.Ord);
-            ComputeTable = new ComputeTable(Methods.ElementAt(0));
+            CurrentMethod = Methods.ElementAt(0);
         }
 
         #region Properties
+
+        public IComputeMethod CurrentMethod { get; set; }   
 
         public LinkList<Profile> ProfileList { get; set; }
 
@@ -29,8 +32,7 @@ namespace LiteGL.Compute
         /// </summary>
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
-        private ComputeTable _ComputeTable;
-        public ComputeTable ComputeTable { get => _ComputeTable; set { _ComputeTable = value; OnPropertyChanged("ComputeTable"); } }
+        public ComputeTable ComputeTable { get; set; } = new ComputeTable();
 
         #endregion
 
@@ -67,6 +69,7 @@ namespace LiteGL.Compute
                     try
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
+                        CurrentMethod = cm;
                         if (ComputeTable.SetMethod(cm, ProfileList))
                             cm.Compute(ComputeTable);
                     }

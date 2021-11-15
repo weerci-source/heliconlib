@@ -33,10 +33,7 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
-        <convert:MethodToCaption x:Key="cnvToCaption"/>
-        <convert:MethodToEnabled x:Key="cnvToEnabled"/>
         <convert:MethodToWidth x:Key="cnvToWidth"/>
-        <convert:MethodToVisible x:Key="cnvToVisible"/>
         <convert:ComputeTableToTotal x:Key="cnvToTotal"/>
     </Window.Resources>
     <Grid Background="White" >

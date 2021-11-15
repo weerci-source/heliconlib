@@ -21,7 +21,7 @@ namespace LiteGL.Compute.Converters
                             return Common.Res.CompareWindow_Total;
                         else
                         {
-                            if (ComputeCommon.SelectedOptions(method.Parent.ComputeMethod) == ComputeOptionType.lr)
+                            if (ComputeCommon.SelectedOptions(method.Parent.ComputeMethod) == ComputeOptionType.LR)
                                 return Common.Res.CompareWindow_ResultLR_1;
                             else
                                 return Common.Res.CompareWindow_Inverse;
@@ -33,7 +33,7 @@ namespace LiteGL.Compute.Converters
                             return method.Parent.Direct.ToString("E3");
                         else
                         {
-                            if (ComputeCommon.SelectedOptions(method.Parent.ComputeMethod) == ComputeOptionType.lr)
+                            if (ComputeCommon.SelectedOptions(method.Parent.ComputeMethod) == ComputeOptionType.LR)
                                 return string.Empty;
                             else
                                 return method.Parent.InvertDirect.ToString("E3");

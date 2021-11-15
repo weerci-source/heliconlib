@@ -15,20 +15,7 @@ namespace LiteGL.Compute
     public class ComputeTable : BaseNotify
     {
 
-        public ComputeTable(IComputeMethod computeMethod)
-        {
-            ComputeMethod = computeMethod;
-
-            ComputeTableChanaged();
-        }
-
         #region Properties
-
-        /// <summary>
-        /// Если вычисляется смесь - true, иначе - false
-        /// </summary>
-        public bool IsBlend => ComputeCommon.IsBlend(ComputeMethod);
-
         private string _Reason;
         /// <summary>
         /// A message string containing information about the reasons for not performing the calculation
@@ -43,19 +30,6 @@ namespace LiteGL.Compute
                     Clear();
 
                 OnPropertyChanged("Reason");
-            }
-        }
-
-        private IComputeMethod _ComputeMethod;
-        /// <summary>
-        /// Применяемый метод расчета
-        /// </summary>
-        public IComputeMethod ComputeMethod
-        {
-            get => _ComputeMethod;
-            set
-            {
-                _ComputeMethod = value;
             }
         }
 
@@ -117,38 +91,7 @@ namespace LiteGL.Compute
                 Reverse = Reverse == 0 ? rows.Reverse.ResultFormula.Result : Reverse * rows.Reverse.ResultFormula.Result;
         }
 
-        public bool SetProfiles(int idx, Profile cp)
-        {
-
-            if (ComputeMethod == null)
-            {
-                Reason = Common.Res.BlendWindow_Reason8;
-                return false;
-            }
-
-            ComputeMethod.Profiles[idx].Profile = cp;
-
-            return CheckReason();
-        }
-
-        public bool SetMethod(IComputeMethod cm, LinkList<Profile> profiles)
-        {
-            ComputeMethod = cm;
-            if (CheckReason())
-                for (int i = 0; i < ComputeMethod.Profiles.Count; i++)
-                    ComputeMethod.Profiles[i].Profile = profiles.Currents[i];
-
-            ComputeTableChanaged();
-            return CheckReason();
-        }
-
-        public void ComputeTableChanaged()
-        {
-//            OnPropertyChanged("Items");
-            OnPropertyChanged("ComputeMethod");
-            OnPropertyChanged("IsBlend");
-        }
-
+               
         public void Clear()
         {
             Items.Clear();
@@ -159,32 +102,6 @@ namespace LiteGL.Compute
 
         #endregion
 
-        #region Helper
-
-        /// <summary>
-        /// Проверка того, что смесь выбрана и все необходимые профили внесены
-        /// </summary>
-        /// <returns>True - если нет ошибок</returns>
-        private bool CheckReason()
-        {
-            Reason = string.Empty;
-
-            // Метод должен быть выбран
-            if (ComputeMethod == null)
-                Reason = Common.Res.BlendWindow_Reason8;
-
-            // Все профили должны быть заполнены
-            for (int i = 0; i < ComputeMethod.Profiles.Where(n => !n.IsUnknown).Count(); i++)
-                if (ComputeMethod.Profiles[i].Profile == null)
-                {
-                    Reason = Common.Res.BlendWindow_Reason2;
-                    break;
-                }
-
-            return Reason == string.Empty;
-        }
-
-        #endregion
 
     }
 

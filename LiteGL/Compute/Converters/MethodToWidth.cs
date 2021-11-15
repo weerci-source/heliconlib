@@ -16,16 +16,7 @@ namespace LiteGL.Compute.Converters
                 if (value is ListView lv)
                     if (lv.View is GridView gv)
                         return gv.Columns.Select(n => n.Width).Aggregate((n, next) => n + next);
-
-            IComputeMethod method = (IComputeMethod)value;
-            ComputeFields field = (ComputeFields)parameter;
-            if (method.Fields.Contains(field))
-            {
-                Fields.Width.TryGetValue(field, out int width);
-                return width;
-            }
-            else
-                return 0;
+            return 0;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

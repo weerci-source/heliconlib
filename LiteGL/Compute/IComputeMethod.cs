@@ -79,9 +79,9 @@ namespace LiteGL.Compute
             {
                 switch (Type)
                 {
-                    case ComputeOptionType.lr:
+                    case ComputeOptionType.LR:
                         return PluggersRes.r_method_option_lr;
-                    case ComputeOptionType.pp:
+                    case ComputeOptionType.PP:
                         return PluggersRes.r_method_option_pp;
                     default:
                         return PluggersRes.r_method_direct;

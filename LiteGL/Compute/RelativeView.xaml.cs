@@ -115,27 +115,27 @@ namespace LiteGL.Compute
                 switch (rb.Name)
                 {
                     case "rbP":
-                        dc.SelectLRCommand.Execute(ComputeOptionType.p);
+                        dc.SelectLRCommand.Execute(ComputeOptionType.P);
                         break;
                     case "rbLR":
-                        dc.SelectLRCommand.Execute(ComputeOptionType.lr);
+                        dc.SelectLRCommand.Execute(ComputeOptionType.LR);
                         break;
                     default:
-                        dc.SelectLRCommand.Execute(ComputeOptionType.pp);
+                        dc.SelectLRCommand.Execute(ComputeOptionType.PP);
                         break;
                 }
 
                 gvcLocus.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Locus, CultureInfo.CurrentCulture);
-                gvcZero.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Zero, CultureInfo.CurrentCulture);
-                gvcFirst.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.First, CultureInfo.CurrentCulture);
-                gvcSecond.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Second, CultureInfo.CurrentCulture);
-                gvcThird.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Third, CultureInfo.CurrentCulture);
-                gvcFourth.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Fourth, CultureInfo.CurrentCulture);
-                gvcFreq.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Freq, CultureInfo.CurrentCulture);
-                gvcFormula.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Formula, CultureInfo.CurrentCulture);
-                gvcReversFormula.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.ReversFormula, CultureInfo.CurrentCulture);
-                gvcResult.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Result, CultureInfo.CurrentCulture);
-                gvcRevers.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Revers, CultureInfo.CurrentCulture);
+            //    gvcZero.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Zero, CultureInfo.CurrentCulture);
+            //    gvcFirst.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.First, CultureInfo.CurrentCulture);
+            //    gvcSecond.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Second, CultureInfo.CurrentCulture);
+            //    gvcThird.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Third, CultureInfo.CurrentCulture);
+            //    gvcFourth.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Fourth, CultureInfo.CurrentCulture);
+            //    gvcFreq.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Freq, CultureInfo.CurrentCulture);
+            //    gvcFormula.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Formula, CultureInfo.CurrentCulture);
+            //    gvcReversFormula.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.ReversFormula, CultureInfo.CurrentCulture);
+            //    gvcResult.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Result, CultureInfo.CurrentCulture);
+            //    gvcRevers.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Revers, CultureInfo.CurrentCulture);
             }
         }
     }

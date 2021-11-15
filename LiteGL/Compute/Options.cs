@@ -33,7 +33,12 @@ namespace LiteGL.Compute
         /// </summary>
         public Visibility Visible { get; set; } = Visibility.Collapsed;
 
-        public void Hide(ComputeOptionType[] op)
+        /// <summary>
+        /// Скрывается или показывается определенная опция расчета
+        /// </summary>
+        /// <param name="op">Опция расчета, которую необходимо скрыть или сделать доступной</param>
+        /// <param name="value">Если true - опция становиться доступной, если false - опция скрывается</param>
+        public void Hide(ComputeOptionType[] op, bool value)
         {
             foreach (var item in op)
                 _Options[item].Visible = Visibility.Collapsed;
@@ -47,11 +52,18 @@ namespace LiteGL.Compute
         };
 
         /// <summary>
-        /// Возвращает список всех способов расчета
+        /// Возвращает список всех доступных способов расчета
         /// </summary>
-        public IEnumerable<Options> Items => _Options.Select(n => n.Value);
+        public IEnumerable<Options> Items => _Options.Select(n => n.Value).Where(n=>n.Visible == Visibility.Visible);
 
-        public Options this[ComputeOptionType cot] => _Options[cot];
+        public Options this[ComputeOptionType cot]
+        {
+            get
+            { 
+                _Options.TryGetValue(cot, out Options options);
+                return options;
+            }
+        }
         
     }
 

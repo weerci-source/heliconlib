@@ -27,7 +27,7 @@ namespace Relative
             _LR.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
 
             _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP });
+            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
         }
 
         private Fields _P;
@@ -44,7 +44,7 @@ namespace Relative
             new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
         };
 
-        public Options Options => _Options.Items.Where(n=>n.Visible != Visibility.Collapsed);
+        public Options Options => _Options;
 
         public Fields Fields
         {

@@ -1,12 +1,9 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Converters;
 using LiteGL.Model;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LiteGL.Compute
 {
@@ -65,7 +62,7 @@ namespace LiteGL.Compute
                 foreach (IEnumerable<Allele> selected in alleles.Skip(1))
                     foreach (Allele allele in selected)
                         if (allele.Id == item.Id)
-                        { 
+                        {
                             allele.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
                             item.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
                         }
@@ -78,7 +75,7 @@ namespace LiteGL.Compute
         /// <returns>Способ расчета</returns>
         public static ComputeOptionType SelectedOptions(IComputeMethod cm)
         {
-            return cm.Options.FirstOrDefault(n => n.Value == true).Type;
+            return cm.Options.Items.FirstOrDefault(n => n.Value == true).Type;
         }
 
         /// <summary>
@@ -91,13 +88,8 @@ namespace LiteGL.Compute
             if (cm == null)
                 return;
 
-            ComputeOptions option = cm.Options.FirstOrDefault(n => n.Type == ct);
-            if (option == null)
-                return;
-            
-             
-            cm.Options.ToList().ForEach(n => n.Value = false);
-            option.Value = true;
+            cm.Options.Items.ToList().ForEach(n => n.Value = false);
+            cm.Options[ct].Value = true;
         }
 
         /// <summary>

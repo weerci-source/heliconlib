@@ -63,7 +63,7 @@
                     <DockPanel Width="355">
                         <TextBlock 
                             x:Name="tbZeroPerson"
-                            Text="{Binding ComputeTable.ComputeMethod, Converter={StaticResource cnvToCaption}, ConverterParameter={x:Static local:ComputeFields.Zero}}" 
+                            Text="{Binding }" 
                             VerticalAlignment="Center"/>
                         <ComboBox 
                             Name="cbxZero"
