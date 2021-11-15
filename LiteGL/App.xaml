@@ -9,7 +9,6 @@
              DispatcherUnhandledException="Application_DispatcherUnhandledException"
              xmlns:local="clr-namespace:LiteGL.mdi"
              xmlns:ext="clr-namespace:LiteGL.Converters"
-             xmlns:convert="clr-namespace:LiteGL.Compute.Converters"
              Exit="Application_Exit"
              Startup="Application_Startup">
     <Application.Resources>
@@ -17,7 +16,6 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Compute/ComputeStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <cmp:BlendView x:Key="{x:Type cmp:BlendVM}" x:Shared="False" />
             <cmp:RelativeView x:Key="{x:Type cmp:RelativeVM}" x:Shared="False" />
             <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
             <view:LocusDialog x:Key="{x:Type vm:LocusDialogVM}" x:Shared="False" />
@@ -43,9 +41,6 @@
             <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
             <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
             
-            <convert:MethodToWidth x:Key="cnvToWidth"/>
-            <convert:ComputeTableToTotal x:Key="cnvToTotal"/>
-
             <Style x:Key="RichEditor" TargetType="RichTextBox">
                 <Setter Property="IsReadOnly" Value="True" />
                 <Setter Property="BorderThickness" Value="0"/>

@@ -37,7 +37,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Строки таблицы
         /// </summary>
-        public ObservableCollection<ComputeRows> Items { get; set; } = new ObservableCollection<ComputeRows>();
+        public ObservableCollection<ComputeRow> Items { get; set; } = new ObservableCollection<ComputeRow>();
 
         /// <summary>
         /// Количество локусов, в которых не совпадают аллели
@@ -79,19 +79,15 @@ namespace LiteGL.Compute
         /// <param name="rd">Локус расчета прямой гипотезы</param>
         /// <param name="rr">Локус расчета обратной гипотезы</param>
         /// </summary>
-        public void Add(ComputeRows rows)
+        public void Add(ComputeRow row)
         {
-            rows.Index = Items.Count();
-            Items.Add(rows);
-            if (rows.Direct == null)
-                return;
+            row.Index = Items.Count();
+            Items.Add(row);
 
-            Diff = rows.Direct.IsMutant ? Diff++ : Diff;
-            Direct = Direct == 0 ? rows.Direct.ResultFormula.Result : Direct * rows.Direct.ResultFormula.Result;
-            if (rows.Reverse != null)
-                Reverse = Reverse == 0 ? rows.Reverse.ResultFormula.Result : Reverse * rows.Reverse.ResultFormula.Result;
+            Diff = row.IsMutant ? Diff++ : Diff;
+            Direct = Direct == 0 ? row.DirectResult : Direct * row.DirectResult;
+            Reverse = Reverse == 0 ? row.ReversResult : Reverse * row.ReversResult;
         }
-
                
         public void Clear()
         {

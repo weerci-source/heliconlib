@@ -1,5 +1,4 @@
 ﻿using LiteGL.CommonSet;
-using LiteGL.Compute.Converters;
 using LiteGL.Model;
 using System;
 using System.Globalization;
@@ -22,33 +21,33 @@ namespace LiteGL.Compute
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
-            rbP.IsChecked = true;
+            //rbP.IsChecked = true;
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)
         {
             if (sender is Button btn)
             {
-                switch (btn.Name)
-                {
-                    case "btnZeroClear":
-                        cbxZero.SelectedIndex = -1;
-                        break;
-                    case "btnFirstClear":
-                        cbxFirst.SelectedIndex = -1;
-                        break;
-                    case "btnSecondClear":
-                        cbxSecond.SelectedIndex = -1;
-                        break;
-                    case "btnThirdClear":
-                        cbxThird.SelectedIndex = -1;
-                        break;
-                    case "btnFourthClear":
-                        cbxFourth.SelectedIndex = -1;
-                        break;
-                    default:
-                        break;
-                }
+                //switch (btn.Name)
+                //{
+                //    case "btnZeroClear":
+                //        cbxZero.SelectedIndex = -1;
+                //        break;
+                //    case "btnFirstClear":
+                //        cbxFirst.SelectedIndex = -1;
+                //        break;
+                //    case "btnSecondClear":
+                //        cbxSecond.SelectedIndex = -1;
+                //        break;
+                //    case "btnThirdClear":
+                //        cbxThird.SelectedIndex = -1;
+                //        break;
+                //    case "btnFourthClear":
+                //        cbxFourth.SelectedIndex = -1;
+                //        break;
+                //    default:
+                //        break;
+                //}
             }
 
         }
@@ -125,17 +124,17 @@ namespace LiteGL.Compute
                         break;
                 }
 
-                gvcLocus.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Locus, CultureInfo.CurrentCulture);
-            //    gvcZero.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Zero, CultureInfo.CurrentCulture);
-            //    gvcFirst.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.First, CultureInfo.CurrentCulture);
-            //    gvcSecond.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Second, CultureInfo.CurrentCulture);
-            //    gvcThird.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Third, CultureInfo.CurrentCulture);
-            //    gvcFourth.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Fourth, CultureInfo.CurrentCulture);
-            //    gvcFreq.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Freq, CultureInfo.CurrentCulture);
-            //    gvcFormula.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Formula, CultureInfo.CurrentCulture);
-            //    gvcReversFormula.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.ReversFormula, CultureInfo.CurrentCulture);
-            //    gvcResult.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Result, CultureInfo.CurrentCulture);
-            //    gvcRevers.Width = (int)new MethodToWidth().Convert(dc.ComputeTable.ComputeMethod, null, ComputeFields.Revers, CultureInfo.CurrentCulture);
+                //gvcLocus.Width = dc.CurrentMethod.Fields[ComputeFields.Locus].Width;
+                //gvcZero.Width = dc.CurrentMethod.Fields[ComputeFields.Zero].Width;
+                //gvcFirst.Width = dc.CurrentMethod.Fields[ComputeFields.First].Width;
+                //gvcSecond.Width = dc.CurrentMethod.Fields[ComputeFields.Second].Width;
+                //gvcThird.Width = dc.CurrentMethod.Fields[ComputeFields.Third].Width;
+                //gvcFourth.Width = dc.CurrentMethod.Fields[ComputeFields.Fourth].Width;
+                //gvcFreq.Width = dc.CurrentMethod.Fields[ComputeFields.Freq].Width;
+                //gvcFormula.Width = dc.CurrentMethod.Fields[ComputeFields.Formula].Width;
+                //gvcReversFormula.Width = dc.CurrentMethod.Fields[ComputeFields.ReversFormula].Width;
+                //gvcResult.Width = dc.CurrentMethod.Fields[ComputeFields.Result].Width;
+                //gvcRevers.Width = dc.CurrentMethod.Fields[ComputeFields.Revers].Width;
             }
         }
     }

@@ -44,7 +44,7 @@ namespace LiteGL.Compute
                 _Options[item].Visible = Visibility.Collapsed;
         }
 
-        private Dictionary<ComputeOptionType, Options> _Options = new Dictionary<ComputeOptionType, Options>
+        private static Dictionary<ComputeOptionType, Options> _Options = new Dictionary<ComputeOptionType, Options>
         {
             {ComputeOptionType.P, new Options{ Caption = PluggersRes.r_method_direct, Type = ComputeOptionType.P, Value = true, Visible = Visibility.Visible} },
             {ComputeOptionType.LR, new Options{ Caption = PluggersRes.r_method_option_lr, Type = ComputeOptionType.LR, Value = false, Visible = Visibility.Visible} },

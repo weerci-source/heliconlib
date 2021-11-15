@@ -3,8 +3,15 @@ using System.Collections.Generic;
 
 namespace LiteGL.Compute
 {
-    public class ComputeRows
+
+    /// <summary>
+    /// Строка расчета 
+    /// </summary>
+    public class ComputeRow
     {
+
+        #region Meta
+
         /// <summary>
         /// Порядковый номер записи в наборе 
         /// </summary>
@@ -15,40 +22,6 @@ namespace LiteGL.Compute
         /// </summary>
         public int IndexAccount => Index % 2;
 
-        public ComputeRows(ComputeTable parent)
-        {
-            Parent = parent;
-        }
-
-        /// <summary>
-        /// Родителькая таблица, которой принадлежит запись
-        /// </summary>
-        public ComputeTable Parent { get; set; }
-        
-        /// <summary>
-        /// Прямая гипотеза
-        /// </summary>
-        public ComputeRow Direct { get; set; }
-        
-        /// <summary>
-        /// Обратная гипотеза
-        /// </summary>
-        public ComputeRow Reverse { get; set; }
-
-        public object obj1 { get; set; }
-        public object obj2 { get; set; }
-    }
-
-    /// <summary>
-    /// Строка расчета
-    /// </summary>
-    public class ComputeRow
-    {
-
-        /// <summary>
-        /// Локус по которому ведется расчет
-        /// </summary>
-        public Locus Locus { get; set; }
 
         /// <summary>
         /// Лица участвующие в расчете, из которых составляются аллели локуса
@@ -65,41 +38,72 @@ namespace LiteGL.Compute
         /// </summary>
         public List<Allele> MutantAllele { get; set; }
 
+        public object obj1 { get; set; }
+        public object obj2 { get; set; }
+
+
+        #endregion
+
+        #region Fields
+
+
+        /// <summary>
+        /// Локус по которому ведется расчет
+        /// </summary>
+        public Locus Locus { get; set; }
+
         /// <summary>
         /// Список аллелей смеси по которым ведется расчет
         /// </summary>
-        public IEnumerable<Allele> BlendAllelies {  get; set; } = new List<Allele>();
+        public IEnumerable<Allele> Zero { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей первого лица
         /// </summary>
-        public IEnumerable<Allele> FirstAllelies { get; set; } = new List<Allele>();
+        public IEnumerable<Allele> First { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей второго лица
         /// </summary>
-        public IEnumerable<Allele> SecondAllelies { get; set; } = new List<Allele>();
+        public IEnumerable<Allele> Second { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей третьего лица
         /// </summary>
-        public IEnumerable<Allele> ThirdAllelies { get; set; } = new List<Allele>();
+        public IEnumerable<Allele> Third { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей третьего лица
         /// </summary>
-        public IEnumerable<Allele> FourthAllelies { get; set; } = new List<Allele>();
+        public IEnumerable<Allele> Fourth { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Частоты аллелей
         /// </summary>
-        public string FreqAllelies { get; set; }
-        
+        public string Freq { get; set; }
+
         /// <summary>
-        /// Результат вычисления гипотезы для локуса и формула расчета
+        /// Результат вычисления прямой гипотезы
         /// </summary>
-        public ResultFormula ResultFormula { get; set; }
-        
+        public double DirectResult { get; set; }
+
+        /// <summary>
+        /// Формула расчета прямой гипотезы
+        /// </summary>
+        public string DirectFormula { get; set; }
+
+        /// <summary>
+        /// Результат вычисления обратной гипотезы
+        /// </summary>
+        public double ReversResult { get; set; }
+
+        /// <summary>
+        /// Формула расчета обратной гипотезы
+        /// </summary>
+        public string ReversFormula { get; set; }
+
+        #endregion
+
     }
 
 }

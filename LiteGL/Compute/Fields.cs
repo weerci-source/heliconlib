@@ -49,7 +49,7 @@ namespace LiteGL.Compute
             
         }
 
-        private Dictionary<ComputeFields, Fields> _Fields = new Dictionary<ComputeFields, Fields>
+        private static Dictionary<ComputeFields, Fields> _Fields = new Dictionary<ComputeFields, Fields>
         {
             { ComputeFields.Locus, new Fields{ Caption = Common.Res.MainWindow_Locuses, Width = 100, Visible = Visibility.Collapsed, Enabled = false } },
             { ComputeFields.Zero, new Fields{ Caption =  PluggersRes.blend_name, Width = 110, Visible = Visibility.Collapsed, Enabled = false } },

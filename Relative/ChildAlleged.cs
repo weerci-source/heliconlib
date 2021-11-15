@@ -30,9 +30,9 @@ namespace Relative
             _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
         }
 
-        private Fields _P;
-        private Fields _LR;
-        private Options _Options;
+        private readonly Fields _P;
+        private readonly Fields _LR;
+        private readonly Options _Options;
 
         public string Caption => Common.Res.CognationPresenter_MethodOneParent;
 
@@ -89,93 +89,89 @@ namespace Relative
                     // Отмечаем общие аллели
                     ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
 
-                    ComputeRow directRow = new ComputeRow
+                    ComputeRow row = new ComputeRow
                     {
                         Locus = item,
-                        BlendAllelies = item.Allelies,
-                        FirstAllelies = l1.Allelies,
+                        Zero = item.Allelies,
+                        First = l1.Allelies,
                     };
 
                     if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
-                    {
-                        calc_P(directRow);
-                        ct.Add(new ComputeRows(ct)
-                        {
-                            Direct = directRow
-                        });
-                    }
+                        calc_P(row);
                     else
-                    {
-                        ComputeRow reverseRow = new ComputeRow
-                        {
-                            Locus = item,
-                            BlendAllelies = item.Allelies,
-                            FirstAllelies = l1.Allelies,
-                        };
-
-                        calc_R(directRow, reverseRow);
-                        ct.Add(new ComputeRows(ct)
-                        {
-                            Direct = directRow,
-                            Reverse = reverseRow
-                        });
-                    }
+                        calc_R(row);
+                    ct.Add(row);
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
 
-                ct.Add(new ComputeRows(ct)
+                if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
                 {
-                    obj1 = "Last",
-                    obj2 = "First"
-                });
-
-                ct.Add(new ComputeRows(ct)
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                        DirectResult = ct.Direct,
+                        obj1 = "First",
+                    });
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                        DirectResult = ct.InvertDirect,
+                        obj1 = "Second",
+                    });
+                }
+                else
                 {
-                    obj1 = "Last",
-                    obj2 = "Second"
-                });
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                        DirectResult = ct.Direct,
+                        ReversResult = ct.Reverse,
+                        obj1 = "First",
+                    });
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                        ReversResult = ct.LR,
+                        obj1 = "Second",
+                    });
+                }
             }
             catch (Exception e)
             {
                 ct.Reason = e.Message;
             }
         }
-        private void calc_P(ComputeRow directRow)
+
+        private void calc_P(ComputeRow row)
         {
             /*  
                N   |   Ребенок(C)  |   Родитель(R) |   Формула 
                1   |   aa          |   an          |   pa*(2 – pa)       
                2   |   ab          |   an или bn   | (pa+pb)*(2-(pa+pb)) 
             */
-            double pa = directRow.BlendAllelies.ElementAt(0).Freq;
-            double pb = directRow.BlendAllelies.Count() > 1 ? directRow.BlendAllelies.ElementAt(1).Freq : 1;
+            double pa = row.Zero.ElementAt(0).Freq;
+            double pb = row.Zero.Count() > 1 ? row.Zero.ElementAt(1).Freq : 1;
 
-            if (directRow.BlendAllelies.Count() == 1) // Гомозиготный локус - все аллели от известного лица
+            if (row.Zero.Count() == 1) // Гомозиготный локус - все аллели от известного лица
             {
 
-                directRow.ResultFormula = new ResultFormula
-                {
-                    Result = pa * (2 - pa),
-                    Formula = ComputeOut.CAP(directRow.BlendAllelies.ElementAt(0), null, lc.OutFormat.Rtf)
-                };
-                directRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.Take(1).ToArray(), lc.OutFormat.Rtf);
+                row.DirectResult = pa * (2 - pa);
+                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
             }
             else // Локус гетерозиготный
             {
-                directRow.ResultFormula = new ResultFormula
-                {
-                    Result = (pa + pb) * (2 - (pa + pb)),
-                    Formula = ComputeOut.CAP(directRow.BlendAllelies.ElementAt(0), directRow.BlendAllelies.ElementAt(1), lc.OutFormat.Rtf)
-                };
-                directRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.ToArray(), lc.OutFormat.Rtf);
+                row.DirectResult = (pa + pb) * (2 - (pa + pb));
+                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
 
 
-        private void calc_R(ComputeRow directRow, ComputeRow reverseRow)
+        private void calc_R(ComputeRow row)
         {
             /*  Методичка стр. 57.
              *  Две гипотезы:
@@ -187,53 +183,38 @@ namespace Relative
                 ab  | ab    | (pa + pb) × (2 – (pa + pb))   | 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
 
             */
-            double pa = directRow.BlendAllelies.ElementAt(0).Freq;
-            double pb = directRow.BlendAllelies.Count() > 1 ? directRow.BlendAllelies.ElementAt(1).Freq : 1;
+            double pa = row.Zero.ElementAt(0).Freq;
+            double pb = row.Zero.Count() > 1 ? row.Zero.ElementAt(1).Freq : 1;
 
-            if (directRow.BlendAllelies.Count() == 1) // Гомозиготный локус - все аллели от известного лица
+            if (row.Zero.Count() == 1) // Гомозиготный локус - все аллели от известного лица
             {
+                row.DirectResult = pa * (2 - pa);
+                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
 
-                directRow.ResultFormula = new ResultFormula
-                {
-                    Result = pa * (2 - pa),
-                    Formula = ComputeOut.CAP(directRow.BlendAllelies.ElementAt(0), null, lc.OutFormat.Rtf)
-                };
-                directRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.Take(1).ToArray(), lc.OutFormat.Rtf);
-                reverseRow.ResultFormula = new ResultFormula
-                {
-                    Result = Math.Pow(pa * (2 - pa), 2),
-                    Formula = ComputeOut.CAP_R(directRow.BlendAllelies.ElementAt(0), null),
-                };
-                reverseRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.Take(1).ToArray(), lc.OutFormat.Rtf);
+                row.ReversResult = Math.Pow(pa * (2 - pa), 2);
+                row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), null);
+
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+
             }
             else // Локус гетерозиготный
             {
-                if (directRow.BlendAllelies.Except(directRow.FirstAllelies, new AlleleNameComparer()).Count() == 0)
+                if (row.Zero.Except(row.First, new AlleleNameComparer()).Count() == 0)
                 {
                     // Гетерозиготные  аллели у родителя и ребенка совпадают
-                    directRow.ResultFormula = new ResultFormula
-                    {
-                        Result = (pa + pb) * (2 - (pa + pb)),
-                        Formula = ComputeOut.CAP(directRow.BlendAllelies.ElementAt(0), directRow.BlendAllelies.ElementAt(1), lc.OutFormat.Rtf)
-                    };
-                    directRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.ToArray(), lc.OutFormat.Rtf);
+                    row.DirectResult = (pa + pb) * (2 - (pa + pb));
+                    row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                 }
                 else
                 {
-                    directRow.ResultFormula = new ResultFormula
-                    {
-                        Result = pa * (2 - pa),
-                        Formula = ComputeOut.CAP(directRow.BlendAllelies.ElementAt(0), null, lc.OutFormat.Rtf)
-                    };
-                    directRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.Take(1).ToArray(), lc.OutFormat.Rtf);
+                    row.DirectResult = pa * (2 - pa);
+                    row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
                 }
 
-                reverseRow.ResultFormula = new ResultFormula
-                {
-                    Result = 2 * pa * (2 - pa) * pb * (2 - pb) - (2 * pa * pb * 2 * pa * pb),
-                    Formula = ComputeOut.CAP_R(directRow.BlendAllelies.ElementAt(0), directRow.BlendAllelies.ElementAt(1)),
-                };
-                reverseRow.FreqAllelies = ComputeOut.Freq(directRow.BlendAllelies.ToArray(), lc.OutFormat.Rtf);
+                row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - (2 * pa * pb * 2 * pa * pb);
+                row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), row.Zero.ElementAt(1));
+
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
 
             }
         }
