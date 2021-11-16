@@ -84,6 +84,9 @@ namespace LiteGL.Compute
             row.Index = Items.Count();
             Items.Add(row);
 
+            if (row.IsTotal)
+                return;
+
             Diff = row.IsMutant ? Diff++ : Diff;
             Direct = Direct == 0 ? row.DirectResult : Direct * row.DirectResult;
             Reverse = Reverse == 0 ? row.ReversResult : Reverse * row.ReversResult;

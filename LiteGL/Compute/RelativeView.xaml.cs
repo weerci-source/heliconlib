@@ -51,7 +51,6 @@ namespace LiteGL.Compute
             }
 
         }
-
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is RelativeVM bvm && sender is ComboBox cb)
@@ -114,13 +113,13 @@ namespace LiteGL.Compute
                 switch (rb.Name)
                 {
                     case "rbP":
-                        dc.SelectLRCommand.Execute(ComputeOptionType.P);
+                        dc.SelectOptionCommand.Execute(ComputeOptionType.P);
                         break;
                     case "rbLR":
-                        dc.SelectLRCommand.Execute(ComputeOptionType.LR);
+                        dc.SelectOptionCommand.Execute(ComputeOptionType.LR);
                         break;
                     default:
-                        dc.SelectLRCommand.Execute(ComputeOptionType.PP);
+                        dc.SelectOptionCommand.Execute(ComputeOptionType.PP);
                         break;
                 }
 

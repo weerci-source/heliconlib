@@ -26,7 +26,10 @@ namespace Relative
             _P.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
 
             _LR = new Fields();
+            _LR[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _LR[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
             _LR.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
+
 
             _Options = new Options();
             _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
@@ -53,7 +56,8 @@ namespace Relative
             get
             {
                 ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
-                return opt == ComputeOptionType.P ? _P : _LR;
+                Fields res = opt == ComputeOptionType.P ? _P : _LR;
+                return res;
             }
         }
 
@@ -62,10 +66,11 @@ namespace Relative
 
         public void Compute(ComputeTable ct)
         {
-            ct.Clear();
-
-            if (ct.Reason != string.Empty)
+            // Проверка возможности проведения расчета
+            if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)
                 return;
+
+            ct.Clear();
 
             try
             {
@@ -116,12 +121,14 @@ namespace Relative
                     {
                         Locus = new Locus { Name = Common.Res.CompareWindow_Total },
                         DirectResult = ct.Direct,
+                        IsTotal = true,
                         obj1 = "Last",
                     });
                     ct.Add(new ComputeRow
                     {
                         Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
                         DirectResult = ct.InvertDirect,
+                        IsTotal = true,
                         obj1 = "Last",
                     });
                 }
@@ -132,13 +139,16 @@ namespace Relative
                         Locus = new Locus { Name = Common.Res.CompareWindow_Total },
                         DirectResult = ct.Direct,
                         ReversResult = ct.Reverse,
-                        obj1 = "First",
+                        IsTotal = true,
+                        obj1 = "Last",
                     });
                     ct.Add(new ComputeRow
                     {
                         Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                        DirectResult = 0,
                         ReversResult = ct.LR,
-                        obj1 = "Second",
+                        IsTotal = true,
+                        obj1 = "Last",
                     });
                 }
             }

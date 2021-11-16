@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Converters;
 using LiteGL.Model;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -49,6 +50,15 @@ namespace LiteGL.Compute
                     return Common.Res.BlendWindow_Reason4;
             }
             return string.Empty;
+        }
+
+        public static string CheckRelativeReason(IComputeMethod cm)
+        {
+            // Проверка профилей
+            if (cm.Profiles.Where(n => n.Profile == null).Count() > 0)
+                return Common.Res.BlendWindow_Reason2;
+
+            return String.Empty;
         }
 
         /// <summary>

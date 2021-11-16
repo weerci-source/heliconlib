@@ -96,7 +96,7 @@ namespace LiteGL.Compute
                     try
                     {
                         ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                        _SetProfile(t.Item1, t.Item3);
+                        CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
                         CurrentMethod.Compute(ComputeTable);
                     }
                     finally
@@ -106,13 +106,8 @@ namespace LiteGL.Compute
                 }
             }));
 
-        private void _SetProfile(int idx, Profile cp)
-        {
-            CurrentMethod.Profiles[idx].Profile = cp;
-        }
-
         private RelayCommand _SelectLRCommand;
-        public RelayCommand SelectLRCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
+        public RelayCommand SelectOptionCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
             obj =>
             {
                 if (obj is ComputeOptionType cot)
@@ -121,6 +116,7 @@ namespace LiteGL.Compute
                     try
                     {
                         ComputeCommon.SetOptions(CurrentMethod, cot);
+                        OnPropertyChanged("CurrentMethod");
                         CurrentMethod?.Compute(ComputeTable);
                     }
                     finally

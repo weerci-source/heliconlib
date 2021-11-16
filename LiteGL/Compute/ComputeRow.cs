@@ -38,6 +38,11 @@ namespace LiteGL.Compute
         /// </summary>
         public List<Allele> MutantAllele { get; set; }
 
+        /// <summary>
+        /// Если true - значит это итоговая строка и она не должна участвовать в расчетах
+        /// </summary>
+        public bool IsTotal { get; set; } = false;
+
         public object obj1 { get; set; }
         public object obj2 { get; set; }
 

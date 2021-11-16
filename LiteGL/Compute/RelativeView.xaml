@@ -116,7 +116,6 @@
                             IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="2">
                         <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
@@ -149,7 +148,6 @@
                             IsEnabled="{Binding ElementName=cbxSecond, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="3">
                         <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
@@ -182,7 +180,6 @@
                             IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="3">
                         <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
@@ -215,7 +212,6 @@
                             IsEnabled="{Binding ElementName=cbxFourth, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
                             CommandParameter="3">
                         <Image
                             Source="/LiteGL;component/img/Delete.png"/>
@@ -353,13 +349,25 @@
                                                 <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="7"/>
                                                 <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="8"/>
                                                 <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="9" >
-                                                    <TextBlock 
-                                                        Text="{Binding DirectResult}" 
-                                                        VerticalAlignment="Center" Margin="1,0"/>
+                                                    <TextBlock                                                         
+                                                        VerticalAlignment="Center" Margin="1,0">
+                                                        <TextBlock.Style>
+                                                            <Style>
+
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding DirectResult}" Value="0">
+                                                                        <Setter Property="TextBlock.Text" Value=""/>
+                                                                    </DataTrigger>
+
+                                                                </Style.Triggers>
+                                                                <Setter Property="TextBlock.Text" Value="{Binding DirectResult, StringFormat={}{0:E3}}"/>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
                                                 </Border>
                                                 <Border Background= "LightGray" Grid.Column="10" Margin="0,3,0,0">
                                                     <TextBlock 
-                                                        Text="{Binding ReversResult}" 
+                                                        Text="{Binding ReversResult, StringFormat={}{0:E3}}" 
                                                         VerticalAlignment="Center" Margin="1,0"/>
                                                 </Border>
                                             </Grid>
@@ -390,42 +398,42 @@
                                         <TextBlock 
                                             Margin="12 0 0 0"
                                             VerticalAlignment="Center"
-                                            Text="{Binding Direct.Locus.Name}"/>
+                                            Text="{Binding Locus.Name}"/>
                                     </Border>
                                     <Border Grid.Column="1" Style="{StaticResource brListViewItemValue}">
                                         <local:ComputeAlleleFrame
-                                            ItemsSource="{Binding Direct.BlendAllelies}" 
+                                            ItemsSource="{Binding Zero}" 
                                             Grid.Column="1" 
                                             VerticalAlignment="Center"/>
                                     </Border>
                                     <Border Grid.Column="2" Style="{StaticResource brListViewItemValue}">
                                         <local:ComputeAlleleFrame 
-                                            ItemsSource="{Binding Direct.FirstAllelies}" 
+                                            ItemsSource="{Binding First}" 
                                             Grid.Column="1" 
                                             VerticalAlignment="Center"/>
                                     </Border>
                                     <Border Grid.Column="3" Style="{StaticResource brListViewItemValue}">
                                         <local:ComputeAlleleFrame 
-                                            ItemsSource="{Binding Direct.SecondAllelies}" 
+                                            ItemsSource="{Binding Second}" 
                                             Grid.Column="1" 
                                             VerticalAlignment="Center"/>
                                     </Border>
                                     <Border Grid.Column="4" Style="{StaticResource brListViewItemValue}">
                                         <local:ComputeAlleleFrame 
-                                            ItemsSource="{Binding Direct.ThirdAllelies}" 
+                                            ItemsSource="{Binding Third}" 
                                             Grid.Column="1" 
                                             VerticalAlignment="Center"/>
                                     </Border>
                                     <Border Grid.Column="5" Style="{StaticResource brListViewItemValue}">
                                         <local:ComputeAlleleFrame 
-                                            ItemsSource="{Binding Direct.FourthAllelies}" 
+                                            ItemsSource="{Binding Fourth}" 
                                             Grid.Column="1" 
                                             VerticalAlignment="Center"/>
                                     </Border>
                                     <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
                                         <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
-                                            Text="{Binding Direct.FreqAllelies}" 
+                                            Text="{Binding Freq}" 
                                             Style="{StaticResource RichEditor}">
                                             <toolkit:RichTextBox.TextFormatter>
                                                 <toolkit:RtfFormatter/>
@@ -435,7 +443,7 @@
                                     <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
                                         <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
-                                            Text="{Binding Direct.ResultFormula.Formula}" 
+                                            Text="{Binding DirectFormula}" 
                                             Style="{StaticResource RichEditor}">
                                             <toolkit:RichTextBox.TextFormatter>
                                                 <toolkit:RtfFormatter/>
@@ -445,7 +453,7 @@
                                     <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
                                         <toolkit:RichTextBox 
                                             VerticalAlignment="Center"
-                                            Text="{Binding Reverse.ResultFormula.Formula}" 
+                                            Text="{Binding ReversFormula}" 
                                             Style="{StaticResource RichEditor}">
                                             <toolkit:RichTextBox.TextFormatter>
                                                 <toolkit:RtfFormatter/>
@@ -457,14 +465,14 @@
                                         <DockPanel>
                                             <TextBlock 
                                                 VerticalAlignment="Center"
-                                                Text="{Binding Direct.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                                Text="{Binding DirectResult, StringFormat={}{0:E3}}"/>
                                         </DockPanel>
                                     </Border>
                                     <Border Grid.Column="10" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel VerticalAlignment="Center">
                                             <TextBlock 
                                                 VerticalAlignment="Center"
-                                                Text="{Binding Reverse.ResultFormula.Result, StringFormat={}{0:E3}}"/>
+                                                Text="{Binding ReversResult, StringFormat={}{0:E3}}"/>
                                         </DockPanel>
                                     </Border>
                                 </Grid>
@@ -479,35 +487,80 @@
                         x:Name="gvcLocus"
                         Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}"/>
                     <GridViewColumn 
-                        x:Name="gvcZero"
-                        Header="{Binding Path=CurrentMethod.Fields[1].Caption}"/>
+                        x:Name="gvcZero">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[1].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[1].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcFirst"
-                        Header="{Binding Path=CurrentMethod.Fields[2].Caption}"/>
+                        x:Name="gvcFirst">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[2].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[2].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcSecond"
-                        Header="{Binding Path=CurrentMethod.Fields[3].Caption}"/>
+                        x:Name="gvcSecond">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[3].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[3].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcThird"
-                        Header="{Binding Path=CurrentMethod.Fields[4].Caption}"/>
+                        x:Name="gvcThird">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[4].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[4].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
                         x:Name="gvcFourth"
                         Header="{Binding Path=CurrentMethod.Fields[5].Caption}"/>
                     <GridViewColumn 
-                        x:Name="gvcFreq"
-                        Header="{Binding Path=CurrentMethod.Fields[6].Caption}"/>
+                        x:Name="gvcFreq">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[6].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[6].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcFormula"
-                        Header="{Binding Path=CurrentMethod.Fields[7].Caption}"/>
+                        x:Name="gvcFormula">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[7].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[7].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcReversFormula"
-                        Header="{Binding Path=CurrentMethod.Fields[9].Caption}"/>
+                        x:Name="gvcReversFormula">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[9].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[9].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcResult"
-                        Header="{Binding Path=CurrentMethod.Fields[8].Caption}"/>
+                        x:Name="gvcResult">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[8].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[8].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
-                        x:Name="gvcRevers"
-                        Header="{Binding Path=CurrentMethod.Fields[10].Caption}"/>
+                        x:Name="gvcRevers">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[10].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[10].Caption}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                 </GridView>
             </ListView.View>
         </ListView>
