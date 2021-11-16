@@ -108,6 +108,7 @@ namespace Relative
                         calc_P(row);
                     else
                         calc_R(row);
+                    
                     ct.Add(row);
 
                     if (ct.Diff > 2)

@@ -16,6 +16,7 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Compute/ComputeStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <cmp:BlendView x:Key="{x:Type cmp:BlendVM}" x:Shared="False" />
             <cmp:RelativeView x:Key="{x:Type cmp:RelativeVM}" x:Shared="False" />
             <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
             <view:LocusDialog x:Key="{x:Type vm:LocusDialogVM}" x:Shared="False" />

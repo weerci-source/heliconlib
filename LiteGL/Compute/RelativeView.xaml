@@ -353,12 +353,10 @@
                                                         VerticalAlignment="Center" Margin="1,0">
                                                         <TextBlock.Style>
                                                             <Style>
-
                                                                 <Style.Triggers>
                                                                     <DataTrigger Binding="{Binding DirectResult}" Value="0">
                                                                         <Setter Property="TextBlock.Text" Value=""/>
                                                                     </DataTrigger>
-
                                                                 </Style.Triggers>
                                                                 <Setter Property="TextBlock.Text" Value="{Binding DirectResult, StringFormat={}{0:E3}}"/>
                                                             </Style>
@@ -484,8 +482,13 @@
             <ListView.View>
                 <GridView>
                     <GridViewColumn 
-                        x:Name="gvcLocus"
-                        Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}"/>
+                        x:Name="gvcLocus">
+                        <GridViewColumn.Header>
+                            <TextBlock 
+                                Text="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}"
+                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}"/>
+                        </GridViewColumn.Header>
+                    </GridViewColumn>
                     <GridViewColumn 
                         x:Name="gvcZero">
                         <GridViewColumn.Header>

@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Blend
+{
+    public class BlendCommon
+    {
+        /// <summary>
+        /// Смесь 2-х лиц (1 предполагаемое + 1 неизвестное)
+        /// </summary>
+        public const int AU_ORD = 103;
+        
+    }
+}

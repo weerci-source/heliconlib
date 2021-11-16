@@ -11,64 +11,69 @@ namespace Blend
 {
     public static class UniCalc
     {
-        public static void c_known_alleged(ComputeRow cr)
+        public static ResultFormula c_known_alleged(ComputeRow cr)
         {
-            if (cr.BlendAllelies.Count() == 1)// Гомозиготный локус, все аллели от известного лица
-                cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 1);
+            ResultFormula res;
+            if (cr.Zero.Count() == 1)// Гомозиготный локус, все аллели от известного лица
+                res = UniBlend.Calc(null, cr.Zero, 1);
             else
             {
                 // Аллели извесного лица совпадают с аллелями смеси - все аллели от известного лица
-                var u = cr.BlendAllelies.Except(cr.FirstAllelies, new AlleleIdNameComparer()); ;
+                var u = cr.Zero.Except(cr.First, new AlleleIdNameComparer()); ;
                 if (u.Count() == 0)
-                    cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 1);
+                    res = UniBlend.Calc(null, cr.Zero, 1);
                 else
-                    cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 1);
+                    res = UniBlend.Calc(u, cr.Zero, 1);
             }
+            return res;
         }
 
-        public static void c_known_alleged_unknown(ComputeRow cr)
+        public static ResultFormula c_known_alleged_unknown(ComputeRow cr)
         {
-            var u = cr.BlendAllelies.Except(cr.FirstAllelies.Union(cr.SecondAllelies, new AlleleIdNameComparer()), new AlleleIdNameComparer());
-            switch (cr.BlendAllelies.Count())
+            ResultFormula res;
+            var u = cr.Zero.Except(cr.First.Union(cr.Second, new AlleleIdNameComparer()), new AlleleIdNameComparer());
+            switch (cr.Zero.Count())
             {
                 // Гомозиготный локус - все аллели от известного лица
                 case 1:
-                    cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 1);
+                    res = UniBlend.Calc(null, cr.Zero, 1);
                     break;
                 default:
                     if (u.Count() == 0) // Все аллели от известных лиц
-                        cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 1);
+                        res = UniBlend.Calc(null, cr.Zero, 1);
                     else
-                        cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 1);
+                        res = UniBlend.Calc(u, cr.Zero, 1);
                     break;
             }
-
+            return res;
         }
 
-        public static void c_known_alleged_alleged(ComputeRow cr)
+        public static ResultFormula c_known_alleged_alleged(ComputeRow cr)
         {
+            ResultFormula res;
             //  Рх(@ / а); Рх(а / аb) или Px(@ / ab); Рх(а / аbc) или Px(ab/abc); Рх(ab / abcd) или Px(abc/abcd); Px(abc/abcde) или Px(abcd/abcde); Px(abcd/abcdef)
-            var u = cr.BlendAllelies.Except(cr.FirstAllelies, new AlleleIdNameComparer());
-            switch (cr.BlendAllelies.Count())
+            var u = cr.Zero.Except(cr.First, new AlleleIdNameComparer());
+            switch (cr.Zero.Count())
             {
                 // Гомозиготный локус - все аллели от известного лица
                 case 1:
-                    cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 2);
+                    res = UniBlend.Calc(null, cr.Zero, 2);
                     break;
                 case 2:
                     {
                         if (u.Count() == 0)
-                            cr.ResultFormula = UniBlend.Calc(null, cr.BlendAllelies, 2);
+                            res = UniBlend.Calc(null, cr.Zero, 2);
                         else
-                            cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 2);
+                            res = UniBlend.Calc(u, cr.Zero, 2);
                         break;
                     }
                 default:
                     {
-                        cr.ResultFormula = UniBlend.Calc(u, cr.BlendAllelies, 2);
+                        res = UniBlend.Calc(u, cr.Zero, 2);
                         break;
                     }
             }
+            return res;
         }
     }
 }
