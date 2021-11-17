@@ -14,123 +14,123 @@ namespace LiteGL.Compute
 {
     public static class ComputeReports
     {
-        public static void Blend(ComputeTable computeTable)
+        public static void Blend(ComputeTable computeTable, IComputeMethod cm)
         {
-            //Mouse.OverrideCursor = Cursors.Wait;
-            //try
-            //{
-            //    try
-            //    {
-            //        string text = Fb.Dictionary.LoadReportFromDb(Settings.ToWord(computeTable.ComputeMethod.CodeNC));
-            //        double resultMath = computeTable.Direct;
-            //        double result_1Math = computeTable.InvertDirect;
-            //        double resultInvers = computeTable.Reverse;
-            //        double reversLR = computeTable.LR;
+            Mouse.OverrideCursor = Cursors.Wait;
+            try
+            {
+                try
+                {
+                    string text = Fb.Dictionary.LoadReportFromDb(Settings.ToWord(computeTable.ComputeMethod.CodeNC));
+                    double resultMath = computeTable.Direct;
+                    double result_1Math = computeTable.InvertDirect;
+                    double resultInvers = computeTable.Reverse;
+                    double reversLR = computeTable.LR;
 
-            //        switch (computeTable.ComputeMethod.CodeNC)
-            //        {
-            //            case NC.blend_ss:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    );
-            //                break;
-            //            case NC.blend_ks:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-            //                    .Replace(ReportToWord.D_KNOWN, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    );
-            //                break;
-            //            case NC.blend_su:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-            //                    );
-            //                break;
-            //            case NC.blend_sss:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P3, computeTable.ComputeMethod.Profiles[3]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    );
-            //                break;
-            //            case NC.blend_kss:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[3]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_KNOWN, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    );
-            //                break;
-            //            case NC.blend_ksu:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-            //                    .Replace(ReportToWord.D_KNOWN, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-            //                    );
-            //                break;
-            //            case NC.blend_suu:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-            //                    );
-            //                break;
-            //            case NC.blend_ssu:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-            //                    .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
-            //                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-            //                    );
-            //                break;
-            //            default:
-            //                new ReportToWord().Upload(text
-            //                    .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
-            //                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-            //                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-            //                    );
-            //                break;
-            //        }
-            //    }
-            //    catch (Exception err)
-            //    {
-            //        throw new MegaCException(err, Common.Res.ExceptionTemplateFound);
-            //    }
-            //}
-            //finally
-            //{
-            //    Mouse.OverrideCursor = Cursors.Arrow;
-            //}
+                    switch (computeTable.ComputeMethod.CodeNC)
+                    {
+                        case NC.blend_ss:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                );
+                            break;
+                        case NC.blend_ks:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_KNOWN, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                );
+                            break;
+                        case NC.blend_su:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                );
+                            break;
+                        case NC.blend_sss:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P3, computeTable.ComputeMethod.Profiles[3]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                );
+                            break;
+                        case NC.blend_kss:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[3]?.Profile?.Name)
+                                .Replace(ReportToWord.D_KNOWN, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                );
+                            break;
+                        case NC.blend_ksu:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
+                                .Replace(ReportToWord.D_KNOWN, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                );
+                            break;
+                        case NC.blend_suu:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                );
+                            break;
+                        case NC.blend_ssu:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
+                                .Replace(ReportToWord.D_P1, computeTable.ComputeMethod.Profiles[1]?.Profile?.Name)
+                                .Replace(ReportToWord.D_P2, computeTable.ComputeMethod.Profiles[2]?.Profile?.Name)
+                                .Replace(ReportToWord.D_SMES, computeTable.ComputeMethod.Profiles[0]?.Profile?.Name)
+                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                );
+                            break;
+                        default:
+                            new ReportToWord().Upload(text
+                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                );
+                            break;
+                    }
+                }
+                catch (Exception err)
+                {
+                    throw new MegaCException(err, Common.Res.ExceptionTemplateFound);
+                }
+            }
+            finally
+            {
+                Mouse.OverrideCursor = Cursors.Arrow;
+            }
         }
 
         private static string getTableBlend(ComputeTable computeTable)

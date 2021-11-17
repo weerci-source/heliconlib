@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
@@ -109,6 +110,11 @@ namespace LiteGL.Data
         public string LoadReportFromDb(string name)
         {
             return LoadSettingFromDb(name);
+        }
+
+        public string LoadReportTemplate(ComputeType ct)
+        {
+            
         }
 
         /// <summary>
