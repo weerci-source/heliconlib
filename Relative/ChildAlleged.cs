@@ -7,7 +7,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Windows;
 using lc = LiteGL.Compute;
 
 namespace Relative
@@ -108,7 +107,7 @@ namespace Relative
                         calc_P(row);
                     else
                         calc_R(row);
-                    
+
                     ct.Add(row);
 
                     if (ct.Diff > 2)
