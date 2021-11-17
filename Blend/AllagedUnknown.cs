@@ -22,11 +22,15 @@ namespace Blend
 
             _Fields = new Fields();
             _Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
-            _Fields.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
+            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_unknown_person;
+            _Fields[ComputeFields.Second].Enabled = false;
+            _Fields[ComputeFields.Second].Width = 0;
+            _Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
             _Options = new Options();
             _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
         }
+
         private readonly Fields _Fields;
         private readonly Options _Options;
 
