@@ -44,6 +44,7 @@ namespace Blend
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
         };
+
         public Options Options => _Options;
 
         public Fields Fields => _Fields;
