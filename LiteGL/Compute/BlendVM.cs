@@ -74,6 +74,7 @@ namespace LiteGL.Compute
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
                         CurrentMethod = cm;
+                        OnPropertyChanged("CurrentMethod");
                         _SetMethod();
                         CurrentMethod.Compute(ComputeTable);
                     }
@@ -115,18 +116,6 @@ namespace LiteGL.Compute
         {
             CurrentMethod.Profiles[idx].Profile = cp;
         }
-
-        private RelayCommand _UnSelectProfileCommand;
-        public RelayCommand UnSelectProfileCommand => _UnSelectProfileCommand ?? (_UnSelectProfileCommand = new RelayCommand(
-            obj =>
-            {
-                if (obj is int idx)
-                {
-                    _SetProfile(idx, null);
-                    CurrentMethod.Compute(ComputeTable);
-                }
-
-            }));
 
         #endregion
     }

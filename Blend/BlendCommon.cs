@@ -12,6 +12,12 @@ namespace Blend
         /// Смесь 2-х лиц (2 предполагаемых лица) (P) — [2]
         /// </summary>
         public const int AA_ORD = 100;
+
+        /// <summary>
+        /// Смесь 2-х лиц (1 известное + 1 предполагаемое) 
+        /// </summary>
+        public const int KA_ORD = 101;
+
         /// <summary>
         /// Смесь 2-х лиц (1 предполагаемое + 1 неизвестное)
         /// </summary>

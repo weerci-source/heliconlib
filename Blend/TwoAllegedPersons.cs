@@ -31,6 +31,7 @@ namespace Blend
             _Options = new Options();
             _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
         }
+
         private readonly Fields _Fields;
         private readonly Options _Options;
 

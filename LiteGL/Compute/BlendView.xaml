@@ -104,8 +104,7 @@
                             IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
-                            CommandParameter="1">
+                            >
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -137,8 +136,7 @@
                             IsEnabled="{Binding ElementName=cbxSecond, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
-                            CommandParameter="2">
+                            >
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -170,8 +168,7 @@
                             IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"
-                            Command="{Binding UnSelectProfileCommand}"
-                            CommandParameter="3">
+                            >
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
