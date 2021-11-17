@@ -114,7 +114,11 @@ namespace LiteGL.Data
 
         public string LoadReportTemplate(ComputeType ct)
         {
-            
+            using (SQLiteCommand cmd = Fb.Res.CreateCommand())
+            {
+                cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = '{ct}'";
+                return cmd.ExecuteScalar()?.ToString();
+            }
         }
 
         /// <summary>

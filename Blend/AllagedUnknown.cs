@@ -25,8 +25,11 @@ namespace Blend
             _Fields[ComputeFields.First].Caption = PluggersRes.blend_unknown_person;
             _Fields.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
+            _Options = new Options();
+            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
         }
         private readonly Fields _Fields;
+        private readonly Options _Options;
 
         public string Caption => PluggersRes.b_method_alleged_unknown;
 
@@ -38,7 +41,7 @@ namespace Blend
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
         };
-        public Options Options => null;
+        public Options Options => _Options;
 
         public Fields Fields => _Fields;
        

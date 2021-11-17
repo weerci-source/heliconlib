@@ -69,6 +69,16 @@ namespace LiteGL.Compute
             }
         }
 
+        /// <summary>
+        /// Возвращает true - если метод расчета имеет соответствующюю опцию
+        /// </summary>
+        /// <param name="cot">Способ расчета</param>
+        /// <returns>True - если способ доступен, false - если не доступен</returns>
+        public bool HasOption(ComputeOptionType cot)
+        {
+            return _Options[cot].Visible == Visibility.Visible;
+        }
+
     }
 
     /// <summary>
