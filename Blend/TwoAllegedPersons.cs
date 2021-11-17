@@ -21,8 +21,8 @@ namespace Blend
         public TwoAllegedPersons()
         {
             _Fields = new Fields();
-            _Fields[ComputeFields.Zero].Caption = PluggersRes.blend_allaged_person;
             _Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
             _Fields.Hide(new ComputeFields[] { 
                 ComputeFields.Third, ComputeFields.Fourth, 
                 ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula 

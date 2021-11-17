@@ -53,6 +53,7 @@
     <Compile Include="AllagedUnknown.cs" />
     <Compile Include="BlendCommon.cs" />
     <Compile Include="BlendMenu.cs" />
+    <Compile Include="Known2Alleged.cs" />
     <Compile Include="KnownAlleged.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>

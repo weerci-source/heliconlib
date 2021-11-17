@@ -27,6 +27,10 @@ namespace Blend
         /// Смесь 3-х лиц: 3 предполагаемых лица
         /// </summary>
         public const int AAA_ORD = 104;
-        
+
+        /// <summary>
+        /// Смесь 3-х лиц: 1 известное + 2 предполагаемых
+        /// </summary>
+        public const int KAA_ORD = 105;
     }
 }

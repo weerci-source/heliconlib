@@ -129,8 +129,6 @@ namespace Blend
                     IsTotal = true,
                     obj1 = "Last",
                 });
-
-
             }
             catch (Exception e)
             {
