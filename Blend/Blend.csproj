@@ -72,6 +72,7 @@
     </Compile>
     <Compile Include="ThreeAlleged.cs" />
     <Compile Include="TwoAllegedPersons.cs" />
+    <Compile Include="TwoAllegedUnknown.cs" />
     <Compile Include="UniBlend.cs" />
     <Compile Include="UniCalc.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
