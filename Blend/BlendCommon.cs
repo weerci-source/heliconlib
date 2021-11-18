@@ -6,46 +6,52 @@ using System.Threading.Tasks;
 
 namespace Blend
 {
-    public class BlendCommon
+    public static class BlendCommon
     {
-        /// <summary>
-        /// Смесь 2-х лиц (2 предполагаемых лица) (P) — [2]
-        /// </summary>
-        public const int AA_ORD = 100;
+        public static class Ord
+        {
+            /// <summary>
+            /// Смесь 2-х лиц (2 предполагаемых лица) (P) — [2]
+            /// </summary>
+            public const int AA_ORD = 100;
 
-        /// <summary>
-        /// Смесь 2-х лиц (1 известное + 1 предполагаемое) 
-        /// </summary>
-        public const int KA_ORD = 101;
+            /// <summary>
+            /// Смесь 2-х лиц (1 известное + 1 предполагаемое) 
+            /// </summary>
+            public const int KA_ORD = 101;
 
-        /// <summary>
-        /// Смесь 2-х лиц (1 предполагаемое + 1 неизвестное)
-        /// </summary>
-        public const int AU_ORD = 103;
+            /// <summary>
+            /// Смесь 2-х лиц (1 предполагаемое + 1 неизвестное)
+            /// </summary>
+            public const int AU_ORD = 103;
 
-        /// <summary>
-        /// Смесь 3-х лиц: 3 предполагаемых лица
-        /// </summary>
-        public const int AAA_ORD = 104;
+            /// <summary>
+            /// Смесь 3-х лиц: 3 предполагаемых лица
+            /// </summary>
+            public const int AAA_ORD = 104;
 
-        /// <summary>
-        /// Смесь 3-х лиц: 1 известное + 2 предполагаемых
-        /// </summary>
-        public const int KAA_ORD = 105;
+            /// <summary>
+            /// Смесь 3-х лиц: 1 известное + 2 предполагаемых
+            /// </summary>
+            public const int KAA_ORD = 105;
 
-        /// <summary>
-        /// Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
-        /// </summary>
-        public const int KAU_ORD = 106;
+            /// <summary>
+            /// Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
+            /// </summary>
+            public const int KAU_ORD = 106;
 
-        /// <summary>
-        /// Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
-        /// </summary>
-        public const int AUU_ORD = 107;
+            /// <summary>
+            /// Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
+            /// </summary>
+            public const int AUU_ORD = 107;
 
-        /// <summary>
-        /// Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
-        /// </summary>
-        public const int AAU_ORD = 108;
+            /// <summary>
+            /// Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
+            /// </summary>
+            public const int AAU_ORD = 108;
+        }
+    
+        public static class Type
+        { }
     }
 }

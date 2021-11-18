@@ -51,6 +51,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AllagedUnknown.cs" />
+    <Compile Include="Alleged2Unknown.cs" />
     <Compile Include="BlendCommon.cs" />
     <Compile Include="BlendMenu.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">

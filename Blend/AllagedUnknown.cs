@@ -29,7 +29,7 @@ namespace Blend
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
 
             Caption = PluggersRes.b_method_alleged_unknown;
-            Ord = BlendCommon.AU_ORD;
+            Ord = BlendCommon.Ord.AU_ORD;
             Type = "b_alleged_unknown";
 
             Profiles = new ObservableCollection<ComputeProfile>
