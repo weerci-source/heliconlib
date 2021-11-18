@@ -23,7 +23,7 @@ namespace Relative
             _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
             _P[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
             _P[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
-            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula });
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
 
             _LR = new Fields();
             _LR[ComputeFields.Zero].Caption = PluggersRes.r_child;
@@ -32,6 +32,7 @@ namespace Relative
             _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
 
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_alleged_alleged;
             Type = RelativeCommon.Type.r_child_alleged_alleged;
@@ -97,6 +98,7 @@ namespace Relative
                         Locus = item,
                         Zero = item.Allelies,
                         First = l1.Allelies,
+                        Second = l2.Allelies
                     };
 
                     if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
@@ -200,16 +202,23 @@ namespace Relative
                 2   |   ab          |   an          |   bn          |   1 или pm    |   2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
                 , где pm - вероятность мутации
              */
+            double pa = row.Zero.ElementAt(0).Freq;
+            double pb = row.Zero.Count() > 1 ? row.Zero.ElementAt(1).Freq : 1;
+
             if (row.Zero.Count() == 1) // Гомозиготный локус
             {
-                row.ReversResult = 1 / row.DirectResult;
-                row.ReversFormula = ComputeOut.InverseTPP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.DirectFormula = "{\\fs23\\i 1}";
+                row.DirectResult = 1;
+                row.ReversResult = Math.Pow(pa * (2 - pa), 2);
+                row.ReversFormula = ComputeOut.TPP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
                 row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
             }
             else // Локус гетерозиготный
             {
-                row.ReversResult = 1 / row.DirectResult;
-                row.DirectFormula = ComputeOut.InverseTPP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                row.DirectFormula = "{\\fs23\\i 1}";
+                row.DirectResult = 1;
+                row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - 2 * pa * pb * 2 * pa * pb;
+                row.ReversFormula = ComputeOut.TPP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                 row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }

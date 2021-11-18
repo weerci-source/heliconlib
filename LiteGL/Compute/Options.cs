@@ -1,9 +1,6 @@
 ﻿using LiteGL.CommonSet;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace LiteGL.Compute
@@ -37,17 +34,6 @@ namespace LiteGL.Compute
 
     public class Options
     {
-        /// <summary>
-        /// Скрывается или показывается определенная опция расчета
-        /// </summary>
-        /// <param name="op">Опция расчета, которую необходимо скрыть или сделать доступной</param>
-        /// <param name="value">Если true - опция становиться доступной, если false - опция скрывается</param>
-        public void Hide(ComputeOptionType[] op, bool value)
-        {
-            foreach (var item in op)
-                _Options[item].Visible = Visibility.Collapsed;
-        }
-
         private Dictionary<ComputeOptionType, Option> _Options = new Dictionary<ComputeOptionType, Option>
         {
             {ComputeOptionType.P, new Option{ Caption = PluggersRes.r_method_direct, Type = ComputeOptionType.P, Value = true} },
@@ -56,9 +42,20 @@ namespace LiteGL.Compute
         };
 
         /// <summary>
+        /// Скрывается или показывается определенная опция расчета
+        /// </summary>
+        /// <param name="op">Опция расчета, которую необходимо скрыть или сделать доступной</param>
+        /// <param name="value">Если true - опция становиться доступной, если false - опция скрывается</param>
+        public void Hide(ComputeOptionType[] op, bool value)
+        {
+            foreach (var item in op)
+                _Options[item].Visible = value ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        /// <summary>
         /// Возвращает список всех доступных способов расчета
         /// </summary>
-        public IEnumerable<Option> Items => _Options.Select(n => n.Value).Where(n => n.Visible == Visibility.Visible);
+        public IEnumerable<Option> Items => _Options.Select(n => n.Value);//.Where(n => n.Visible == Visibility.Visible);
 
         public Option this[ComputeOptionType cot]
         {
@@ -76,7 +73,7 @@ namespace LiteGL.Compute
         /// <returns>True - если способ доступен, false - если не доступен</returns>
         public bool HasOption(ComputeOptionType cot)
         {
-            return _Options[cot].Visible == Visibility.Visible;
+            return true;// _Options[cot].Visible == Visibility.Visible;
         }
 
     }

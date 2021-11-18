@@ -23,6 +23,7 @@ namespace LiteGL.Model
             MinFreq = locus.MinFreq;
             Panel = locus.Panel;
             Run = locus.Run;
+            Mutant = locus.Mutant;
             if (deep)
             {
                 this.Allelies = new ObservableCollection<Allele>(
@@ -162,6 +163,13 @@ namespace LiteGL.Model
         /// Набор с помощью которого был сделан анализ
         /// </summary>
         public string Panel { get; set; }
+
+        /// <summary>
+        /// Вероятность мутации локуса
+        /// </summary>
+        private string _Mutant;
+        public string Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
+        
         #endregion
 
         public static int Ordering(Locus a, Locus b)

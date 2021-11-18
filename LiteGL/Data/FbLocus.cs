@@ -24,6 +24,7 @@ namespace LiteGL.Data
         public int Unknown { get; set; }
         public string Run { get; set; }
         public string Panel { get; set; }
+        public double Mutant { get; set; }
     }
 
     /// <summary>
@@ -42,6 +43,7 @@ namespace LiteGL.Data
         public string Sname { get; set; }
         public string Run { get; set; }
         public string Panel { get; set; }
+        public double Mutant { get; set; }
     }
 
 
@@ -71,7 +73,8 @@ namespace LiteGL.Data
                             Freq = r[8] == DBNull.Value ? 0 : Convert.ToDouble(r[8]),
                             MinFreq = Convert.ToDouble(r[9]),
                             Unknown = r[10] == DBNull.Value ? 0 : Convert.ToInt32(r[10]),
-                          });
+                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11])    
+                          });;
                 }
                 return result;
             }
