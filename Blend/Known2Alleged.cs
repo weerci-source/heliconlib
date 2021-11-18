@@ -16,7 +16,7 @@ namespace Blend
     /// Смесь 3-х лиц: 1 известное + 2 предполагаемых
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class Known2Alleged : BaseNotify, IComputeMethod
+    public class Known2Alleged : IComputeMethod
     {
         
         public Known2Alleged()

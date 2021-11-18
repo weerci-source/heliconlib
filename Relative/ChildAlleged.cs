@@ -15,7 +15,7 @@ namespace Relative
     /// Метод расчета: ребенок и один предполагаемый родитель
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class ChildAlleged : BaseNotify, IComputeMethod
+    public class ChildAlleged : IComputeMethod
     {
         public ChildAlleged()
         {
@@ -30,27 +30,23 @@ namespace Relative
             _LR.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
 
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+
+            Caption = Common.Res.CognationPresenter_MethodOneParent;
+            Type = ComputeType.r_child_alleged;
+            Ord = RelativeCommon.CA_ORD;
+
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{ Caption = PluggersRes.r_child},
+                new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
+            };
         }
 
         private readonly Fields _P;
         private readonly Fields _LR;
-        private readonly Options _Options;
 
-        public string Caption => Common.Res.CognationPresenter_MethodOneParent;
-
-        public ComputeType Type => ComputeType.r_child_alleged;
-
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
-        };
-
-        public Options Options => _Options;
-
-        public Fields Fields
+        public override Fields Fields
         {
             get
             {
@@ -60,10 +56,7 @@ namespace Relative
             }
         }
 
-        public double Ord => RelativeCommon.CA_ORD;
-
-
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
             // Проверка возможности проведения расчета
             if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)

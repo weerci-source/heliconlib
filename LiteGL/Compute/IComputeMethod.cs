@@ -7,22 +7,22 @@ namespace LiteGL.Compute
     /// <summary>
     /// Метод расчета
     /// </summary>
-    public interface IComputeMethod
+    public class IComputeMethod : BaseNotify
     {
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
-        string Caption { get; }
+        public string Caption { get; set; }
 
         /// <summary>
         /// Имя метода расчета
         /// </summary>
-        ComputeType Type { get; }
+        public ComputeType Type { get; set; }
 
         /// <summary>
         /// Профили участвующие в расчете
         /// </summary>
-        ObservableCollection<ComputeProfile> Profiles { get; }
+        public ObservableCollection<ComputeProfile> Profiles { get; set; } = new ObservableCollection<ComputeProfile>();
 
         /// <summary>
         /// Настройки расчета:
@@ -30,22 +30,22 @@ namespace LiteGL.Compute
         /// Options[1]: LR – отношение правдоподобия
         /// Options[2]: PP – вероятность идентичности /родства
         /// </summary>
-        Options Options { get; }
+        public virtual Options Options { get; set; } = new Options();
 
         /// <summary>
         /// Поля участвующие в расчете
         /// </summary>
-        Fields Fields { get; }
+        public virtual Fields Fields { get; set; } = new Fields();
 
         /// <summary>
         /// Порядковый номер метода в наборе методов
         /// </summary>
-        double Ord { get; }
+        public double Ord { get; set; }
 
         /// <summary>
         /// Расчет вероятности 
         /// </summary>
-        void Compute(ComputeTable ct);
+        public virtual void Compute(ComputeTable ct) { }
 
     }
 
