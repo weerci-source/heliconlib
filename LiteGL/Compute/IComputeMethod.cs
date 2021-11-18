@@ -17,7 +17,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Имя метода расчета
         /// </summary>
-        public ComputeType Type { get; set; }
+        public string Type { get; set; }
+
+        /// <summary>
+        /// Указатель группы в которую включен метод
+        /// </summary>
+        public int Group { get; set; }
 
         /// <summary>
         /// Профили участвующие в расчете

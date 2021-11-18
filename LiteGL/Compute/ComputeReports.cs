@@ -29,7 +29,7 @@ namespace LiteGL.Compute
 
                     switch (cm.Type)
                     {
-                        case ComputeType.b_allaged_alleged:
+                        case "b_allaged_alleged":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -39,7 +39,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
                                 );
                             break;
-                        case ComputeType.b_known_alleged:
+                        case "b_known_alleged":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -49,7 +49,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
                                 );
                             break;
-                        case ComputeType.b_alleged_unknown:
+                        case "b_alleged_unknown":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -59,7 +59,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
-                        case ComputeType.b_alleged_alleged_alleged:
+                        case "b_alleged_alleged_alleged":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -70,7 +70,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
                                 );
                             break;
-                        case ComputeType.b_known_alleged_alleged:
+                        case "b_known_alleged_alleged":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -81,7 +81,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
                                 );
                             break;
-                        case ComputeType.b_known_alleged_unknown:
+                        case "b_known_alleged_unknown":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -92,7 +92,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
-                        case ComputeType.b_alleged_unknown_unknown:
+                        case "b_alleged_unknown_unknown":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
@@ -102,7 +102,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
-                        case ComputeType.b_alleged_alleged_unknown:
+                        case "b_alleged_alleged_unknown":
                             new ReportToWord().Upload(text
                                 .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))

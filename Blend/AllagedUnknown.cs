@@ -30,7 +30,7 @@ namespace Blend
 
             Caption = PluggersRes.b_method_alleged_unknown;
             Ord = BlendCommon.AU_ORD;
-            Type = ComputeType.b_alleged_unknown;
+            Type = "b_alleged_unknown";
 
             Profiles = new ObservableCollection<ComputeProfile>
             {

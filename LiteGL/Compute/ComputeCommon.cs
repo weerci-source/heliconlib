@@ -120,14 +120,14 @@ namespace LiteGL.Compute
         {
             switch (cm.Type)
             {
-                case ComputeType.b_allaged_alleged:
-                case ComputeType.b_known_alleged:
-                case ComputeType.b_alleged_unknown:
-                case ComputeType.b_alleged_alleged_alleged:
-                case ComputeType.b_known_alleged_alleged:
-                case ComputeType.b_known_alleged_unknown:
-                case ComputeType.b_alleged_unknown_unknown:
-                case ComputeType.b_alleged_alleged_unknown:
+                case "b_allaged_alleged":
+                case "b_known_alleged":
+                case "b_alleged_unknown":
+                case "b_alleged_alleged_alleged":
+                case "b_known_alleged_alleged":
+                case "b_known_alleged_unknown":
+                case "b_alleged_unknown_unknown":
+                case "b_alleged_alleged_unknown":
                     return true;
                 default:
                     return false;
