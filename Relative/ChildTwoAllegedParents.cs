@@ -1,25 +1,37 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Model;
+using LiteGL.Research;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel.Composition;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using lc = LiteGL.Compute;
 
 namespace Relative
 {
+    /// <summary>
+    /// Ребенок и два предполагаемых родителя
+    /// </summary>
+    [Export(typeof(IComputeMethod))]
     public class ChildTwoAllegedParents : IComputeMethod
     {
         public ChildTwoAllegedParents()
         {
-            Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
-            Fields[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
-            Fields[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula });
+            _P = new Fields();
+            _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _P[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
+            _P[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            _LR = new Fields();
+            _LR[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _LR[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
+            _LR[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
+
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
 
             Caption = PluggersRes.r_child_alleged_alleged;
             Type = RelativeCommon.Type.r_child_alleged_alleged;
@@ -31,6 +43,19 @@ namespace Relative
                 new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
                 new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
             };
+        }
+
+        private readonly Fields _P;
+        private readonly Fields _LR;
+
+        public override Fields Fields
+        {
+            get
+            {
+                ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
+                Fields res = opt == ComputeOptionType.P ? _P : _LR;
+                return res;
+            }
         }
 
         public override void Compute(ComputeTable ct)
@@ -56,15 +81,16 @@ namespace Relative
                     if (!item.AllowCalc || item.Allelies.Count == 0)
                         continue;
 
-                    // Получаем локус предполагаемого родителя
+                    // Получаем локусы предполагаемых родителей
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+                    Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
                     // Расчет ведется только по общим локусам
                     if (l1 == null)
                         continue;
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies });
 
                     ComputeRow row = new ComputeRow
                     {
@@ -127,5 +153,66 @@ namespace Relative
                 ct.Reason = e.Message;
             }
         }
+
+        /// <summary>
+        /// Расчет ведется только по аллелями ребенка
+        /// </summary>
+        /// <param name="row"></param>
+        private void calc_P(ComputeRow row)
+        {
+            /*  
+                N   |   Ребенок(C)  |   Родитель 1  |   Родитель 2  |   Формула 
+                1   |   aa          |   an          |   an          |   (pa*(2 – pa))^2
+                2   |   ab          |   an          |   bn          |   2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
+            */
+
+            double pa = row.Zero.ElementAt(0).Freq;
+            double pb = row.Zero.Count() > 1 ? row.Zero.ElementAt(1).Freq : 1;
+
+            if (row.Zero.Count() == 1) // Гомозиготный локус
+            {
+                row.DirectResult = Math.Pow(pa * (2 - pa), 2);
+                row.DirectFormula = ComputeOut.TPP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            }
+            else // Локус гетерозиготный
+            {
+                row.DirectResult = 2 * pa * (2 - pa) * pb * (2 - pb) - 2 * pa * pb * 2 * pa * pb;
+                row.DirectFormula = ComputeOut.TPP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+            }
+        }
+
+        /// <summary>
+        /// Отношение вероятностей для метода расчета - ребенок и два предполагаемых родителя
+        /// </summary>
+        /// <param name="row"></param>
+        private void calc_R(ComputeRow row)
+        {
+            /*
+             * Методичка, стр. 79
+             * Две гипотезы:
+             * 1. Пара является родителями ребенка 
+             * 2. Родителями ребенка являются два предполагаемых родителя
+
+                N   |   Ребенок(C)  |   Родитель 1  |   Родитель 2  | Формула прямая|   Формула обратная
+                1   |   aa          |   an          |   an          |   1 или pm    |   (pa*(2 – pa))^2
+                2   |   ab          |   an          |   bn          |   1 или pm    |   2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
+                , где pm - вероятность мутации
+             */
+            if (row.Zero.Count() == 1) // Гомозиготный локус
+            {
+                row.ReversResult = 1 / row.DirectResult;
+                row.ReversFormula = ComputeOut.InverseTPP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            }
+            else // Локус гетерозиготный
+            {
+                row.ReversResult = 1 / row.DirectResult;
+                row.DirectFormula = ComputeOut.InverseTPP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+            }
+        }
+
     }
 }

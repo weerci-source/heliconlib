@@ -1,4 +1,5 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -115,6 +116,34 @@ namespace LiteGL.Compute
                 sb.Append(format == OutFormat.Rtf ?
                     $@"2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}*(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}" :
                     $"2*P{a.Name}(2-P{a.Name})*P{b.Name}(2-P{b.Name})-2*P{a.Name}*P{b.Name}*2P{a.Name}*P{b.Name}"
+                    );
+
+            return sb.ToString();
+        }
+
+        /// <summary>
+        /// Ребенок и два предполагаемых родителя, расчет ведется по аллелям ребенка
+        /// </summary>
+        /// <param name="a">Первая аллель локуса</param>
+        /// <param name="b">Вторая аллель локуса</param>
+        /// <param name="format">Выходной формат</param>
+        /// <param name="pm">Вероятность мутации</param>
+        /// <returns></returns>
+        public static string InverseTPP(Allele a, Allele b, OutFormat format, int pMut = 1)
+        {
+            StringBuilder sb = new StringBuilder();
+            string pm = pMut == 1 ? "1" : pn(PluggersRes.p_mut);
+            if (b == null)
+                //(pa * (2 – pa))^2
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"{pm}/({pn(a.Name)}*(2-{pn(a.Name)})){pq(2)}" :
+                    $"{pm}/(P{a.Name}*(2-P{a.Name}))^2"
+                    );
+            else
+                //2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"{pm}/2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}*(2-{pn(b.Name)})-2{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}" :
+                    $"{pm}/2*P{a.Name}(2-P{a.Name})*P{b.Name}(2-P{b.Name})-2*P{a.Name}*P{b.Name}*2P{a.Name}*P{b.Name}"
                     );
 
             return sb.ToString();

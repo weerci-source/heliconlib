@@ -70,6 +70,7 @@ namespace LiteGL.Compute
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
                         CurrentMethod = cm;
+                        OnPropertyChanged("CurrentMethod");
                         _SetMethod();
                         CurrentMethod.Compute(ComputeTable);
                     }
