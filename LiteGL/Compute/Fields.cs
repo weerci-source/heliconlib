@@ -68,10 +68,7 @@ namespace LiteGL.Compute
                 _Fields[item].Visible = Visibility.Collapsed;
                 _Fields[item].Enabled = false;
             }
-
         }
-
-
     }
 
     /// <summary>
