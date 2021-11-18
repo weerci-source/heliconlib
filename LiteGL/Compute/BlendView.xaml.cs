@@ -29,7 +29,7 @@ namespace LiteGL.Compute
                         if (unk == 0)
                             return;
 
-                        int cnt = cm.Count - unk;
+                        int cnt = cm.Profiles.Count - unk;
                         switch (cnt)
                         {
                             case 1:
@@ -116,7 +116,7 @@ namespace LiteGL.Compute
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Common.Routing.FindVisualChildren<RadioButton>(this).FirstOrDefault(x => x.Tag != null && x.Tag.ToString() == "b_allaged_alleged").IsChecked = true;
+            Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
         }
 
         private void RadioButton_Checked(object sender, RoutedEventArgs e)

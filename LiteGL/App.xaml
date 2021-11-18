@@ -41,7 +41,7 @@
             <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
             <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
             <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
-
+            
             <Style x:Key="RichEditor" TargetType="RichTextBox">
                 <Setter Property="IsReadOnly" Value="True" />
                 <Setter Property="BorderThickness" Value="0"/>

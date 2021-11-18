@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -19,8 +20,8 @@ namespace LiteGL.Compute
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
-            rbP.IsChecked = true;
+           Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
+           rbP.IsChecked = true;
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)
@@ -50,7 +51,6 @@ namespace LiteGL.Compute
             }
 
         }
-
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is RelativeVM bvm && sender is ComboBox cb)
@@ -106,5 +106,35 @@ namespace LiteGL.Compute
             }
         }
 
+        private void Options_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && DataContext is RelativeVM dc)
+            {
+                switch (rb.Name)
+                {
+                    case "rbP":
+                        dc.SelectOptionCommand.Execute(ComputeOptionType.P);
+                        break;
+                    case "rbLR":
+                        dc.SelectOptionCommand.Execute(ComputeOptionType.LR);
+                        break;
+                    default:
+                        dc.SelectOptionCommand.Execute(ComputeOptionType.PP);
+                        break;
+                }
+
+                gvcLocus.Width = dc.CurrentMethod.Fields[ComputeFields.Locus].Width;
+                gvcZero.Width = dc.CurrentMethod.Fields[ComputeFields.Zero].Width;
+                gvcFirst.Width = dc.CurrentMethod.Fields[ComputeFields.First].Width;
+                gvcSecond.Width = dc.CurrentMethod.Fields[ComputeFields.Second].Width;
+                gvcThird.Width = dc.CurrentMethod.Fields[ComputeFields.Third].Width;
+                gvcFourth.Width = dc.CurrentMethod.Fields[ComputeFields.Fourth].Width;
+                gvcFreq.Width = dc.CurrentMethod.Fields[ComputeFields.Freq].Width;
+                gvcFormula.Width = dc.CurrentMethod.Fields[ComputeFields.Formula].Width;
+                gvcReversFormula.Width = dc.CurrentMethod.Fields[ComputeFields.ReversFormula].Width;
+                gvcResult.Width = dc.CurrentMethod.Fields[ComputeFields.Result].Width;
+                gvcRevers.Width = dc.CurrentMethod.Fields[ComputeFields.Revers].Width;
+            }
+        }
     }
 }

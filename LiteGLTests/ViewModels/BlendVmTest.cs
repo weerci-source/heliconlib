@@ -36,7 +36,7 @@ namespace LiteGLTests.ViewModels
             _container.ComposeParts(this);
 
             foreach (Lazy<IComputeMethod> plug in _pluggers)
-                if (plug.Value.IsBlend)
+                if (ComputeCommon.IsBlend(plug.Value))
                     BlendPluggs.Add(plug.Value);
                 else
                     RelativePlugs.Add(plug.Value);

@@ -16,11 +16,14 @@ namespace LiteGL.Compute
             ProfileList = new LinkList<Profile>(profiles);
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
+            
             Methods = computeMethods.OrderBy(n => n.Ord);
-            ComputeTable = new ComputeTable(Methods.ElementAt(0));
+            CurrentMethod = Methods.ElementAt(0);
         }
 
         #region Properties
+
+        public IComputeMethod CurrentMethod { get; set; }   
 
         public LinkList<Profile> ProfileList { get; set; }
 
@@ -29,8 +32,7 @@ namespace LiteGL.Compute
         /// </summary>
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
-        private ComputeTable _ComputeTable;
-        public ComputeTable ComputeTable { get => _ComputeTable; set { _ComputeTable = value; OnPropertyChanged("ComputeTable"); } }
+        public ComputeTable ComputeTable { get; set; } = new ComputeTable();
 
         #endregion
 
@@ -54,7 +56,7 @@ namespace LiteGL.Compute
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
             {
-                ComputeReports.Blend(ComputeTable);
+                ComputeReports.Blend(ComputeTable, CurrentMethod);
             }, obj => ComputeTable.Items.Count > 0));
 
         private RelayCommand _SelectMethodCommand;
@@ -67,8 +69,9 @@ namespace LiteGL.Compute
                     try
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
-                        if (ComputeTable.SetMethod(cm, ProfileList))
-                            cm.Compute(ComputeTable);
+                        CurrentMethod = cm;
+                        _SetMethod();
+                        CurrentMethod.Compute(ComputeTable);
                     }
                     finally
                     {
@@ -76,6 +79,12 @@ namespace LiteGL.Compute
                     }
                 }
             }));
+
+        private void _SetMethod()
+        {
+            for (int i = 0; i < CurrentMethod.Profiles.Count; i++)
+                CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
+        }
 
         private RelayCommand _SelectProfileCommand;
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
@@ -87,33 +96,37 @@ namespace LiteGL.Compute
                     try
                     {
                         ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                        if (ComputeTable.SetProfiles(t.Item1, t.Item3))
-                            ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                        CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
+                        CurrentMethod.Compute(ComputeTable);
                     }
                     finally
                     {
                         Mouse.OverrideCursor = Cursors.Arrow;
                     }
                 }
-
             }));
 
         private RelayCommand _SelectLRCommand;
-        public RelayCommand SelectLRCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
+        public RelayCommand SelectOptionCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
             obj =>
             {
                 if (obj is ComputeOptionType cot)
                 {
-                    ComputeCommon.SetOptions(ComputeTable.ComputeMethod, cot);
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        ComputeCommon.SetOptions(CurrentMethod, cot);
+                        OnPropertyChanged("CurrentMethod");
+                        CurrentMethod?.Compute(ComputeTable);
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
                 }
             }));
 
-        private RelayCommand _UnSelectProfileCommand;
-        public RelayCommand UnSelectProfileCommand => _UnSelectProfileCommand ?? (_UnSelectProfileCommand = new RelayCommand(
-            obj =>
-            {
-            }));
-
+       
         #endregion
 
     }

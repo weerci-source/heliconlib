@@ -14,6 +14,7 @@ namespace LiteGL.Data
 
 #if DEBUG
         private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;");
+        private static readonly SQLiteConnection _Res = new SQLiteConnection("Data Source=hel.res;");
 #else
         private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;Password=ErnscSt8dfgRwesdxcjk00097s5efd");
 #endif
@@ -28,6 +29,20 @@ namespace LiteGL.Data
 
                 }
                 return _Connect;
+            }
+        }
+
+        public static SQLiteConnection Res
+        {
+            get
+            {
+                if (_Res.State == ConnectionState.Closed)
+                {
+                    _Res.Open();
+                    new LglCommand("pragma foreign_keys = on;", _Res).ExecuteNonQuery();
+
+                }
+                return _Res;
             }
         }
 

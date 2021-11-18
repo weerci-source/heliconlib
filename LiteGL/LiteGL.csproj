@@ -270,15 +270,11 @@
     <Compile Include="Compute\ComputeRow.cs" />
     <Compile Include="Compute\ComputeStyle.cs" />
     <Compile Include="Compute\ComputeTable.cs" />
-    <Compile Include="Compute\Converters\MethodToCaption.cs" />
-    <Compile Include="Compute\Converters\MethodToEnabled.cs" />
-    <Compile Include="Compute\Converters\MethodToVisible.cs" />
-    <Compile Include="Compute\Converters\MethodToWidth.cs" />
-    <Compile Include="Compute\Converters\TableToTotal.cs" />
     <Compile Include="Compute\Fields.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\InteractionBehavior.cs" />
     <Compile Include="Compute\InteractionMsg.cs" />
+    <Compile Include="Compute\Options.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
     </Compile>
@@ -443,8 +439,8 @@
       <DependentUpon>TrialView.xaml</DependentUpon>
     </Compile>
     <Page Include="Compute\BlendView.xaml">
-      <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Compute\ComputeAlleleFrame.xaml">
       <SubType>Designer</SubType>

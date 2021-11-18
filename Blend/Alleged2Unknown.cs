@@ -18,21 +18,29 @@ namespace Blend
     [Export(typeof(IComputeMethod))]
     public class Alleged2Unknown : BaseNotify, IComputeMethod
     {
-        /// <summary>
-        /// Код расчета, состоящий из следующих частей:
-        /// 1. Метод рачаета: Смесь = 0, Родство 1
-        /// 2. Поколение: 0 - ребенок, смесь. 1 - родитель, 2 - прародитель
-        /// 3. Маркер: 0 - проверяемое лицо, 1 - предполагаемое лицо, 2 - известное лицо, 3 - неизвестное лицо
-        /// </summary>
-        public string Code => "0133";
+        public Alleged2Unknown()
+        {
+            _Fields = new Fields();
+            _Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_unknown_person;
+            _Fields[ComputeFields.Second].Enabled = false;
+            _Fields[ComputeFields.Second].Width = 0;
+            _Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
+            _Fields[ComputeFields.Third].Enabled = false;
+            _Fields[ComputeFields.Third].Width = 0;
 
-        public NC CodeNC => NC.blend_suu;
+            _Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-        public bool IsBlend => true;
+            _Options = new Options();
+            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+        }
 
-        public ComputeType Type => ComputeType.b_alleged_unknown_unknown;
+        private readonly Fields _Fields;
+        private readonly Options _Options;
 
         public string Caption => PluggersRes.b_method_alleged_2_unknown;
+
+        public ComputeType Type => ComputeType.b_alleged_unknown_unknown;
 
         public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
         {
@@ -42,22 +50,20 @@ namespace Blend
             new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
         };
 
-        public ObservableCollection<ComputeOptions> Options { get; } = new ObservableCollection<ComputeOptions>
-        {
-            new ComputeOptions { Type = ComputeOptionType.p, Value = true},
-            new ComputeOptions { Type = ComputeOptionType.lr, Value = true}
-        };
+        public Options Options => _Options;
 
-        public int Count => Profiles.Count;
+        public Fields Fields => _Fields;
 
-        public double Ord => 6;
+        public double Ord => BlendCommon.AUU_ORD;
 
         public void Compute(ComputeTable ct)
         {
-            ct.Clear();
 
-            if (ct.Reason != string.Empty)
+            // Проверка возможности проведения расчета
+            if ((ct.Reason = ComputeCommon.CheckBlendReason(this)) != string.Empty)
                 return;
+
+            ct.Clear();
 
             try
             {
@@ -92,101 +98,49 @@ namespace Blend
 
                     ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
 
-                    ComputeRows cr = new ComputeRows(ct)
+                    ComputeRow cr = new ComputeRow
                     {
-                        Direct = new ComputeRow
-                        {
-                            Locus = item,
-                            BlendAllelies = item.Allelies,
-                            FirstAllelies = l1.Allelies,
-                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
-                        },
-                        Reverse = new ComputeRow
-                        {
-                            Locus = item,
-                            BlendAllelies = item.Allelies,
-                            FirstAllelies = l1.Allelies,
-                            FreqAllelies = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
-                        }
+                        Locus = item,
+                        Zero = item.Allelies,
+                        First = l1.Allelies,
+                        Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                     };
 
-                    UniCalc.c_known_alleged_alleged(cr.Direct);
-                    cr.Reverse.ResultFormula = UniBlend.Calc(cr.Reverse.BlendAllelies, cr.Reverse.BlendAllelies, 3);
+                    ResultFormula res = UniCalc.c_known_alleged_alleged(cr);
+                    cr.DirectFormula = res.Formula;
+                    cr.DirectResult = res.Result;
+
+                    res = UniBlend.Calc(cr.Zero, cr.Zero, 3);
+                    cr.ReversFormula = res.Formula;
+                    cr.ReversResult = res.Result;
+
                     ct.Add(cr);
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
                 }
 
-                ct.Add(new ComputeRows(ct)
+                ct.Add(new ComputeRow
                 {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    ReversResult = ct.Reverse,
+                    IsTotal = true,
                     obj1 = "Last",
-                    obj2 = "First"
                 });
-
-                ct.Add(new ComputeRows(ct)
+                ct.Add(new ComputeRow
                 {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                    DirectResult = 0,
+                    ReversResult = ct.LR,
+                    IsTotal = true,
                     obj1 = "Last",
-                    obj2 = "Second"
                 });
-
-
             }
             catch (Exception e)
             {
                 ct.Reason = e.Message;
             }
-        }
-        public string FieldCaption(string field)
-        {
-            switch (field)
-            {
-                case "Second":
-                    return PluggersRes.blend_unknown_person;
-                case "Third":
-                    return PluggersRes.blend_unknown_person;
-                case "Formula":
-                    return Common.Res.CompareWindow_DirectF;
-                case "Result":
-                    return Common.Res.CompareWindow_ResultD_1;
-                default:
-                    Fields.Caption.TryGetValue(field, out string str);
-                    return str;
-            }
-        }
-
-        public bool IsEnabled(string field)
-        {
-            switch (field)
-            {
-                case "Second":
-                case "Third":
-                    return false;
-                default:
-                    return true;
-            }
-        }
-
-        public Visibility IsVisible(string field)
-        {
-            switch (field)
-            {
-                case "Locus":
-                case "Zero":
-                case "First":
-                case "Second":
-                case "Third":
-                case "Freq":
-                case "Formula":
-                case "Result":
-                case "ReversFormula":
-                case "Revers":
-                case "LR":
-                case "P":
-                    return Visibility.Visible;
-                default:
-                    return Visibility.Collapsed;
-            }
-        }
+        }        
     }
 }

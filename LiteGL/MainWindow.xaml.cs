@@ -64,7 +64,7 @@ namespace LiteGL
                 if (DataContext is MainVM mv)
                 {
                     foreach (IComputeMethod plug in _ComputeMethods)
-                        if (plug.IsBlend)
+                        if (ComputeCommon.IsBlend(plug))
                             mv.BlendPluggs.Add(plug);
                         else
                             mv.RelativePlugs.Add(plug);

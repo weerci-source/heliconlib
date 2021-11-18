@@ -16,22 +16,26 @@ namespace LiteGL.Compute
         public BlendVM(IEnumerable<Profile> profiles, IEnumerable<IComputeMethod> computeMethods) : base(true)
         {
             ProfileList = new LinkList<Profile>(profiles);
+
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
+
             Methods = computeMethods.OrderBy(n => n.Ord);
-            ComputeTable = new ComputeTable(Methods.ElementAt(0));
+            CurrentMethod = Methods.ElementAt(0);
         }
 
         #region Properties
 
         public LinkList<Profile> ProfileList { get; set; }
 
+        public IComputeMethod CurrentMethod { get; set; }
+
         /// <summary>
         /// List of methods available for calculation
         /// </summary>
         public IEnumerable<IComputeMethod> Methods { get; set; }
 
-        private ComputeTable _ComputeTable;
+        private ComputeTable _ComputeTable = new ComputeTable();
         public ComputeTable ComputeTable { get => _ComputeTable; set { _ComputeTable = value; OnPropertyChanged("ComputeTable"); } }
 
         #endregion
@@ -50,13 +54,13 @@ namespace LiteGL.Compute
                 };
                 compareVM.SelectProfile(profiles);
                 Dialogs.Add(compareVM);
-            }, obj => ProfileList.Currents.Where(n=>n != null).Count() > 0));
+            }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
         private RelayCommand _ToWordCommand;
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
             {
-                ComputeReports.Blend(ComputeTable);
+                ComputeReports.Blend(ComputeTable, CurrentMethod);
             }, obj => ComputeTable.Items.Count > 0));
 
         private RelayCommand _SelectMethodCommand;
@@ -69,8 +73,10 @@ namespace LiteGL.Compute
                     try
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
-                        if (ComputeTable.SetMethod(cm, ProfileList))
-                            cm.Compute(ComputeTable);
+                        CurrentMethod = cm;
+                        OnPropertyChanged("CurrentMethod");
+                        _SetMethod();
+                        CurrentMethod.Compute(ComputeTable);
                     }
                     finally
                     {
@@ -78,6 +84,12 @@ namespace LiteGL.Compute
                     }
                 }
             }));
+
+        private void _SetMethod()
+        {
+            for (int i = 0; i < CurrentMethod.Profiles.Count; i++)
+                CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
+        }
 
         private RelayCommand _SelectProfileCommand;
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
@@ -89,8 +101,8 @@ namespace LiteGL.Compute
                     try
                     {
                         ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                        if (ComputeTable.SetProfiles(t.Item1, t.Item3))
-                            ComputeTable.ComputeMethod?.Compute(ComputeTable);
+                        _SetProfile(t.Item1, t.Item3);
+                        CurrentMethod.Compute(ComputeTable);
                     }
                     finally
                     {
@@ -100,17 +112,10 @@ namespace LiteGL.Compute
 
             }));
 
-        private RelayCommand _UnSelectProfileCommand;
-        public RelayCommand UnSelectProfileCommand => _UnSelectProfileCommand ?? (_UnSelectProfileCommand = new RelayCommand(
-            obj =>
-            {
-                if (obj is int idx)
-                {
-                    if (ComputeTable.SetProfiles(idx, null))
-                        ComputeTable.ComputeMethod.Compute(ComputeTable);
-                }
-
-            }));
+        private void _SetProfile(int idx, Profile cp)
+        {
+            CurrentMethod.Profiles[idx].Profile = cp;
+        }
 
         #endregion
     }
