@@ -52,6 +52,41 @@ namespace Blend
         }
     
         public static class Type
-        { }
+        {
+            #region blend
+            /// <summary>
+            /// Смесь двух лиц: два предполагаемых лица
+            /// </summary>
+            public const string b_allaged_alleged = "b_allaged_alleged";
+            /// <summary>
+            /// Смесь двух лиц: одно известное, одно предполагаемое
+            /// </summary>
+            public const string b_known_alleged = "b_known_alleged";
+            /// <summary>
+            /// Смесь двух лиц: одно предполагаемое, одно неизвестное
+            /// </summary>
+            public const string b_alleged_unknown = "b_alleged_unknown";
+            /// <summary>
+            /// Смесь трех лиц: три предполагаемых лица
+            /// </summary>
+            public const string b_alleged_alleged_alleged = "b_alleged_alleged_alleged";
+            /// <summary>
+            /// Смесь трех лиц: одно известное и два предполагаемых
+            /// </summary>
+            public const string b_known_alleged_alleged = "b_alleged_alleged_alleged";
+            /// <summary>
+            /// Смесь трех лиц: известное, предполагаемое и неизвестное
+            /// </summary>
+            public const string b_known_alleged_unknown = "b_known_alleged_unknown";
+            /// <summary>
+            /// Смесь трех лиц: предполагаемое и два неизвестных
+            /// </summary>
+            public const string b_alleged_unknown_unknown = "b_known_alleged_unknown";
+            /// <summary>
+            /// Смесь трех лиц: два предполагаемых и одно неизвестное
+            /// </summary>
+            public const string b_alleged_alleged_unknown = "b_known_alleged_unknown";
+            #endregion
+        }
     }
 }

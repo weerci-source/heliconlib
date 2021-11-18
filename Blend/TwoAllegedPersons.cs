@@ -20,40 +20,26 @@ namespace Blend
     {
         public TwoAllegedPersons()
         {
-            _Fields = new Fields();
-            _Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
-            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            _Fields.Hide(new ComputeFields[] { 
-                ComputeFields.Third, ComputeFields.Fourth, 
-                ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula 
+            Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            Fields.Hide(new ComputeFields[] {
+                ComputeFields.Third, ComputeFields.Fourth,
+                ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula
             });
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            Type = BlendCommon.Type.b_allaged_alleged;
+            Caption = PluggersRes.b_method_two_alleged;
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{Caption = PluggersRes.blend_name},
+                new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
+                new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
+            };
+            Ord = BlendCommon.Ord.AA_ORD;
         }
 
-        private readonly Fields _Fields;
-        private readonly Options _Options;
-
-        public string Caption => PluggersRes.b_method_two_alleged;
-
-
-        public ComputeType Type => ComputeType.b_allaged_alleged;
-
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{Caption = PluggersRes.blend_name},
-            new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
-        };
-
-        public Options Options => _Options;
-
-        public Fields Fields => _Fields;
-
-        public double Ord => BlendCommon.AA_ORD;
-
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
             // Проверка возможности проведения расчета
             if ((ct.Reason = ComputeCommon.CheckBlendReason(this)) != string.Empty)
