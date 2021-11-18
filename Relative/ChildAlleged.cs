@@ -34,7 +34,7 @@ namespace Relative
 
             Caption = Common.Res.CognationPresenter_MethodOneParent;
             Type = "r_child_alleged";
-            Ord = RelativeCommon.CA_ORD;
+            Ord = RelativeCommon.Ord.CA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -151,6 +151,10 @@ namespace Relative
             }
         }
 
+        /// <summary>
+        /// Прямой метод расчета для метода: Ребенок и один предполагаемый родитель
+        /// </summary>
+        /// <param name="row"></param>
         private void calc_P(ComputeRow row)
         {
             /*  
@@ -175,8 +179,11 @@ namespace Relative
                 row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
-
-
+        
+        /// <summary>
+        /// Отношение вероятностей для метода расчета - Ребенок и один предполагаемый родитель
+        /// </summary>
+        /// <param name="row"></param>
         private void calc_R(ComputeRow row)
         {
             /*  Методичка стр. 57.

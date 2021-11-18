@@ -6,23 +6,83 @@ using System.Threading.Tasks;
 
 namespace Relative
 {
-    public class RelativeCommon
+    public static class RelativeCommon
     {
-        /// <summary>
-        /// Прямой метод вычисления
-        /// </summary>
-        public const int DIREC_ORD = 100;
-        /// <summary>
-        /// Ребенок и один предполагаемый родитель
-        /// </summary>
-        public const int CA_ORD = 101;
-        /// <summary>
-        /// Ребенок и два предполагаемых родителя
-        /// </summary>
-        public const int CAA_ORD = 102;
-        /// <summary>
-        /// Ребенок, один известный и один предполагаемый родитель
-        /// </summary>
-        public const int CKA_ORD = 103;
+        public static class Ord
+        {
+            /// <summary>
+            /// Прямой метод вычисления
+            /// </summary>
+            public const int DIREC_ORD = 100;
+            /// <summary>
+            /// Ребенок и один предполагаемый родитель
+            /// </summary>
+            public const int CA_ORD = 101;
+            /// <summary>
+            /// Ребенок и два предполагаемых родителя
+            /// </summary>
+            public const int CAA_ORD = 102;
+            /// <summary>
+            /// Ребенок, один известный и один предполагаемый родитель
+            /// </summary>
+            public const int CKA_ORD = 103;
+        }
+
+        public static class Type
+        {
+            #region Relative
+
+            /// <summary>
+            /// Прямой метод расчета
+            /// </summary>
+            public const string r_direct = "r_direct";
+            /// <summary>
+            /// Ребенок и один предполагаемый родитель
+            /// </summary>
+            public const string r_child_alleged = "r_child_alleged";
+            /// <summary>
+            /// Ребенок и два предполагаемых родителя
+            /// </summary>
+            public const string r_child_alleged_alleged = "r_child_alleged_alleged";
+            /// <summary>
+            /// Два ребенка и один предполагаемый родитель
+            /// </summary>
+            public const string r_child_child_alleged = "r_child_child_alleged";
+            /// <summary>
+            /// Три ребенка и один предполагаемый родитель
+            /// </summary>
+            public const string r_child_child_child_alleged = "r_child_child_child_alleged";
+            /// <summary>
+            /// Ребенок, один известный и один предполагаемый родитель
+            /// </summary>
+            public const string r_child_known_alleged = "r_child_known_alleged";
+            /// <summary>
+            /// Двое детей, один известный и один предполагаемый родитель
+            /// </summary>
+            public const string r_child_child_known_alleged = "r_child_child_known_alleged";
+            /// <summary>
+            /// Трое детей, один исзвествный и один предполагаемый родитель
+            /// </summary>
+            public const string r_child_child_child_known_alleged = "r_child_child_child_known_alleged";
+            /// <summary>
+            /// Двое детей и два предполагаемых родителя
+            /// </summary>
+            public const string r_child_child_alleged_alleged = "r_child_child_alleged_alleged";
+            /// <summary>
+            /// Трое детей и два предполагаемых родителя
+            /// </summary>
+            public const string r_child_child_child_alleged_alleged = "r_child_child_child_alleged_alleged";
+            /// <summary>
+            /// Ребенок, бабушка(дудушка), проверяемый родитель
+            /// </summary>
+            public const string r_child_grand_verifed = "r_child_grand_verifed";
+            /// <summary>
+            /// Ребенок, известный родитель, бабушка(дедушка), проверяемый родитель
+            /// </summary>
+            public const string r_child_known_grand_verified = "r_child_known_grand_verified";
+
+            #endregion
+
+        }
     }
 }
