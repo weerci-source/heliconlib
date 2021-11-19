@@ -103,7 +103,8 @@ namespace LiteGL.Data
                             AlleleName = r[7].ToString(),
                             Freq = r[8] == DBNull.Value ? 0 : Convert.ToDouble(r[8]),
                             MinFreq = Convert.ToDouble(r[9]),
-                            Sname = r[10].ToString()
+                            Sname = r[10].ToString(),
+                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11]),
                         });
                 }
                 return result.ToList();
