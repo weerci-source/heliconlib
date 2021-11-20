@@ -1,0 +1,236 @@
+﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
+using LiteGL.Model;
+using LiteGL.Research;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel.Composition;
+using System.Linq;
+using static LiteGL.Handlers.BuilderComparer;
+using lc = LiteGL.Compute;
+
+namespace Relative
+{
+    /// <summary>
+    /// Метод расчета - ребенок, известный и один предполагаемый родитель
+    /// </summary>
+    [Export(typeof(IComputeMethod))]
+    public class ChildKnownAlleged : IComputeMethod
+    {
+        public ChildKnownAlleged()
+        {
+            _P = new Fields();
+            _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _P[ComputeFields.First].Caption = PluggersRes.r_known_parent_name;
+            _P[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+            _LR = new Fields();
+            _LR[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _LR[ComputeFields.First].Caption = PluggersRes.r_known_parent_name;
+            _LR[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
+
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+
+            Caption = PluggersRes.r_child_known_alleged;
+            Type = RelativeCommon.Type.r_child_known_alleged;
+            Ord = RelativeCommon.Ord.CKA_ORD;
+
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{ Caption = PluggersRes.r_child},
+                new ComputeProfile{ Caption = PluggersRes.r_known_parent_name},
+                new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
+            };
+        }
+
+        private readonly Fields _P;
+        private readonly Fields _LR;
+
+        public override Fields Fields
+        {
+            get
+            {
+                ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
+                Fields res = opt == ComputeOptionType.P ? _P : _LR;
+                return res;
+            }
+        }
+
+        /// <summary>
+        /// Один известный и один предполагаемый родитель
+        /// </summary>
+        public override void Compute(ComputeTable ct)
+        {
+            /*  
+               N   |   Ребенок(C)  |   Известный   |Предполагаемый |   Формула прямая  |   Формула обратная
+               1   |   aa          |   an          |   an          |       1           |   pa(2 – pa)
+               2   |   ab          |   an(n!=b)    |   bn          |       1           |   pb(2 – pb)
+               3   |   ab          |   ab          |   an(bn)      |       1           |   (pa + pb) * (2 – (pa + pb))
+           */
+            // Проверка возможности проведения расчета
+            if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)
+                return;
+
+            ct.Clear();
+
+            try
+            {
+                // Копирование профилей
+                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+
+                // Правка частот локусов, если выбран расчет по Pmin
+                if (Common.Settings.Pmin)
+                    CorrectData.Pmin(profiles.ToList());
+
+                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
+                {
+                    // Удаление не расчетных локусов или локусов с отсутствующими аллелями
+                    if (!item.AllowCalc || item.Allelies.Count == 0)
+                        continue;
+
+                    // Получаем локусы предполагаемых родителей
+                    Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+                    Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
+
+                    // Расчет ведется только по общим локусам
+                    if (l1 == null)
+                        continue;
+
+                    // Отмечаем общие аллели
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies });
+
+                    ComputeRow row = new ComputeRow
+                    {
+                        Locus = item,
+                        Zero = item.Allelies,
+                        First = l1.Allelies,
+                        Second = l2.Allelies
+                    };
+
+                    if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+                        calc_P(row);
+                    else
+                        calc_R(row);
+
+                    ct.Add(row);
+
+                    if (ct.Diff > 2)
+                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
+
+                }
+
+                if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+                {
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                        DirectResult = ct.Direct,
+                        IsTotal = true,
+                        obj1 = "Last",
+                    });
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                        DirectResult = ct.InvertDirect,
+                        IsTotal = true,
+                        obj1 = "Last",
+                    });
+                }
+                else
+                {
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                        DirectResult = ct.Direct,
+                        ReversResult = ct.Reverse,
+                        IsTotal = true,
+                        obj1 = "Last",
+                    });
+                    ct.Add(new ComputeRow
+                    {
+                        Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                        DirectResult = 0,
+                        ReversResult = ct.LR,
+                        IsTotal = true,
+                        obj1 = "Last",
+                    });
+                }
+            }
+            catch (Exception e)
+            {
+                ct.Reason = e.Message;
+            }
+        }
+
+        private void calc_P(ComputeRow row)
+        {
+            int c_count = row.Zero.Count();
+           
+            // Ребенок гомозиготен => 1
+            if (c_count == 1)
+            {
+                row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.DirectResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
+
+                // Частоты аллелей ребенка 
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            }
+            else
+            {
+                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
+                if (a.Count() == 1)
+                {
+                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
+                    row.DirectFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
+                    row.DirectResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
+                }
+                else
+                {
+                    row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                    row.DirectResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
+                }
+                
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+            }
+        }
+
+        private void calc_R(ComputeRow row)
+        {
+            int c_count = row.Zero.Count();
+
+            row.DirectFormula = "{\\fs21\\i 1}";
+            row.DirectResult = 1;
+
+            // Ребенок гомозиготен => 1
+            if (c_count == 1)
+            {
+                row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.ReversResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
+
+                // Частоты аллелей ребенка 
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            }
+            else
+            {
+                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
+                if (a.Count() == 1)
+                {
+                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
+                    row.ReversFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
+                    row.ReversResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
+                }
+                else
+                {
+                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                    row.ReversResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
+                }
+
+                // Частоты аллелей ребенка
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+            }
+        }
+    }
+}

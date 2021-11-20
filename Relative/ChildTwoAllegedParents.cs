@@ -12,7 +12,7 @@ using lc = LiteGL.Compute;
 namespace Relative
 {
     /// <summary>
-    /// Ребенок и два предполагаемых родителя
+    /// Метод расчета - ребенок и два предполагаемых родителя
     /// </summary>
     [Export(typeof(IComputeMethod))]
     public class ChildTwoAllegedParents : IComputeMethod
@@ -32,7 +32,6 @@ namespace Relative
             _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
 
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_alleged_alleged;
             Type = RelativeCommon.Type.r_child_alleged_alleged;

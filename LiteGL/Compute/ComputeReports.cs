@@ -301,7 +301,7 @@ namespace LiteGL.Compute
 \cell\row
 ";
             StringBuilder sb = new StringBuilder(header);
-            foreach (ComputeRow item in computeTable.Items)
+            foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
             {
                 sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
