@@ -56,7 +56,7 @@ namespace LiteGL.Compute
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
             {
-                ComputeReports.Blend(ComputeTable, CurrentMethod);
+                ComputeReports.Relative(ComputeTable, CurrentMethod);
             }, obj => ComputeTable.Items.Count > 0));
 
         private RelayCommand _SelectMethodCommand;

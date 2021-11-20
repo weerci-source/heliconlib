@@ -133,6 +133,72 @@ namespace LiteGL.Compute
             }
         }
 
+        public static void Relative(ComputeTable computeTable, IComputeMethod cm)
+        {
+            Mouse.OverrideCursor = Cursors.Wait;
+            try
+            {
+                try
+                {
+                    string text = Fb.Dictionary.LoadReportTemplate(cm.Type);
+
+                    double resultMath = computeTable.Direct;
+                    double result_1Math = computeTable.InvertDirect;
+                    switch (cm.Type)
+                    {
+                        case "r_direct":
+                            new ReportToWord().Upload(text?
+                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1/resultMath))
+                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
+                            break;
+                        case "r_child_alleged":
+                            new ReportToWord().Upload(text?
+                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile.Name)
+                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
+                            break;
+                        case "r_child_alleged_alleged":
+                            new ReportToWord().Upload(text?
+                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile.Name)
+                                .Replace(ReportToWord.D_P2, cm.Profiles[2]?.Profile.Name)
+                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
+                            break;
+                        case "r_child_known_alleged":
+                            new ReportToWord().Upload(text?
+                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_KNOWN, cm.Profiles[1]?.Profile.Name)
+                                .Replace(ReportToWord.D_P1, cm.Profiles[2]?.Profile.Name)
+                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
+                            break;
+                        default:
+                            new ReportToWord().Upload(text?
+                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
+                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
+                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
+                            break;
+                    }
+                }
+                catch (Exception err)
+                {
+                    throw new MegaCException(err, Common.Res.ExceptionTemplateFound);
+                }
+            }
+            finally
+            {
+                Mouse.OverrideCursor = Cursors.Arrow;
+            }
+        }
+
         private static string getTableBlend(ComputeTable computeTable, IComputeMethod cm)
         {
             if (computeTable.Items.Count > 0 && cm.Options.HasOption(ComputeOptionType.LR))
@@ -219,7 +285,44 @@ namespace LiteGL.Compute
 
                 return sb.ToString();
             }
-            return "";
+        }
+
+        private static string getTableCognation(ComputeTable computeTable, IComputeMethod cm)
+        {
+            string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx3046
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
+\pard\intbl\qc\lang1049\b\f0 {Common.Res.CognationWindow_Locus}
+\cell {Common.Res.LocusWindow_Freq}
+\cell {Common.Res.CompareWindow_Formula}
+\cell {Common.Res.CompareWindow_Result} \b0
+\cell\row
+";
+            StringBuilder sb = new StringBuilder(header);
+            foreach (ComputeRow item in computeTable.Items)
+            {
+                sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx3046
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
+\pard\intbl\fs23\b\ql {item.Locus.Name}\b0\cell 
+\pard\intbl\qc {item.Freq}\cell
+\pard\intbl\sb100\sa100\qc {item.DirectFormula}\cell
+\pard\intbl\qc\cf1 {item.DirectResult:E3}\cell\row
+");
+            }
+
+            sb.Append($@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
+\pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
+\qc {computeTable.Items.Last().DirectResult:E3}\b0\cell\row
+");
+
+            return sb.ToString();
         }
     }
 }
