@@ -112,7 +112,7 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
-                            Visibility="{Binding CurrentMethod.Fields[1].Visible}"
+                            Visibility="{Binding CurrentMethod.Fields[2].Visible}"
                             IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
                             Click="Clear_Click"

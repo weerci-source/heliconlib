@@ -33,7 +33,7 @@ namespace Relative
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
 
             Caption = Common.Res.CognationPresenter_MethodOneParent;
-            Type = "r_child_alleged";
+            Type = RelativeCommon.Type.r_child_alleged;
             Ord = RelativeCommon.Ord.CA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>

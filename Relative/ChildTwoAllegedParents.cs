@@ -207,7 +207,7 @@ namespace Relative
 
             if (row.Zero.Count() == 1) // Гомозиготный локус
             {
-                row.DirectFormula = "{\\fs23\\i 1}";
+                row.DirectFormula = "{\\fs21\\i 1}";
                 row.DirectResult = 1;
                 row.ReversResult = Math.Pow(pa * (2 - pa), 2);
                 row.ReversFormula = ComputeOut.TPP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
@@ -215,7 +215,7 @@ namespace Relative
             }
             else // Локус гетерозиготный
             {
-                row.DirectFormula = "{\\fs23\\i 1}";
+                row.DirectFormula = "{\\fs21\\i 1}";
                 row.DirectResult = 1;
                 row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - 2 * pa * pb * 2 * pa * pb;
                 row.ReversFormula = ComputeOut.TPP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);

@@ -48,6 +48,7 @@
   <ItemGroup>
     <Compile Include="ChildAlleged.cs" />
     <Compile Include="ChildTwoAllegedParents.cs" />
+    <Compile Include="Direct.cs" />
     <Compile Include="RelativeCommon.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RelativeMenu.cs" />
