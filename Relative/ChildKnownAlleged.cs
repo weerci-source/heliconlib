@@ -96,7 +96,7 @@ namespace Relative
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
                     // Расчет ведется только по общим локусам
-                    if (l1 == null)
+                    if (l1 == null || l2 == null)
                         continue;
 
                     // Отмечаем общие аллели
@@ -169,32 +169,32 @@ namespace Relative
         {
             int c_count = row.Zero.Count();
            
-            // Ребенок гомозиготен => 1
-            if (c_count == 1)
-            {
-                row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                row.DirectResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
-
-                // Частоты аллелей ребенка 
-                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
-            }
-            else
-            {
-                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
-                if (a.Count() == 1)
+                // Ребенок гомозиготен => 1
+                if (c_count == 1)
                 {
-                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
-                    row.DirectFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
-                    row.DirectResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
+                    row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                    row.DirectResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
+
+                    // Частоты аллелей ребенка 
+                    row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
                 }
                 else
                 {
-                    row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                    row.DirectResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
-                }
+                    IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
+                    if (a.Count() == 1)
+                    {
+                        //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
+                        row.DirectFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
+                        row.DirectResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
+                    }
+                    else
+                    {
+                        row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                        row.DirectResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
+                    }
                 
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
-            }
+                    row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+                }
         }
 
         private void calc_R(ComputeRow row)

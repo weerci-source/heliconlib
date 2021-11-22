@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Converters;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -135,7 +136,7 @@ namespace LiteGL.Model
                 }
             }
         }
-        
+
         /// <summary>
         /// Список аллелей локуса
         /// </summary>
@@ -169,8 +170,9 @@ namespace LiteGL.Model
         /// </summary>
         private string _Mutant;
         public string Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
-        
+
         #endregion
+
 
         public static int Ordering(Locus a, Locus b)
         {
@@ -180,6 +182,73 @@ namespace LiteGL.Model
             return result;
         }
 
+        /// <summary>
+        /// Показывает является ли локус гомозиготным
+        /// </summary>
+        /// <param name="l">Локус о котором нужно знать - гомозиготен ли он</param>
+        /// <returns>True - если локус гомозиготен, false - если локус гетерозиготен или является смесью</returns>
+        public static bool IsGM(Locus l)
+        {
+            return l.Allelies.Count == 1;
+        }
+
+        /// <summary>
+        /// Сравнивает аллели двух локусов
+        /// </summary>
+        /// <param name="l1">Первый локус</param>
+        /// <param name="l2">Второй локус</param>
+        /// <returns>True - если аллели в локусах совпадают (по Id и Name), false - в обратном случае</returns>
+        public static bool IsEqualAllele(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        {
+            return a1.OrderBy(id => id).SequenceEqual(a2.OrderBy(id => id), new AlleleLocusIdNameComparer());
+        }
+
+        /// <summary>
+        /// Определяет, содержат ли локусы определенную аллель
+        /// </summary>
+        /// <param name="a">Аллель, для которой надо определить принадлежность локусу</param>
+        /// <returns>True - если аллель присуствует в локусе, false - если отсутствует</returns>
+        public static bool HasCommon(Allele a, IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        {
+            return a1.Intersect(a2, new AlleleIdNameComparer()).Contains(a);
+        }
+
+        /// <summary>
+        /// Возвращает разницу между множествами
+        /// </summary>
+        /// <param name="a1"></param>
+        /// <param name="a2"></param>
+        /// <returns></returns>
+        public static List<Allele> DiffAllelies(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        {
+            IEnumerable<Allele> intr = a1.Intersect(a2, new AlleleIdNameComparer());
+            return a1.Union(a2).Except(intr, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Возвращает список совпадающих аллелей локусов
+        /// </summary>
+        /// <param name="a1">Аллели первого локуса</param>
+        /// <param name="a2">Аллели второго локуса</param>
+        /// <returns>Список совпадающих аллелей</returns>
+        public static List<Allele> CommonAllelies(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        {
+            return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Возвращает список всех аллелей длокусов в порядке сортировки по Ord
+        /// </summary>
+        /// <param name="list">Аллели локусов</param>
+        /// <returns>Список одинаковых аллелей</returns>
+        public static List<Allele> AllAllelies(List<IEnumerable<Allele>> list)
+        {
+            IEnumerable<Allele> res = list.ElementAt(0);
+            for (int i = 1; i < list.Count; i++)
+                res.Union(list[i], new AlleleIdNameComparer());
+
+            return res.AlleleOrder().ToList();
+        }
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>

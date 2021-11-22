@@ -71,13 +71,13 @@ namespace Relative
                     */
                     if (row.Zero.Count() == 1) // Гомозиготный локус
                     {
-                        row.DirectFormula = ComputeOut.DIR(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                        row.DirectResult = row.Zero.ElementAt(0).Freq * row.Zero.ElementAt(0).Freq;
+                        row.DirectFormula = ComputeOut.P_GM(row.Zero.ElementAt(0), out double res);
+                        row.DirectResult = res;
                     }
                     else // Гетерозиготный локус
                     {
-                        row.DirectFormula = ComputeOut.DIR(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                        row.DirectResult = 2 * row.Zero.ElementAt(0).Freq * row.Zero.ElementAt(1).Freq;
+                        row.DirectFormula = ComputeOut.P_GT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), out double res);
+                        row.DirectResult = res;
                     }
 
                     ct.Add(row);

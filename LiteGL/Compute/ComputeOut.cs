@@ -18,11 +18,11 @@ namespace LiteGL.Compute
 
         #region Частоты
 
-        public static string Freq(Allele[] alleles, OutFormat format, bool withHeader = false)
+        public static string Freq(IList<Allele> alleles, OutFormat format, bool withHeader = false)
         {
             StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
-            for (int i = 0; i < alleles.Length; i++)
-                if (i < alleles.Length - 1)
+            for (int i = 0; i < alleles.Count; i++)
+                if (i < alleles.Count - 1)
                     sb.Append(format == OutFormat.Rtf ?
                             $@"\fs23{{\i p}}{{\i0\sub {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}; " :
                             $"P{alleles[i].Name}={alleles[i].Freq}; "
@@ -240,13 +240,66 @@ namespace LiteGL.Compute
 
         #region Helper
 
+        /// <summary>
+        /// Отображает имя (подстрочное)
+        /// </summary>
+        /// <param name="name">Имя аллели</param>
+        /// <returns>Имя аллеля в подстрочнике</returns>
         private static string pn(string name)
         {
             return $@"{{\fs23\i p\i0{{\sub {name}}}}}";
         }
+        /// <summary>
+        /// Отображает степень
+        /// </summary>
+        /// <param name="pow">Степень в которую возводится символ</param>
+        /// <returns>Надстрочный символ степени</returns>
         private static string pq(int pow)
         {
             return $@"{{\fs23\super {pow}}}";
+        }
+
+        /// <summary>
+        /// pa*pa - вероятность гомозиготного генотипа
+        /// </summary>
+        /// <param name="a"></param>
+        /// <returns></returns>
+        public static string P_GM(Allele a, out double res)
+        {
+            res = Math.Pow(a.Freq, 2);
+            return $@"{pn(a.Name)}{pq(2)}";
+        }
+
+        /// <summary>
+        /// 2 * pa * pb - вероятность гетерозиготного генотипа
+        /// </summary>
+        public static string P_GT(Allele a, Allele b, out double res)
+        {
+            res = 2 * a.Freq * b.Freq;
+            return $@"2{pn(a.Name)} {pn(b.Name)}";
+        }
+
+        /// <summary>
+        /// pa * (2 – pa) - вероятность генотипа с аллелем а
+        /// </summary>
+        /// <param name="a">Аллель</param>
+        /// <returns></returns>
+        public static string P_GA(Allele a, out double res)
+        {
+            res = a.Freq * (2 - a.Freq);
+            return $@"{pn(a.Name)}(2-{pn(a.Name)})";
+        }
+
+        /// <summary>
+        /// (pa+pb)*(2-pa+pb) - вероятность встречаемости генотипа с аллелем а или b
+        /// </summary>
+        /// <param name="a">Первый аллель</param>
+        /// <param name="b">Второй аллель</param>
+        /// <returns></returns>
+        public static string P_AB(Allele a, Allele b, out double res)
+        {
+            res = (a.Freq + b.Freq) * (2 - a.Freq + b.Freq);    
+            return $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)}))";
         }
 
         #endregion

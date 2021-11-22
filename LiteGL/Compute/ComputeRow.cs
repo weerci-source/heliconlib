@@ -60,27 +60,27 @@ namespace LiteGL.Compute
         /// <summary>
         /// Список аллелей смеси по которым ведется расчет
         /// </summary>
-        public IEnumerable<Allele> Zero { get; set; } = new List<Allele>();
+        public IList<Allele> Zero { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей первого лица
         /// </summary>
-        public IEnumerable<Allele> First { get; set; } = new List<Allele>();
+        public IList<Allele> First { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей второго лица
         /// </summary>
-        public IEnumerable<Allele> Second { get; set; } = new List<Allele>();
+        public IList<Allele> Second { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей третьего лица
         /// </summary>
-        public IEnumerable<Allele> Third { get; set; } = new List<Allele>();
+        public IList<Allele> Third { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Список аллелей третьего лица
         /// </summary>
-        public IEnumerable<Allele> Fourth { get; set; } = new List<Allele>();
+        public IList<Allele> Fourth { get; set; } = new List<Allele>();
 
         /// <summary>
         /// Частоты аллелей

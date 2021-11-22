@@ -19,6 +19,13 @@ namespace LiteGL.Converters
         {
             return new ObservableCollection<Locus>(((IEnumerable<Locus>)source).OrderBy(n => n, new SortLocusesLinq()));
         }
-
+        
+        /// <summary>
+        /// LINQ extension for sorting alleles
+        /// </summary>
+        public static ObservableCollection<Allele> AlleleOrder<T>(this IEnumerable<T> source)
+        {
+            return new ObservableCollection<Allele>(((IEnumerable<Allele>)source).OrderBy(n => n, new SortAlleleLinq()));
+        }
     }
 }
