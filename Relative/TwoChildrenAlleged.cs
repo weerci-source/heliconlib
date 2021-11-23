@@ -100,9 +100,9 @@ namespace Relative
                     ComputeRow row = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies.OrderBy(n=>n.Name).ToList(),
-                        First = l1.Allelies.OrderBy(n => n.Name).ToList(),
-                        Second = l2.Allelies.OrderBy(n => n.Name).ToList()
+                        Zero = item.Allelies,
+                        First = l1.Allelies,
+                        Second = l2.Allelies
                     };
 
                     // Если аллели в локусе для обоих детей совпадают, то расчет ведется также как и для случая 
@@ -231,7 +231,7 @@ namespace Relative
         private void _Calc_GT(ComputeRow row)
         {
             // Генотипы детей совпадают по первому аллелю и различны во втором
-            if (row.Zero[0] == row.First[0] && row.Zero[1] != row.First[1])
+            if (Allele.Equal(row.Zero[0], row.First[0]) && Allele.Equal(row.Zero[1], row.First[1]))
             {
                 // Вычисляем общую для первых четырех случаев обратную гипотезу
                 string res_ac_f = $"2 * {ComputeOut.P_GA(row.Zero[0], out double r_res)} * " +

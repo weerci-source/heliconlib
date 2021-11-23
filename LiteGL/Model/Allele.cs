@@ -78,6 +78,17 @@ namespace LiteGL.Model
             return a.Ord.CompareTo(b.Ord);
         }
 
+        /// <summary>
+        /// Проверяет равенство аллелей по идентификатору и имени
+        /// </summary>
+        /// <param name="a">Первая аллель</param>
+        /// <param name="a1">Второя аллель</param>
+        /// <returns>True - если оба аллеля одинаковы, false - если различны</returns>
+        public static bool Equal(Allele a, Allele a1)
+        {
+            return a.Id == a1.Id && a.Name == a1.Name;
+        }
+
     }
 
     /// <summary>

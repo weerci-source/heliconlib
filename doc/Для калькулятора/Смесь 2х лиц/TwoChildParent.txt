@@ -1,4 +1,52 @@
 Sample Name	Run Name	Panel	Marker	Dye	Allele 1	Allele 2	Allele 3	Allele 4	Allele 5	Allele 6	Allele#1	Allele#2	Allele#3	Allele#4	Allele#5	Allele#6	AE Reason For Change 1	AE Reason For Change 2	AE Reason For Change 3	AE Reason For Change 4	AE Reason For Change 5	ADO	ME	BIN	AN	BD	CC	OVL	GQ	UD1	UD4	UD5	UD7
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	CSF1PO		9																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D3S1358		14	17																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D5S818		9	13																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D7S820		10																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D8S1179		10	15																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D13S317		11	12																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D16S539		11	12																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D18S51		15	18																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D21S11		30																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	FGA		20	22																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	TH01		6	7																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	TPOX		8	11																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	vWA		16	17																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D2S1338		17																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D19S433		14																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	SE33		16	28.2																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D10S1248		14																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D12S391		17																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D1S1656		12	19.3																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D22S1045		11	15																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D2S441		10	14																											
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	AMEL		X																												
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	DYS391																														
+sled-1	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	Yindel																														
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	CSF1PO		10	12																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D3S1358		14	17																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D5S818		11																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D7S820		9	12																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D8S1179		10	14																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D13S317		8																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D16S539		9	11																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D18S51		14	17																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D21S11		29	31.2																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	FGA		23																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	TH01		8	9.3																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	TPOX		8																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	vWA		15	18																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D2S1338		21																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D19S433		14	15																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	SE33		21																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D10S1248		14	16																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D12S391		15	20																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D1S1656		13	17																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D22S1045		12	14																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D2S441		10	14																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	AMEL		X	Y																											
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	DYS391		10																												
+sled-2	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	Yindel		2																												
 Smes	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	CSF1PO		9	10																											
 Smes	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D3S1358		14	17																											
 Smes	Gribalev_39NV_GE-270_2016-02-06-18-21-42	GlobalFiler_Panel_v1	D5S818		9	11																											

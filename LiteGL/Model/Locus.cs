@@ -182,6 +182,7 @@ namespace LiteGL.Model
             return result;
         }
 
+       
         /// <summary>
         /// Показывает является ли локус гомозиготным
         /// </summary>
