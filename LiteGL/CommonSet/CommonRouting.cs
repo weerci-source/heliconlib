@@ -296,6 +296,27 @@ namespace LiteGL.CommonSet
             }
         }
 
+        public IEnumerable<Control> FindVisualChildren(Control depObj, string name)
+        {
+            if (depObj == null)
+                yield return null;
+
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(depObj); i++)
+            {
+
+                DependencyObject ctrl = VisualTreeHelper.GetChild(depObj, i);
+                
+                if (ctrl is Control child)
+                {
+                    if (child.Name == name)
+                        yield return child;
+
+                    foreach (Control childOfChild in FindVisualChildren(child, name))
+                        yield return childOfChild;
+                }
+            }
+        }
+
         /// <summary>
         /// Задается ширина по умолчанию для столбцов таблицы расчетов ComputeTable
         /// </summary>

@@ -247,6 +247,7 @@
             </ScrollViewer>
         </GroupBox>
         <GroupBox 
+            x:Name="gbOptions"
             Grid.Column="2" 
             Margin="4 0"
             Header="{x:Static cs:PluggersRes.blend_reports}">

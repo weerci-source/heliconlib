@@ -189,24 +189,38 @@ namespace Relative
                 row.DirectResult = res;
                 row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
                 row.ReversResult = res * res;
-                row.Freq = ComputeOut.Freq(row.Zero, row.First, lc.OutFormat.Rtf);
+                row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0] }, lc.OutFormat.Rtf);
+                return;
             }
+            
             // Если аллели первого и второго ребенка не совпадают
-            if (Locus.IncludeAnyAllelies(row.Zero, row.First))
+            if (!Locus.IncludeAnyAllelies(row.Zero, row.First))
             {
-                List<Allele> diff = Locus.DiffAllelies(row.First, row.Second);
-                List<Allele> all = Locus.AllAllelies(new List<IEnumerable<Allele>> { row.First, row.Second });
+                // Если генотип родителя состоит из первого аллеля первого ребенка и первого аллеля второго ребенка
+                if (row.Second[0] == row.Zero[0] && row.Second[1] == row.First[0])
+                {
+                    row.DirectFormula = ComputeOut.P_GT(row.Zero[0], row.First[1], out double res);
+                    row.DirectResult = res;
 
-                Allele a1 = diff[0];
-                Allele a2 = diff[1];
-                row.DirectFormula = ComputeOut.P_GT(a1, a2, out double res);
-                row.DirectResult = res;
+                    row.ReversFormula = $"2 * {ComputeOut.P_GT(row.Zero[0], row.First[0], out double res1)} * " +
+                        $"{ComputeOut.P_GT(row.Zero[0], row.First[1], out double res2)}";
+                    row.ReversResult = 2 * res1 * res2;
+                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First}), lc.OutFormat.Rtf);
+                    return;
+                }
+                // Если генотип родителя состоит из первого аллеля первого ребенка и второго аллеля второго ребенка
+                if (row.Zero[0] == row.Second[0] && row.First[1] == row.Second[1])
+                {
+                    row.DirectFormula = ComputeOut.P_GT(row.Zero[0], row.First[0], out double res);
+                    row.DirectResult = res;
 
-                row.ReversFormula = $"2 * {ComputeOut.P_GT(a, all[1], out double res1)} * {ComputeOut.P_GT(a, all[2], out double res2)}";
-                row.ReversResult = 2 * res1 * res2;
-                row.Freq = ComputeOut.Freq(all, lc.OutFormat.Rtf);
+                    row.ReversFormula = $"2 * {ComputeOut.P_GT(row.Zero[0], row.First[0], out double res1)} * " +
+                        $"{ComputeOut.P_GT(row.Zero[0], row.First[1], out double res2)}";
+                    row.ReversResult = 2 * res1 * res2;
+                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First }), lc.OutFormat.Rtf);
+                    return;
+                }
             }
-        
         }
 
         /// <summary>
@@ -272,7 +286,6 @@ namespace Relative
                     row.Freq = res_freq;
                     return;
                 }
-                return;
             }
 
             // Если генотип второго ребенка гомозиготен и не включает в себя аллели первого

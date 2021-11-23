@@ -103,6 +103,7 @@ namespace LiteGL.Compute
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
                 dc.SelectMethodCommand.Execute(rb.DataContext);
+                Common.Routing.FindVisualChildren<RadioButton>(gbOptions).Where(n=>n.Visibility == Visibility.Visible).ElementAt(0).IsChecked = true;
             }
         }
 
