@@ -200,7 +200,7 @@ namespace LiteGL.Model
         /// <returns>True - если аллели в локусах совпадают (по Id и Name), false - в обратном случае</returns>
         public static bool IsEqualAllele(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
         {
-            return a1.OrderBy(id => id).SequenceEqual(a2.OrderBy(id => id), new AlleleLocusIdNameComparer());
+            return a1.AlleleOrder().SequenceEqual(a2.AlleleOrder(), new AlleleLocusIdNameComparer());
         }
 
         /// <summary>
@@ -245,7 +245,7 @@ namespace LiteGL.Model
         {
             IEnumerable<Allele> res = list.ElementAt(0);
             for (int i = 1; i < list.Count; i++)
-                res.Union(list[i], new AlleleIdNameComparer());
+                res = res.Union(list[i], new AlleleIdNameComparer());
 
             return res.AlleleOrder().ToList();
         }

@@ -254,5 +254,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string p_mut { get; set; } = "мут.";
 
+        /// <summary>
+        /// The genotype of the alleged parent must contain alleles of each of the children, Генотип предполагаемого родителя должен содержать аллели каждого из детей
+        /// </summary>
+        public static string r_list_allele_error_1 { get; set; } = "Генотип предполагаемого родителя должен содержать аллели каждого из детей";
+
     }
 }
