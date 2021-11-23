@@ -249,6 +249,28 @@ namespace LiteGL.Model
 
             return res.AlleleOrder().ToList();
         }
+
+        /// <summary>
+        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
+        /// </summary>
+        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
+        /// <param name="la">Список аллелей локуса</param>
+        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
+        public static bool IncludeAnyAllelies(IList<Allele> a, IList<Allele> la)
+        {
+            return a.Intersect(la, new AlleleIdNameComparer()).Any();
+        }
+
+        /// <summary>
+        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
+        /// </summary>
+        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
+        /// <param name="la">Список аллелей локуса</param>
+        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
+        public static bool IncludeAllAllelies(List<Allele> a, IList<Allele> la)
+        {
+            return a.Except(la, new AlleleIdNameComparer()).Count() == 0;
+        }
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>
