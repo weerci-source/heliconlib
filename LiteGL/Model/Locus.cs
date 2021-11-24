@@ -182,7 +182,7 @@ namespace LiteGL.Model
             return result;
         }
 
-       
+
         /// <summary>
         /// Показывает является ли локус гомозиготным
         /// </summary>
@@ -204,18 +204,9 @@ namespace LiteGL.Model
             return a1.AlleleOrder().SequenceEqual(a2.AlleleOrder(), new AlleleLocusIdNameComparer());
         }
 
-        /// <summary>
-        /// Определяет, содержат ли локусы определенную аллель
-        /// </summary>
-        /// <param name="a">Аллель, для которой надо определить принадлежность локусу</param>
-        /// <returns>True - если аллель присуствует в локусе, false - если отсутствует</returns>
-        public static bool HasCommon(Allele a, IEnumerable<Allele> a1, IEnumerable<Allele> a2)
-        {
-            return a1.Intersect(a2, new AlleleIdNameComparer()).Contains(a);
-        }
 
         /// <summary>
-        /// Возвращает разницу между множествами
+        /// Возвращает разницу между множествами в порядке сортировки
         /// </summary>
         /// <param name="a1"></param>
         /// <param name="a2"></param>
@@ -227,7 +218,7 @@ namespace LiteGL.Model
         }
 
         /// <summary>
-        /// Возвращает список совпадающих аллелей локусов
+        /// Возвращает список совпадающих аллелей локусов в порядке сортировки
         /// </summary>
         /// <param name="a1">Аллели первого локуса</param>
         /// <param name="a2">Аллели второго локуса</param>
@@ -238,17 +229,30 @@ namespace LiteGL.Model
         }
 
         /// <summary>
-        /// Возвращает список всех аллелей длокусов в порядке сортировки по Ord
+        /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord
         /// </summary>
         /// <param name="list">Аллели локусов</param>
         /// <returns>Список одинаковых аллелей</returns>
-        public static List<Allele> AllAllelies(List<IEnumerable<Allele>> list)
+        public static List<Allele> AllAllelies(List<IList<Allele>> list)
         {
             IEnumerable<Allele> res = list.ElementAt(0);
             for (int i = 1; i < list.Count; i++)
                 res = res.Union(list[i], new AlleleIdNameComparer());
 
             return res.AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Из аллелей from вычитает аллели to
+        /// </summary>
+        /// <param name="from">Набор аллелей из которых происходит вычитание</param>
+        /// <param name="to">Набор аллелей, которые вычитаются</param>
+        /// <returns>Набор аллелй from за исключением аллелей to</returns>
+        public static List<Allele> MinusAllelies(List<IList<Allele>> from, List<IList<Allele>> to)
+        {
+            var toAll = to.SelectMany(n => n);
+            var fromAll = from.SelectMany(n => n);
+            return fromAll.Except(toAll).AlleleOrder().ToList();
         }
 
         /// <summary>
@@ -263,7 +267,7 @@ namespace LiteGL.Model
         }
 
         /// <summary>
-        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
+        /// Определяет, включает ли локус все из переданных аллелей
         /// </summary>
         /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
         /// <param name="la">Список аллелей локуса</param>
