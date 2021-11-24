@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -92,8 +93,8 @@ namespace Relative
                     ComputeRow row = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies,
-                        First = l1.Allelies,
+                        Zero = item.Allelies.AlleleOrder(),
+                        First = l1.Allelies.AlleleOrder(),
                     };
 
                     if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)

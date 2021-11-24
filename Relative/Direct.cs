@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -61,7 +62,7 @@ namespace Relative
                     ComputeRow row = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies,
+                        Zero = item.Allelies.AlleleOrder(),
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                     };
 

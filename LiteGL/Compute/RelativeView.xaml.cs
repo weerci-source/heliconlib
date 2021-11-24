@@ -104,6 +104,7 @@ namespace LiteGL.Compute
             {
                 dc.SelectMethodCommand.Execute(rb.DataContext);
                 Common.Routing.FindVisualChildren<RadioButton>(gbOptions).Where(n=>n.Visibility == Visibility.Visible).ElementAt(0).IsChecked = true;
+                SetFielsWidth(dc);
             }
         }
 
@@ -124,18 +125,23 @@ namespace LiteGL.Compute
                         break;
                 }
 
-                gvcLocus.Width = dc.CurrentMethod.Fields[ComputeFields.Locus].Width;
-                gvcZero.Width = dc.CurrentMethod.Fields[ComputeFields.Zero].Width;
-                gvcFirst.Width = dc.CurrentMethod.Fields[ComputeFields.First].Width;
-                gvcSecond.Width = dc.CurrentMethod.Fields[ComputeFields.Second].Width;
-                gvcThird.Width = dc.CurrentMethod.Fields[ComputeFields.Third].Width;
-                gvcFourth.Width = dc.CurrentMethod.Fields[ComputeFields.Fourth].Width;
-                gvcFreq.Width = dc.CurrentMethod.Fields[ComputeFields.Freq].Width;
-                gvcFormula.Width = dc.CurrentMethod.Fields[ComputeFields.Formula].Width;
-                gvcReversFormula.Width = dc.CurrentMethod.Fields[ComputeFields.ReversFormula].Width;
-                gvcResult.Width = dc.CurrentMethod.Fields[ComputeFields.Result].Width;
-                gvcRevers.Width = dc.CurrentMethod.Fields[ComputeFields.Revers].Width;
+                SetFielsWidth(dc);
             }
+        }
+
+        private void SetFielsWidth(RelativeVM dc)
+        {
+            gvcLocus.Width = dc.CurrentMethod.Fields[ComputeFields.Locus].Width;
+            gvcZero.Width = dc.CurrentMethod.Fields[ComputeFields.Zero].Width;
+            gvcFirst.Width = dc.CurrentMethod.Fields[ComputeFields.First].Width;
+            gvcSecond.Width = dc.CurrentMethod.Fields[ComputeFields.Second].Width;
+            gvcThird.Width = dc.CurrentMethod.Fields[ComputeFields.Third].Width;
+            gvcFourth.Width = dc.CurrentMethod.Fields[ComputeFields.Fourth].Width;
+            gvcFreq.Width = dc.CurrentMethod.Fields[ComputeFields.Freq].Width;
+            gvcFormula.Width = dc.CurrentMethod.Fields[ComputeFields.Formula].Width;
+            gvcReversFormula.Width = dc.CurrentMethod.Fields[ComputeFields.ReversFormula].Width;
+            gvcResult.Width = dc.CurrentMethod.Fields[ComputeFields.Result].Width;
+            gvcRevers.Width = dc.CurrentMethod.Fields[ComputeFields.Revers].Width;
         }
     }
 }

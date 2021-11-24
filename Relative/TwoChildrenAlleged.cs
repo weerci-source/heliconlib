@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -8,8 +9,6 @@ using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using lc = LiteGL.Compute;
 
 namespace Relative
@@ -95,14 +94,14 @@ namespace Relative
                     }
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { l2.Allelies, item.Allelies, l1.Allelies});
 
                     ComputeRow row = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies,
-                        First = l1.Allelies,
-                        Second = l2.Allelies
+                        Zero = item.Allelies.AlleleOrder(),
+                        First = l1.Allelies.AlleleOrder(),
+                        Second = l2.Allelies.AlleleOrder()
                     };
 
                     // Если аллели в локусе для обоих детей совпадают, то расчет ведется также как и для случая 
@@ -118,13 +117,14 @@ namespace Relative
                             _Calc_GM(row);
                         else
                             _Calc_GT(row);
-                        row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
                     }
+                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second}), lc.OutFormat.Rtf);
 
                     Debug.WriteLine($"Direct formula: {row.DirectFormula}");
                     Debug.WriteLine($"Direct result: {row.DirectResult}");
                     Debug.WriteLine($"Reverse formula: {row.ReversFormula}");
-                    Debug.WriteLine($"Reverse formula: {row.ReversResult}");
+                    Debug.WriteLine($"Reverse result: {row.ReversResult}");
+                    Debug.WriteLine($"Freuqency: {row.Freq}");
                     Debug.WriteLine("");
 
 
@@ -164,7 +164,7 @@ namespace Relative
         {
             List<Allele> ca = Locus.CommonAllelies(row.Zero, row.First);
 
-            // Если есть совпадающие аллели
+            // Если у детей есть совпадающие аллели
             if (ca.Count > 0)
             {
                 // Если аллели локуса второго ребенка и родителя совпадают
@@ -175,7 +175,6 @@ namespace Relative
                     string _2papb = ComputeOut.P_GT(row.Zero[0], Locus.DiffAllelies(row.First, row.Zero)[0], out double res1);
                     row.ReversFormula = $"2 * {ComputeOut.P_GA(row.Zero[0], out res)} * {_2papb} - {_2papb} * {_2papb}";
                     row.ReversResult = row.DirectResult * res1 - (res1 * res1);
-                    row.Freq = ComputeOut.Freq(row.First, lc.OutFormat.Rtf);
                 }
                 else
                 {
@@ -183,7 +182,6 @@ namespace Relative
                     row.DirectResult = res;
                     row.ReversFormula = $"2 * {ComputeOut.P_GA(row.Zero[0], out double res1)} * {row.DirectFormula} - {row.DirectFormula} * {row.DirectFormula}";
                     row.ReversResult = 2 * res1 * res - (res * res);
-                    row.Freq = ComputeOut.Freq(row.First, lc.OutFormat.Rtf);
                 }
                 return;
             }
@@ -195,7 +193,6 @@ namespace Relative
                 row.DirectResult = res;
                 row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
                 row.ReversResult = res * res;
-                row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0] }, lc.OutFormat.Rtf);
                 return;
             }
 
@@ -212,7 +209,6 @@ namespace Relative
                 row.ReversFormula = $"2 * {ComputeOut.P_GT(all[0], all[1], out double res1)} * " +
                     $"{ComputeOut.P_GT(all[0], all[2], out double res2)}";
                 row.ReversResult = 2 * res1 * res2;
-                row.Freq = ComputeOut.Freq(all, lc.OutFormat.Rtf);
                 return;
             }
         }
@@ -235,7 +231,6 @@ namespace Relative
                     $"{ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double r_res2)} * " +
                     $"{ComputeOut.P_GT(row.First[0], row.First[1], out double r_res3)}";
                 double res_ac_r = 2 * r_res * r_res1 + 2 * r_res2 * r_res3;
-                string res_freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First }), lc.OutFormat.Rtf);
 
                 //Если генотип первого ребенка равен генотипу предполагаемого родителя
                 if (Locus.IsEqualAllele(row.Zero, row.Second))
@@ -244,8 +239,7 @@ namespace Relative
                         $"{ComputeOut.P_GT(row.Zero[1], row.First[1], out double res1)}";
                     row.DirectResult = res + res1;
                     row.ReversFormula = res_ac_f;
-                    row.DirectResult = res_ac_r;
-                    row.Freq = res_freq;
+                    row.ReversResult = res_ac_r;
                     return;
                 }
 
@@ -257,7 +251,6 @@ namespace Relative
                     row.DirectResult = res + res1;
                     row.ReversFormula = res_ac_f;
                     row.ReversResult = res_ac_r;
-                    row.Freq = res_freq;
                     return;
                 }
 
@@ -270,7 +263,6 @@ namespace Relative
                     row.DirectResult = res;
                     row.ReversFormula = res_ac_f;
                     row.ReversResult = res_ac_r;
-                    row.Freq = res_freq;
                 }
                 else
                 {
@@ -279,9 +271,8 @@ namespace Relative
                     row.DirectResult = res;
                     row.ReversFormula = res_ac_f;
                     row.ReversResult = res_ac_r;
-                    row.Freq = res_freq;
-                    return;
                 }
+                return;
             }
 
             // Если генотипы детей имеют общие аллели и второй ребенок гомозиготен
@@ -295,7 +286,6 @@ namespace Relative
                     string _2papb = ComputeOut.P_GT(row.Zero[0], Locus.DiffAllelies(row.First, row.Second)[0], out double res1);
                     row.ReversFormula = $"2 * {ComputeOut.P_GA(row.Zero[0], out res)} * {_2papb} - {_2papb} * {_2papb}";
                     row.ReversResult = row.DirectResult * res1 - (res1 * res1);
-                    row.Freq = ComputeOut.Freq(row.First, lc.OutFormat.Rtf);
                 }
                 else
                 {
@@ -303,7 +293,6 @@ namespace Relative
                     row.DirectResult = res;
                     row.ReversFormula = $"2 * {ComputeOut.P_GA(row.Zero[0], out double res1)} * {row.DirectFormula} - {row.DirectFormula} * {row.DirectFormula}";
                     row.ReversResult = 2 * res1 * res - (res * res);
-                    row.Freq = ComputeOut.Freq(row.First, lc.OutFormat.Rtf);
                 }
                 return;
             }
@@ -320,7 +309,10 @@ namespace Relative
                 string res_ac_f = $"2 * {ComputeOut.P_GT(row.Second[0], row.Second[1], out double r_res)} * " +
                     $"{ComputeOut.P_GT(diff[0], diff[1], out double r_res1)}";
                 double res_ac_r = 2 * r_res * r_res1;
-                string res_freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First }), lc.OutFormat.Rtf);
+
+                row.ReversFormula = res_ac_f;
+                row.ReversResult = res_ac_r;
+
                 return;
             }
 
@@ -333,7 +325,6 @@ namespace Relative
                     $"2 * {ComputeOut.P_GT(row.Zero[1], row.First[0], out double r_res2)} * " +
                     $"{ComputeOut.P_GT(row.Zero[1], row.First[1], out double r_res3)}";
                 double res_ac_r = 2 * r_res * r_res1 + 2 * r_res2 * r_res3;
-                string res_freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First }), lc.OutFormat.Rtf);
 
                 // Из генотипов детей вычитаем генотип родителя
                 List<Allele> diff = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First },
@@ -342,8 +333,7 @@ namespace Relative
                 row.DirectFormula = ComputeOut.P_GT(diff[0], diff[1], out double res);
                 row.DirectResult = res;
                 row.ReversFormula = res_ac_f;
-                row.DirectResult = res_ac_r;
-                row.Freq = res_freq;
+                row.ReversResult = res_ac_r;
                 return;
             }
         }
