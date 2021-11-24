@@ -30,6 +30,10 @@ namespace Relative
             /// Двое детей и один предполагаемый родитель
             /// </summary>
             public const int CCA_ORD = 104;
+            /// <summary>
+            /// Трое детей и один предполагаемый родитель
+            /// </summary>
+            public const int CCCA_ORD = 105;
         }
 
         public static class Type

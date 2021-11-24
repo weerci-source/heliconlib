@@ -41,7 +41,7 @@ namespace Relative
         }
 
         /// <summary>
-        /// Два ребенка и один предполагаемый родитель Пособие стр. 69
+        /// Два ребенка и один предполагаемый родитель Пособие стр. 62
         /// В случае, когда генотипы двух детей в исследуемом локусе совпадают, то определение вероятностей проводят так же, как и для 
         /// случая, когда устанавливается родство между одним ребенком и одним предполагаемым родителем.
         /// Когда генотипы детей различются возможны две гипотезы:
@@ -106,7 +106,7 @@ namespace Relative
 
                     // Если аллели в локусе для обоих детей совпадают, то расчет ведется также как и для случая 
                     // ребенок - один предполагаемый родитель
-                    if (Locus.IsEqualAllele(row.Zero, row.First))
+                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
                     {
                         CommonMethods.CA_R(row);
                     }
@@ -168,7 +168,7 @@ namespace Relative
             if (ca.Count > 0)
             {
                 // Если аллели локуса второго ребенка и родителя совпадают
-                if (Locus.IsEqualAllele(row.First, row.Second))
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
                 {
                     row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
                     row.DirectResult = 2 * res;
@@ -233,7 +233,7 @@ namespace Relative
                 double res_ac_r = 2 * r_res * r_res1 + 2 * r_res2 * r_res3;
 
                 //Если генотип первого ребенка равен генотипу предполагаемого родителя
-                if (Locus.IsEqualAllele(row.Zero, row.Second))
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
                 {
                     row.DirectFormula = $"{ComputeOut.P_GT(row.Zero[0], row.First[1], out double res)} + " +
                         $"{ComputeOut.P_GT(row.Zero[1], row.First[1], out double res1)}";
@@ -244,7 +244,7 @@ namespace Relative
                 }
 
                 // Если генотип второго ребенка равен генотипу родителя
-                if (Locus.IsEqualAllele(row.First, row.Second))
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
                 {
                     row.DirectFormula = $"2 * {ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res)} + " +
                         $"{ComputeOut.P_GT(row.Zero[1], row.First[1], out double res1)}";
@@ -279,7 +279,7 @@ namespace Relative
             if (ca.Count > 0 && row.First.Count == 1)
             {
                 // Если аллели локуса первого ребенка и родителя совпадают
-                if (Locus.IsEqualAllele(row.Zero, row.Second))
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
                 {
                     row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
                     row.DirectResult = 2 * res;

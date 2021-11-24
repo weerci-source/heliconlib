@@ -54,6 +54,7 @@
     <Compile Include="RelativeCommon.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RelativeMenu.cs" />
+    <Compile Include="ThreeChildAlleged.cs" />
     <Compile Include="TwoChildrenAlleged.cs" />
   </ItemGroup>
   <ItemGroup>

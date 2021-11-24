@@ -1,0 +1,53 @@
+Sample Name	Run Name	Panel	Marker	Dye	Allele 1	Allele 2	Allele 3	Allele 4	Allele 5	Allele 6	Allele#1	Allele#2	Allele#3	Allele#4	Allele#5	Allele#6	AE Reason For Change 1	AE Reason For Change 2	AE Reason For Change 3	AE Reason For Change 4	AE Reason For Change 5	ADO	ME	BIN	AN	BD	CC	OVL	GQ	UD1	UD4	UD5	UD7
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	CSF1PO		10																												
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D3S1358		16																												
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D5S818		10																												
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D7S820		9																												
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D8S1179		11	13																											
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D13S317		10	12																											
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D16S539		10	11																											
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D18S51		13	16																											
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D21S11		28	29																											
+Face-1			FGA		18	19																											
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	AMEL		X	Y																											
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS391		10																												
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS570		18																												
+Face-1	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS576		18																												
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	CSF1PO		10																												
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D3S1358		16																												
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D5S818		10	11																											
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D7S820		9	10																											
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D8S1179		11																												
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D13S317		10																												
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D16S539		10	11																											
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D18S51		13	16																											
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D21S11		28																												
+Face-2			FGA		18	20																											
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	AMEL		X																												
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS391																														
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS570																														
+Face-2	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS576																														
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	CSF1PO		10																												
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D3S1358		15	16																											
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D5S818		11																												
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D7S820		9	10																											
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D8S1179		13																												
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D13S317		10	12																											
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D16S539		11																												
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D18S51		13	16																											
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D21S11		29																												
+Face-3			FGA		19	20																											
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	AMEL		X																												
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS391																														
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS570																														
+Face-3	Gribalev_E_GE-291_2017-01-12-21-28-56	PowerPlex_Fusion_6C_Panels_IDX_v1.2	DYS576																														
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	CSF1PO		10																												
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D3S1358		16	15																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D5S818		10	11																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D7S820		9	10																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D8S1179		11	13																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D13S317		10	12																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D16S539		10	11																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D18S51		13	16																											
+smes	Gribalev_E_GE-292._2017-01-24-23-00-09	PowerPlex_Fusion_6C_Panels_IDX_v1.2	D21S11		28	29																											
+smes			FGA		18	20																											

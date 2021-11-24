@@ -194,16 +194,24 @@ namespace LiteGL.Model
         }
 
         /// <summary>
-        /// Сравнивает аллели двух локусов
+        /// Проверяет на совпадение (по количеству, по идентификату и по имени) аллели переданных локусов. Порядок аллелей в локусах не важен
         /// </summary>
-        /// <param name="l1">Первый локус</param>
-        /// <param name="l2">Второй локус</param>
-        /// <returns>True - если аллели в локусах совпадают (по Id и Name), false - в обратном случае</returns>
-        public static bool IsEqualAllele(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        /// <param name="list">Список локусов, в которых проверяются аллели</param>
+        /// <returns>True - если аллели в локусах совпадают (по Id, Name и по количеству), false - в обратном случае</returns>
+        public static bool IsEqualAllele(List<IEnumerable<Allele>> list)
         {
-            return a1.AlleleOrder().SequenceEqual(a2.AlleleOrder(), new AlleleLocusIdNameComparer());
-        }
+            if (list == null)
+                return false;
 
+            if (list.Count == 1)
+                return true;
+
+            for (int i = 1; i < list.Count; i++)
+                if (!list[0].AlleleOrder().SequenceEqual(list[i].AlleleOrder(), new AlleleLocusIdNameComparer()))
+                    return false;
+
+            return true;
+        }
 
         /// <summary>
         /// Возвращает разницу между множествами в порядке сортировки
