@@ -128,7 +128,7 @@
                 >
                 <MenuItem 
                     x:Name="miOpenCognation"
-                    Command="{Binding OpenCognationCommand}" 
+                    Command="{Binding OpenCognationVMCommand}" 
                     Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" 
                     InputGestureText="Ctrl+R">
                     <MenuItem.Icon>
