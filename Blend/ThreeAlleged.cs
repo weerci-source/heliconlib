@@ -9,6 +9,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
 using System.Windows;
+using LiteGL.Converters;
 
 namespace Blend
 {
@@ -94,10 +95,10 @@ namespace Blend
                     ComputeRow cr = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies,
-                        First = l1.Allelies,
-                        Second = l2.Allelies,
-                        Third = l3.Allelies,
+                        Zero = item.Allelies.AlleleOrder(),
+                        First = l1.Allelies.AlleleOrder(),
+                        Second = l2.Allelies.AlleleOrder(),
+                        Third = l3.Allelies.AlleleOrder(),
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf),
                     };
 

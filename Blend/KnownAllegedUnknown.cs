@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -93,9 +94,9 @@ namespace Blend
                     {
 
                         Locus = item,
-                        Zero = item.Allelies,
-                        First = l1.Allelies,
-                        Second = l2.Allelies,
+                        Zero = item.Allelies.AlleleOrder(),
+                        First = l1.Allelies.AlleleOrder(),
+                        Second = l2.Allelies.AlleleOrder(),
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
 
                     };

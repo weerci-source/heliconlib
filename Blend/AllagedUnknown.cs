@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -85,9 +86,9 @@ namespace Blend
                     ComputeRow cr = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies,
-                        First = l1.Allelies,
-                        Second = item.Allelies.Except(l1.Allelies, new AlleleIdNameComparer()),
+                        Zero = item.Allelies.AlleleOrder(),
+                        First = l1.Allelies.AlleleOrder(),
+                        Second = item.Allelies.Except(l1.Allelies, new AlleleIdNameComparer()).AlleleOrder().ToList(),
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                     };
 
