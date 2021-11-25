@@ -117,7 +117,15 @@ namespace LiteGL.Data
             using (SQLiteCommand cmd = Fb.Res.CreateCommand())
             {
                 cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = '{ct}'";
-                return cmd.ExecuteScalar()?.ToString();
+                string res = cmd.ExecuteScalar()?.ToString();
+                
+                if (string.IsNullOrEmpty(res))
+                {
+                    cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = 'empty'";
+                    res = cmd.ExecuteScalar()?.ToString();
+                }
+
+                return res;
             }
         }
 

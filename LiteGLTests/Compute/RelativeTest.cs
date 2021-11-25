@@ -91,6 +91,26 @@ namespace LiteGLTests.Compute
         }
 
         /// <summary>
+        /// Двое детей и один предполагаемый родитель
+        /// </summary>
+        [TestMethod()]
+        public void TwoChildrenAllegedTest()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("TwoChildParent.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new TwoChildrenAlleged();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "sled-1");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "sled-2");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("6,872E-059", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+        }
+
+        /// <summary>
         /// Трое детей и один предполагаемый родитель
         /// </summary>
         [TestMethod()]
@@ -99,9 +119,9 @@ namespace LiteGLTests.Compute
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("ThreeChild.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ThreeChildAlleged();
-            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
-            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
             cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
             cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
 
             cm.Compute(ct);

@@ -3,11 +3,8 @@ using LiteGL.Data;
 using LiteGL.Reports;
 using LiteGL.Research;
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Input;
 
 namespace LiteGL.Compute
@@ -150,7 +147,7 @@ namespace LiteGL.Compute
                             new ReportToWord().Upload(text?
                                 .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1/resultMath))
+                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / resultMath))
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
                             break;
                         case "r_child_alleged":
@@ -185,6 +182,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
+
                             break;
                     }
                 }
