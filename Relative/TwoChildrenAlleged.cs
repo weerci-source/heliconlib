@@ -171,7 +171,7 @@ namespace Relative
                 if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
                 {
                     row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
-                    row.DirectResult = 2 * res;
+                    row.DirectResult = res;
                     string _2papb = ComputeOut.P_GT(row.Zero[0], Locus.DiffAllelies(row.First, row.Zero)[0], out double res1);
                     row.ReversFormula = $"2 * {ComputeOut.P_GA(row.Zero[0], out res)} * {_2papb} - {_2papb} * {_2papb}";
                     row.ReversResult = row.DirectResult * res1 - (res1 * res1);
