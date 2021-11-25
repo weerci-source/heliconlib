@@ -37,10 +37,9 @@ namespace LiteGL
             InitializeComponent();
             this.DataContext = new MainVM(mdiPanel);
             profileFl = new FixList(lvProjectProfileView, lvProjectProfileView.SelectedItem, Dispatcher);
-            LoadPluggers();
         }
 
-        private void LoadPluggers()
+        public void LoadPluggers()
         {
             try
             {

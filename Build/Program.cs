@@ -19,7 +19,8 @@ namespace Build
                 Console.WriteLine("Clear output directory");
                 if (Directory.Exists(set.OutDir))
                     Directory.Delete(set.OutDir, true);
-                Directory.CreateDirectory(set.OutDir);
+                DirectoryInfo di = Directory.CreateDirectory(set.OutDir);
+                Directory.CreateDirectory($"{di.FullName}\\plugs");
 
                 Console.WriteLine("Устанавливается очередная версия программы");
                 Common.SetVersion(set);

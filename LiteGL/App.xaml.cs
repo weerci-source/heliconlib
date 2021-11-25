@@ -34,14 +34,19 @@ namespace LiteGL
             }
 
 #if TRIAL
-            new MainWindow().Show();
+            MainWindow main = new MainWindow();
+            main.LoadPluggers();
+            main.Show();
             SCHandler.Item.ActivateAdmin(false);
             SCHandler.Item.ActivateModerator(false);
 
             Trial.Check();
 
-#elif NACCESS
-            new MainWindow().Show();
+
+//#elif NACCESS
+            MainWindow main = new MainWindow();
+            main.LoadPluggers();
+            main.Show();
             SCHandler.Item.ActivateAdmin(true);
             SCHandler.Item.ActivateModerator(true);
 #else
@@ -54,6 +59,7 @@ namespace LiteGL
             {
                 MainWindow main = new MainWindow();
                 Current.MainWindow = main;
+                main.LoadPluggers();
                 main.Show();
             }
             else
@@ -76,6 +82,7 @@ namespace LiteGL
         {
             MainWindow main = new MainWindow();
             Current.MainWindow = main;
+            main.LoadPluggers();
             main.Show();
             App.Current.Windows[0].Close();
         }

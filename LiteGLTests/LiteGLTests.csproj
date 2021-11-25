@@ -173,6 +173,7 @@
     <Compile Include="CommonSet\ErrorHandlingTests.cs" />
     <Compile Include="CommonSet\SCTests.cs" />
     <Compile Include="CommonSet\TrialTests.cs" />
+    <Compile Include="Compute\RelativeTest.cs" />
     <Compile Include="Data\FbDictionaryTests.cs" />
     <Compile Include="Data\FbProfileTests.cs" />
     <Compile Include="Data\FbTests.cs" />
@@ -204,6 +205,10 @@
     <ProjectReference Include="..\LiteGL\LiteGL.csproj">
       <Project>{10369E7F-C52E-4F2A-A0F5-A2BA5B86CD19}</Project>
       <Name>LiteGL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Relative\Relative.csproj">
+      <Project>{E74C4F76-0E46-4D2B-9D31-BDCCBBAEB48A}</Project>
+      <Name>Relative</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

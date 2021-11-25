@@ -2,13 +2,14 @@
 using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Relative;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Relative
+namespace LiteGLTests.Compute
 {
     /// <summary>
     /// Класс содержит методы для тестирования правильности расчетов реализованных в Relative.dll
@@ -93,7 +94,7 @@ namespace Relative
         /// Трое детей и один предполагаемый родитель
         /// </summary>
         [TestMethod()]
-        public void ThreeChildrenAllegedTest ()
+        public void ThreeChildrenAllegedTest()
         {
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("ThreeChild.txt");
             ComputeTable ct = new ComputeTable();
@@ -111,4 +112,5 @@ namespace Relative
         }
 
     }
+
 }
