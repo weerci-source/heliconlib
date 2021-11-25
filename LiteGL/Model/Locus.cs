@@ -73,7 +73,7 @@ namespace LiteGL.Model
             }
             set
             {
-                string s = value.Trim();
+                string s = value?.Trim();
                 if (s != name)
                 {
                     name = s;

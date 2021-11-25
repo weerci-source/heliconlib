@@ -298,7 +298,7 @@ namespace LiteGL.Compute
         /// <returns></returns>
         public static string P_AB(Allele a, Allele b, out double res)
         {
-            res = (a.Freq + b.Freq) * (2 - a.Freq + b.Freq);    
+            res = (a.Freq + b.Freq) * (2 - (a.Freq + b.Freq));    
             return $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)}))";
         }
 

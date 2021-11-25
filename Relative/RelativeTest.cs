@@ -1,0 +1,114 @@
+﻿using LiteGL.Compute;
+using LiteGL.Data;
+using LiteGL.Model;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Relative
+{
+    /// <summary>
+    /// Класс содержит методы для тестирования правильности расчетов реализованных в Relative.dll
+    /// </summary>
+    [TestClass()]
+    public class RelativeTest
+    {
+        /// <summary>
+        /// Прямая идентификация - вероятность случайного совпадения
+        /// </summary>
+        [TestMethod()]
+        public void DirectTest()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new Direct();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("6,133E-037", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,630E+036", ct.InvertDirect.ToString("E3"));
+        }
+
+        /// <summary>
+        /// Ребенок и один предполагаемый родитель
+        /// </summary>
+        [TestMethod()]
+        public void ChildAllegedTest()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new ChildAlleged();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "mama");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
+        }
+
+        /// <summary>
+        /// Два предполагаемых родителя
+        /// </summary>
+        [TestMethod()]
+        public void TwoAllegedParentsTest()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new ChildTwoAllegedParents();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "mama");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "papa");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("6,003E-025", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,666E+024", ct.InvertDirect.ToString("E3"));
+        }
+
+        /// <summary>
+        /// Ребенок, один известный и один предполагаемый родитель
+        /// </summary>
+        [TestMethod()]
+        public void ChildKnownAllegedTest()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new ChildKnownAlleged();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "mama");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "papa");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("5,460E-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,832E+014", ct.InvertDirect.ToString("E3"));
+        }
+
+        /// <summary>
+        /// Трое детей и один предполагаемый родитель
+        /// </summary>
+        [TestMethod()]
+        public void ThreeChildrenAllegedTest ()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("ThreeChild.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new ThreeChildAlleged();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+        }
+
+    }
+}
