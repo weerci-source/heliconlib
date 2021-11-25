@@ -170,10 +170,10 @@ namespace Relative
         /// <param name="row"></param>
         private void _Calc_GM(ComputeRow row)
         {
-            List<Allele> ca = Locus.CommonAllelies(row.First, row.Second);
+            List<Allele> ca = Locus.CommonAllelies(row.Zero, row.Second);
 
-            // Если у второго и третьего ребенка есть совпадающие аллели и они гетерозиготны
             if (ca.Count > 0 && row.First.Count > 1 && row.Second.Count > 1)
+            // Если у перового и третьего ребенка есть совпадающие аллели и они гетерозиготны
             {
 
                 row.DirectFormula = ComputeOut.P_GT(row.Second[0], row.Second[1], out double res);
