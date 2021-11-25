@@ -43,7 +43,7 @@ namespace LiteGL
             Trial.Check();
 
 
-//#elif NACCESS
+#elif NACCESS
             MainWindow main = new MainWindow();
             main.LoadPluggers();
             main.Show();

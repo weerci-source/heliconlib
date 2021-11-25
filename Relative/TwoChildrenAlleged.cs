@@ -94,7 +94,7 @@ namespace Relative
                     }
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { l2.Allelies, item.Allelies, l1.Allelies});
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { l2.Allelies, item.Allelies, l1.Allelies });
 
                     ComputeRow row = new ComputeRow
                     {
@@ -118,7 +118,7 @@ namespace Relative
                         else
                             _Calc_GT(row);
                     }
-                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second}), lc.OutFormat.Rtf);
+                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
 
                     Debug.WriteLine($"Direct formula: {row.DirectFormula}");
                     Debug.WriteLine($"Direct result: {row.DirectResult}");
@@ -222,7 +222,7 @@ namespace Relative
         {
             List<Allele> ca = Locus.CommonAllelies(row.Zero, row.First);
 
-            // Если генотипы детей имеют общие аллели гетерозиготны
+            // Если генотипы детей имеют общие аллели и гетерозиготны
             if (ca.Count > 0 && row.First.Count > 1 && row.Zero.Count > 1)
             {
                 // Вычисляем общую для первых четырех случаев обратную гипотезу
@@ -279,7 +279,7 @@ namespace Relative
             if (ca.Count > 0 && row.First.Count == 1)
             {
                 // Если аллели локуса первого ребенка и родителя совпадают
-                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.Second }))
                 {
                     row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
                     row.DirectResult = 2 * res;
@@ -289,7 +289,7 @@ namespace Relative
                 }
                 else
                 {
-                    row.DirectFormula = ComputeOut.P_GT(row.First[0], row.First[1], out double res);
+                    row.DirectFormula = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res);
                     row.DirectResult = res;
                     row.ReversFormula = $"2 * {ComputeOut.P_GA(row.Zero[0], out double res1)} * {row.DirectFormula} - {row.DirectFormula} * {row.DirectFormula}";
                     row.ReversResult = 2 * res1 * res - (res * res);
