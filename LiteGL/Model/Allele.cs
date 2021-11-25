@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace LiteGL.Model
@@ -71,6 +72,23 @@ namespace LiteGL.Model
         /// </summary>
         private int _Unknown = 0;
         public int Unknown { get => _Unknown; set { _Unknown = value; OnPropertyChanged("Unknown"); } }
+
+        public static int Ordering(Allele a, Allele b)
+        {
+            return a.Ord.CompareTo(b.Ord);
+        }
+
+        /// <summary>
+        /// Проверяет равенство аллелей по идентификатору и имени
+        /// </summary>
+        /// <param name="a">Первая аллель</param>
+        /// <param name="a1">Второя аллель</param>
+        /// <returns>True - если оба аллеля одинаковы, false - если различны</returns>
+        public static bool Equal(Allele a, Allele a1)
+        {
+            return a.Id == a1.Id && a.Name == a1.Name;
+        }
+
     }
 
     /// <summary>
@@ -171,6 +189,28 @@ namespace LiteGL.Model
 
         private bool _IsChecked = false;
         public bool IsChecked { get => _IsChecked; set { _IsChecked = value; OnPropertyChanged("IsChecked"); } }
+    }
+
+    /// <summary>
+    /// Comparer for allele for Linq extention
+    /// </summary>
+    public class SortAlleleLinq : IComparer<Allele>
+    {
+        public int Compare(Allele x, Allele y)
+        {
+            return Allele.Ordering(x, y);
+        }
+    }
+
+    /// <summary>
+    /// Comparer for ordering locuses in ListCollectionView
+    /// </summary>
+    public class SortAlleleView : IComparer
+    {
+        public int Compare(object x, object y)
+        {
+            return Allele.Ordering((Allele)x, (Allele)y);
+        }
     }
 }
 

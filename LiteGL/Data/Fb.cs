@@ -17,6 +17,7 @@ namespace LiteGL.Data
         private static readonly SQLiteConnection _Res = new SQLiteConnection("Data Source=hel.res;");
 #else
         private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source=ld;Password=ErnscSt8dfgRwesdxcjk00097s5efd");
+        private static readonly SQLiteConnection _Res = new SQLiteConnection("Data Source=hel.res;");
 #endif
         public static SQLiteConnection Connect
         {

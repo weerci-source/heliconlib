@@ -112,7 +112,7 @@ namespace LiteGL.Data
             return LoadSettingFromDb(name);
         }
 
-        public string LoadReportTemplate(ComputeType ct)
+        public string LoadReportTemplate(string ct)
         {
             using (SQLiteCommand cmd = Fb.Res.CreateCommand())
             {

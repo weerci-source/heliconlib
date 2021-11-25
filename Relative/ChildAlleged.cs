@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Converters;
 using LiteGL.Model;
 using LiteGL.Research;
 using System;
@@ -15,7 +16,7 @@ namespace Relative
     /// Метод расчета: ребенок и один предполагаемый родитель
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class ChildAlleged : BaseNotify, IComputeMethod
+    public class ChildAlleged : IComputeMethod
     {
         public ChildAlleged()
         {
@@ -30,27 +31,23 @@ namespace Relative
             _LR.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
 
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+
+            Caption = Common.Res.CognationPresenter_MethodOneParent;
+            Type = RelativeCommon.Type.r_child_alleged;
+            Ord = RelativeCommon.Ord.CA_ORD;
+
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{ Caption = PluggersRes.r_child},
+                new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
+            };
         }
 
         private readonly Fields _P;
         private readonly Fields _LR;
-        private readonly Options _Options;
 
-        public string Caption => Common.Res.CognationPresenter_MethodOneParent;
-
-        public ComputeType Type => ComputeType.r_child_alleged;
-
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{ Caption = PluggersRes.r_child},
-            new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name}
-        };
-
-        public Options Options => _Options;
-
-        public Fields Fields
+        public override Fields Fields
         {
             get
             {
@@ -60,10 +57,7 @@ namespace Relative
             }
         }
 
-        public double Ord => RelativeCommon.CA_ORD;
-
-
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
             // Проверка возможности проведения расчета
             if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)
@@ -99,14 +93,14 @@ namespace Relative
                     ComputeRow row = new ComputeRow
                     {
                         Locus = item,
-                        Zero = item.Allelies,
-                        First = l1.Allelies,
+                        Zero = item.Allelies.AlleleOrder(),
+                        First = l1.Allelies.AlleleOrder(),
                     };
 
                     if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
-                        calc_P(row);
+                        CommonMethods.CA_D(row);
                     else
-                        calc_R(row);
+                        CommonMethods.CA_R(row);
 
                     ct.Add(row);
 
@@ -155,80 +149,6 @@ namespace Relative
             catch (Exception e)
             {
                 ct.Reason = e.Message;
-            }
-        }
-
-        private void calc_P(ComputeRow row)
-        {
-            /*  
-               N   |   Ребенок(C)  |   Родитель(R) |   Формула 
-               1   |   aa          |   an          |   pa*(2 – pa)       
-               2   |   ab          |   an или bn   | (pa+pb)*(2-(pa+pb)) 
-            */
-            double pa = row.Zero.ElementAt(0).Freq;
-            double pb = row.Zero.Count() > 1 ? row.Zero.ElementAt(1).Freq : 1;
-
-            if (row.Zero.Count() == 1) // Гомозиготный локус - все аллели от известного лица
-            {
-
-                row.DirectResult = pa * (2 - pa);
-                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
-            }
-            else // Локус гетерозиготный
-            {
-                row.DirectResult = (pa + pb) * (2 - (pa + pb));
-                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
-            }
-        }
-
-
-        private void calc_R(ComputeRow row)
-        {
-            /*  Методичка стр. 57.
-             *  Две гипотезы:
-             *  1. Родителями являются предполагаемый родитель и неизвестное лицо
-             *  2. Родителями являются два неизвестных лица
-                
-                aa  | an    | pa(2 – pa)                    | (pa(2 – pa))^2
-                ab  | an    | pb(2 – pb)                    | 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
-                ab  | ab    | (pa + pb) × (2 – (pa + pb))   | 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
-
-            */
-            double pa = row.Zero.ElementAt(0).Freq;
-            double pb = row.Zero.Count() > 1 ? row.Zero.ElementAt(1).Freq : 1;
-
-            if (row.Zero.Count() == 1) // Гомозиготный локус - все аллели от известного лица
-            {
-                row.DirectResult = pa * (2 - pa);
-                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-
-                row.ReversResult = Math.Pow(pa * (2 - pa), 2);
-                row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), null);
-
-                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
-
-            }
-            else // Локус гетерозиготный
-            {
-                if (row.Zero.Except(row.First, new AlleleNameComparer()).Count() == 0)
-                {
-                    // Гетерозиготные  аллели у родителя и ребенка совпадают
-                    row.DirectResult = (pa + pb) * (2 - (pa + pb));
-                    row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                }
-                else
-                {
-                    row.DirectResult = pa * (2 - pa);
-                    row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                }
-
-                row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - (2 * pa * pb * 2 * pa * pb);
-                row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), row.Zero.ElementAt(1));
-
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
-
             }
         }
     }

@@ -16,32 +16,28 @@ namespace Blend
     /// Смесь 3-х лиц: 1 известное + 2 предполагаемых
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class Known2Alleged : BaseNotify, IComputeMethod
+    public class Known2Alleged : IComputeMethod
     {
-        
+
         public Known2Alleged()
         {
-            _Fields = new Fields();
-            _Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
-            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            _Fields[ComputeFields.Third].Caption = PluggersRes.blend_allaged_person;
-            _Fields.Hide(new ComputeFields[] {
+            Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
+            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            Fields[ComputeFields.Third].Caption = PluggersRes.blend_allaged_person;
+            Fields.Hide(new ComputeFields[] {
                 ComputeFields.Fourth,
                 ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula
             });
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
-        }
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
 
-        private readonly Fields _Fields;
-        private readonly Options _Options;
 
-        public string Caption => PluggersRes.b_method_known_2_alleged;
 
-        public ComputeType Type => ComputeType.b_known_alleged_alleged;
+            Caption = PluggersRes.b_method_known_2_alleged;
 
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
+            Type = BlendCommon.Type.b_known_alleged_alleged;
+
+            Profiles = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_known_person},
@@ -49,13 +45,12 @@ namespace Blend
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
         };
 
-        public Options Options => _Options;
+            Ord = BlendCommon.Ord.KAA_ORD;
+        }
 
-        public Fields Fields => _Fields;
 
-        public double Ord => BlendCommon.KAA_ORD;
 
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
             // Проверка возможности проведения расчета
             if ((ct.Reason = ComputeCommon.CheckBlendReason(this)) != string.Empty)
@@ -121,7 +116,7 @@ namespace Blend
                             {
                                 var u = item.Allelies.Except(cr.First, new AlleleIdNameComparer());
                                 if (u.Count() == 0)
-                                { 
+                                {
                                     res = UniBlend.Calc(null, cr.Zero, 2);
                                 }
                                 else
@@ -155,7 +150,7 @@ namespace Blend
                 });
                 ct.Add(new ComputeRow
                 {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
                     DirectResult = ct.InvertDirect,
                     IsTotal = true,
                     obj1 = "Last",

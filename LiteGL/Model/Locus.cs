@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Converters;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -23,6 +24,7 @@ namespace LiteGL.Model
             MinFreq = locus.MinFreq;
             Panel = locus.Panel;
             Run = locus.Run;
+            Mutant = locus.Mutant;
             if (deep)
             {
                 this.Allelies = new ObservableCollection<Allele>(
@@ -71,7 +73,7 @@ namespace LiteGL.Model
             }
             set
             {
-                string s = value.Trim();
+                string s = value?.Trim();
                 if (s != name)
                 {
                     name = s;
@@ -134,7 +136,7 @@ namespace LiteGL.Model
                 }
             }
         }
-        
+
         /// <summary>
         /// Список аллелей локуса
         /// </summary>
@@ -162,7 +164,15 @@ namespace LiteGL.Model
         /// Набор с помощью которого был сделан анализ
         /// </summary>
         public string Panel { get; set; }
+
+        /// <summary>
+        /// Вероятность мутации локуса
+        /// </summary>
+        private string _Mutant;
+        public string Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
+
         #endregion
+
 
         public static int Ordering(Locus a, Locus b)
         {
@@ -172,6 +182,108 @@ namespace LiteGL.Model
             return result;
         }
 
+
+        /// <summary>
+        /// Показывает является ли локус гомозиготным
+        /// </summary>
+        /// <param name="l">Локус о котором нужно знать - гомозиготен ли он</param>
+        /// <returns>True - если локус гомозиготен, false - если локус гетерозиготен или является смесью</returns>
+        public static bool IsGM(Locus l)
+        {
+            return l.Allelies.Count == 1;
+        }
+
+        /// <summary>
+        /// Проверяет на совпадение (по количеству, по идентификату и по имени) аллели переданных локусов. Порядок аллелей в локусах не важен
+        /// </summary>
+        /// <param name="list">Список локусов, в которых проверяются аллели</param>
+        /// <returns>True - если аллели в локусах совпадают (по Id, Name и по количеству), false - в обратном случае</returns>
+        public static bool IsEqualAllele(List<IEnumerable<Allele>> list)
+        {
+            if (list == null)
+                return false;
+
+            if (list.Count == 1)
+                return true;
+
+            for (int i = 1; i < list.Count; i++)
+                if (!list[0].AlleleOrder().SequenceEqual(list[i].AlleleOrder(), new AlleleLocusIdNameComparer()))
+                    return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// Возвращает разницу между множествами в порядке сортировки
+        /// </summary>
+        /// <param name="a1"></param>
+        /// <param name="a2"></param>
+        /// <returns></returns>
+        public static List<Allele> DiffAllelies(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        {
+            IEnumerable<Allele> intr = a1.Intersect(a2, new AlleleIdNameComparer());
+            return a1.Union(a2).Except(intr, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Возвращает список совпадающих аллелей локусов в порядке сортировки
+        /// </summary>
+        /// <param name="a1">Аллели первого локуса</param>
+        /// <param name="a2">Аллели второго локуса</param>
+        /// <returns>Список совпадающих аллелей</returns>
+        public static List<Allele> CommonAllelies(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+        {
+            return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord
+        /// </summary>
+        /// <param name="list">Аллели локусов</param>
+        /// <returns>Список одинаковых аллелей</returns>
+        public static List<Allele> AllAllelies(List<IList<Allele>> list)
+        {
+            IEnumerable<Allele> res = list.ElementAt(0);
+            for (int i = 1; i < list.Count; i++)
+                res = res.Union(list[i], new AlleleIdNameComparer());
+
+            return res.AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Из аллелей from вычитает аллели to
+        /// </summary>
+        /// <param name="from">Набор аллелей из которых происходит вычитание</param>
+        /// <param name="to">Набор аллелей, которые вычитаются</param>
+        /// <returns>Набор аллелй from за исключением аллелей to</returns>
+        public static List<Allele> MinusAllelies(List<IList<Allele>> from, List<IList<Allele>> to)
+        {
+            var toAll = to.SelectMany(n => n);
+            var fromAll = from.SelectMany(n => n);
+            return fromAll.Except(toAll).AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
+        /// </summary>
+        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
+        /// <param name="la">Список аллелей локуса</param>
+        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
+        public static bool IncludeAnyAllelies(IList<Allele> a, IList<Allele> la)
+        {
+            return a.Intersect(la, new AlleleIdNameComparer()).Any();
+        }
+
+        /// <summary>
+        /// Определяет, включает ли локус все из переданных аллелей
+        /// </summary>
+        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
+        /// <param name="la">Список аллелей локуса</param>
+        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
+        public static bool IncludeAllAllelies(List<Allele> a, IList<Allele> la)
+        {
+            return a.Except(la, new AlleleIdNameComparer()).Count() == 0;
+        }
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>

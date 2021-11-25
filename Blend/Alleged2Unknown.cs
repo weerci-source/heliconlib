@@ -16,47 +16,36 @@ namespace Blend
     /// Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class Alleged2Unknown : BaseNotify, IComputeMethod
+    public class Alleged2Unknown : IComputeMethod
     {
         public Alleged2Unknown()
         {
-            _Fields = new Fields();
-            _Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
-            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_unknown_person;
-            _Fields[ComputeFields.Second].Enabled = false;
-            _Fields[ComputeFields.Second].Width = 0;
-            _Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
-            _Fields[ComputeFields.Third].Enabled = false;
-            _Fields[ComputeFields.Third].Width = 0;
+            Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            Fields[ComputeFields.Second].Caption = PluggersRes.blend_unknown_person;
+            Fields[ComputeFields.Second].Enabled = false;
+            Fields[ComputeFields.Second].Width = 0;
+            Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
+            Fields[ComputeFields.Third].Enabled = false;
+            Fields[ComputeFields.Third].Width = 0;
 
-            _Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
+            Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+
+            Caption = PluggersRes.b_method_alleged_2_unknown;
+            Type = BlendCommon.Type.b_alleged_unknown_unknown;
+            Ord = BlendCommon.Ord.AUU_ORD;
+
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{ Caption = PluggersRes.blend_persons},
+                new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
+                new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
+                new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
+            };
         }
 
-        private readonly Fields _Fields;
-        private readonly Options _Options;
-
-        public string Caption => PluggersRes.b_method_alleged_2_unknown;
-
-        public ComputeType Type => ComputeType.b_alleged_unknown_unknown;
-
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{ Caption = PluggersRes.blend_persons},
-            new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
-        };
-
-        public Options Options => _Options;
-
-        public Fields Fields => _Fields;
-
-        public double Ord => BlendCommon.AUU_ORD;
-
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
 
             // Проверка возможности проведения расчета
@@ -141,6 +130,6 @@ namespace Blend
             {
                 ct.Reason = e.Message;
             }
-        }        
+        }
     }
 }

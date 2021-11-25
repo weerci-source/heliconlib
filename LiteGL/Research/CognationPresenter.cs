@@ -426,7 +426,8 @@ namespace LiteGL.Research
         /// </summary>
         private void calcChildAllegedParent()
         {
-            /*  N   |   Ребенок(C)  |   Родитель(R) |   Формула прямая  |   Формула обратная
+            /*  
+                N   |   Ребенок(C)  |   Родитель(R) |   Формула прямая  |   Формула обратная
                 1   |   aa          |   aa(ab)      |   pa*(2 – pa)     |   (pa*(2 – pa))^2
                 2   |   ab          |   ab          | (pa+pb)*(2-pa+pb) |   2pa*(2 - pa)*pb(2-pb)-2pa*pb*2pa*pb
             */

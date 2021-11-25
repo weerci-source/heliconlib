@@ -565,6 +565,7 @@ namespace MegaC.Reports
 
             return sb.ToString();
         }
+
         private string getTableBlend(List<BlendPresenter> list)
         {
             if (list.Count() > 0 && list[0].IsLR)

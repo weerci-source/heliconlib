@@ -56,7 +56,7 @@ namespace LiteGL.Compute
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
             obj =>
             {
-                ComputeReports.Blend(ComputeTable, CurrentMethod);
+                ComputeReports.Relative(ComputeTable, CurrentMethod);
             }, obj => ComputeTable.Items.Count > 0));
 
         private RelayCommand _SelectMethodCommand;
@@ -70,6 +70,7 @@ namespace LiteGL.Compute
                     {
                         InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
                         CurrentMethod = cm;
+                        OnPropertyChanged("CurrentMethod");
                         _SetMethod();
                         CurrentMethod.Compute(ComputeTable);
                     }

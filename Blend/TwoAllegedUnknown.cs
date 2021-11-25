@@ -16,45 +16,31 @@ namespace Blend
     /// Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class TwoAllegedUnknown : BaseNotify, IComputeMethod
+    public class TwoAllegedUnknown : IComputeMethod
     {
         public TwoAllegedUnknown()
         {
-            _Fields = new Fields();
-            _Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
-            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            _Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
-            _Fields[ComputeFields.Third].Enabled = false;
-            _Fields[ComputeFields.Third].Width = 0;
+            Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
+            Fields[ComputeFields.Third].Enabled = false;
+            Fields[ComputeFields.Third].Width = 0;
 
-            _Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
+            Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
-        }
-
-        private readonly Fields _Fields;
-        private readonly Options _Options;
-
-
-        public string Caption => PluggersRes.b_method_2_alleged_unknown;
-
-        public ComputeType Type => ComputeType.b_alleged_alleged_unknown;
-
-
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+            Caption = PluggersRes.b_method_2_alleged_unknown;
+            Type = BlendCommon.Type.b_alleged_alleged_unknown;
+            Profiles = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true}
         };
-        public Options Options => _Options;
-
-        public Fields Fields => _Fields;
-
-        public double Ord => BlendCommon.AAU_ORD;
-
+            Ord = BlendCommon.Ord.AAU_ORD;
+        }
+       
         public void Compute(ComputeTable ct)
         {
 

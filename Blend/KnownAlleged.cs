@@ -16,44 +16,35 @@ namespace Blend
     /// Смесь 2-х лиц (1 известное + 1 предполагаемое) 
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class KnownAlleged : BaseNotify, IComputeMethod
+    public class KnownAlleged : IComputeMethod
     {
         
         public KnownAlleged()
         {
-            _Fields = new Fields();
-            _Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
-            _Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            _Fields.Hide(new ComputeFields[] {
+            Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
+            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            Fields.Hide(new ComputeFields[] {
                 ComputeFields.Third, ComputeFields.Fourth,
                 ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula
             });
 
-            _Options = new Options();
-            _Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
-        }
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            
+            Caption = Common.Res.BlendWindow_Method2;
 
-        private readonly Fields _Fields;
-        private readonly Options _Options;
+        Type = BlendCommon.Type.b_known_alleged;
 
-        public string Caption => Common.Res.BlendWindow_Method2;
-
-        public ComputeType Type => ComputeType.b_known_alleged;
-
-        public ObservableCollection<ComputeProfile> Profiles { get; } = new ObservableCollection<ComputeProfile>
+        Profiles = new ObservableCollection<ComputeProfile>
         {
             new ComputeProfile{ Caption = PluggersRes.blend_persons},
             new ComputeProfile{ Caption = PluggersRes.blend_known_person},
             new ComputeProfile{ Caption = PluggersRes.blend_allaged_person}
         };
 
-        public Options Options => _Options;
+        Ord = BlendCommon.Ord.KA_ORD;
+    }
 
-        public Fields Fields => _Fields;
-
-        public double Ord => BlendCommon.KA_ORD;
-
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
             // Проверка возможности проведения расчета
             if ((ct.Reason = ComputeCommon.CheckBlendReason(this)) != string.Empty)
@@ -124,7 +115,7 @@ namespace Blend
                 });
                 ct.Add(new ComputeRow
                 {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
                     DirectResult = ct.InvertDirect,
                     IsTotal = true,
                     obj1 = "Last",
