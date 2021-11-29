@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
+using System;
 using System.Collections.ObjectModel;
 
 namespace LiteGL.Compute
@@ -57,6 +58,11 @@ namespace LiteGL.Compute
         /// </summary>
         public virtual void Compute(ComputeTable ct) { }
 
+        /// <summary>
+        /// Выгружается отчет в rtf
+        /// </summary>
+        /// <param name="text">Текст шаблона отечета</param>
+        public virtual void Report(string text, ComputeTable ct) { }
     }
 
     public class ComputeProfile

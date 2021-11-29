@@ -87,30 +87,7 @@ namespace LiteGL.Compute
                         }
         }
 
-        /// <summary>
-        /// Возвращает выбранный способ расчета
-        /// </summary>
-        /// <param name="cm">Метод расчета</param>
-        /// <returns>Способ расчета</returns>
-        public static ComputeOptionType SelectedOptions(IComputeMethod cm)
-        {
-            return cm.Options.Items.FirstOrDefault(n => n.Value == true).Type;
-        }
-
-        /// <summary>
-        /// Задает способ расчета (P, LR, PP)
-        /// </summary>
-        /// <param name="cm">Метод расчета</param>
-        /// <param name="ct">Способ расчета</param>
-        public static void SetOptions(IComputeMethod cm, ComputeOptionType ct)
-        {
-            if (cm == null)
-                return;
-
-            cm.Options.Items.ToList().ForEach(n => n.Value = false);
-            cm.Options[ct].Value = true;
-        }
-
+       
         /// <summary>
         /// Определяет является ли метод расчета методом для смеси
         /// </summary>

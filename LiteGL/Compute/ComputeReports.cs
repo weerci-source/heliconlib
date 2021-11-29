@@ -138,53 +138,7 @@ namespace LiteGL.Compute
                 try
                 {
                     string text = Fb.Dictionary.LoadReportTemplate(cm.Type);
-
-                    double resultMath = computeTable.Direct;
-                    double result_1Math = computeTable.InvertDirect;
-                    switch (cm.Type)
-                    {
-                        case "r_direct":
-                            new ReportToWord().Upload(text?
-                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / resultMath))
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
-                            break;
-                        case "r_child_alleged":
-                            new ReportToWord().Upload(text?
-                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
-                            break;
-                        case "r_child_alleged_alleged":
-                            new ReportToWord().Upload(text?
-                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile.Name)
-                                .Replace(ReportToWord.D_P2, cm.Profiles[2]?.Profile.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
-                            break;
-                        case "r_child_known_alleged":
-                            new ReportToWord().Upload(text?
-                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_KNOWN, cm.Profiles[1]?.Profile.Name)
-                                .Replace(ReportToWord.D_P1, cm.Profiles[2]?.Profile.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
-                            break;
-                        default:
-                            new ReportToWord().Upload(cm.Tab); text?
-                                .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
-
-                            break;
-                    }
+                    cm.Report(text, computeTable);
                 }
                 catch (Exception err)
                 {
@@ -199,7 +153,7 @@ namespace LiteGL.Compute
 
         private static string getTableBlend(ComputeTable computeTable, IComputeMethod cm)
         {
-            if (computeTable.Items.Count > 0 && cm.Options.HasOption(ComputeOptionType.LR))
+            if (computeTable.Items.Count > 0 && cm.Options.Active.Type == ComputeOptionType.LR)
             {
                 string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1000
@@ -285,7 +239,7 @@ namespace LiteGL.Compute
             }
         }
 
-        private static string getTableCognation(ComputeTable computeTable, IComputeMethod cm)
+        public static string getTableCognation(ComputeTable computeTable, IComputeMethod cm)
         {
             string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
@@ -317,7 +271,7 @@ namespace LiteGL.Compute
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
 \pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
-\qc {computeTable.Items.Last().DirectResult:E3}\b0\cell\row
+\qc {computeTable.Direct:E3}\b0\cell\row
 ");
 
             return sb.ToString();

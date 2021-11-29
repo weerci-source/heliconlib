@@ -31,7 +31,7 @@ namespace Blend
 
             Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+            
 
             Caption = PluggersRes.b_method_alleged_2_unknown;
             Type = BlendCommon.Type.b_alleged_unknown_unknown;

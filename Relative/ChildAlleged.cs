@@ -2,6 +2,7 @@
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -50,7 +51,7 @@ namespace Relative
         {
             get
             {
-                ComputeOptionType opt = ComputeCommon.SelectedOptions(this);
+                ComputeOptionType opt = Options.Active.Type;
                 Fields res = opt == ComputeOptionType.P ? _P : _LR;
                 return res;
             }
@@ -96,7 +97,7 @@ namespace Relative
                         First = l1.Allelies.AlleleOrder(),
                     };
 
-                    if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+                    if (Options.Active.Type == ComputeOptionType.P)
                         CommonMethods.CA_D(row);
                     else
                         CommonMethods.CA_R(row);
@@ -108,7 +109,7 @@ namespace Relative
 
                 }
 
-                if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+                if (Options.Active.Type == ComputeOptionType.P)
                 {
                     ct.Add(new ComputeRow
                     {
@@ -149,6 +150,25 @@ namespace Relative
             {
                 ct.Reason = e.Message;
             }
+        }
+
+        public override void Report(string text, ComputeTable ct)
+        {
+            if (Options.Active.Type == ComputeOptionType.P)
+                new ReportToWord().Upload(text?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
+            else
+                new ReportToWord().Upload(text?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
         }
     }
 }

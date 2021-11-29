@@ -12,6 +12,7 @@ using System.Linq;
 using lc = LiteGL.Compute;
 using System.Text;
 using System.Threading.Tasks;
+using LiteGL.Reports;
 
 namespace Relative
 {
@@ -163,6 +164,20 @@ namespace Relative
                 ct.Reason = e.Message;
             }
         }
+
+        public override void Report(string text, ComputeTable ct)
+        {
+            new ReportToWord().Upload(text?
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                .Replace(ReportToWord.D_P3, this.Profiles[3]?.Profile?.Name)
+                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+        }
+
 
         /// <summary>
         /// Расчет для случая, когда ребенок гомозиготен

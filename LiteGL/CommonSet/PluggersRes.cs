@@ -170,9 +170,9 @@ namespace LiteGL.CommonSet
         public static string r_method_option_lr { get; set; } = "LR – отношение правдоподобия";
 
         /// <summary>
-        /// PP - probability of identity/kinship, PP – вероятность идентичности /родства
+        /// PP - probability of identity/kinship, PP – вероятность идентичности/родства
         /// </summary>
-        public static string r_method_option_pp { get; set; } = "PP – вероятность идентичности /родства";
+        public static string r_method_option_pp { get; set; } = "PP – вероятность идентичности/родства";
 
         /// <summary>
         /// Known parent, Известный родитель

@@ -27,8 +27,6 @@ namespace Blend
             Fields[ComputeFields.Second].Width = 0;
             Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
-
             Caption = PluggersRes.b_method_alleged_unknown;
             Ord = BlendCommon.Ord.AU_ORD;
             Type = BlendCommon.Type.b_alleged_unknown;

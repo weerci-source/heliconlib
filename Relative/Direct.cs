@@ -2,6 +2,7 @@
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -107,6 +108,15 @@ namespace Relative
             {
                 ct.Reason = e.Message;
             }
+        }
+
+        public override void Report(string text, ComputeTable ct)
+        {
+            new ReportToWord().Upload(text?
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
+                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
         }
 
         /// <summary>

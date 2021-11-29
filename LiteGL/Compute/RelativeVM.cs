@@ -116,7 +116,7 @@ namespace LiteGL.Compute
                     Mouse.OverrideCursor = Cursors.Wait;
                     try
                     {
-                        ComputeCommon.SetOptions(CurrentMethod, cot);
+                        CurrentMethod.Options.SetActive(cot);
                         OnPropertyChanged("CurrentMethod");
                         CurrentMethod?.Compute(ComputeTable);
                     }
