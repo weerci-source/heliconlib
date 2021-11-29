@@ -46,6 +46,11 @@ namespace LiteGL.Compute
         /// Порядковый номер метода в наборе методов
         /// </summary>
         public double Ord { get; set; }
+        
+        /// <summary>
+        /// Таблица результатов в формате rtf
+        /// </summary>
+        public string Tab { get; set; }
 
         /// <summary>
         /// Расчет вероятности 

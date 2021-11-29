@@ -177,7 +177,7 @@ namespace LiteGL.Compute
                                 .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile.Name));
                             break;
                         default:
-                            new ReportToWord().Upload(text?
+                            new ReportToWord().Upload(cm.Tab); text?
                                 .Replace(ReportToWord.D_TAB, getTableCognation(computeTable, cm))
                                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))

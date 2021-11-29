@@ -257,21 +257,21 @@
                     GroupName="gnOptions"
                     Margin="4 1"
                     Checked="Options_Checked"
-                    Visibility="{Binding CurrentMethod.Fields[12].Visible}"
+                    IsEnabled="{Binding CurrentMethod.Options[0].IsEnable}"
                     Content="{x:Static cs:PluggersRes.r_method_option_p}"/>
                 <RadioButton 
                     x:Name="rbLR"
                     Margin="4 1"
                     GroupName="gnOptions"
                     Checked="Options_Checked"
-                    Visibility="{Binding CurrentMethod.Fields[11].Visible}"
+                    IsEnabled="{Binding CurrentMethod.Options[1].IsEnable}"
                     Content="{x:Static cs:PluggersRes.r_method_option_lr}"/>
                 <RadioButton 
                     x:Name="rbPP"
                     GroupName="gnOptions"
                     Margin="4 1"
                     Checked="Options_Checked"
-                    Visibility="{Binding CurrentMethod.Fields[13].Visible}"
+                    IsEnabled="{Binding CurrentMethod.Options[2].IsEnable}"
                     Content="{x:Static cs:PluggersRes.r_method_option_pp}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 

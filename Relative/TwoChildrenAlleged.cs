@@ -24,9 +24,9 @@ namespace Relative
             Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
             Fields[ComputeFields.First].Caption = PluggersRes.r_child;
             Fields[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
+            Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth});
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR}, true);
 
             Caption = PluggersRes.r_child_child_alleged;
             Type = RelativeCommon.Type.r_child_child_alleged;
@@ -87,7 +87,7 @@ namespace Relative
                     Debug.WriteLine("Родитель: " + l2.Allelies.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Генотип предполагаемого родителя должен содрежать аллели каждого из детей
-                    if (!Locus.IncludeAnyAllelies(item.Allelies, l2.Allelies) || !Locus.IncludeAnyAllelies(l1.Allelies, l2.Allelies))
+                    if (!Locus.IncludeAnyAllelies(l2.Allelies, item.Allelies) || !Locus.IncludeAnyAllelies(l1.Allelies, item.Allelies))
                     {
                         ct.Reason = PluggersRes.r_list_allele_error_1;
                         return;

@@ -22,9 +22,9 @@ namespace Relative
         {
             Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
             Fields.Hide(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth,
-                ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula });
+                ComputeFields.Revers, ComputeFields.ReversFormula });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = Common.Res.ProfileWindow_DirectIdentification;
             Type = RelativeCommon.Type.r_direct;

@@ -24,15 +24,15 @@ namespace Relative
             _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
             _P[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
             _P[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
-            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
 
             _LR = new Fields();
             _LR[ComputeFields.Zero].Caption = PluggersRes.r_child;
             _LR[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
             _LR[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
-            _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
+            _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth});
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP }, false);
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_alleged_alleged;
             Type = RelativeCommon.Type.r_child_alleged_alleged;

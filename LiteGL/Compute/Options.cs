@@ -26,9 +26,14 @@ namespace LiteGL.Compute
         public bool Value { get; set; } = false;
 
         /// <summary>
-        /// Показывает доступность для метод данного способа расчета    
+        /// Определяет видимость способа расчета    
         /// </summary>
         public Visibility Visible { get; set; } = Visibility.Visible;
+
+        /// <summary>
+        /// Определяет доступность способа расчета
+        /// </summary>
+        public bool IsEnable { get; set; } = false; 
 
     }
 
@@ -48,8 +53,14 @@ namespace LiteGL.Compute
         /// <param name="value">Если true - опция становиться доступной, если false - опция скрывается</param>
         public void Hide(ComputeOptionType[] op, bool value)
         {
-            foreach (var item in op)
+            foreach (ComputeOptionType item in op)
                 _Options[item].Visible = value ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        public void Enabled(ComputeOptionType[] op, bool value)
+        {
+            foreach (ComputeOptionType item in op)
+                _Options[item].IsEnable = value;
         }
 
         /// <summary>
@@ -73,13 +84,13 @@ namespace LiteGL.Compute
         /// <returns>True - если способ доступен, false - если не доступен</returns>
         public bool HasOption(ComputeOptionType cot)
         {
-            return true;// _Options[cot].Visible == Visibility.Visible;
+            return _Options[cot].Visible == Visibility.Visible;
         }
 
     }
 
     /// <summary>
-    /// Тип способа расчета
+    /// Способ расчета
     /// </summary>
     public enum ComputeOptionType
     {
