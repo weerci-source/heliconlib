@@ -90,7 +90,7 @@ namespace Relative
                     Debug.WriteLine("Родитель: " + l2.Allelies.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Генотип предполагаемого родителя должен содрежать аллели каждого из детей
-                    if (!Locus.IncludeAnyAllelies(l2.Allelies, item.Allelies) || !Locus.IncludeAnyAllelies(l1.Allelies, item.Allelies))
+                    if (!Locus.IncludeAnyAllelies(item.Allelies, l2.Allelies) || !Locus.IncludeAnyAllelies(l1.Allelies, l2.Allelies))
                     {
                         ct.Reason = PluggersRes.r_list_allele_error_1;
                         return;
