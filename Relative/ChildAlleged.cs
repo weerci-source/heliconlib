@@ -154,11 +154,8 @@ namespace Relative
 
         public override void Report(ComputeTable ct)
         {
-            ComputeOptionType optionType = ComputeCommon.SelectedOptionsType(this);
-            string text = Fb.Dictionary.LoadReportTemplate(Type + optionType);
-
-            if (optionType == ComputeOptionType.P)
-                new ReportToWord().Upload(text?
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
@@ -166,7 +163,7 @@ namespace Relative
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
             else
             {
-                new ReportToWord().Upload(text?
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this)) ?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))

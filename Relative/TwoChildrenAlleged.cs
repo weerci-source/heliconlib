@@ -29,6 +29,7 @@ namespace Relative
             Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth });
 
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
+            ComputeCommon.SetOptions(this, ComputeOptionType.LR);
 
             Caption = PluggersRes.r_child_child_alleged;
             Type = RelativeCommon.Type.r_child_child_alleged;
@@ -160,9 +161,7 @@ namespace Relative
 
         public override void Report(ComputeTable ct)
         {
-            string text = Fb.Dictionary.LoadReportTemplate(Type);
-
-            new ReportToWord().Upload(text?
+            new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                 .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))

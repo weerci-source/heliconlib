@@ -168,7 +168,7 @@ namespace Relative
                     .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile.Name)
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
             else    
-                new ReportToWord().Upload((Fb.Dictionary.LoadReportTemplate(Type) + ComputeCommon.SelectedOptionsType(this))?
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this)) ?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
