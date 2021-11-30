@@ -10,6 +10,7 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Windows;
 using LiteGL.Converters;
+using LiteGL.Reports;
 
 namespace Blend
 {
@@ -29,7 +30,7 @@ namespace Blend
 
             Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
+            ComputeCommon.SetOptions(this, ComputeOptionType.LR);
             Caption = PluggersRes.b_method_2_alleged_unknown;
             Type = BlendCommon.Type.b_alleged_alleged_unknown;
             Profiles = new ObservableCollection<ComputeProfile>
@@ -42,7 +43,7 @@ namespace Blend
             Ord = BlendCommon.Ord.AAU_ORD;
         }
        
-        public void Compute(ComputeTable ct)
+        public override void Compute(ComputeTable ct)
         {
 
             // Проверка возможности проведения расчета
@@ -130,6 +131,19 @@ namespace Blend
             {
                 ct.Reason = e.Message;
             }
+        }
+
+        public override void Report(string text, ComputeTable ct)
+        {
+            new ReportToWord().Upload(text
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
+            );
         }
     }
 }

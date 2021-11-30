@@ -54,7 +54,7 @@ namespace Relative
         {
             get
             {
-                Fields res = Options.Active.Type == ComputeOptionType.P ? _P : _LR;
+                Fields res = ComputeCommon.SelectedOptions(this) == ComputeOptionType.P ? _P : _LR;
                 return res;
             }
         }
@@ -101,7 +101,7 @@ namespace Relative
                         Second = l2.Allelies.AlleleOrder()
                     };
 
-                    if (Options.Active.Type == ComputeOptionType.P)
+                    if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
                         calc_P(row);
                     else
                         calc_R(row);
@@ -113,7 +113,7 @@ namespace Relative
 
                 }
 
-                if (Options.Active.Type == ComputeOptionType.P)
+                if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
                 {
                     ct.Add(new ComputeRow
                     {
@@ -158,7 +158,7 @@ namespace Relative
 
         public override void Report(string text, ComputeTable ct)
         {
-            if (Options.Active.Type == ComputeOptionType.P)
+            if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
                 new ReportToWord().Upload(text?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))

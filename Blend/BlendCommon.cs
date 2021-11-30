@@ -73,7 +73,7 @@ namespace Blend
             /// <summary>
             /// Смесь трех лиц: одно известное и два предполагаемых
             /// </summary>
-            public const string b_known_alleged_alleged = "b_alleged_alleged_alleged";
+            public const string b_known_alleged_alleged = "b_known_alleged_alleged";
             /// <summary>
             /// Смесь трех лиц: известное, предполагаемое и неизвестное
             /// </summary>
@@ -81,11 +81,11 @@ namespace Blend
             /// <summary>
             /// Смесь трех лиц: предполагаемое и два неизвестных
             /// </summary>
-            public const string b_alleged_unknown_unknown = "b_known_alleged_unknown";
+            public const string b_alleged_unknown_unknown = "b_alleged_unknown_unknown";
             /// <summary>
             /// Смесь трех лиц: два предполагаемых и одно неизвестное
             /// </summary>
-            public const string b_alleged_alleged_unknown = "b_known_alleged_unknown";
+            public const string b_alleged_alleged_unknown = "b_alleged_alleged_unknown";
             #endregion
         }
     }

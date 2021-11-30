@@ -2,6 +2,7 @@
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -29,22 +30,19 @@ namespace Blend
             Fields[ComputeFields.Third].Width = 0;
             Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.P }, false);
-
-
             Caption = PluggersRes.b_method_known_alleged_unknown;
-
             Type = BlendCommon.Type.b_known_alleged_unknown;
+            Ord = BlendCommon.Ord.KAU_ORD;
+            ComputeCommon.SetOptions(this, ComputeOptionType.LR);
 
             Profiles = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{ Caption = PluggersRes.blend_persons},
-            new ComputeProfile{ Caption = PluggersRes.blend_known_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true}
-        };
+            {
+                new ComputeProfile{ Caption = PluggersRes.blend_persons},
+                new ComputeProfile{ Caption = PluggersRes.blend_known_person},
+                new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
+                new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true}
+            };
 
-            Ord = BlendCommon.Ord.KAU_ORD;
         }
 
         public override void Compute(ComputeTable ct)
@@ -136,6 +134,18 @@ namespace Blend
             {
                 ct.Reason = e.Message;
             }
+        }
+        public override void Report(string text, ComputeTable ct)
+        {
+            new ReportToWord().Upload(text
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile?.Name)
+                .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
+                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
+            );
         }
     }
 }

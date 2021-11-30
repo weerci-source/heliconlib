@@ -2,6 +2,7 @@
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -30,6 +31,7 @@ namespace Blend
             Caption = PluggersRes.b_method_alleged_unknown;
             Ord = BlendCommon.Ord.AU_ORD;
             Type = BlendCommon.Type.b_alleged_unknown;
+            ComputeCommon.SetOptions(this, ComputeOptionType.LR);
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -128,6 +130,17 @@ namespace Blend
             }
         }
 
+        public override void Report(string text, ComputeTable ct)
+        {
+            new ReportToWord().Upload(text
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
+            );
 
+        }
     }
 }

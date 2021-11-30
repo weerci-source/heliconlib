@@ -21,6 +21,11 @@ namespace LiteGL.Compute
         public ComputeOptionType Type { get; set; } = ComputeOptionType.P;
 
         /// <summary>
+        /// Показывает, что способ расчета активен
+        /// </summary>
+        public bool Value { get; set; } = false;
+
+        /// <summary>
         /// Определяет видимость способа расчета    
         /// </summary>
         public Visibility Visible { get; set; } = Visibility.Visible;
@@ -36,9 +41,9 @@ namespace LiteGL.Compute
     {
         private Dictionary<ComputeOptionType, Option> _Options = new Dictionary<ComputeOptionType, Option>
         {
-            {ComputeOptionType.P, new Option{ Caption = PluggersRes.r_method_direct, Type = ComputeOptionType.P} },
-            {ComputeOptionType.LR, new Option{ Caption = PluggersRes.r_method_option_lr, Type = ComputeOptionType.LR} },
-            {ComputeOptionType.PP, new Option{ Caption = PluggersRes.r_method_option_pp, Type = ComputeOptionType.PP} },
+            {ComputeOptionType.P, new Option{ Caption = PluggersRes.r_method_direct, Type = ComputeOptionType.P, Value = true} },
+            {ComputeOptionType.LR, new Option{ Caption = PluggersRes.r_method_option_lr, Type = ComputeOptionType.LR, Value = false} },
+            {ComputeOptionType.PP, new Option{ Caption = PluggersRes.r_method_option_pp, Type = ComputeOptionType.PP, Value = false} },
         };
 
         /// <summary>
@@ -61,7 +66,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Возвращает список всех доступных способов расчета
         /// </summary>
-        public IEnumerable<Option> Items => _Options.Select(n => n.Value);
+        public IEnumerable<Option> Items => _Options.Select(n => n.Value);//.Where(n => n.Visible == Visibility.Visible);
 
         public Option this[ComputeOptionType cot]
         {
@@ -73,24 +78,13 @@ namespace LiteGL.Compute
         }
 
         /// <summary>
-        /// Возвращает выбранную опцию
-        /// </summary>
-        private Option _Active;
-        public Option Active => _Active;
-
-        public void SetActive(ComputeOptionType cot)
-        {
-            _Active = _Options.FirstOrDefault(n => n.Value.Type == cot).Value;
-        }
-
-        /// <summary>
-        /// Возвращает true - если опция доступна для метода расчета
+        /// Возвращает true - если метод расчета имеет соответствующюю опцию
         /// </summary>
         /// <param name="cot">Способ расчета</param>
         /// <returns>True - если способ доступен, false - если не доступен</returns>
         public bool HasOption(ComputeOptionType cot)
         {
-            return _Options[cot].IsEnable;
+            return _Options[cot].Visible == Visibility.Visible;
         }
 
     }

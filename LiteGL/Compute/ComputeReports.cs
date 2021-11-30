@@ -19,105 +19,7 @@ namespace LiteGL.Compute
                 try
                 {
                     string text = Fb.Dictionary.LoadReportTemplate(cm.Type);
-                    double resultMath = computeTable.Direct;
-                    double result_1Math = computeTable.InvertDirect;
-                    double resultInvers = computeTable.Reverse;
-                    double reversLR = computeTable.LR;
-
-                    switch (cm.Type)
-                    {
-                        case "b_allaged_alleged":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P2, cm.Profiles[2]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                );
-                            break;
-                        case "b_known_alleged":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_KNOWN, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P1, cm.Profiles[2]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                );
-                            break;
-                        case "b_alleged_unknown":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-                                );
-                            break;
-                        case "b_alleged_alleged_alleged":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P2, cm.Profiles[2]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P3, cm.Profiles[3]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                );
-                            break;
-                        case "b_known_alleged_alleged":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[2]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P2, cm.Profiles[3]?.Profile?.Name)
-                                .Replace(ReportToWord.D_KNOWN, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                );
-                            break;
-                        case "b_known_alleged_unknown":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(ReportToWord.D_KNOWN, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P1, cm.Profiles[2]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-                                );
-                            break;
-                        case "b_alleged_unknown_unknown":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-                                );
-                            break;
-                        case "b_alleged_alleged_unknown":
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(ReportToWord.D_P1, cm.Profiles[1]?.Profile?.Name)
-                                .Replace(ReportToWord.D_P2, cm.Profiles[2]?.Profile?.Name)
-                                .Replace(ReportToWord.D_SMES, cm.Profiles[0]?.Profile?.Name)
-                                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(reversLR))
-                                );
-                            break;
-                        default:
-                            new ReportToWord().Upload(text
-                                .Replace(ReportToWord.D_TAB, getTableBlend(computeTable, cm))
-                                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(resultMath))
-                                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                );
-                            break;
-                    }
+                    cm.Report(text, computeTable);
                 }
                 catch (Exception err)
                 {
@@ -151,9 +53,10 @@ namespace LiteGL.Compute
             }
         }
 
-        private static string getTableBlend(ComputeTable computeTable, IComputeMethod cm)
+        public static string getTableBlend(ComputeTable computeTable, IComputeMethod cm)
         {
-            if (computeTable.Items.Count > 0 && cm.Options.Active.Type == ComputeOptionType.LR)
+            StringBuilder sb = new StringBuilder();
+            if (computeTable.Items.Count > 0 && ComputeCommon.SelectedOptions(cm) == ComputeOptionType.LR)
             {
                 string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1000
@@ -170,7 +73,7 @@ namespace LiteGL.Compute
 \cell {Common.Res.CompareWindow_Result} P (R')
 \cell\row
 ";
-                StringBuilder sb = new StringBuilder(header);
+                sb.Append(header);
                 foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
                 {
                     sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
@@ -189,7 +92,7 @@ namespace LiteGL.Compute
 \cell\row
 ");
                 }
-
+                
                 sb.Append($@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8000
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx9000
@@ -198,7 +101,6 @@ namespace LiteGL.Compute
 \pard\intbl\qc {computeTable.Direct:E3}\cell
 \qc {computeTable.Reverse:E3}\b0\cell\row
 ");
-                return sb.ToString();
             }
             else
             {
@@ -213,7 +115,7 @@ namespace LiteGL.Compute
 \cell\ {Common.Res.CompareWindow_Result}
 \cell\row
 ";
-                StringBuilder sb = new StringBuilder(header);
+                sb.Append(header);
                 foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
                 {
                     _ = sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
@@ -234,14 +136,52 @@ namespace LiteGL.Compute
 \pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
 \qc {computeTable.Direct:E3}\b0\cell\row
 ");
-
-                return sb.ToString();
             }
+            return sb.ToString();
         }
 
         public static string getTableCognation(ComputeTable computeTable, IComputeMethod cm)
         {
-            string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+            StringBuilder sb = new StringBuilder();
+            if (computeTable.Items.Count > 0 && ComputeCommon.SelectedOptions(cm) == ComputeOptionType.LR)
+            {
+                string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx3046
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
+\pard\intbl\qc\lang1049\b\f0 {Common.Res.CognationWindow_Locus}
+\cell\ {Common.Res.LocusWindow_Freq}
+\cell\ {Common.Res.CompareWindow_DirectF}
+\cell\ {Common.Res.CompareWindow_ReverseF}
+\cell {Common.Res.CompareWindow_Result} P (R) 
+\cell {Common.Res.CompareWindow_Result} P (R')
+\cell\row
+";
+                sb.Append(header);
+                foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
+                {
+                    sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx3046
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
+\pard\intbl\fs23\b\ql {item.Locus.Name}\b0\cell 
+\pard\intbl\qc {item.Freq}\cell
+\pard\intbl\sb100\sa100\qc {item.DirectFormula}\cell
+\pard\intbl\qc\cf1 {item.DirectResult:E3}\cell\row
+");
+                }
+                sb.Append($@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
+\pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
+\qc {computeTable.Direct:E3}\b0\cell\row
+");
+            }
+            else
+            {
+                string header = $@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx3046
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
@@ -252,10 +192,9 @@ namespace LiteGL.Compute
 \cell {Common.Res.CompareWindow_Result} \b0
 \cell\row
 ";
-            StringBuilder sb = new StringBuilder(header);
-            foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
-            {
-                sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+                sb.Append(header);
+                foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
+                    sb.Append($@"\trowd\trgaph108\trqc\trrh255\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1487
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx3046
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
@@ -265,14 +204,13 @@ namespace LiteGL.Compute
 \pard\intbl\sb100\sa100\qc {item.DirectFormula}\cell
 \pard\intbl\qc\cf1 {item.DirectResult:E3}\cell\row
 ");
-            }
-
-            sb.Append($@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
+                sb.Append($@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
 \pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
 \qc {computeTable.Direct:E3}\b0\cell\row
 ");
+            }
 
             return sb.ToString();
         }

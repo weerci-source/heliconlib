@@ -10,6 +10,7 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Windows;
 using LiteGL.Converters;
+using LiteGL.Reports;
 
 namespace Blend
 {
@@ -48,8 +49,6 @@ namespace Blend
 
             Ord = BlendCommon.Ord.KAA_ORD;
         }
-
-
 
         public override void Compute(ComputeTable ct)
         {
@@ -161,6 +160,19 @@ namespace Blend
             {
                 ct.Reason = e.Message;
             }
+        }
+
+        public override void Report(string text, ComputeTable ct)
+        {
+            new ReportToWord().Upload(text
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
+                .Replace(ReportToWord.D_P2, this.Profiles[3]?.Profile?.Name)
+                .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile?.Name)
+                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+            );
         }
     }
 }
