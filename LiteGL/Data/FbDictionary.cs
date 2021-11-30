@@ -111,7 +111,11 @@ namespace LiteGL.Data
         {
             return LoadSettingFromDb(name);
         }
-
+        /// <summary>
+        /// Из базы данных загружается шаблон отчете для метода расчета ( с учетом опций)
+        /// </summary>
+        /// <param name="ct"></param>
+        /// <returns></returns>
         public string LoadReportTemplate(string ct)
         {
             using (SQLiteCommand cmd = Fb.Res.CreateCommand())

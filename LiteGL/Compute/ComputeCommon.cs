@@ -92,7 +92,7 @@ namespace LiteGL.Compute
         /// </summary>
         /// <param name="cm">Метод расчета</param>
         /// <returns>Способ расчета</returns>
-        public static ComputeOptionType SelectedOptions(IComputeMethod cm)
+        public static ComputeOptionType SelectedOptionsType(IComputeMethod cm)
         {
             return cm.Options.Items.FirstOrDefault(n => n.Value == true).Type;
         }

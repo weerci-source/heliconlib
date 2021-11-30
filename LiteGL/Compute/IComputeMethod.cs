@@ -54,6 +54,11 @@ namespace LiteGL.Compute
         public string Tab { get; set; }
 
         /// <summary>
+        /// Дополнение к типу отчета, для идентификации шаблона выгрузки отчета с учетом опций расчета
+        /// </summary>
+        public string ReportOption { get; set; } = "";
+
+        /// <summary>
         /// Расчет вероятности 
         /// </summary>
         public virtual void Compute(ComputeTable ct) { }
@@ -62,7 +67,7 @@ namespace LiteGL.Compute
         /// Выгружается отчет в rtf
         /// </summary>
         /// <param name="text">Текст шаблона отечета</param>
-        public virtual void Report(string text, ComputeTable ct) { }
+        public virtual void Report(ComputeTable ct) { }
     }
 
     public class ComputeProfile

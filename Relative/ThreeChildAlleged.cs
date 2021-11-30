@@ -13,6 +13,7 @@ using lc = LiteGL.Compute;
 using System.Text;
 using System.Threading.Tasks;
 using LiteGL.Reports;
+using LiteGL.Data;
 
 namespace Relative
 {
@@ -165,8 +166,10 @@ namespace Relative
             }
         }
 
-        public override void Report(string text, ComputeTable ct)
+        public override void Report(ComputeTable ct)
         {
+            string text = Fb.Dictionary.LoadReportTemplate(Type);
+
             new ReportToWord().Upload(text?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))

@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
+using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.Reports;
 using LiteGL.Research;
@@ -110,8 +111,10 @@ namespace Relative
             }
         }
 
-        public override void Report(string text, ComputeTable ct)
+        public override void Report(ComputeTable ct)
         {
+            string text = Fb.Dictionary.LoadReportTemplate(Type);
+
             new ReportToWord().Upload(text?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))

@@ -11,6 +11,7 @@ using System.Linq;
 using System.Windows;
 using LiteGL.Converters;
 using LiteGL.Reports;
+using LiteGL.Data;
 
 namespace Blend
 {
@@ -133,8 +134,10 @@ namespace Blend
             }
         }
 
-        public override void Report(string text, ComputeTable ct)
+        public override void Report(ComputeTable ct)
         {
+            string text = Fb.Dictionary.LoadReportTemplate(Type);
+
             new ReportToWord().Upload(text
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))

@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
+using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.Reports;
 using LiteGL.Research;
@@ -51,7 +52,7 @@ namespace Relative
         {
             get
             {
-                Fields res = ComputeCommon.SelectedOptions(this) == ComputeOptionType.P ? _P : _LR;
+                Fields res = ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P ? _P : _LR;
                 return res;
             }
         }
@@ -96,7 +97,7 @@ namespace Relative
                         First = l1.Allelies.AlleleOrder(),
                     };
 
-                    if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+                    if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                         CommonMethods.CA_D(row);
                     else
                         CommonMethods.CA_R(row);
@@ -108,7 +109,7 @@ namespace Relative
 
                 }
 
-                if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+                if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                 {
                     ct.Add(new ComputeRow
                     {
@@ -151,9 +152,12 @@ namespace Relative
             }
         }
 
-        public override void Report(string text, ComputeTable ct)
+        public override void Report(ComputeTable ct)
         {
-            if (ComputeCommon.SelectedOptions(this) == ComputeOptionType.P)
+            ComputeOptionType optionType = ComputeCommon.SelectedOptionsType(this);
+            string text = Fb.Dictionary.LoadReportTemplate(Type + optionType);
+
+            if (optionType == ComputeOptionType.P)
                 new ReportToWord().Upload(text?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
@@ -161,6 +165,7 @@ namespace Relative
                     .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile.Name)
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
             else
+            {
                 new ReportToWord().Upload(text?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
@@ -168,6 +173,7 @@ namespace Relative
                     .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
                     .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+            }
         }
     }
 }
