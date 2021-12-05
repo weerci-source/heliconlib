@@ -167,7 +167,14 @@ namespace LiteGL.Compute
                 return Diff.Count == 0 ? GenotypeCompareResult.GM_EQUAL : GenotypeCompareResult.GM_NOT_EQUAL;
 
             if (isGT)
-                return Diff.Count == 0 ? GenotypeCompareResult.GT_EQUAL : GenotypeCompareResult.GT_NOT_EQUAL;
+                switch (Diff.Count)
+                {
+                    case 0:     return GenotypeCompareResult.GT_EQUAL;
+                    case 4 :    return GenotypeCompareResult.GT_NOT_EQUAL
+                    default:    return GenotypeCompareResult.GM_GT_INTERSECT
+                        
+                }
+            return Diff.Count == 0 ? GenotypeCompareResult.GT_EQUAL : GenotypeCompareResult.GT_NOT_EQUAL;
             else
                 return Diff.Count == 0 ? GenotypeCompareResult.GM_GT : GenotypeCompareResult.GT_NOT_EQUAL;
 
