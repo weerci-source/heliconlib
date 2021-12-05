@@ -138,45 +138,83 @@ namespace LiteGL.Compute
 
     public class GenotypeComparer
     {
-        public Locus First { get; private set; }
-        public Locus Second { get; private set; }
-
+       
         public GenotypeComparer(Locus l1, Locus l2)
         {
             First = l1;
             Second = l2; 
-            Diff = Locus.DiffAllelies(First.Allelies, Second.Allelies);
-            C
-        }
+            IsGM = Locus.IsGM(First) && Locus.IsGM(Second);
+            IsGT = !Locus.IsGM(First) && !Locus.IsGM(Second);
+            IsGMT = !IsGM && !IsGT;
 
+            Diff = Locus.DiffAllelies(First.Allelies, Second.Allelies);
+            Common = Locus.CommonAllelies(First.Allelies, Second.Allelies);
+            CompareResult = getResult();
+            GmGt = IsGMT && First.Allelies.Count == 1 ? new Tuple<Locus, Locus>(First, Second) : new Tuple<Locus, Locus>(Second, First);
+        }
+        
+        /// <summary>
+        /// Показывает, что пара локусов гомозиготна
+        /// </summary>
+        public bool IsGM { get; private set; }
+        
+        /// <summary>
+        /// Показывает, что пара локусов гетерозиготна
+        /// </summary>
+        public bool IsGT { get; private set; }
+
+        /// <summary>
+        /// Показывает, что пара локусов содержит один гомозиготный и один гетерозиготный локус
+        /// </summary>
+        public bool IsGMT { get; private set; }
+
+        /// <summary>
+        /// Первый локус в перечислении
+        /// </summary>
+        public Locus First { get; private set; }
+
+        /// <summary>
+        /// Второй локус в перечислении
+        /// </summary>
+        public Locus Second { get; private set; }
+        
         /// <summary>
         /// Возвращает разницу между локусами
         /// </summary>
-        public List<Allele> Diff { get; private set; }    
+        public List<Allele> Diff { get; private set; }
 
+        /// <summary>
+        /// Возвращает список совпадающих аллелей локусов в порядке сортировки
+        /// </summary>
+        public List<Allele> Common { get; private set; }
+
+        /// <summary>
+        /// Результат пересечения двух локусов
+        /// </summary>
         public GenotypeCompareResult CompareResult { get; private set; }
+
+        /// <summary>
+        /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
+        /// </summary>
+        public Tuple<Locus, Locus> GmGt { get; private set; }
 
         #region Helper
 
         private GenotypeCompareResult getResult()
         {
-            bool isGM = Locus.IsGM(First) && Locus.IsGM(Second);
-            bool isGT = !Locus.IsGM(First) && !Locus.IsGM(Second);
 
-            if (isGM)
+            if (IsGM)
                 return Diff.Count == 0 ? GenotypeCompareResult.GM_EQUAL : GenotypeCompareResult.GM_NOT_EQUAL;
 
-            if (isGT)
+            if (IsGT)
                 switch (Diff.Count)
                 {
                     case 0:     return GenotypeCompareResult.GT_EQUAL;
-                    case 4 :    return GenotypeCompareResult.GT_NOT_EQUAL
-                    default:    return GenotypeCompareResult.GM_GT_INTERSECT
-                        
+                    case 4 :    return GenotypeCompareResult.GT_NOT_EQUAL;
+                    default:    return GenotypeCompareResult.GM_GT_INTERSECT;
                 }
-            return Diff.Count == 0 ? GenotypeCompareResult.GT_EQUAL : GenotypeCompareResult.GT_NOT_EQUAL;
             else
-                return Diff.Count == 0 ? GenotypeCompareResult.GM_GT : GenotypeCompareResult.GT_NOT_EQUAL;
+                return Diff.Count == 2 ? GenotypeCompareResult.GM_GT_NOT_EQUAL : GenotypeCompareResult.GM_GT_INTERSECT;
 
         }
 
@@ -184,6 +222,9 @@ namespace LiteGL.Compute
 
     }
 
+    /// <summary>
+    /// Перечисение представляет результат пересечения двух локусов 
+    /// </summary>
     public enum GenotypeCompareResult
     {
         /// <summary>

@@ -115,12 +115,97 @@ namespace Relative
                     }
                     else
                     {
-                        // Ребенок гомозиготен 
-                        if (Locus.IsGM(item))
-                            _Calc_GM(row);
-                        else
-                            _Calc_GT(row);
+                        GenotypeComparer cc = new GenotypeComparer(item, l1);
+
+                        if (cc.CompareResult == GenotypeCompareResult.GM_NOT_EQUAL)
+                        {
+                            // 2 * pa * pb
+                            row.DirectFormula = ComputeOut.P_GT(row.First[0], row.First[1], out double res);
+                            row.DirectResult = res;
+
+                            // 2 * pa * pb * 2 * pa * pb
+                            row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
+                            row.ReversResult = res * res;
+                        }
+
+                        if (cc.CompareResult == GenotypeCompareResult.GT_NOT_EQUAL)
+                        {
+                            // 2pp за ислкючением родительских
+                            List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { row.Second }, new List<IList<Allele>> { row.Zero, row.First });
+                            row.DirectFormula = ComputeOut.P_GT(a[0], a[1], out double res);
+                            row.DirectResult = res;
+
+                            // a b
+                            // c d
+                            //  => 2 * 2ac * 2ad + 2 * 2bc * 2bd
+                            string f1 = ComputeOut.P_GT(row.Zero[0], row.First[0], out double res1);
+                            string f2 = ComputeOut.P_GT(row.Zero[0], row.First[1], out double res2);
+                            string f3 = ComputeOut.P_GT(row.Zero[1], row.First[0], out double res3);
+                            string f4 = ComputeOut.P_GT(row.Zero[1], row.First[1], out double res4);
+
+                            row.ReversFormula = $"2 * {f1} * {f2} + 2 * {f3} * {f4}";
+                            row.ReversResult = 2 * res1 * res2 + 2 * res3 * res4;
+                        }
+
+                        if (cc.CompareResult == GenotypeCompareResult.GM_GT_INTERSECT)
+                        {
+                            var gm = cc.GmGt.Item1.Allelies;
+                            var gt = cc.GmGt.Item2.Allelies;
+
+                            string f1 = ComputeOut.P_GA(gm[0], out double res);
+                            string f2 = ComputeOut.P_GT(gt[0], gt[1], out double res1);
+
+                            // 2 * pa(2 – pa) × 2pa pb – 2pa pb × 2pa pb
+                            row.ReversFormula = $"2 * {f1} * {f2} - {f2} * {f2}";
+                            row.ReversResult = (2 * res * res1) - (res1 * res1);
+
+                            // При совпадаении гетерозиготных - p(2-p) по гомозиготному, при несовпадении - 2papb - по гетерозиготному
+                            if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { gt, row.Second }) )
+                            {
+                                row.DirectFormula = f1;
+                                row.DirectResult = res;
+                            }
+                            else
+                            {
+                                row.DirectFormula = f2;
+                                row.DirectResult = res1;
+                            }
+                        }
+
+                        if (cc.CompareResult == GenotypeCompareResult.GM_GT_NOT_EQUAL)
+                        {
+
+                            var gm = cc.GmGt.Item1.Allelies;
+                            var gt = cc.GmGt.Item2.Allelies;
+
+                            // 2pp за исключением родительского ( всегда не гомозиготного)
+                            List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { gt }, new List<IList<Allele>> { row.Second });
+
+                            row.DirectFormula = ComputeOut.P_GT(a[0], a[1], out double res);
+                            row.DirectResult = res;
+
+                            // a b
+                            // c c
+                            //  => 2 * 2ac * 2bc
+                            string f1 = ComputeOut.P_GT(gt[0], gm[0], out double res1);
+                            string f2 = ComputeOut.P_GT(gt[1], gm[0], out double res2);
+
+                            row.ReversFormula = $"2 * {f1} * {f2}";
+                            row.ReversResult = 2 * res1 * res2;
+
+                        }
+
+                        if (cc.CompareResult == GenotypeCompareResult.GT_INTERSECT)
+                        {
+                            // Если родитель и оба ребенка имеют общий аллель
+                            if (Locus.IncludeAnyAllelies(cc.Common, row.Second))
+                            {
+
+                            }
+                        }
+                    
                     }
+                    
                     row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
 
                     Debug.WriteLine($"Direct formula: {row.DirectFormula}");
