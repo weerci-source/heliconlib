@@ -135,4 +135,84 @@ namespace LiteGL.Compute
         }
 
     }
+
+    public class GenotypeComparer
+    {
+        public Locus First { get; private set; }
+        public Locus Second { get; private set; }
+
+        public GenotypeComparer(Locus l1, Locus l2)
+        {
+            First = l1;
+            Second = l2; 
+            Diff = Locus.DiffAllelies(First.Allelies, Second.Allelies);
+            C
+        }
+
+        /// <summary>
+        /// Возвращает разницу между локусами
+        /// </summary>
+        public List<Allele> Diff { get; private set; }    
+
+        public GenotypeCompareResult CompareResult { get; private set; }
+
+        #region Helper
+
+        private GenotypeCompareResult getResult()
+        {
+            bool isGM = Locus.IsGM(First) && Locus.IsGM(Second);
+            bool isGT = !Locus.IsGM(First) && !Locus.IsGM(Second);
+
+            if (isGM)
+                return Diff.Count == 0 ? GenotypeCompareResult.GM_EQUAL : GenotypeCompareResult.GM_NOT_EQUAL;
+
+            if (isGT)
+                return Diff.Count == 0 ? GenotypeCompareResult.GT_EQUAL : GenotypeCompareResult.GT_NOT_EQUAL;
+            else
+                return Diff.Count == 0 ? GenotypeCompareResult.GM_GT : GenotypeCompareResult.GT_NOT_EQUAL;
+
+        }
+
+        #endregion
+
+    }
+
+    public enum GenotypeCompareResult
+    {
+        /// <summary>
+        /// Гомозиготный совпадающий
+        /// </summary>
+        GM_EQUAL, 
+
+        /// <summary>
+        /// Гомозиготный не совпадающий
+        /// </summary>
+        GM_NOT_EQUAL,
+
+        /// <summary>
+        /// Гетерозиготный совпадающий
+        /// </summary>
+        GT_EQUAL,
+
+        /// <summary>
+        /// Гетерозиготный не совпадающий
+        /// </summary>
+        GT_NOT_EQUAL,
+
+        /// <summary>
+        /// Гетерозиготный пересекающийся
+        /// </summary>
+        GT_INTERSECT,
+
+        /// <summary>
+        /// Гомогетерозиготные не совпадающие
+        /// </summary>
+        GM_GT_NOT_EQUAL,
+
+        /// <summary>
+        /// Гомогетерозиготные пересекающиеся
+        /// </summary>
+        GM_GT_INTERSECT,
+    }
+
 }

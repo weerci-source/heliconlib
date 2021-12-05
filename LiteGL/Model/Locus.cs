@@ -173,7 +173,6 @@ namespace LiteGL.Model
 
         #endregion
 
-
         public static int Ordering(Locus a, Locus b)
         {
             int result = b.AllowCalc.CompareTo(a.AllowCalc); //OrderByDescending - first b, then a
