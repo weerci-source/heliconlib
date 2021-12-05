@@ -105,9 +105,9 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("6,872E-059", ct.Direct.ToString("E3"));
-            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+            Assert.AreEqual("7,940E-059", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,962E-098", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("4,047E+039", ct.LR.ToString("E3"));
         }
 
         /// <summary>
