@@ -126,9 +126,65 @@ namespace LiteGLTests.Compute
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("ThreeChild.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ThreeChildAlleged();
-            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
-            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
+            
+            cm.Compute(ct);
+
+            Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,331E-061", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,554E+030", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-1");
             cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
 
             cm.Compute(ct);
