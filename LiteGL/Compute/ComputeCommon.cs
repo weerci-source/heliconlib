@@ -139,7 +139,7 @@ namespace LiteGL.Compute
     public class GenotypeComparer
     {
        
-        public GenotypeComparer(List<Allele> l1, List<Allele> l2)
+        public GenotypeComparer(IList<Allele> l1, IList<Allele> l2)
         {
             First = l1;
             Second = l2; 
@@ -150,7 +150,7 @@ namespace LiteGL.Compute
             Diff = Locus.DiffAllelies(First, Second);
             Common = Locus.CommonAllelies(First, Second);
             CompareResult = getResult();
-            GmGt = IsGMT && First.Count == 1 ? new Tuple<List<Allele>, List<Allele>>(First, Second) : new Tuple<List<Allele>, List<Allele>>(Second, First);
+            GmGt = IsGMT && First.Count == 1 ? new Tuple<IList<Allele>, IList<Allele>>(First, Second) : new Tuple<IList<Allele>, IList<Allele>>(Second, First);
         }
         
         /// <summary>
@@ -171,12 +171,12 @@ namespace LiteGL.Compute
         /// <summary>
         /// Первый локус в перечислении
         /// </summary>
-        public List<Allele> First { get; private set; }
+        public IList<Allele> First { get; private set; }
 
         /// <summary>
         /// Второй локус в перечислении
         /// </summary>
-        public List<Allele> Second { get; private set; }
+        public IList<Allele> Second { get; private set; }
         
         /// <summary>
         /// Возвращает разницу между локусами
@@ -196,7 +196,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
         /// </summary>
-        public Tuple<List<Allele>, List<Allele>> GmGt { get; private set; }
+        public Tuple<IList<Allele>, IList<Allele>> GmGt { get; private set; }
 
         #region Helper
 

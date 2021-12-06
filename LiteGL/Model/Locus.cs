@@ -260,7 +260,7 @@ namespace LiteGL.Model
         {
             var toAll = to.SelectMany(n => n);
             var fromAll = from.SelectMany(n => n);
-            return fromAll.Except(toAll).AlleleOrder().ToList();
+            return fromAll.Except(toAll, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
 
         /// <summary>

@@ -3,11 +3,8 @@ using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LiteGLTests.Compute
 {
@@ -105,9 +102,19 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("7,940E-059", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,962E-098", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("4,047E+039", ct.LR.ToString("E3"));
+            Assert.AreEqual("2,257E-054", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,432E-097", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("6,576E+042", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "sled-2");
+            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "sled-1");
+            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Smes");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("2,257E-054", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,432E-097", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("6,576E+042", ct.LR.ToString("E3"));
         }
 
         /// <summary>
