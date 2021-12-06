@@ -188,9 +188,9 @@ namespace LiteGL.Model
         /// </summary>
         /// <param name="l">Локус о котором нужно знать - гомозиготен ли он</param>
         /// <returns>True - если локус гомозиготен, false - если локус гетерозиготен или является смесью</returns>
-        public static bool IsGM(Locus l)
+        public static bool IsGM(IList<Allele> l)
         {
-            return l.Allelies.Count == 1;
+            return l.Count == 1;
         }
 
         /// <summary>

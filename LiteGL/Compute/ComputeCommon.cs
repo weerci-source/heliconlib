@@ -150,7 +150,7 @@ namespace LiteGL.Compute
             Diff = Locus.DiffAllelies(First, Second);
             Common = Locus.CommonAllelies(First, Second);
             CompareResult = getResult();
-            GmGt = IsGMT && First.Allelies.Count == 1 ? new Tuple<Locus, Locus>(First, Second) : new Tuple<Locus, Locus>(Second, First);
+            GmGt = IsGMT && First.Count == 1 ? new Tuple<List<Allele>, List<Allele>>(First, Second) : new Tuple<List<Allele>, List<Allele>>(Second, First);
         }
         
         /// <summary>
@@ -196,7 +196,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
         /// </summary>
-        public Tuple<Locus, Locus> GmGt { get; private set; }
+        public Tuple<List<Allele>, List<Allele>> GmGt { get; private set; }
 
         #region Helper
 

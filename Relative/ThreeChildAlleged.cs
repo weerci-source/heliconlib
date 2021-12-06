@@ -125,7 +125,7 @@ namespace Relative
                     else
                     {
                         // Ребенок гомозиготен 
-                        if (Locus.IsGM(item))
+                        if (Locus.IsGM(item.Allelies))
                             _Calc_GM(row);
                         else
                             _Calc_GT(row);
