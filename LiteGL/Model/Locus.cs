@@ -181,6 +181,7 @@ namespace LiteGL.Model
             return result;
         }
 
+        #region Calculation
 
         /// <summary>
         /// Показывает является ли локус гомозиготным
@@ -283,6 +284,9 @@ namespace LiteGL.Model
         {
             return a.Except(la, new AlleleIdNameComparer()).Count() == 0;
         }
+
+        #endregion
+
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>
