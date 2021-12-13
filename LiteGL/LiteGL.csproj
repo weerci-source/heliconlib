@@ -257,14 +257,10 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
-    <Compile Include="Core\BaseWindow.cs" />
     <Compile Include="Compute\BlendView.xaml.cs">
       <DependentUpon>BlendView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Compute\BlendVM.cs" />
-    <Compile Include="Core\ComputeAlleleFrame.xaml.cs">
-      <DependentUpon>ComputeAlleleFrame.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Compute\ComputeCommon.cs" />
     <Compile Include="Compute\ComputeOut.cs" />
     <Compile Include="Compute\ComputeReports.cs" />
@@ -273,8 +269,6 @@
     <Compile Include="Compute\ComputeTable.cs" />
     <Compile Include="Compute\Fields.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
-    <Compile Include="Core\InteractionBehavior.cs" />
-    <Compile Include="Core\InteractionMsg.cs" />
     <Compile Include="Compute\Options.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
@@ -284,6 +278,7 @@
     <Compile Include="Converters\LinqExtensions.cs" />
     <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
     <Compile Include="Converters\WpfExtensions.cs" />
+    <Compile Include="Core\Common.cs" />
     <Compile Include="Data\Fb.cs" />
     <Compile Include="Data\FbDictionary.cs" />
     <Compile Include="Data\FbLocus.cs" />
@@ -443,10 +438,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Core\ComputeAlleleFrame.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Compute\ComputeStyle.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -455,6 +446,14 @@
     <Page Include="Compute\RelativeView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Core\MessageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Core\PlugWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Frames\FrameAllele.xaml">
       <SubType>Designer</SubType>
