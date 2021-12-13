@@ -1,10 +1,17 @@
 ﻿using LiteGL.CommonSet;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace LiteGL.Model
 {
     public class Synonym : BaseNotify
     {
+
+        /// <summary>
+        /// Shallow copying of a class object
+        /// </summary>
+        public Synonym ShallowCopy => (Synonym)this.MemberwiseClone();
+
         public Synonym() { }
 
         public Synonym(Synonym synonym)
@@ -124,6 +131,17 @@ namespace LiteGL.Model
         public int Compare(Synonym x, Synonym y)
         {
             return Synonym.Ordering(x, y);
+        }
+    }
+
+    /// <summary>
+    /// Comparer for ordering locuses in ListCollectionView
+    /// </summary>
+    public class SortSynonymView : IComparer
+    {
+        public int Compare(object x, object y)
+        {
+            return Synonym.Ordering((Synonym)x, (Synonym)y);
         }
     }
 }

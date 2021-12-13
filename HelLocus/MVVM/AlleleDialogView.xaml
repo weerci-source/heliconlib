@@ -1,0 +1,58 @@
+﻿<Win:BaseControl x:Class="HelLocus.MVVM.AlleleDialogView"
+             xmlns:Win="clr-namespace:HLibCore.Win;assembly=LiteGL"  
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:HelLocus.MVVM"
+             mc:Ignorable="d" 
+             xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
+             xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
+             xmlns:mvvm="clr-namespace:HLibCore.MVVM;assembly=LiteGL"
+             ext:WpfExtensions.WithParent="290"
+             ext:WpfExtensions.HeightParent="160"
+             Help="locus_id.html"
+             Background="White"
+             d:DesignHeight="120" d:DesignWidth="290">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/LiteGL;component/Win/HelWindowStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid mvvm:KeyboardFocus.On="{Binding ElementName=tbAlleleName}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <Grid Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="90"/>
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{x:Static res:Res.allele_name}" Style="{StaticResource TextBlock14}"/>
+            <TextBlock Text="{x:Static res:Res.allele_freq}" Grid.Row="1" Style="{StaticResource TextBlock14}"/>
+            <TextBox 
+                x:Name="tbAlleleName"
+                Grid.Column="1" 
+                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Template="{StaticResource TextBoxWithError}"/>
+            <TextBox 
+                Grid.Row="1" Grid.Column="2" 
+                Text="{Binding Freq, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                Template="{StaticResource TextBoxWithError}"/>
+        </Grid>
+        <Border 
+            Style="{StaticResource BorderCommon}" 
+            Panel.ZIndex="-1"/>
+        <StackPanel Grid.Row="1"  Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{x:Static res:Res.button_ok}" Style="{StaticResource ButtonDialog}"/>
+            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{x:Static res:Res.button_cancel}" Style="{StaticResource ButtonDialog}"/>
+        </StackPanel>
+    </Grid>
+</Win:BaseControl>

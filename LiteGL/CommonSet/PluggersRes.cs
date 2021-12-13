@@ -324,5 +324,25 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string win_normal { get; set; } = "Восстановить";
 
+        /// <summary>
+        /// Add synonym, Создать синоним
+        /// </summary>
+        public static string synonym_add { get; set; } = "Создать синоним";
+
+        /// <summary>
+        /// The synonym nameы for locusуы must be unique, Имена синонимов для локуса должны быть уникальны
+        /// </summary>
+        public static string message_synonym_unique { get; set; } = "Имена синонимов для локуса должны быть уникальны";
+
+        /// <summary>
+        /// Edit synonym, Редактировать синоним
+        /// </summary>
+        public static string synonym_edit { get; set; } = "Редактировать синоним";
+
+        /// <summary>
+        /// Do you really want to delete the selected synonym?, Вы действительно хотите удалить выбранные синонимы?
+        /// </summary>
+        public static string confirm_synonym_delete { get; set; } = "Вы действительно хотите удалить выбранные синонимы?";
+
     }
 }
