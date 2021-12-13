@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace LiteGL.Compute
+namespace LiteGL.Core
 {
     public static class InteractionBehavior
     {

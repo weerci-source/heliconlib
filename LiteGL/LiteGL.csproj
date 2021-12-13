@@ -257,12 +257,12 @@
     <Compile Include="CommonSet\SettingSerialize.cs" />
     <Compile Include="CommonSet\Trial.cs" />
     <Compile Include="CommonSet\ZeroConverter.cs" />
-    <Compile Include="Compute\BaseWindow.cs" />
+    <Compile Include="Core\BaseWindow.cs" />
     <Compile Include="Compute\BlendView.xaml.cs">
       <DependentUpon>BlendView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Compute\BlendVM.cs" />
-    <Compile Include="Compute\ComputeAlleleFrame.xaml.cs">
+    <Compile Include="Core\ComputeAlleleFrame.xaml.cs">
       <DependentUpon>ComputeAlleleFrame.xaml</DependentUpon>
     </Compile>
     <Compile Include="Compute\ComputeCommon.cs" />
@@ -273,9 +273,8 @@
     <Compile Include="Compute\ComputeTable.cs" />
     <Compile Include="Compute\Fields.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
-    <Compile Include="Compute\InteractionBehavior.cs" />
-    <Compile Include="Compute\InteractionMsg.cs" />
-    <Compile Include="Compute\ObservabeCollection.cs" />
+    <Compile Include="Core\InteractionBehavior.cs" />
+    <Compile Include="Core\InteractionMsg.cs" />
     <Compile Include="Compute\Options.cs" />
     <Compile Include="Compute\RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
@@ -444,7 +443,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Compute\ComputeAlleleFrame.xaml">
+    <Page Include="Core\ComputeAlleleFrame.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

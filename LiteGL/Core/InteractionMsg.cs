@@ -1,4 +1,4 @@
-﻿namespace LiteGL.Compute
+﻿namespace LiteGL.Core
 {
     /// <summary>
     /// A class for passing messages from view model to view

@@ -1,4 +1,4 @@
-﻿<local:BaseWindow x:Class="LiteGL.Compute.BlendView"
+﻿<core:BaseWindow x:Class="LiteGL.Compute.BlendView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -6,8 +6,9 @@
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
 		dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
+        xmlns:core="clr-namespace:LiteGL.Core"
         xmlns:local="clr-namespace:LiteGL.Compute"
-        local:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
+        core:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
         xmlns:cs="clr-namespace:LiteGL.CommonSet" 
         xmlns:cnv="clr-namespace:LiteGL.Converters"
         xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
@@ -497,4 +498,4 @@
             </ListView.View>
         </ListView>
     </Grid>
-</local:BaseWindow>
+</core:BaseWindow>
