@@ -2,6 +2,7 @@
 using HLibCore.MVVM;
 using HLibCore.Ordinary;
 using HLibCore.Win;
+using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -33,7 +34,7 @@ namespace HLibCore
                 {
                     DataContext = bvm,
                     Help = uc.Help,
-                    Title = bvm.Caption ?? Res.win_name,
+                    Title = bvm.Caption ?? PluggersRes.win_name,
                     Width = (int)uc.GetValue(WpfExtensions.WithParentProperty),
                     Height = (int)uc.GetValue(WpfExtensions.HeightParentProperty),
                 };
@@ -58,7 +59,7 @@ namespace HLibCore
                 PlugWindow pW = new PlugWindow
                 {
                     Help = uc.Help,
-                    Title = Res.messages_caption,
+                    Title = PluggersRes.messages_caption,
                     Width = (int)uc.GetValue(WpfExtensions.WithParentProperty),
                     Height = (int)uc.GetValue(WpfExtensions.HeightParentProperty),
                 };

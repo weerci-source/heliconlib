@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:r="clr-namespace:HLibCore;assembly=HLibCore"
+        xmlns:r="clr-namespace:HLibCore"
         xmlns:ext="clr-namespace:HLibCore.Extensions"
         xmlns:src="clr-namespace:HLibCore.Win"
         xmlns:local="clr-namespace:HLibCore"
@@ -11,5 +11,5 @@
         WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         ShowInTaskbar="False">
-        <Grid  x:Name="tabPlugs" Background="White"/>
+    <Grid  x:Name="tabPlugs" Background="White"/>
 </src:BaseWindow>

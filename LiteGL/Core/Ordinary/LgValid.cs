@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.CommonSet;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -70,10 +71,10 @@ namespace HLibCore.Ordinary
 
         private readonly Dictionary<String, List<String>> errors = new Dictionary<string, List<string>>();
 
-        public static string ERR_MIN_FREQ => Res.exception_min_freq;
-        public static string ERR_EMPTY_STRING => Res.exception_emty_string;
-        public static string ERR_NOT_DOUBLE => Res.exception_not_double;
-        public static string ERR_FREQ_OUT_RANGE => Res.exception_freq_out_range;
+        public static string ERR_MIN_FREQ => PluggersRes.exception_min_freq;
+        public static string ERR_EMPTY_STRING => PluggersRes.exception_emty_string;
+        public static string ERR_NOT_DOUBLE => PluggersRes.exception_not_double;
+        public static string ERR_FREQ_OUT_RANGE => PluggersRes.exception_freq_out_range;
 
     }
 }

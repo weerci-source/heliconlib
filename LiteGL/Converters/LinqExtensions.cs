@@ -25,6 +25,14 @@ namespace LiteGL.Converters
         {
             return new ObservableCollection<Locus>(((IEnumerable<Locus>)source).OrderBy(n => n, new SortLocusesLinq()));
         }
+        
+        /// <summary>
+        /// LINQ extension for sorting synonym
+        /// </summary>
+        public static ObservableCollection<Synonym> SynonymOrder<T>(this IEnumerable<T> source)
+        {
+            return new ObservableCollection<Synonym>(((IEnumerable<Synonym>)source).OrderBy(n => n, new SortSynonymLinq()));
+        }
 
         /// <summary>
         /// LINQ extension for sorting alleles

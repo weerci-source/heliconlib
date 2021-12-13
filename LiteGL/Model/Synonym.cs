@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using System.Collections.Generic;
 
 namespace LiteGL.Model
 {
@@ -105,5 +106,24 @@ namespace LiteGL.Model
             }
         }
 
+        public static int Ordering(Synonym a, Synonym b)
+        {
+            int result = b.AllowCalc.CompareTo(a.AllowCalc); //OrderByDescending - first b, then a
+            if (result == 0)
+                result = a.Ord.CompareTo(b.Ord);
+            return result;
+        }
+
+    }
+
+    /// <summary>
+    /// Comparer for locus for Linq extention
+    /// </summary>
+    public class SortSynonymLinq : IComparer<Synonym>
+    {
+        public int Compare(Synonym x, Synonym y)
+        {
+            return Synonym.Ordering(x, y);
+        }
     }
 }

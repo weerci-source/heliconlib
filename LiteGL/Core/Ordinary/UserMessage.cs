@@ -8,6 +8,7 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using LiteGL.CommonSet;
 
 namespace HLibCore.Ordinary
 {
@@ -40,7 +41,7 @@ namespace HLibCore.Ordinary
         /// <summary>
         /// Name of current message or error dialog's window
         /// </summary>
-        public string Caption { get; set; } = $"{Path.GetFileNameWithoutExtension(Application.ResourceAssembly?.Location)} - {Res.win_error_wnd_caption}";
+        public string Caption { get; set; } = $"{Path.GetFileNameWithoutExtension(Application.ResourceAssembly?.Location)} - {PluggersRes.win_error_wnd_caption}";
 
         /// <summary>
         /// Count's of errors
@@ -98,7 +99,7 @@ namespace HLibCore.Ordinary
             if (inLoc)
                 File.AppendAllText("LiteGL.log", $"{DateTime.Now.ToString("G")} {text}\r\n{desc}\r\n\r\n");
 
-            _DispatcherTimer.Interval = Settings.Get.TimeCloseMessage;
+            _DispatcherTimer.Interval = LiteGL.CommonSet.Common.Settings.TIME_CLOSE_MESSAGE;
             _DispatcherTimer.Tick += (sender, e) => Clear();
             _DispatcherTimer.Start();
 

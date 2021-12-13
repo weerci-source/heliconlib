@@ -660,5 +660,6 @@ namespace LiteGL.CommonSet
         public int MODER_TIME_ELAPSED = 15;
         public int LANG_DEFAULT = 2;
         public TimeSpan TIMER_INTERVAL = new TimeSpan(0,0,5);
+        public TimeSpan TIME_CLOSE_MESSAGE = new TimeSpan(0, 0, 5);
     }
 }

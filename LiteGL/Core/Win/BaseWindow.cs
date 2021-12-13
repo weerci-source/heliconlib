@@ -1,5 +1,6 @@
 ﻿using HLibCore.MVVM;
 using HLibCore.Ordinary;
+using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,7 +46,7 @@ namespace HLibCore.Win
         /// <summary>
         /// Name of current message or error dialog's window
         /// </summary>
-        public string CaptionErrorDialog => $"{Caption} - {Res.win_error_wnd_caption}";
+        public string CaptionErrorDialog => $"{Caption} - {PluggersRes.win_error_wnd_caption}";
 
         /// <summary>
         /// Displays a message to the user
