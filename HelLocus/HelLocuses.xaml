@@ -16,6 +16,7 @@
              mc:Ignorable="d" 
              Background="White"
              xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
+             xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
              d:DesignHeight="450" d:DesignWidth="800">
     <UserControl.Resources>
         <ResourceDictionary >
@@ -51,13 +52,13 @@
         <DockPanel Style="{StaticResource DockPanelHel}" Grid.ColumnSpan="2" Margin="2,0,0,0">
             <Button 
                 Command="{Binding MoveUpLocusCommand}" 
-                ToolTip="{x:Static res:Res.locus_up}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_up}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HLibCore;Component/img/Up.ico"/>
             </Button>
             <Button 
                 Command="{Binding MoveDownLocusCommand}" 
-                ToolTip="{x:Static res:Res.locus_down}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_down}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image>
                     <Image.Source>
@@ -68,14 +69,14 @@
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
             <Button 
                 Command="{Binding AddLocusCommand}"
-                ToolTip="{x:Static res:Res.locus_add}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_add}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HLibCore;Component/img/Add.ico" />
             </Button>
             <Button 
                 Command="{Binding EditLocusCommand}" 
                 CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItem}" 
-                ToolTip="{x:Static res:Res.locus_edit}"
+                ToolTip="{x:Static cs:PluggersRes.locus_edit}"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HLibCore;Component/img/Edit.ico"/>
             </Button>
@@ -84,20 +85,20 @@
                 Click="Button_Click"
                 Command="{Binding DeleteLocusCommand}"
                 CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItems}"
-                ToolTip="{x:Static res:Res.locus_del}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_del}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HLibCore;Component/img/Delete.ico"/>
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
             <Button  
                 Command="{Binding ShowSynonymCommand}"
-                ToolTip="{x:Static res:Res.locus_synonym}"
+                ToolTip="{x:Static cs:PluggersRes.locus_synonym}"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HelLocus;Component/img/synonym.ico"/>
             </Button>
             <Button 
                 Command="{Binding UploadExcelCommand}"
-                ToolTip="{x:Static res:Res.locus_excel}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_excel}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" HorizontalAlignment="Left">
                 <Image Source="/HLibCore;Component/img/Excel.ico"/>
             </Button>
@@ -105,14 +106,14 @@
         <DockPanel Margin="0,0,2,0" Grid.Column="2" Style="{StaticResource DockPanelHel}">
             <Button 
                 Command="{Binding AddAlleleCommand}" 
-                ToolTip="{x:Static res:Res.locus_add_allele}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_add_allele}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HLibCore;Component/img/Add.ico"/>
             </Button>
             <Button 
                 Command="{Binding EditAlleleCommand}" 
                 CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItem}"
-                ToolTip="{x:Static res:Res.locus_edit_allele}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_edit_allele}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/HLibCore;Component/img/Edit.ico"/>
             </Button>
@@ -121,7 +122,7 @@
                 Click="Button_Click"
                 Command="{Binding DeleteAlleleCommand}"
                 CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItems}"
-                ToolTip="{x:Static res:Res.locus_del_allele}" 
+                ToolTip="{x:Static cs:PluggersRes.locus_del_allele}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" HorizontalAlignment="Left">
                 <Image Source="/HLibCore;Component/img/Delete.ico" />
             </Button>
@@ -136,15 +137,15 @@
             SelectedIndex="0" >
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="{x:Static res:Res.allele_names}" DisplayMemberBinding="{Binding Name}" Width="150"/>
-                    <GridViewColumn Header="{x:Static res:Res.allele_freq}" Width="250" DisplayMemberBinding="{Binding Freq}"/>
+                    <GridViewColumn Header="{x:Static cs:PluggersRes.allele_names}" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                    <GridViewColumn Header="{x:Static cs:PluggersRes.allele_freq}" Width="250" DisplayMemberBinding="{Binding Freq}"/>
                 </GridView>
             </ListView.View>
             <ListView.ContextMenu>
                 <ContextMenu>
                     <MenuItem 
                         Command="{Binding AddAlleleCommand}"
-                        Header="{x:Static res:Res.locus_add_allele}">
+                        Header="{x:Static cs:PluggersRes.locus_add_allele}">
                         <MenuItem.Icon>
                             <Image Source="/HLibCore;Component/img/Add.ico"/>
                         </MenuItem.Icon>
@@ -152,7 +153,7 @@
                     <MenuItem 
                         Command="{Binding EditAlleleCommand}"
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                        Header="{x:Static res:Res.locus_edit_allele}">
+                        Header="{x:Static cs:PluggersRes.locus_edit_allele}">
                         <MenuItem.Icon>
                             <Image Source="/HLibCore;Component/img/Edit.ico"/>
                         </MenuItem.Icon>
@@ -162,7 +163,7 @@
                         Click="Button_Click"
                         Command="{Binding DeleteAlleleCommand}"
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                        Header="{x:Static res:Res.locus_del_allele}">
+                        Header="{x:Static cs:PluggersRes.locus_del_allele}">
                         <MenuItem.Icon>
                             <Image Source="/HLibCore;Component/img/Delete.ico"/>
                         </MenuItem.Icon>
@@ -179,14 +180,14 @@
             SelectedIndex="0" Grid.RowSpan="2">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="{x:Static res:Res.locus_name}" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                    <GridViewColumn Header="{x:Static cs:PluggersRes.locus_name}" DisplayMemberBinding="{Binding Name}" Width="150"/>
                 </GridView>
             </ListView.View>
             <ListView.ContextMenu>
                 <ContextMenu>
                     <MenuItem 
                         Command="{Binding AddLocusCommand}"
-                        Header="{x:Static res:Res.locus_add}" >
+                        Header="{x:Static cs:PluggersRes.locus_add}" >
                         <MenuItem.Icon>
                             <Image Source="/HLibCore;Component/img/Add.ico"/>
                         </MenuItem.Icon>
@@ -194,7 +195,7 @@
                     <MenuItem 
                         Command="{Binding EditLocusCommand}"
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                        Header="{x:Static res:Res.locus_edit}">
+                        Header="{x:Static cs:PluggersRes.locus_edit}">
                         <MenuItem.Icon>
                             <Image Source="/HLibCore;Component/img/Edit.ico"/>
                         </MenuItem.Icon>
@@ -204,7 +205,7 @@
                         Click="Button_Click"
                         Command="{Binding DeleteLocusCommand}"
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                        Header="{x:Static res:Res.locus_del}">
+                        Header="{x:Static cs:PluggersRes.locus_del}">
                         <MenuItem.Icon>
                             <Image Source="/HLibCore;Component/img/Delete.ico"/>
                         </MenuItem.Icon>

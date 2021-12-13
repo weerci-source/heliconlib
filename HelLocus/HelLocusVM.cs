@@ -5,6 +5,7 @@ using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.Model;
+using MegaC.Reports;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -227,7 +228,7 @@ namespace HelLocus
         public RelayCommand DeleteLocusCommand => _DeleteLocusCommand ?? (_DeleteLocusCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmSynonymDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmLocusAllDelete))
                     return;
 
                 IList<Locus> locuses = (obj as IList<Object>).Cast<Locus>().ToList();
@@ -289,25 +290,7 @@ namespace HelLocus
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    IEnumerable<Locus> locuses = ViewLocuses.SourceCollection.Cast<Locus>();
-
-                    string[,] body = new string[ViewLocuses.Count, locuses.Select(n => n.Allelies.Count()).Max()];
-
-                    int i = 0;
-                    foreach (var l in locuses)
-                    {
-                        int j = 0;
-                        foreach (var item in l.Allelies.OrderBy(n => n.Ord))
-                            body[i, j++] = $"{ item.Name} = {item.Freq}";
-                        i++;
-                    }
-
-                    string[] rows = locuses.Select(n => n.Name).ToArray();
-
-                    if (ReportCommon.SaveExcelTemplateToFile(Settings.Get.CommonExcelTemplate))
-                    {
-                        new ReportToExcel().UpLoad(rows, null, body);
-                    }
+                    new ReportTemplates().LocusToExcel(Locuses.LocusOrderEx());
                 }
                 finally
                 {
@@ -324,7 +307,7 @@ namespace HelLocus
             {
                 CreateDialog(new AlleleDialogVM
                 {
-                    Caption = Res.allele_add,
+                    Caption = PluggersRes.allele_add,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
@@ -338,7 +321,11 @@ namespace HelLocus
                                 Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','))
                             };
 
-                            Allele.InsertDb(allele);
+#if TRIAL
+                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                            LocusHandler.Item.AddAllele(allele);
+#endif
 
                             // Update view
                             ViewAllelies.AddNewItem(allele);
@@ -352,10 +339,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                Common.UserMessage.Send(Res.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                HLibCore.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -381,7 +368,7 @@ namespace HelLocus
                 {
                     CreateDialog(new AlleleDialogVM(allele)
                     {
-                        Caption = Res.allele_edit,
+                        Caption = PluggersRes.allele_edit,
                         DialogType = DialogType.Modal,
                         OnOk = (sender) =>
                         {
@@ -394,7 +381,11 @@ namespace HelLocus
                                 copyAllele.Name = ((AlleleDialogVM)sender).Name;
                                 copyAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
 
-                                Allele.UpdateDb(copyAllele);
+#if TRIAL
+                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                                LocusHandler.Item.EditAllele(copyAllele);
+#endif
 
                                 allele.Name = copyAllele.Name;
                                 allele.Freq = copyAllele.Freq;
@@ -409,11 +400,10 @@ namespace HelLocus
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    Common.UserMessage.Send(Res.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-
+                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -437,7 +427,7 @@ namespace HelLocus
         public RelayCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(Res.confirm_allele_delete, Settings.Get.ConfirmAlleleDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleDelete))
                     return;
 
                 IList<Allele> allelies = (obj as IList<Object>).Cast<Allele>().ToList();
@@ -445,7 +435,11 @@ namespace HelLocus
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    Allele.DeleteDb(allelies.ToList());
+#if TRIAL
+                        new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                    LocusHandler.Item.DeleteAllele(allelies);
+#endif
 
                     // Update view
                     foreach (Allele item in allelies.ToList())
@@ -455,7 +449,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {

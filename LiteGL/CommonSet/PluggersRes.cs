@@ -45,6 +45,16 @@ namespace LiteGL.CommonSet
         // End of the permanent part of the file
 
         /// <summary>
+        /// Add allele, Новая аллель
+        /// </summary>
+        public static string allele_add { get; set; } = "Новая аллель";
+
+        /// <summary>
+        /// Edit allele, Редактировать аллель
+        /// </summary>
+        public static string allele_edit { get; set; } = "Редактировать аллель";
+
+        /// <summary>
         /// A mixture of 3 persons: 2 alleged + 1 unknown, Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
         /// </summary>
         public static string b_method_2_alleged_unknown { get; set; } = "Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное";
@@ -155,6 +165,11 @@ namespace LiteGL.CommonSet
         public static string button_ok { get; set; } = "Ok";
 
         /// <summary>
+        /// Do you really want to delete the selected allelies?, Вы действительно хотите удалить выбранные аллели?
+        /// </summary>
+        public static string confirm_allele_delete { get; set; } = "Вы действительно хотите удалить выбранные аллели?";
+
+        /// <summary>
         /// Do you really want to delete the selected locuses?, Вы действительно хотите удалить выбранные локусы?
         /// </summary>
         public static string confirm_locus_delete { get; set; } = "Вы действительно хотите удалить выбранные локусы?";
@@ -205,6 +220,11 @@ namespace LiteGL.CommonSet
         public static string locus_dlg_name { get; set; } = "Имя локуса";
 
         /// <summary>
+        /// Move down, Вниз
+        /// </summary>
+        public static string locus_down { get; set; } = "Вниз";
+
+        /// <summary>
         /// Edit locus, Редактировать локус
         /// </summary>
         public static string locus_edit { get; set; } = "Редактировать локус";
@@ -218,6 +238,16 @@ namespace LiteGL.CommonSet
         /// Participates in calculations, Участвует в расчетах
         /// </summary>
         public static string locus_take_calc { get; set; } = "Участвует в расчетах";
+
+        /// <summary>
+        /// Move up, Вверх
+        /// </summary>
+        public static string locus_up { get; set; } = "Вверх";
+
+        /// <summary>
+        /// The allele name must be unique, Имя аллели должно быть уникально
+        /// </summary>
+        public static string message_allele_unique { get; set; } = "Имя аллели должно быть уникально";
 
         /// <summary>
         /// The locus name must be unique, Имя локуса должно быть уникально
@@ -418,6 +448,21 @@ namespace LiteGL.CommonSet
         /// Restore, Восстановить
         /// </summary>
         public static string win_normal { get; set; } = "Восстановить";
+
+        /// <summary>
+        /// Delete locus, Удалить локус
+        /// </summary>
+        public static string locus_del { get; set; } = "Удалить локус";
+
+        /// <summary>
+        /// Synonyms, Синонимы
+        /// </summary>
+        public static string locus_synonym { get; set; } = "Синонимы";
+
+        /// <summary>
+        /// Upload locuses to Excel, Выгрузить локусы в Excel
+        /// </summary>
+        public static string locus_excel { get; set; } = "Выгрузить локусы в Excel";
 
     }
 }
