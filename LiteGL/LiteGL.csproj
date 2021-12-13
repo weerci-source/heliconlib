@@ -279,6 +279,19 @@
     <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
     <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Core\Common.cs" />
+    <Compile Include="Core\Observer\IObserverHL.cs" />
+    <Compile Include="Core\Observer\SysMessage.cs" />
+    <Compile Include="Core\Observer\SysMessageInfo.cs" />
+    <Compile Include="Core\Observer\Unsubscriber.cs" />
+    <Compile Include="Core\Ordinary\FixList.cs" />
+    <Compile Include="Core\Ordinary\LgValid.cs" />
+    <Compile Include="Core\Ordinary\Res.cs" />
+    <Compile Include="Core\Ordinary\Routine.cs" />
+    <Compile Include="Core\Ordinary\Settings.cs" />
+    <Compile Include="Core\Ordinary\TopOnOther.cs" />
+    <Compile Include="Core\Ordinary\UserMessage.cs" />
+    <Compile Include="Core\Win\BaseControl.cs" />
+    <Compile Include="Core\Win\BaseWindow.cs" />
     <Compile Include="Data\Fb.cs" />
     <Compile Include="Data\FbDictionary.cs" />
     <Compile Include="Data\FbLocus.cs" />
@@ -321,6 +334,7 @@
     <Compile Include="Model\Lang.cs" />
     <Compile Include="Model\LinkList.cs" />
     <Compile Include="Model\Locus.cs" />
+    <Compile Include="Model\Population.cs" />
     <Compile Include="Model\Profile.cs" />
     <Compile Include="Model\ProfileStore.cs" />
     <Compile Include="Model\Project.cs" />
@@ -452,6 +466,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Core\PlugWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Core\Win\HelWindowStyle.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -650,7 +668,9 @@
   <ItemGroup>
     <Resource Include="img\Down_16.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Core\MVVM\" />
+  </ItemGroup>
   <ItemGroup>
     <Resource Include="img\Close.png" />
   </ItemGroup>
@@ -673,6 +693,26 @@
     <Content Include="hel.res">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Resource Include="img\Add.ico" />
+    <Resource Include="img\Check.png" />
+    <Resource Include="img\Delete.ico" />
+    <Resource Include="img\Edit.ico" />
+    <Resource Include="img\exclamation.png" />
+    <Resource Include="img\icon_right.ico" />
+    <Resource Include="img\messagebox_error.ico" />
+    <Resource Include="img\messagebox_inform.ico" />
+    <Resource Include="img\messagebox_inform_16.png" />
+    <Resource Include="img\messagebox_inform_32.png" />
+    <Resource Include="img\messagebox_question.ico" />
+    <Resource Include="img\messagebox_warning.ico" />
+    <Resource Include="img\revert.png" />
+    <Resource Include="img\synonym.ico" />
+    <Resource Include="img\wnd_close.ico" />
+    <Resource Include="img\wnd_help.ico" />
+    <Resource Include="img\wnd_maximize.ico" />
+    <Resource Include="img\wnd_message.ico" />
+    <Resource Include="img\wnd_minimize.ico" />
+    <Resource Include="img\wnd_restore.ico" />
     <Content Include="SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

@@ -1,0 +1,63 @@
+﻿using HLibCore.MVVM;
+using HLibCore.Ordinary;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
+
+namespace HLibCore.Win
+{
+    /// <summary>
+    /// The base window for all application windows. 
+    /// Contains code for processing tasks: 
+    /// 1. Show a message to the user 
+    /// 2. Automatic unsubscription from messages when window closed
+    /// </summary>
+    public class BaseWindow : Window
+    {
+        /// <summary>
+        /// String for call help system
+        /// </summary>
+        public string Help { get; set; }
+
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            base.OnClosing(e);
+
+            if (!e.Cancel)
+                Common.SysMessage.Dispose(this.DataContext as BaseVM);
+
+        }
+
+        #region Show message or error
+
+
+        /// <summary>
+        /// Name of current application
+        /// </summary>
+        public string Caption => Path.GetFileNameWithoutExtension(Application.ResourceAssembly.Location);
+        
+        /// <summary>
+        /// Name of current message or error dialog's window
+        /// </summary>
+        public string CaptionErrorDialog => $"{Caption} - {Res.win_error_wnd_caption}";
+
+        /// <summary>
+        /// Displays a message to the user
+        /// </summary>
+        /// <param name="msg">Message for displaying</param>
+        /// <param name="imgMessage">Images identifying the type of message</param>
+        public void ShowHlMessage(string msg, MessageBoxImage imgMessage)
+        {
+            MessageBox.Show(msg, CaptionErrorDialog, MessageBoxButton.OK, imgMessage);
+        }
+
+        #endregion
+
+    }
+}
