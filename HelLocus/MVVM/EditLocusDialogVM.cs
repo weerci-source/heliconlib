@@ -1,6 +1,7 @@
 ﻿using HLibCore.Models;
 using HLibCore.MVVM;
 using HLibCore.Ordinary;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -22,8 +23,8 @@ namespace HelLocus.MVVM
         {
             _LocusName = locus.Name;
             _MinFreq = locus.MinFreq.ToString();
-            _Mutant = locus.Mutation.ToString();
-            _AllowCalculate = locus.IsCalc;
+            _Mutant = locus.Mutant.ToString();
+            _AllowCalculate = locus.AllowCalc;
             Init();
         }
 

@@ -20,7 +20,7 @@
     <UserControl.Resources>
         <ResourceDictionary >
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/LiteGL;component/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <mvvm:SynonymDialogView x:Key="{x:Type mvvm:SynonymDialogVM}" x:Shared="False" />
             <Style x:Key="SynonymItemDoubleClick" TargetType="{x:Type ListViewItem}">

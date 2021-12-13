@@ -286,7 +286,6 @@
     <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Core\Common.cs" />
     <Compile Include="Core\Extensions\Converts.cs" />
-    <Compile Include="Core\Extensions\LinqExtensions.cs" />
     <Compile Include="Core\Extensions\WpfExtensions.cs" />
     <Compile Include="Core\MVVM\BaseVM.cs" />
     <Compile Include="Core\MVVM\DialogBehavior.cs" />

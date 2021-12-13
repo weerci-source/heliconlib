@@ -1,16 +1,7 @@
 ﻿using HLibCore;
-using HLibCore.Extensions;
-using HLibCore.Mef;
 using HLibCore.MVVM;
-using HLibCore.Ordinary;
 using HLibCore.Win;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.Composition;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
 
 namespace HelLocus

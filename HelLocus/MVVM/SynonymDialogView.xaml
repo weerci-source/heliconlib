@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
+             xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
              ext:WpfExtensions.WithParent="295"
              ext:WpfExtensions.HeightParent="170"
              d:DesignWidth="295"
@@ -17,7 +18,7 @@
     <UserControl.Resources>
         <ResourceDictionary >
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/LiteGL;component/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -36,10 +37,10 @@
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <TextBlock 
-                Text="{x:Static res:Res.locus_name}" 
+                Text="{x:Static cs:PluggersRes.locus_name}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBlock 
-                Text="{x:Static res:Res.synonym_name}" 
+                Text="{x:Static cs:PluggersRes.synonym_name}" 
                 Grid.Row="1" 
                 Style="{StaticResource TextBlock14}"/>
             <ComboBox 
@@ -64,12 +65,12 @@
                 IsDefault="True" 
                 Command="{Binding OkCommand}" 
                 IsEnabled="{Binding IsEnabled}" 
-                Content="{x:Static res:Res.button_ok}" 
+                Content="{x:Static cs:PluggersRes.button_ok}" 
                 Style="{StaticResource ButtonDialog}"/>
             <Button 
                 IsCancel="True" 
                 Command="{Binding CancelCommand}" 
-                Content="{x:Static res:Res.button_cancel}" 
+                Content="{x:Static cs:PluggersRes.button_cancel}" 
                 Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>

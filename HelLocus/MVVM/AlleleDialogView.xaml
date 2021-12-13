@@ -7,6 +7,7 @@
              xmlns:local="clr-namespace:HelLocus.MVVM"
              mc:Ignorable="d" 
              xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
+             xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
              xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
              xmlns:mvvm="clr-namespace:HLibCore.MVVM;assembly=LiteGL"
              ext:WpfExtensions.WithParent="290"
@@ -17,7 +18,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/LiteGL;component/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -35,8 +36,8 @@
                 <ColumnDefinition Width="90"/>
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <TextBlock Text="{x:Static res:Res.allele_name}" Style="{StaticResource TextBlock14}"/>
-            <TextBlock Text="{x:Static res:Res.allele_freq}" Grid.Row="1" Style="{StaticResource TextBlock14}"/>
+            <TextBlock Text="{x:Static cs:PluggersRes.allele_name}" Style="{StaticResource TextBlock14}"/>
+            <TextBlock Text="{x:Static cs:PluggersRes.allele_freq}" Grid.Row="1" Style="{StaticResource TextBlock14}"/>
             <TextBox 
                 x:Name="tbAlleleName"
                 Grid.Column="1" 
@@ -51,8 +52,8 @@
             Style="{StaticResource BorderCommon}" 
             Panel.ZIndex="-1"/>
         <StackPanel Grid.Row="1"  Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{x:Static res:Res.button_ok}" Style="{StaticResource ButtonDialog}"/>
-            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{x:Static res:Res.button_cancel}" Style="{StaticResource ButtonDialog}"/>
+            <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{x:Static cs:PluggersRes.button_ok}" Style="{StaticResource ButtonDialog}"/>
+            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{x:Static cs:PluggersRes.button_cancel}" Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>
 </Win:BaseControl>

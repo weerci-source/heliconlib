@@ -33,7 +33,7 @@ namespace HelLocus.MVVM
 
         public ListCollectionView ViewSynonym { get; set; }
 
-        public ObservableCollection<Synonym> Synonyms { get; } = new ObservableCollection<Synonym>( Fb.Locus.LoadSynonym();
+        public ObservableCollection<Synonym> Synonyms { get; } = new ObservableCollection<Synonym>(Fb.Locus.LoadSynonym());
 
         #endregion
 
@@ -57,9 +57,9 @@ namespace HelLocus.MVVM
                         {
                             string currentName = ((SynonymDialogVM)sender).Name;
                             Locus currentLocus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus;
-                            
+
                             Synonym synonym = LocusHandler.Item.AddSynonym(currentLocus, currentName);
-                            
+
                             // Update view
                             ViewSynonym.AddNewItem(synonym);
                             ViewSynonym.CommitNew();
@@ -115,7 +115,7 @@ namespace HelLocus.MVVM
 
                                 copySynonym.LocusName = currentLocus.Name;
                                 copySynonym.Name = ((SynonymDialogVM)sender).Name;
-                                copySynonym.LoucsId = currentLocus.Id;
+                                copySynonym.LocusId = currentLocus.Id;
 
                                 LocusHandler.Item.EditSynonym(copySynonym);
 
@@ -163,7 +163,7 @@ namespace HelLocus.MVVM
                 try
                 {
                     LocusHandler.Item.DeleteSynonym(synonyms.ToList());
-                    
+
                     // Update view
                     foreach (Synonym item in synonyms.ToList())
                         ViewSynonym.Remove(item);

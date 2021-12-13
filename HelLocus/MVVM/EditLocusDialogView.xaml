@@ -4,6 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
              mc:Ignorable="d" 
              xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
              xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
@@ -15,7 +16,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/HLibCore;component/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -37,7 +38,7 @@
             </Grid.ColumnDefinitions>
 
             <TextBlock 
-                Text="{x:Static res:Res.locus_dlg_name}" 
+                Text="{x:Static cs:PluggersRes.locus_dlg_name}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBox  
                 Grid.Column="1"
@@ -47,7 +48,7 @@
 
             <TextBlock 
                 Grid.Row="1" 
-                Text="{x:Static res:Res.locus_dlg_min_freq}" 
+                Text="{x:Static cs:PluggersRes.locus_dlg_min_freq}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBox 
                 Grid.Row="1" 
@@ -58,7 +59,7 @@
             <TextBlock 
                 Grid.Row="2" 
                 Grid.ColumnSpan="2" 
-                Text="{x:Static res:Res.locus_dlg_mutant}" 
+                Text="{x:Static cs:PluggersRes.locus_dlg_mutant}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBox 
                 Grid.Row="2" 
@@ -77,14 +78,14 @@
                 IsChecked="{Binding AllowCalculate}"
                 Command="{Binding AllowCalculateCommand}" CommandParameter="{Binding ElementName=cbAllowCalculate, Path=IsChecked}" >
                 <TextBlock 
-                    Text="{x:Static res:Res.locus_take_calc}" 
+                    Text="{x:Static cs:PluggersRes.locus_take_calc}" 
                     Width="189" />
             </CheckBox>
         </Grid>
         <Border Style="{StaticResource BorderCommon}" Panel.ZIndex="-1"/>
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Grid.Row="1" >
-            <Button IsDefault="True" Content="{x:Static res:Res.button_ok}" IsEnabled="{Binding IsEnabled}" Command="{Binding OkCommand}" Style="{StaticResource ButtonDialog}"/>
-            <Button IsCancel ="True"  Content="{x:Static res:Res.button_cancel}" Command="{Binding CancelCommand}" Style="{StaticResource ButtonDialog}"/>
+            <Button IsDefault="True" Content="{x:Static cs:PluggersRes.button_ok}" IsEnabled="{Binding IsEnabled}" Command="{Binding OkCommand}" Style="{StaticResource ButtonDialog}"/>
+            <Button IsCancel ="True"  Content="{x:Static cs:PluggersRes.button_cancel}" Command="{Binding CancelCommand}" Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>
 </Win:BaseControl>

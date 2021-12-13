@@ -809,7 +809,7 @@ namespace LiteGL.ViewModels
             {
                 if (item.Name == eSyn.Name)
                 {
-                    Locus locus = Fb.Locus.Load(eSyn.LoucsId).FirstOrDefault();
+                    Locus locus = Fb.Locus.Load(eSyn.LocusId).FirstOrDefault();
                     if (locus != null)
                     {
                         item.Allelies = new ObservableCollection<Allele>(locus.Allelies.Intersect(item.Allelies, new AlleleNameComparer()));

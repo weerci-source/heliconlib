@@ -140,9 +140,89 @@ namespace LiteGL.CommonSet
         public static string blend_unknown_person { get; set; } = "Неизвестное";
 
         /// <summary>
+        /// Cancel, Отменить
+        /// </summary>
+        public static string button_cancel { get; set; } = "Отменить";
+
+        /// <summary>
+        /// Close, Закрыть
+        /// </summary>
+        public static string button_close { get; set; } = "Закрыть";
+
+        /// <summary>
+        /// Ok, Ok
+        /// </summary>
+        public static string button_ok { get; set; } = "Ok";
+
+        /// <summary>
+        /// Do you really want to delete the selected synonym?, Вы действительно хотите удалить выбранные синонимы?
+        /// </summary>
+        public static string confirm_synonym_delete { get; set; } = "Вы действительно хотите удалить выбранные синонимы?";
+
+        /// <summary>
+        /// The string must not be empty, Строка не должна быть пустой
+        /// </summary>
+        public static string exception_emty_string { get; set; } = "Строка не должна быть пустой";
+
+        /// <summary>
+        /// The probability value cannot be less than 0 and greater than 1, Значение вероятности не может быть меньше 0 и больше 1
+        /// </summary>
+        public static string exception_freq_out_range { get; set; } = "Значение вероятности не может быть меньше 0 и больше 1";
+
+        /// <summary>
+        /// The frequency of occurrence cannot be greater than 1, Частота встречаемости не может быть больше 1
+        /// </summary>
+        public static string exception_min_freq { get; set; } = "Частота встречаемости не может быть больше 1";
+
+        /// <summary>
+        /// The expression must be a number, Выражение должно быть числом
+        /// </summary>
+        public static string exception_not_double { get; set; } = "Выражение должно быть числом";
+
+        /// <summary>
+        /// Min. frequency, Мин. частота
+        /// </summary>
+        public static string locus_dlg_min_freq { get; set; } = "Мин. частота";
+
+        /// <summary>
+        /// Probability of mutation, Вероятность мутации
+        /// </summary>
+        public static string locus_dlg_mutant { get; set; } = "Вероятность мутации";
+
+        /// <summary>
+        /// Name of locus, Имя локуса
+        /// </summary>
+        public static string locus_dlg_name { get; set; } = "Имя локуса";
+
+        /// <summary>
+        /// Participates in calculations, Участвует в расчетах
+        /// </summary>
+        public static string locus_take_calc { get; set; } = "Участвует в расчетах";
+
+        /// <summary>
+        /// The synonym nameы for locusуы must be unique, Имена синонимов для локуса должны быть уникальны
+        /// </summary>
+        public static string message_synonym_unique { get; set; } = "Имена синонимов для локуса должны быть уникальны";
+
+        /// <summary>
+        /// Messages, Сообщения
+        /// </summary>
+        public static string messages_caption { get; set; } = "Сообщения";
+
+        /// <summary>
         /// mut., мут.
         /// </summary>
         public static string p_mut { get; set; } = "мут.";
+
+        /// <summary>
+        /// Add population, Новая популяция
+        /// </summary>
+        public static string population_add { get; set; } = "Новая популяция";
+
+        /// <summary>
+        /// Edit population, Редактировать популяцию
+        /// </summary>
+        public static string population_edit { get; set; } = "Редактировать популяцию";
 
         /// <summary>
         /// Alleged parent, Предполагаемый родитель
@@ -260,79 +340,9 @@ namespace LiteGL.CommonSet
         public static string researcherror_allelenotmarched { get; set; } = "Расчет невозможен - более 3 несовпадающих аллелей";
 
         /// <summary>
-        /// The frequency of occurrence cannot be greater than 1, Частота встречаемости не может быть больше 1
-        /// </summary>
-        public static string exception_min_freq { get; set; } = "Частота встречаемости не может быть больше 1";
-
-        /// <summary>
-        /// The string must not be empty, Строка не должна быть пустой
-        /// </summary>
-        public static string exception_emty_string { get; set; } = "Строка не должна быть пустой";
-
-        /// <summary>
-        /// The expression must be a number, Выражение должно быть числом
-        /// </summary>
-        public static string exception_not_double { get; set; } = "Выражение должно быть числом";
-
-        /// <summary>
-        /// The probability value cannot be less than 0 and greater than 1, Значение вероятности не может быть меньше 0 и больше 1
-        /// </summary>
-        public static string exception_freq_out_range { get; set; } = "Значение вероятности не может быть меньше 0 и больше 1";
-
-        /// <summary>
-        /// Message, Сообщение
-        /// </summary>
-        public static string win_error_wnd_caption { get; set; } = "Сообщение";
-
-        /// <summary>
-        /// LiteGL, LiteGL
-        /// </summary>
-        public static string win_name { get; set; } = "LiteGL";
-
-        /// <summary>
-        /// Messages, Сообщения
-        /// </summary>
-        public static string messages_caption { get; set; } = "Сообщения";
-
-        /// <summary>
-        /// Close, Закрыть
-        /// </summary>
-        public static string button_close { get; set; } = "Закрыть";
-
-        /// <summary>
-        /// Help, Помощь
-        /// </summary>
-        public static string win_help { get; set; } = "Помощь";
-
-        /// <summary>
-        /// Minimize, Свернуть
-        /// </summary>
-        public static string win_min { get; set; } = "Свернуть";
-
-        /// <summary>
-        /// Maximize, На весь экран
-        /// </summary>
-        public static string win_max { get; set; } = "На весь экран";
-
-        /// <summary>
-        /// Close, Закрыть
-        /// </summary>
-        public static string win_close { get; set; } = "Закрыть";
-
-        /// <summary>
-        /// Restore, Восстановить
-        /// </summary>
-        public static string win_normal { get; set; } = "Восстановить";
-
-        /// <summary>
         /// Add synonym, Создать синоним
         /// </summary>
         public static string synonym_add { get; set; } = "Создать синоним";
-
-        /// <summary>
-        /// The synonym nameы for locusуы must be unique, Имена синонимов для локуса должны быть уникальны
-        /// </summary>
-        public static string message_synonym_unique { get; set; } = "Имена синонимов для локуса должны быть уникальны";
 
         /// <summary>
         /// Edit synonym, Редактировать синоним
@@ -340,9 +350,49 @@ namespace LiteGL.CommonSet
         public static string synonym_edit { get; set; } = "Редактировать синоним";
 
         /// <summary>
-        /// Do you really want to delete the selected synonym?, Вы действительно хотите удалить выбранные синонимы?
+        /// Close, Закрыть
         /// </summary>
-        public static string confirm_synonym_delete { get; set; } = "Вы действительно хотите удалить выбранные синонимы?";
+        public static string win_close { get; set; } = "Закрыть";
+
+        /// <summary>
+        /// Message, Сообщение
+        /// </summary>
+        public static string win_error_wnd_caption { get; set; } = "Сообщение";
+
+        /// <summary>
+        /// Help, Помощь
+        /// </summary>
+        public static string win_help { get; set; } = "Помощь";
+
+        /// <summary>
+        /// Maximize, На весь экран
+        /// </summary>
+        public static string win_max { get; set; } = "На весь экран";
+
+        /// <summary>
+        /// Minimize, Свернуть
+        /// </summary>
+        public static string win_min { get; set; } = "Свернуть";
+
+        /// <summary>
+        /// LiteGL, LiteGL
+        /// </summary>
+        public static string win_name { get; set; } = "LiteGL";
+
+        /// <summary>
+        /// Restore, Восстановить
+        /// </summary>
+        public static string win_normal { get; set; } = "Восстановить";
+
+        /// <summary>
+        /// Locuses, Локусы
+        /// </summary>
+        public static string locus_name { get; set; } = "Локусы";
+
+        /// <summary>
+        /// Synonyms, Синонимы
+        /// </summary>
+        public static string synonym_name { get; set; } = "Синонимы";
 
     }
 }

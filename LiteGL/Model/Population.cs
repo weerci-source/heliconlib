@@ -1,6 +1,7 @@
 ﻿using HLibCore.Observer;
 using LiteGL.CommonSet;
 using LiteGL.Converters;
+using LiteGL.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HLibCore.Models
+namespace LiteGL.Model
 {
     public class Population : BaseNotify
     {
@@ -38,7 +39,7 @@ namespace HLibCore.Models
         {
             List<Population> result = new List<Population>();
 
-            using (SQLiteCommand cmd = Common.Connect.CreateCommand())
+            using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
             {
                 if (id == 0)
                     cmd.CommandText = "select * from population";
@@ -69,7 +70,7 @@ namespace HLibCore.Models
             if (population == null)
                 return 0;
 
-            using (SQLiteCommand cmd = Common.Connect.CreateCommand())
+            using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
             {
                 cmd.CommandText = @"INSERT INTO population(name) values (@name); select id from population where id = last_insert_rowid();";
                 cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
@@ -78,7 +79,7 @@ namespace HLibCore.Models
                 while (r.Read())
                     population.Id = Convert.ToInt32(r[0]);
             }
-            Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
+            HLibCore.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
             return population.Id;
         }
 
@@ -93,14 +94,14 @@ namespace HLibCore.Models
                 return 0;
 
             int result = 0;
-            using (SQLiteCommand cmd = Common.Connect.CreateCommand())
+            using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
             {
                 cmd.CommandText = "update population set name = @name where id = @id";
                 cmd.Parameters.Add("@id", DbType.UInt32).Value = population.Id;
                 cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
                 result = cmd.ExecuteNonQuery();
             }
-            Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.EditPopulation, obj = population });
+            HLibCore.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.EditPopulation, obj = population });
             return result;
         }
 
@@ -115,9 +116,9 @@ namespace HLibCore.Models
                 return 0;
 
             int result = 0;
-            using (SQLiteTransaction ft = Common.Connect.BeginTransaction())
+            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
-                using (SQLiteCommand cmd = new SQLiteCommand("delete from population where id = @id", Common.Connect, ft))
+                using (SQLiteCommand cmd = new SQLiteCommand("delete from population where id = @id", Fb.Connect, ft))
                 {
                     cmd.Parameters.Add("@id", DbType.Int32);
                     foreach (var item in populations)
@@ -128,7 +129,7 @@ namespace HLibCore.Models
                 }
                 ft.Commit();
             }
-            Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.DeletePopulation, obj = populations });
+            HLibCore.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.DeletePopulation, obj = populations });
             return result;
 
         }

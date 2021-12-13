@@ -411,7 +411,7 @@ namespace LiteGL.Data
                     {
                         Id = Convert.ToInt32(r[2]),
                         LocusName = r[3].ToString(),
-                        LoucsId = Convert.ToInt32(r[4]),
+                        LocusId = Convert.ToInt32(r[4]),
                         Name = r[5].ToString(),
                         Ord = Convert.ToInt32(r[6]),
                         AllowCalc = Convert.ToBoolean(r[7]),
@@ -440,7 +440,7 @@ namespace LiteGL.Data
                 {
                     Id = id,
                     LocusName = locus.Name,
-                    LoucsId = locus.Id,
+                    LocusId = locus.Id,
                     Name = name,
                     Ord = locus.Ord,
                     AllowCalc = locus.AllowCalc

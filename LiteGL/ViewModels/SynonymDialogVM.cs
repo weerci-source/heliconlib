@@ -16,7 +16,7 @@ namespace LiteGL.ViewModels
 
             if (_Synonym != null)
             {
-                CurrentLocus = Locuses.Where(n => n.Id == _Synonym.LoucsId).FirstOrDefault();
+                CurrentLocus = Locuses.Where(n => n.Id == _Synonym.LocusId).FirstOrDefault();
                 SynonymName = _Synonym.Name;
             }
         }

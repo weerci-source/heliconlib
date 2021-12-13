@@ -3,6 +3,7 @@ using HLibCore.Models;
 using HLibCore.MVVM;
 using HLibCore.Observer;
 using HLibCore.Ordinary;
+using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -42,7 +43,7 @@ namespace HelLocus.MVVM
             {
                 CreateDialog(new PopulationDialogVM()
                 {
-                    Caption = Res.population_add,
+                    Caption = PluggersRes.population_add,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
@@ -60,7 +61,7 @@ namespace HelLocus.MVVM
                         }
                         catch (Exception ex)
                         {
-                            Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                            HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -88,7 +89,7 @@ namespace HelLocus.MVVM
                 {
                     CreateDialog(new PopulationDialogVM(population)
                     {
-                        Caption = Res.population_edit,
+                        Caption = PluggersRes.population_edit,
                         DialogType = DialogType.Modal,
                         OnOk = (sender) =>
                         {
@@ -102,7 +103,7 @@ namespace HelLocus.MVVM
                             }
                             catch (Exception ex)
                             {
-                                Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -135,7 +136,7 @@ namespace HelLocus.MVVM
                     }
                     catch (Exception ex)
                     {
-                        Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                     }
                     finally
                     {

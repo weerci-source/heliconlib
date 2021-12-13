@@ -19,7 +19,7 @@ namespace LiteGL.Model
             Id = synonym.Id;
             Name = synonym.Name;
             LocusName = synonym.LocusName;
-            LoucsId = synonym.LoucsId;
+            LocusId = synonym.LocusId;
             Ord = synonym.Ord;
             AllowCalc = synonym.AllowCalc;
         }
@@ -51,7 +51,7 @@ namespace LiteGL.Model
         /// Идентификатор локуса
         /// </summary>
         private int _LocusId;
-        public int LoucsId
+        public int LocusId
         {
             get => _LocusId;
             set
@@ -59,7 +59,7 @@ namespace LiteGL.Model
                 if (value != _LocusId)
                 {
                     _LocusId = value;
-                    OnPropertyChanged("LoucsId");
+                    OnPropertyChanged("LocusId");
                 }
             }
         }

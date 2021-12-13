@@ -1,5 +1,4 @@
-﻿using HLibCore.Models;
-using LiteGL.Model;
+﻿using LiteGL.Model;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -25,7 +24,7 @@ namespace LiteGL.Converters
         {
             return new ObservableCollection<Locus>(((IEnumerable<Locus>)source).OrderBy(n => n, new SortLocusesLinq()));
         }
-        
+
         /// <summary>
         /// LINQ extension for sorting synonym
         /// </summary>

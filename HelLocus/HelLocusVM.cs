@@ -1,19 +1,13 @@
 ﻿using HelLocus.MVVM;
 using HLibCore;
-using HLibCore.Models;
 using HLibCore.MVVM;
-using HLibCore.Observer;
 using HLibCore.Ordinary;
-using HLibCore.Reports;
+using LiteGL.Data;
+using LiteGL.Model;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -48,7 +42,7 @@ namespace HelLocus
 
         public ListCollectionView ViewLocuses { get; set; }
         public ListCollectionView ViewAllelies { get; set; }
-        public ObservableCollection<Locus> Locuses { get; } = Locus.Load();
+        public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load());
 
         #endregion
 
@@ -110,7 +104,7 @@ namespace HelLocus
             {
                 CreateDialog(new EditLocusDialogVM
                 {
-                    Caption = Res.locus_add,
+                    Caption = LiteGL.CommonSet.PluggersRes.locus_add,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
@@ -120,7 +114,7 @@ namespace HelLocus
                             Locus locus = new Locus()
                             {
                                 Name = ((EditLocusDialogVM)sender).LocusName,
-                                IsCalc = ((EditLocusDialogVM)sender).AllowCalculate,
+                                AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate,
                                 MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ',')),
                                 Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population,
                                 Mutation = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
@@ -398,7 +392,7 @@ namespace HelLocus
 
                                 allele.Name = copyAllele.Name;
                                 allele.Freq = copyAllele.Freq;
-                                    
+
                                 // Update view
                                 ViewAllelies.Refresh();
                                 InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
@@ -442,25 +436,25 @@ namespace HelLocus
 
                 IList<Allele> allelies = (obj as IList<Object>).Cast<Allele>().ToList();
 
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        Allele.DeleteDb(allelies.ToList());
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+                    Allele.DeleteDb(allelies.ToList());
 
-                        // Update view
-                        foreach (Allele item in allelies.ToList())
-                            ViewAllelies.Remove(item);
-                        InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
+                    // Update view
+                    foreach (Allele item in allelies.ToList())
+                        ViewAllelies.Remove(item);
+                    InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 
-                    }
-                    catch (Exception ex)
-                    {
-                        Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                }
+                catch (Exception ex)
+                {
+                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
             }, obj => ViewAllelies.Count > 0));
 
         #endregion

@@ -1,6 +1,7 @@
 ﻿using HLibCore.Models;
 using HLibCore.MVVM;
 using HLibCore.Ordinary;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

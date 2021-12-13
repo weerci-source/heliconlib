@@ -95,7 +95,7 @@ namespace LiteGL.ViewModels
                             {
                                 CurrentSynonym.LocusName = sdvm.CurrentLocus.Name;
                                 CurrentSynonym.Name = sdvm.SynonymName;
-                                CurrentSynonym.LoucsId = sdvm.CurrentLocus.Id;
+                                CurrentSynonym.LocusId = sdvm.CurrentLocus.Id;
 
                                 LocusHandler.Item.EditSynonym(CurrentSynonym);
                             }
