@@ -155,6 +155,11 @@ namespace LiteGL.CommonSet
         public static string button_ok { get; set; } = "Ok";
 
         /// <summary>
+        /// Do you really want to delete the selected locuses?, Вы действительно хотите удалить выбранные локусы?
+        /// </summary>
+        public static string confirm_locus_delete { get; set; } = "Вы действительно хотите удалить выбранные локусы?";
+
+        /// <summary>
         /// Do you really want to delete the selected synonym?, Вы действительно хотите удалить выбранные синонимы?
         /// </summary>
         public static string confirm_synonym_delete { get; set; } = "Вы действительно хотите удалить выбранные синонимы?";
@@ -180,6 +185,11 @@ namespace LiteGL.CommonSet
         public static string exception_not_double { get; set; } = "Выражение должно быть числом";
 
         /// <summary>
+        /// Add locus, Создать локус
+        /// </summary>
+        public static string locus_add { get; set; } = "Создать локус";
+
+        /// <summary>
         /// Min. frequency, Мин. частота
         /// </summary>
         public static string locus_dlg_min_freq { get; set; } = "Мин. частота";
@@ -195,9 +205,24 @@ namespace LiteGL.CommonSet
         public static string locus_dlg_name { get; set; } = "Имя локуса";
 
         /// <summary>
+        /// Edit locus, Редактировать локус
+        /// </summary>
+        public static string locus_edit { get; set; } = "Редактировать локус";
+
+        /// <summary>
+        /// Locuses, Локусы
+        /// </summary>
+        public static string locus_name { get; set; } = "Локусы";
+
+        /// <summary>
         /// Participates in calculations, Участвует в расчетах
         /// </summary>
         public static string locus_take_calc { get; set; } = "Участвует в расчетах";
+
+        /// <summary>
+        /// The locus name must be unique, Имя локуса должно быть уникально
+        /// </summary>
+        public static string message_locus_unique { get; set; } = "Имя локуса должно быть уникально";
 
         /// <summary>
         /// The synonym nameы for locusуы must be unique, Имена синонимов для локуса должны быть уникальны
@@ -223,6 +248,11 @@ namespace LiteGL.CommonSet
         /// Edit population, Редактировать популяцию
         /// </summary>
         public static string population_edit { get; set; } = "Редактировать популяцию";
+
+        /// <summary>
+        /// Population, Популяция
+        /// </summary>
+        public static string population_name { get; set; } = "Популяция";
 
         /// <summary>
         /// Alleged parent, Предполагаемый родитель
@@ -350,6 +380,11 @@ namespace LiteGL.CommonSet
         public static string synonym_edit { get; set; } = "Редактировать синоним";
 
         /// <summary>
+        /// Synonyms, Синонимы
+        /// </summary>
+        public static string synonym_name { get; set; } = "Синонимы";
+
+        /// <summary>
         /// Close, Закрыть
         /// </summary>
         public static string win_close { get; set; } = "Закрыть";
@@ -383,16 +418,6 @@ namespace LiteGL.CommonSet
         /// Restore, Восстановить
         /// </summary>
         public static string win_normal { get; set; } = "Восстановить";
-
-        /// <summary>
-        /// Locuses, Локусы
-        /// </summary>
-        public static string locus_name { get; set; } = "Локусы";
-
-        /// <summary>
-        /// Synonyms, Синонимы
-        /// </summary>
-        public static string synonym_name { get; set; } = "Синонимы";
 
     }
 }

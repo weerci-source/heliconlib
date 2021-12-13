@@ -238,7 +238,7 @@ namespace LiteGL.ViewModels
             }, obj => ProjectNotEmpty));
 
         /// <summary>
-        /// Открывается форма исследования родства
+        /// Открывается форма исследования родства для подключаемого модуля
         /// </summary>
         private RelayCommand _OpenRelativeVMCommand;
         public RelayCommand OpenRelativeVMCommand => _OpenRelativeVMCommand ?? (_OpenRelativeVMCommand = new RelayCommand(

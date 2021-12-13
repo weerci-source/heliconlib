@@ -12,6 +12,11 @@ namespace LiteGL.Model
     public class Locus : BaseNotify
     {
         /// <summary>
+        /// Shallow copying of a class object
+        /// </summary>
+        public Locus ShallowCopy => (Locus)this.MemberwiseClone();
+
+        /// <summary>
         /// Копирующий конструктор
         /// </summary>
         /// <param name="locus">Локус, который требуется скопировать</param>
@@ -169,8 +174,8 @@ namespace LiteGL.Model
         /// <summary>
         /// Вероятность мутации локуса
         /// </summary>
-        private string _Mutant;
-        public string Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
+        private double _Mutant;
+        public double Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
 
         private Population _Population;
         /// <summary>

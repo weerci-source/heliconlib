@@ -1,6 +1,4 @@
-﻿using HLibCore;
-using HLibCore.Models;
-using HLibCore.MVVM;
+﻿using HLibCore.MVVM;
 using HLibCore.Observer;
 using HLibCore.Ordinary;
 using LiteGL.CommonSet;
@@ -11,8 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -154,7 +150,7 @@ namespace HelLocus.MVVM
         public RelayCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, LiteGL.CommonSet.Common.Settings.EnableConfirmSynonymDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete))
                     return;
 
                 IList<Synonym> synonyms = (obj as IList<Object>).Cast<Synonym>().ToList();

@@ -1,8 +1,9 @@
 ﻿using HelLocus.MVVM;
-using HLibCore;
 using HLibCore.MVVM;
 using HLibCore.Ordinary;
+using LiteGL.CommonSet;
 using LiteGL.Data;
+using LiteGL.Handlers;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
@@ -84,7 +85,7 @@ namespace HelLocus
                 int idx = fromItem.Ord;
 
                 Locus toItem = ((Locus)ViewLocuses.GetItemAt(ViewLocuses.CurrentPosition + (i > 0 ? 1 : -1)));
-                Locus.Move(fromItem, toItem);
+                LocusHandler.Item.Move(fromItem, toItem);
 
                 ViewLocuses.EditItem(fromItem);
                 fromItem.Ord = toItem.Ord;
@@ -108,7 +109,7 @@ namespace HelLocus
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
-                        Mouse.OverrideCursor = Cursors.Arrow;
+                        Mouse.OverrideCursor = Cursors.Wait;
                         try
                         {
                             Locus locus = new Locus()
@@ -117,10 +118,13 @@ namespace HelLocus
                                 AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate,
                                 MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ',')),
                                 Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population,
-                                Mutation = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
+                                Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
                             };
-
-                            Locus.InsertDb(locus);
+#if TRIAL
+                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                            LocusHandler.Item.Add(locus);
+#endif
 
                             // Update view
                             Locuses.Add(locus);
@@ -133,10 +137,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                Common.UserMessage.Send(Res.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                HLibCore.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -161,7 +165,7 @@ namespace HelLocus
                 {
                     CreateDialog(new EditLocusDialogVM(locus)
                     {
-                        Caption = Res.locus_edit,
+                        Caption = PluggersRes.locus_edit,
                         DialogType = DialogType.Modal,
                         OnOk = (sender) =>
                         {
@@ -171,20 +175,22 @@ namespace HelLocus
                                 // copying the object in case the method UpdateDb throws an exception
                                 Locus copyLocus = locus.ShallowCopy;
 
-
+#if TRIAL
+                                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
                                 copyLocus.Name = ((EditLocusDialogVM)sender).LocusName;
-                                copyLocus.IsCalc = ((EditLocusDialogVM)sender).AllowCalculate;
+                                copyLocus.AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate;
                                 copyLocus.MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ','));
                                 copyLocus.Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population;
-                                copyLocus.Mutation = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
-
-                                Locus.UpdateDb(copyLocus);
+                                copyLocus.Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
+                                LocusHandler.Item.Edit(copyLocus);
+#endif
 
                                 locus.Name = copyLocus.Name;
-                                locus.IsCalc = copyLocus.IsCalc;
+                                locus.AllowCalc = copyLocus.AllowCalc;
                                 locus.MinFreq = copyLocus.MinFreq;
                                 locus.Population = copyLocus.Population;
-                                locus.Mutation = copyLocus.Mutation;
+                                locus.Mutant = copyLocus.Mutant;
 
                                 // Update view
                                 ViewLocuses.Refresh();
@@ -196,10 +202,10 @@ namespace HelLocus
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    Common.UserMessage.Send(Res.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -221,14 +227,14 @@ namespace HelLocus
         public RelayCommand DeleteLocusCommand => _DeleteLocusCommand ?? (_DeleteLocusCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(Res.confirm_locus_delete, Settings.Get.ConfirtLocusDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmSynonymDelete))
                     return;
 
                 IList<Locus> locuses = (obj as IList<Object>).Cast<Locus>().ToList();
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    Locus.DeleteDb(locuses.ToList());
+                    LocusHandler.Item.Delete(locuses);
 
                     foreach (Locus item in locuses.ToList())
                         ViewLocuses.Remove(item);
@@ -238,7 +244,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {
@@ -255,7 +261,7 @@ namespace HelLocus
             {
                 CreateDialog(new SynonymVM(ViewLocuses.CurrentItem as Locus)
                 {
-                    Caption = Res.synonym_name,
+                    Caption = PluggersRes.synonym_name,
                     DialogType = DialogType.Modal,
                 });
 
@@ -267,7 +273,7 @@ namespace HelLocus
            {
                CreateDialog(new PopulationVM()
                {
-                   Caption = Res.population_name,
+                   Caption = PluggersRes.population_name,
                    DialogType = DialogType.Modal,
                });
 

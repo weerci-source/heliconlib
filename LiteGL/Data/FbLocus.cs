@@ -166,15 +166,20 @@ namespace LiteGL.Data
         /// <param name="locus">Добавляемый локус</param>
         /// <param name="ft">Внешняя транзакция</param>
         /// <returns></returns>
-        public void Add(Locus locus)
+        public int Add(Locus locus)
         {
+            if (locus == null)
+                return 0;
+
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "INSERT INTO LOCUS(name, is_calc, min_freq) values (@name, @is_calc, @min_freq); " +
-                    "select id, is_calc, ord from locus where id = last_insert_rowid();";
+                cmd.CommandText = @"INSERT INTO LOCUS(name, is_calc, min_freq, pop_id) values (@name, @is_calc, @min_freq, @pop_id); 
+                                       select id, is_calc, ord from locus where id = last_insert_rowid();";
                 cmd.Parameters.Add("@name", DbType.String).Value = locus.Name;
                 cmd.Parameters.Add("@is_calc", DbType.Int32).Value = Convert.ToInt32(locus.AllowCalc);
                 cmd.Parameters.Add("@min_freq", DbType.Double).Value = locus.MinFreq;
+                cmd.Parameters.Add("@pop_id", DbType.Int32).Value = locus.Population.Id;
+                cmd.Parameters.Add("@mutant", DbType.Double).Value = locus.Mutant;
 
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
@@ -184,6 +189,7 @@ namespace LiteGL.Data
                     locus.Ord = Convert.ToInt32(r[2]);
                 }
             }
+            return locus.Id;
         }
 
         /// <summary>

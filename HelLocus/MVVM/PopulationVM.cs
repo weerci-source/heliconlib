@@ -1,15 +1,11 @@
-﻿using HLibCore;
-using HLibCore.Models;
-using HLibCore.MVVM;
+﻿using HLibCore.MVVM;
 using HLibCore.Observer;
-using HLibCore.Ordinary;
 using LiteGL.CommonSet;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -25,7 +21,7 @@ namespace HelLocus.MVVM
         }
 
         #region Properties
-        
+
         public ListCollectionView ViewPopulation { get; set; }
 
         public ObservableCollection<Population> Populations { get; } = Population.Load();
