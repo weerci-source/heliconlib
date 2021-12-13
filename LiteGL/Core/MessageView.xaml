@@ -6,6 +6,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+        xmlns:cs="clr-namespace:LiteGL.CommonSet"
         xmlns:local="clr-namespace:HLibCore"
         mc:Ignorable="d" 
         xmlns:res="clr-namespace:HLibCore.Ordinary"
@@ -76,7 +77,7 @@
                 IsDefault="True" 
                 IsCancel="True" 
                 Command="{Binding CancelCommand}" 
-                Content="{x:Static res:Res.button_close}" 
+                Content="{x:Static cs:PluggersRes.button_close}" 
                 Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>

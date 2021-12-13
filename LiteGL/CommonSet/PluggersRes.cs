@@ -294,5 +294,35 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string messages_caption { get; set; } = "Сообщения";
 
+        /// <summary>
+        /// Close, Закрыть
+        /// </summary>
+        public static string button_close { get; set; } = "Закрыть";
+
+        /// <summary>
+        /// Help, Помощь
+        /// </summary>
+        public static string win_help { get; set; } = "Помощь";
+
+        /// <summary>
+        /// Minimize, Свернуть
+        /// </summary>
+        public static string win_min { get; set; } = "Свернуть";
+
+        /// <summary>
+        /// Maximize, На весь экран
+        /// </summary>
+        public static string win_max { get; set; } = "На весь экран";
+
+        /// <summary>
+        /// Close, Закрыть
+        /// </summary>
+        public static string win_close { get; set; } = "Закрыть";
+
+        /// <summary>
+        /// Restore, Восстановить
+        /// </summary>
+        public static string win_normal { get; set; } = "Восстановить";
+
     }
 }

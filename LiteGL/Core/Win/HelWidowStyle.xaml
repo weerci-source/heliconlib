@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ext="clr-namespace:HLibCore.Extensions"
     xmlns:res="clr-namespace:HLibCore.Ordinary"
+    xmlns:cs="clr-namespace:LiteGL.CommonSet" 
     >
 
     <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="White" />
@@ -142,7 +143,7 @@
                                             <Button 
                                                 x:Name="UserMessageButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static res:Res.win_error_wnd_caption}"
+                                                ToolTip="{x:Static cs:PluggersRes.win_error_wnd_caption}"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -155,7 +156,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static res:Res.win_help}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -168,7 +169,7 @@
                                             <Button 
                                                 x:Name="MinButton" 
                                                 Grid.Column="4" 
-                                                ToolTip="{x:Static res:Res.win_min}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_min}" 
                                                 Click="MinButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -186,7 +187,7 @@
                                             <Button 
                                                 x:Name="MaxButton" 
                                                 Grid.Column="5" 
-                                                ToolTip="{x:Static res:Res.win_max}"
+                                                ToolTip="{x:Static cs:PluggersRes.win_max}"
                                                 Click="MaxButtonClick" 
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -205,7 +206,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="6" 
-                                                ToolTip="{x:Static res:Res.win_close}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -229,7 +230,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter TargetName="PART_MaxButton_Path" Property="Data" Value="M0,3 H5 V8 H0 V3 M0,4 H5 M3,0 H8 V5 H7 M3,1 H8"/>
-                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static res:Res.win_normal}"/>
+                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static cs:PluggersRes.win_normal}"/>
                         </Trigger>
                         <Trigger Property="WindowState" Value="Normal">
                             <Setter TargetName="PART_Border" Property="Effect">
@@ -339,7 +340,7 @@
                                             <Button 
                                                 x:Name="UserMessageButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static res:Res.win_error_wnd_caption}"
+                                                ToolTip="{x:Static cs:PluggersRes.win_error_wnd_caption}"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -352,7 +353,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static res:Res.win_help}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -365,7 +366,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="4" 
-                                                ToolTip="{x:Static res:Res.win_close}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -488,7 +489,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static res:Res.win_help}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -502,7 +503,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static res:Res.win_close}" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -652,11 +653,11 @@
     <Style x:Key="LocusViewItem" TargetType="{x:Type ListViewItem}" >
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsCalc}" Value="False">
-                <Setter Property="Foreground" Value="{Binding NotCalcColor, Source={x:Static res:Settings.Get}}" />
+                <Setter Property="Foreground" Value="{Binding PNotCalcLocus, Source={x:Static cs:Common.Settings}}" />
                 <Setter Property="FontWeight" Value="Medium"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding Id}" Value="0">
-                <Setter Property="Foreground" Value="{Binding WrongLocusAlleleColor, Source={x:Static res:Settings.Get}}" />
+                <Setter Property="Foreground" Value="{Binding PWrongLocusAllele, Source={x:Static cs:Common.Settings}}" />
                 <Setter Property="FontWeight" Value="Medium"/>
             </DataTrigger>
         </Style.Triggers>
@@ -667,7 +668,7 @@
     <Style x:Key="AlleleViewItem" TargetType="{x:Type ListViewItem}" >
         <Style.Triggers>
             <DataTrigger Binding="{Binding Unknown}" Value="True">
-                <Setter Property="Foreground" Value="{Binding WrongLocusAlleleColor, Source={x:Static res:Settings.Get}}" />
+                <Setter Property="Foreground" Value="{Binding PWrongLocusAllele, Source={x:Static cs:Common.Settings}}" />
             </DataTrigger>
         </Style.Triggers>
     </Style>
