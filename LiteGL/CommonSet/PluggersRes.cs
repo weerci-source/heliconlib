@@ -464,5 +464,40 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string locus_excel { get; set; } = "Выгрузить локусы в Excel";
 
+        /// <summary>
+        /// Add allele, Создать аллель
+        /// </summary>
+        public static string locus_add_allele { get; set; } = "Создать аллель";
+
+        /// <summary>
+        /// Edit allele, Редактировать аллель
+        /// </summary>
+        public static string locus_edit_allele { get; set; } = "Редактировать аллель";
+
+        /// <summary>
+        /// Alleles, Аллели
+        /// </summary>
+        public static string allele_name { get; set; } = "Аллели";
+
+        /// <summary>
+        /// Delete synonym, Удалить синоним
+        /// </summary>
+        public static string synonym_del { get; set; } = "Удалить синоним";
+
+        /// <summary>
+        /// Delete allele, Удалить аллель
+        /// </summary>
+        public static string locus_del_allele { get; set; } = "Удалить аллель";
+
+        /// <summary>
+        /// Frequency, Частота
+        /// </summary>
+        public static string allele_freq { get; set; } = "Частота";
+
+        /// <summary>
+        /// Alleles, Аллели
+        /// </summary>
+        public static string allele_names { get; set; } = "Аллели";
+
     }
 }
