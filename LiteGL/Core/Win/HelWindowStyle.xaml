@@ -122,7 +122,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Image 
                                                 x:Name="Icon" 
-                                                Source="../img/retort_ss.ico" 
+                                                Source="../../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
                                                 Height="28"
@@ -148,7 +148,7 @@
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../img/wnd_message.ico" 
+                                                    Source="../../img/wnd_message.ico" 
                                                     Height="18"
                                                     Width="18"
                                                     Stretch="Fill"/>
@@ -161,7 +161,7 @@
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../img/wnd_help.ico" 
+                                                    Source="../../img/wnd_help.ico" 
                                                     Height="18"
                                                     Width="18"
                                                     Stretch="Fill"/>
@@ -259,7 +259,6 @@
             </Style>
         </Style.Resources>
     </Style>
-
     <Style x:Key="HelDialogWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
@@ -319,7 +318,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Image 
                                                 x:Name="Icon" 
-                                                Source="../img/retort_ss.ico" 
+                                                Source="../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
                                                 Height="28"
@@ -345,7 +344,7 @@
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../img/wnd_message.ico" 
+                                                    Source="../../img/wnd_message.ico" 
                                                     Height="18"
                                                     Width="18"
                                                     Stretch="Fill"/>
@@ -358,7 +357,7 @@
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../img/wnd_help.ico" 
+                                                    Source="../../img/wnd_help.ico" 
                                                     Height="18"
                                                     Width="18"
                                                     Stretch="Fill"/>
@@ -415,7 +414,6 @@
             </Style>
         </Style.Resources>
     </Style>
-
     <Style x:Key="HelMessageWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
@@ -468,7 +466,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Image 
                                                 x:Name="Icon" 
-                                                Source="../img/retort_ss.ico" 
+                                                Source="../../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
                                                 Height="28"
@@ -494,7 +492,7 @@
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../img/wnd_help.ico" 
+                                                    Source="../../img/wnd_help.ico" 
                                                     Height="18"
                                                     Width="18"
                                                     Stretch="Fill"
@@ -560,14 +558,12 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
     </Style>
-
     <Style x:Key="SplitterForWindowsV" TargetType="GridSplitter">
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Width" Value="4"/>
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
     </Style>
-
     <Style x:Key="ButtonDialog" TargetType="Button">
         <Setter Property="MinWidth" Value="70"/>
         <Setter Property="Height" Value="25"/>
@@ -576,13 +572,11 @@
         <Setter Property="Margin" Value="2,0,5,0"/>
         <Setter Property="Padding" Value="2,0,2,0"/>
     </Style>
-
     <Style x:Key="TextBlock14" TargetType="TextBlock">
         <Setter Property="Foreground" Value="#FF171717"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="5"/>
     </Style>
-
     <Style x:Key="TextBox14" TargetType="TextBox">
         <Setter Property="Foreground" Value="#FF171717"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -590,16 +584,13 @@
         <Setter Property="Margin" Value="5"/>
         <Setter Property="MinWidth" Value="125"/>
     </Style>
-
     <Style x:Key="BorderCommon" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.2"/>
         <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="Margin" Value="3,0,3,0"/>
     </Style>
-
     <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#FF7EB4EA"/>
     <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#FF569DE5"/>
-
     <ControlTemplate x:Key="TextBoxWithError" TargetType="{x:Type TextBoxBase}">
         <Border 
                     x:Name="border" 
@@ -613,7 +604,7 @@
                        Height="18"
                        VerticalAlignment="Bottom"
                        Stretch="Fill"
-                       Source="/HLibCore;component/img/exclamation.png" 
+                       Source="/LiteGL;component/img/exclamation.png" 
                        />
                 <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
             </DockPanel>
@@ -637,7 +628,6 @@
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
-
     <Style x:Key="ComboBox14" TargetType="ComboBox">
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Height" Value="21"/>
@@ -649,7 +639,6 @@
     <Style x:Key="Combobox14_1" BasedOn="{StaticResource ComboBox14}" TargetType="ComboBox">
         <Setter Property="Foreground" Value="#FF171717"/>
     </Style>
-
     <Style x:Key="LocusViewItem" TargetType="{x:Type ListViewItem}" >
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsCalc}" Value="False">
@@ -672,7 +661,6 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
-    
     <Style x:Key="BorderForAllele" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.5"/>
         <Setter Property="BorderBrush" Value="Gray"/>
@@ -681,7 +669,6 @@
         <Setter Property="Height" Value="15"/>
         <Setter Property="MinWidth" Value="22"/>
     </Style>
-
     <Style x:Key="BorderForWindow" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.5"/>
         <Setter Property="BorderBrush" Value="Gray"/>
