@@ -30,7 +30,7 @@ namespace HelLocus
 
                 (_Menu.Items[i] as MenuItem).Items.Add(new MenuItem
                 {
-                    Header = Common.Res.MainWindow_Mix,
+                    Header = Common.Res.MainWindow_Locuses,
                     Name = "miOpenLocuses",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/LocusesPng.png")) },
                     Command = new RelayCommand(obj =>

@@ -27,7 +27,7 @@ namespace HLibCore
     {
         public static PlugWindow Create(BaseControl uc)
         {
-            ResourceDictionary Dictionary = new ResourceDictionary { Source = new Uri("pack://application:,,,/HLibCore;component/Win/HelWindowStyle.xaml") };
+            ResourceDictionary Dictionary = new ResourceDictionary { Source = new Uri("pack://application:,,,/LiteGL;component/Core/Win/HelWindowStyle.xaml") };
             if (uc != null && uc.DataContext is BaseVM bvm)
             {
                 PlugWindow pW = new PlugWindow
