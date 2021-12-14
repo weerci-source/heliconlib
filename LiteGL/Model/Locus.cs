@@ -174,10 +174,10 @@ namespace LiteGL.Model
         /// <summary>
         /// Вероятность мутации локуса
         /// </summary>
-        private double _Mutant;
+        private double _Mutant = 1;
         public double Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
 
-        private Population _Population;
+        private Population _Population = new Population();
         /// <summary>
         /// The population to which the locus belongs
         /// </summary>

@@ -21,7 +21,7 @@ namespace LiteGL.Model
         /// <summary>
         /// ID of the population in the database
         /// </summary>
-        public int Id { get; set; } = 0;
+        public int Id { get; set; } = 1;
         
         private string _Name;
         public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
