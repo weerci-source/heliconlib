@@ -1,0 +1,217 @@
+﻿<Win:BaseControl x:Class="HelLocus.HelLocuses"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:s="clr-namespace:System;assembly=mscorlib"
+             xmlns:Win="clr-namespace:HLibCore.Win;assembly=HLibCore"
+             xmlns:dialog="clr-namespace:HLibCore.MVVM;assembly=HLibCore"
+             dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
+             dialog:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
+             Help="locus_id.html"
+             xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=HLibCore"
+             ext:WpfExtensions.WithParent="700"
+             ext:WpfExtensions.HeightParent="520"
+             xmlns:mvvm="clr-namespace:HelLocus.MVVM"
+             mc:Ignorable="d" 
+             Background="White"
+             xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=HLibCore"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <ResourceDictionary >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/HLibCore;component/Win/HelWindowStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Image">
+                <Setter Property="Height" Value="16"/>
+                <Setter Property="Width" Value="16"/>
+            </Style>
+            <mvvm:EditLocusDialogView x:Key="{x:Type mvvm:EditLocusDialogVM}" x:Shared="False" />
+            <mvvm:AlleleDialogView x:Key="{x:Type mvvm:AlleleDialogVM}" x:Shared="False" />
+            <mvvm:SynonymView x:Key="{x:Type mvvm:SynonymVM}" x:Shared="False" />
+            <Style x:Key="LocusItemDoubleClick" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource LocusViewItem}">
+                <EventSetter Event="MouseDoubleClick" Handler="Locus_MouseDoubleClick"/>
+            </Style>
+            <Style x:Key="AlleleItemDoubleClick" TargetType="{x:Type ListViewItem}" >
+                <EventSetter Event="MouseDoubleClick" Handler="Allele_MouseDoubleClick"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="2,0,2,2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="200*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="28"/>
+            <RowDefinition Height="407*"/>
+        </Grid.RowDefinitions>
+        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
+        <DockPanel Style="{StaticResource DockPanelHel}" Grid.ColumnSpan="2" Margin="2,0,0,0">
+            <Button 
+                Command="{Binding MoveUpLocusCommand}" 
+                ToolTip="{x:Static res:Res.locus_up}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HLibCore;Component/img/Up.ico"/>
+            </Button>
+            <Button 
+                Command="{Binding MoveDownLocusCommand}" 
+                ToolTip="{x:Static res:Res.locus_down}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image>
+                    <Image.Source>
+                        <BitmapImage UriSource="/HLibCore;Component/img/Up.ico" Rotation="Rotate180"/>
+                    </Image.Source>
+                </Image>
+            </Button>
+            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+            <Button 
+                Command="{Binding AddLocusCommand}"
+                ToolTip="{x:Static res:Res.locus_add}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HLibCore;Component/img/Add.ico" />
+            </Button>
+            <Button 
+                Command="{Binding EditLocusCommand}" 
+                CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItem}" 
+                ToolTip="{x:Static res:Res.locus_edit}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HLibCore;Component/img/Edit.ico"/>
+            </Button>
+            <Button 
+                x:Name="btnDelete"
+                Click="Button_Click"
+                Command="{Binding DeleteLocusCommand}"
+                CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItems}"
+                ToolTip="{x:Static res:Res.locus_del}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HLibCore;Component/img/Delete.ico"/>
+            </Button>
+            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+            <Button  
+                Command="{Binding ShowSynonymCommand}"
+                ToolTip="{x:Static res:Res.locus_synonym}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HelLocus;Component/img/synonym.ico"/>
+            </Button>
+            <Button 
+                Command="{Binding UploadExcelCommand}"
+                ToolTip="{x:Static res:Res.locus_excel}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" HorizontalAlignment="Left">
+                <Image Source="/HLibCore;Component/img/Excel.ico"/>
+            </Button>
+        </DockPanel>
+        <DockPanel Margin="0,0,2,0" Grid.Column="2" Style="{StaticResource DockPanelHel}">
+            <Button 
+                Command="{Binding AddAlleleCommand}" 
+                ToolTip="{x:Static res:Res.locus_add_allele}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HLibCore;Component/img/Add.ico"/>
+            </Button>
+            <Button 
+                Command="{Binding EditAlleleCommand}" 
+                CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItem}"
+                ToolTip="{x:Static res:Res.locus_edit_allele}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/HLibCore;Component/img/Edit.ico"/>
+            </Button>
+            <Button 
+                x:Name="btnDeleteAllele"
+                Click="Button_Click"
+                Command="{Binding DeleteAlleleCommand}"
+                CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItems}"
+                ToolTip="{x:Static res:Res.locus_del_allele}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" HorizontalAlignment="Left">
+                <Image Source="/HLibCore;Component/img/Delete.ico" />
+            </Button>
+        </DockPanel>
+        <ListView
+            x:Name="lvAllelies"
+            Grid.Row="1" Grid.Column="2"  
+            ItemsSource="{Binding ViewAllelies}"
+            ItemContainerStyle="{StaticResource AlleleItemDoubleClick}" 
+            KeyUp="lvLocuses_KeyUp"
+            IsSynchronizedWithCurrentItem="True" 
+            SelectedIndex="0" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{x:Static res:Res.allele_names}" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                    <GridViewColumn Header="{x:Static res:Res.allele_freq}" Width="250" DisplayMemberBinding="{Binding Freq}"/>
+                </GridView>
+            </ListView.View>
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem 
+                        Command="{Binding AddAlleleCommand}"
+                        Header="{x:Static res:Res.locus_add_allele}">
+                        <MenuItem.Icon>
+                            <Image Source="/HLibCore;Component/img/Add.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Command="{Binding EditAlleleCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{x:Static res:Res.locus_edit_allele}">
+                        <MenuItem.Icon>
+                            <Image Source="/HLibCore;Component/img/Edit.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Name="miDelAllele"
+                        Click="Button_Click"
+                        Command="{Binding DeleteAlleleCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{x:Static res:Res.locus_del_allele}">
+                        <MenuItem.Icon>
+                            <Image Source="/HLibCore;Component/img/Delete.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>        <ListView 
+            x:Name="lvLocuses" 
+            Grid.Row="1" 
+            ItemsSource="{Binding ViewLocuses, Mode=TwoWay}" 
+            ItemContainerStyle="{StaticResource LocusItemDoubleClick}" 
+            KeyUp="lvLocuses_KeyUp"
+            IsSynchronizedWithCurrentItem="True" 
+            SelectedIndex="0" Grid.RowSpan="2">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{x:Static res:Res.locus_name}" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                </GridView>
+            </ListView.View>
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem 
+                        Command="{Binding AddLocusCommand}"
+                        Header="{x:Static res:Res.locus_add}" >
+                        <MenuItem.Icon>
+                            <Image Source="/HLibCore;Component/img/Add.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Command="{Binding EditLocusCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{x:Static res:Res.locus_edit}">
+                        <MenuItem.Icon>
+                            <Image Source="/HLibCore;Component/img/Edit.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Name="miDel"
+                        Click="Button_Click"
+                        Command="{Binding DeleteLocusCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{x:Static res:Res.locus_del}">
+                        <MenuItem.Icon>
+                            <Image Source="/HLibCore;Component/img/Delete.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>
+
+    </Grid>
+</Win:BaseControl>
