@@ -318,7 +318,7 @@
                                             </Grid.ColumnDefinitions>
                                             <Image 
                                                 x:Name="Icon" 
-                                                Source="../img/Main.png" 
+                                                Source="../../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
                                                 Height="28"

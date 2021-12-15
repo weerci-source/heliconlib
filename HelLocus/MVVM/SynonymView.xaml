@@ -39,14 +39,14 @@
                 Command="{Binding AddSynonymCommand}"
                 ToolTip="{x:Static cs:PluggersRes.synonym_add}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                <Image Source="/HLibCore;Component/img/Add.ico"/>
+                <Image Source="/LiteGL;Component/img/Add.ico"/>
             </Button>
             <Button 
                 Command="{Binding EditSynonymCommand}"
                 CommandParameter="{Binding ElementName=lvSynonyms, Path=SelectedItem}"
                 ToolTip="{x:Static cs:PluggersRes.synonym_edit}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                <Image Source="/HLibCore;Component/img/Edit.ico"/>
+                <Image Source="/LiteGL;Component/img/Edit.ico"/>
             </Button>
             <Button 
                 x:Name="btnDelete"
@@ -56,7 +56,7 @@
                 ToolTip="{x:Static cs:PluggersRes.synonym_del}" 
                 HorizontalAlignment="Left"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                <Image Source="/HLibCore;Component/img/Delete.ico"/>
+                <Image Source="/LiteGL;Component/img/Delete.ico"/>
             </Button>
         </DockPanel>
         <ListView 
@@ -70,7 +70,7 @@
                 <GridView>
                     <GridViewColumn 
                         Header="{x:Static cs:PluggersRes.locus_name}" 
-                        DisplayMemberBinding="{Binding Locus.Name}" 
+                        DisplayMemberBinding="{Binding LocusName}" 
                         Width="150"/>
                     <GridViewColumn 
                         Header="{x:Static cs:PluggersRes.locus_synonym}" 
@@ -84,7 +84,7 @@
                         Command="{Binding AddSynonymCommand}"
                         Header="{x:Static cs:PluggersRes.synonym_add}" >
                         <MenuItem.Icon>
-                            <Image Source="/HLibCore;Component/img/Add.ico"/>
+                            <Image Source="/LiteGL;Component/img/Add.ico"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <MenuItem 
@@ -92,7 +92,7 @@
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                         Header="{x:Static cs:PluggersRes.synonym_edit}">
                         <MenuItem.Icon>
-                            <Image Source="/HLibCore;Component/img/Edit.ico"/>
+                            <Image Source="/LiteGL;Component/img/Edit.ico"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <MenuItem 
@@ -102,7 +102,7 @@
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                         Header="{x:Static cs:PluggersRes.synonym_del}">
                         <MenuItem.Icon>
-                            <Image Source="/HLibCore;Component/img/Delete.ico"/>
+                            <Image Source="/LiteGL;Component/img/Delete.ico"/>
                         </MenuItem.Icon>
                     </MenuItem>
                 </ContextMenu>
