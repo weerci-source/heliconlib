@@ -1,15 +1,20 @@
 ﻿using LiteGL.Model;
-using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LiteGL.Converters
 {
     public static class LinqExtensions
     {
+        /// <summary>
+        /// LINQ extension for sorting population
+        /// </summary>
+        public static ObservableCollection<Population> PopulationOrder<T>(this IEnumerable<T> source)
+        {
+            return new ObservableCollection<Population>(((IEnumerable<Population>)source).OrderBy(n => n, new SortPopulationLinq()));
+        }
+
         public static ObservableCollection<Profile> ProfileOrder<T>(this IEnumerable<T> source)
         {
             return new ObservableCollection<Profile>(((IEnumerable<Profile>)source).OrderBy(n => n, new SortProfileLinq()));
@@ -19,7 +24,15 @@ namespace LiteGL.Converters
         {
             return new ObservableCollection<Locus>(((IEnumerable<Locus>)source).OrderBy(n => n, new SortLocusesLinq()));
         }
-        
+
+        /// <summary>
+        /// LINQ extension for sorting synonym
+        /// </summary>
+        public static ObservableCollection<Synonym> SynonymOrder<T>(this IEnumerable<T> source)
+        {
+            return new ObservableCollection<Synonym>(((IEnumerable<Synonym>)source).OrderBy(n => n, new SortSynonymLinq()));
+        }
+
         /// <summary>
         /// LINQ extension for sorting alleles
         /// </summary>

@@ -1,19 +1,15 @@
 ﻿using HelLocus.MVVM;
-using HLibCore;
-using HLibCore.Models;
 using HLibCore.MVVM;
-using HLibCore.Observer;
 using HLibCore.Ordinary;
-using HLibCore.Reports;
+using LiteGL.CommonSet;
+using LiteGL.Data;
+using LiteGL.Handlers;
+using LiteGL.Model;
+using MegaC.Reports;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -48,7 +44,7 @@ namespace HelLocus
 
         public ListCollectionView ViewLocuses { get; set; }
         public ListCollectionView ViewAllelies { get; set; }
-        public ObservableCollection<Locus> Locuses { get; } = Locus.Load();
+        public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load());
 
         #endregion
 
@@ -90,7 +86,7 @@ namespace HelLocus
                 int idx = fromItem.Ord;
 
                 Locus toItem = ((Locus)ViewLocuses.GetItemAt(ViewLocuses.CurrentPosition + (i > 0 ? 1 : -1)));
-                Locus.Move(fromItem, toItem);
+                LocusHandler.Item.Move(fromItem, toItem);
 
                 ViewLocuses.EditItem(fromItem);
                 fromItem.Ord = toItem.Ord;
@@ -110,21 +106,26 @@ namespace HelLocus
             {
                 CreateDialog(new EditLocusDialogVM
                 {
-                    Caption = Res.locus_add,
+                    Caption = LiteGL.CommonSet.PluggersRes.locus_add,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
-                        Mouse.OverrideCursor = Cursors.Arrow;
+                        Mouse.OverrideCursor = Cursors.Wait;
                         try
                         {
                             Locus locus = new Locus()
                             {
                                 Name = ((EditLocusDialogVM)sender).LocusName,
-                                IsCalc = ((EditLocusDialogVM)sender).AllowCalculate,
+                                AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate,
                                 MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ',')),
                                 Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population,
-                                Mutation = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
+                                Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
                             };
+#if TRIAL
+                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                            LocusHandler.Item.Add(locus);
+#endif
 
                             Locus.InsertDb(locus);
 
@@ -139,10 +140,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                Common.UserMessage.Send(Res.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                HLibCore.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -167,7 +168,7 @@ namespace HelLocus
                 {
                     CreateDialog(new EditLocusDialogVM(locus)
                     {
-                        Caption = Res.locus_edit,
+                        Caption = PluggersRes.locus_edit,
                         DialogType = DialogType.Modal,
                         OnOk = (sender) =>
                         {
@@ -177,20 +178,24 @@ namespace HelLocus
                                 // copying the object in case the method UpdateDb throws an exception
                                 Locus copyLocus = locus.ShallowCopy;
 
-
+#if TRIAL
+                                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
                                 copyLocus.Name = ((EditLocusDialogVM)sender).LocusName;
-                                copyLocus.IsCalc = ((EditLocusDialogVM)sender).AllowCalculate;
+                                copyLocus.AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate;
                                 copyLocus.MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ','));
                                 copyLocus.Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population;
-                                copyLocus.Mutation = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
+                                copyLocus.Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
+                                LocusHandler.Item.Edit(copyLocus);
+#endif
 
                                 Locus.UpdateDb(copyLocus);
 
                                 locus.Name = copyLocus.Name;
-                                locus.IsCalc = copyLocus.IsCalc;
+                                locus.AllowCalc = copyLocus.AllowCalc;
                                 locus.MinFreq = copyLocus.MinFreq;
                                 locus.Population = copyLocus.Population;
-                                locus.Mutation = copyLocus.Mutation;
+                                locus.Mutant = copyLocus.Mutant;
 
                                 // Update view
                                 ViewLocuses.Refresh();
@@ -202,10 +207,10 @@ namespace HelLocus
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    Common.UserMessage.Send(Res.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -227,14 +232,14 @@ namespace HelLocus
         public RelayCommand DeleteLocusCommand => _DeleteLocusCommand ?? (_DeleteLocusCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(Res.confirm_locus_delete, Settings.Get.ConfirtLocusDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmLocusAllDelete))
                     return;
 
                 IList<Locus> locuses = (obj as IList<Object>).Cast<Locus>().ToList();
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    Locus.DeleteDb(locuses.ToList());
+                    LocusHandler.Item.Delete(locuses);
 
                     foreach (Locus item in locuses.ToList())
                         ViewLocuses.Remove(item);
@@ -244,7 +249,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {
@@ -261,7 +266,7 @@ namespace HelLocus
             {
                 CreateDialog(new SynonymVM(ViewLocuses.CurrentItem as Locus)
                 {
-                    Caption = Res.synonym_name,
+                    Caption = PluggersRes.synonym_name,
                     DialogType = DialogType.Modal,
                 });
 
@@ -273,7 +278,7 @@ namespace HelLocus
            {
                CreateDialog(new PopulationVM()
                {
-                   Caption = Res.population_name,
+                   Caption = PluggersRes.population_name,
                    DialogType = DialogType.Modal,
                });
 
@@ -289,25 +294,7 @@ namespace HelLocus
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    IEnumerable<Locus> locuses = ViewLocuses.SourceCollection.Cast<Locus>();
-
-                    string[,] body = new string[ViewLocuses.Count, locuses.Select(n => n.Allelies.Count()).Max()];
-
-                    int i = 0;
-                    foreach (var l in locuses)
-                    {
-                        int j = 0;
-                        foreach (var item in l.Allelies.OrderBy(n => n.Ord))
-                            body[i, j++] = $"{ item.Name} = {item.Freq}";
-                        i++;
-                    }
-
-                    string[] rows = locuses.Select(n => n.Name).ToArray();
-
-                    if (ReportCommon.SaveExcelTemplateToFile(Settings.Get.CommonExcelTemplate))
-                    {
-                        new ReportToExcel().UpLoad(rows, null, body);
-                    }
+                    new ReportTemplates().LocusToExcel(Locuses.LocusOrderEx());
                 }
                 finally
                 {
@@ -324,7 +311,7 @@ namespace HelLocus
             {
                 CreateDialog(new AlleleDialogVM
                 {
-                    Caption = Res.allele_add,
+                    Caption = PluggersRes.allele_add,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
@@ -338,7 +325,11 @@ namespace HelLocus
                                 Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','))
                             };
 
-                            Allele.InsertDb(allele);
+#if TRIAL
+                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                            LocusHandler.Item.AddAllele(allele);
+#endif
 
                             // Update view
                             ViewAllelies.AddNewItem(allele);
@@ -352,10 +343,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                Common.UserMessage.Send(Res.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                HLibCore.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -381,7 +372,7 @@ namespace HelLocus
                 {
                     CreateDialog(new AlleleDialogVM(allele)
                     {
-                        Caption = Res.allele_edit,
+                        Caption = PluggersRes.allele_edit,
                         DialogType = DialogType.Modal,
                         OnOk = (sender) =>
                         {
@@ -394,11 +385,15 @@ namespace HelLocus
                                 copyAllele.Name = ((AlleleDialogVM)sender).Name;
                                 copyAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
 
-                                Allele.UpdateDb(copyAllele);
+#if TRIAL
+                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                                LocusHandler.Item.EditAllele(copyAllele);
+#endif
 
                                 allele.Name = copyAllele.Name;
                                 allele.Freq = copyAllele.Freq;
-                                    
+
                                 // Update view
                                 ViewAllelies.Refresh();
                                 InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
@@ -409,11 +404,10 @@ namespace HelLocus
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    Common.UserMessage.Send(Res.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-
+                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -437,30 +431,34 @@ namespace HelLocus
         public RelayCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(Res.confirm_allele_delete, Settings.Get.ConfirmAlleleDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleAllDelete))
                     return;
 
                 IList<Allele> allelies = (obj as IList<Object>).Cast<Allele>().ToList();
 
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        Allele.DeleteDb(allelies.ToList());
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+#if TRIAL
+                        new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+                    LocusHandler.Item.DeleteAllele(allelies);
+#endif
 
-                        // Update view
-                        foreach (Allele item in allelies.ToList())
-                            ViewAllelies.Remove(item);
-                        InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
+                    // Update view
+                    foreach (Allele item in allelies.ToList())
+                        ViewAllelies.Remove(item);
+                    InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 
-                    }
-                    catch (Exception ex)
-                    {
-                        Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                }
+                catch (Exception ex)
+                {
+                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
             }, obj => ViewAllelies.Count > 0));
 
         #endregion

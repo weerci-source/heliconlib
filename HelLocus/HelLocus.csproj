@@ -25,7 +25,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\LiteGL\bin\Debug\plugs\HelLocus\</OutputPath>
+    <OutputPath>..\LiteGL\bin\no_access\plugs\HelLocus\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -121,13 +121,13 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\HLibCore\HLibCore.csproj">
-      <Project>{8CC5FFAA-ACEC-473A-B5E7-91B5C2F02516}</Project>
-      <Name>HLibCore</Name>
-    </ProjectReference>
+    <Resource Include="img\synonym.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="img\synonym.ico" />
+    <ProjectReference Include="..\LiteGL\LiteGL.csproj">
+      <Project>{10369e7f-c52e-4f2a-a0f5-a2ba5b86cd19}</Project>
+      <Name>LiteGL</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

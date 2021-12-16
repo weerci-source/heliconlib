@@ -1,0 +1,72 @@
+﻿using System;
+using System.Globalization;
+using System.Windows;
+using System.Windows.Data;
+
+namespace HLibCore.Extensions
+{
+    public static class Converters
+    {
+        public static ConvertMessageType ConvertMessageType { get; } = new ConvertMessageType();
+
+        public static ConvertProfileTypeColor ConvertProfileTypeColor { get; } = new ConvertProfileTypeColor();
+    }
+    public class ConvertMessageType : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            MessageBoxImage img = (MessageBoxImage)value;
+            switch (img)
+            {
+                case MessageBoxImage.Question:
+                    return "../img/messagebox_question.ico";
+                case MessageBoxImage.Error:
+                    return "../img/messagebox_error.ico";
+                case MessageBoxImage.Warning:
+                    return "../img/messagebox_warning.ico";
+                case MessageBoxImage.Information:
+                    return "../img/messagebox_inform.ico";
+            }
+
+            return "../img/messagebox_inform.ico";
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+
+    }
+
+    public class ConvertProfileTypeColor : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            /*
+                ID_FROM_FILE = 0;
+                ID_EXPERT = 1;
+                ID_CONTROL = 2;
+                ID_PROFILE = 3; // CREATED
+            */
+            if (value is int profileType)
+                switch (profileType)
+                {
+                    case 0:
+                        return LiteGL.CommonSet.Common.Settings.PFromFile;
+                    case 1:
+                        return LiteGL.CommonSet.Common.Settings.PExpert;
+                    case 2:
+                        return LiteGL.CommonSet.Common.Settings.PControl;
+                    default:
+                        return LiteGL.CommonSet.Common.Settings.PCreated;
+                }
+            return LiteGL.CommonSet.Common.Settings.PCreated;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+}

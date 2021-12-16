@@ -166,15 +166,20 @@ namespace LiteGL.Data
         /// <param name="locus">Добавляемый локус</param>
         /// <param name="ft">Внешняя транзакция</param>
         /// <returns></returns>
-        public void Add(Locus locus)
+        public int Add(Locus locus)
         {
+            if (locus == null)
+                return 0;
+
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "INSERT INTO LOCUS(name, is_calc, min_freq) values (@name, @is_calc, @min_freq); " +
-                    "select id, is_calc, ord from locus where id = last_insert_rowid();";
+                cmd.CommandText = @"INSERT INTO LOCUS(name, is_calc, min_freq, pop_id) values (@name, @is_calc, @min_freq, @pop_id); 
+                                       select id, is_calc, ord from locus where id = last_insert_rowid();";
                 cmd.Parameters.Add("@name", DbType.String).Value = locus.Name;
                 cmd.Parameters.Add("@is_calc", DbType.Int32).Value = Convert.ToInt32(locus.AllowCalc);
                 cmd.Parameters.Add("@min_freq", DbType.Double).Value = locus.MinFreq;
+                cmd.Parameters.Add("@pop_id", DbType.Int32).Value = locus.Population.Id;
+                cmd.Parameters.Add("@mutant", DbType.Double).Value = locus.Mutant;
 
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
@@ -184,6 +189,7 @@ namespace LiteGL.Data
                     locus.Ord = Convert.ToInt32(r[2]);
                 }
             }
+            return locus.Id;
         }
 
         /// <summary>
@@ -411,7 +417,7 @@ namespace LiteGL.Data
                     {
                         Id = Convert.ToInt32(r[2]),
                         LocusName = r[3].ToString(),
-                        LoucsId = Convert.ToInt32(r[4]),
+                        LocusId = Convert.ToInt32(r[4]),
                         Name = r[5].ToString(),
                         Ord = Convert.ToInt32(r[6]),
                         AllowCalc = Convert.ToBoolean(r[7]),
@@ -440,7 +446,7 @@ namespace LiteGL.Data
                 {
                     Id = id,
                     LocusName = locus.Name,
-                    LoucsId = locus.Id,
+                    LocusId = locus.Id,
                     Name = name,
                     Ord = locus.Ord,
                     AllowCalc = locus.AllowCalc
@@ -456,9 +462,10 @@ namespace LiteGL.Data
         {
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "update synonym set name = @name where id = @id";
+                cmd.CommandText = "update synonym set name = @name, locus_id = @locus_id where id = @id";
                 cmd.Parameters.Add("@id", DbType.Int32).Value = synonym.Id;
                 cmd.Parameters.Add("@name", DbType.String).Value = synonym.Name;
+                cmd.Parameters.Add("locus_id", DbType.Int32).Value = synonym.LocusId;
                 cmd.ExecuteNonQuery();
             }
         }

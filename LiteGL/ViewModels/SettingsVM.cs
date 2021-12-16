@@ -129,10 +129,10 @@ namespace LiteGL.ViewModels
                 }
             }));
 
+        private RelayCommand comfirmDeleteSynonymCommand;
         /// <summary>
         /// Установка отображения окна подтверждения удаления синонима
         /// </summary>
-        private RelayCommand comfirmDeleteSynonymCommand;
         public RelayCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new RelayCommand(
             obj =>
             {

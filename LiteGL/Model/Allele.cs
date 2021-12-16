@@ -8,6 +8,11 @@ namespace LiteGL.Model
     public class Allele : BaseNotify
     {
         /// <summary>
+        /// Shallow copying of a class object
+        /// </summary>
+        public Allele ShallowCopy => (Allele)this.MemberwiseClone();
+
+        /// <summary>
         /// Копирующий конструктор
         /// </summary>
         /// <param name="allele">Аллель, которую требуется скопировать</param>
@@ -20,7 +25,6 @@ namespace LiteGL.Model
             LocusId = allele.LocusId;
             Unknown = allele.Unknown;
         }
-
 
         public Allele() { }
 

@@ -1,13 +1,11 @@
-﻿using HLibCore.Models;
-using HLibCore.MVVM;
+﻿using HLibCore.MVVM;
 using HLibCore.Ordinary;
+using LiteGL.Data;
+using LiteGL.Model;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Data;
 
 namespace HelLocus.MVVM
@@ -26,7 +24,7 @@ namespace HelLocus.MVVM
             {
                 _Name = synonym.Name;
                 Init();
-                ViewLocuses.MoveCurrentTo(Locuses.FirstOrDefault(n=>n.Id == synonym.Locus.Id));
+                ViewLocuses.MoveCurrentTo(Locuses.FirstOrDefault(n => n.Id == synonym.LocusId));
             }
             _Hash = getHash();
         }
@@ -47,11 +45,11 @@ namespace HelLocus.MVVM
 
         public ListCollectionView ViewLocuses { get; set; }
 
-        public ObservableCollection<Locus> Locuses { get; } = Locus.Load();
+        public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load());
 
 
         private string _Name = string.Empty;
-        public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); }  }
+        public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
 
         #endregion
 

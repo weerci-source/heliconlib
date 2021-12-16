@@ -16,12 +16,6 @@ namespace Blend
     [Export(typeof(IHelMenu))]
     public class BlendMenu : IHelMenu
     {
-        private readonly ResourceDictionary _Res = new ResourceDictionary();
-
-        public BlendMenu()
-        {
-            //_Res.Source = new Uri("pack://application:,,,/LiteGL;component/App.xaml", UriKind.Absolute);
-        }
 
         public string Name { get; } = "miCalculate";
 

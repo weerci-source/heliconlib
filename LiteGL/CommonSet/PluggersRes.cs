@@ -45,39 +45,14 @@ namespace LiteGL.CommonSet
         // End of the permanent part of the file
 
         /// <summary>
-        /// A mixture of two persons: 1 known + 1 alleged, Смесь двух лиц: 1 известное + 1 предполагаемое
+        /// Add allele, Новая аллель
         /// </summary>
-        public static string b_method_known_alleged { get; set; } = "Смесь двух лиц: 1 известное + 1 предполагаемое";
+        public static string allele_add { get; set; } = "Новая аллель";
 
         /// <summary>
-        /// A mixture of 2 persons: two alleged persons, Смесь 2-х лиц: два предполагаемх лица
+        /// Edit allele, Редактировать аллель
         /// </summary>
-        public static string b_method_two_alleged { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
-
-        /// <summary>
-        /// A mixture of 2 persons: 1 alleged + 1 unknown, Смесь 2-х лиц: 1 предполагаемое + 1 неизвестное
-        /// </summary>
-        public static string b_method_alleged_unknown { get; set; } = "Смесь 2-х лиц: 1 предполагаемое + 1 неизвестное";
-
-        /// <summary>
-        /// A mixture of 3 persons: 3 alleged persons, Смесь 3-х лиц: 3 предполагаемых лица
-        /// </summary>
-        public static string b_method_3_alleged { get; set; } = "Смесь 3-х лиц: 3 предполагаемых лица";
-
-        /// <summary>
-        /// A mixture of 3 persons: 1 known + 2 alleged, Смесь 3-х лиц: 1 известное + 2 предполагаемых
-        /// </summary>
-        public static string b_method_known_2_alleged { get; set; } = "Смесь 3-х лиц: 1 известное + 2 предполагаемых";
-
-        /// <summary>
-        /// A mixture of 3 persons: 1 known + 1 alleged + 1 unknown, Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
-        /// </summary>
-        public static string b_method_known_alleged_unknown { get; set; } = "Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное";
-
-        /// <summary>
-        /// A mixture of 3 persons: 1 alleged + 2 unknown, Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
-        /// </summary>
-        public static string b_method_alleged_2_unknown { get; set; } = "Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных";
+        public static string allele_edit { get; set; } = "Редактировать аллель";
 
         /// <summary>
         /// A mixture of 3 persons: 2 alleged + 1 unknown, Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
@@ -85,14 +60,44 @@ namespace LiteGL.CommonSet
         public static string b_method_2_alleged_unknown { get; set; } = "Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное";
 
         /// <summary>
+        /// A mixture of 3 persons: 3 alleged persons, Смесь 3-х лиц: 3 предполагаемых лица
+        /// </summary>
+        public static string b_method_3_alleged { get; set; } = "Смесь 3-х лиц: 3 предполагаемых лица";
+
+        /// <summary>
+        /// A mixture of 3 persons: 1 alleged + 2 unknown, Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
+        /// </summary>
+        public static string b_method_alleged_2_unknown { get; set; } = "Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных";
+
+        /// <summary>
+        /// A mixture of 2 persons: 1 alleged + 1 unknown, Смесь 2-х лиц: 1 предполагаемое + 1 неизвестное
+        /// </summary>
+        public static string b_method_alleged_unknown { get; set; } = "Смесь 2-х лиц: 1 предполагаемое + 1 неизвестное";
+
+        /// <summary>
+        /// A mixture of 3 persons: 1 known + 2 alleged, Смесь 3-х лиц: 1 известное + 2 предполагаемых
+        /// </summary>
+        public static string b_method_known_2_alleged { get; set; } = "Смесь 3-х лиц: 1 известное + 2 предполагаемых";
+
+        /// <summary>
+        /// A mixture of two persons: 1 known + 1 alleged, Смесь двух лиц: 1 известное + 1 предполагаемое
+        /// </summary>
+        public static string b_method_known_alleged { get; set; } = "Смесь двух лиц: 1 известное + 1 предполагаемое";
+
+        /// <summary>
+        /// A mixture of 3 persons: 1 known + 1 alleged + 1 unknown, Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
+        /// </summary>
+        public static string b_method_known_alleged_unknown { get; set; } = "Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное";
+
+        /// <summary>
+        /// A mixture of 2 persons: two alleged persons, Смесь 2-х лиц: два предполагаемх лица
+        /// </summary>
+        public static string b_method_two_alleged { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
+
+        /// <summary>
         /// Alleged , Предполагаемое
         /// </summary>
         public static string blend_allaged_person { get; set; } = "Предполагаемое";
-
-        /// <summary>
-        /// Unknown, Неизвестное
-        /// </summary>
-        public static string blend_unknown_person { get; set; } = "Неизвестное";
 
         /// <summary>
         /// First person, Первое лицо
@@ -120,6 +125,11 @@ namespace LiteGL.CommonSet
         public static string blend_persons { get; set; } = "Лица";
 
         /// <summary>
+        /// Reporting, Отчетность
+        /// </summary>
+        public static string blend_reports { get; set; } = "Отчетность";
+
+        /// <summary>
         /// Second person, Второе лицо
         /// </summary>
         public static string blend_second_person { get; set; } = "Второе лицо";
@@ -135,119 +145,124 @@ namespace LiteGL.CommonSet
         public static string blend_two_alleged_persons { get; set; } = "Смесь 2-х лиц: два предполагаемх лица";
 
         /// <summary>
-        /// Reporting, Отчетность
+        /// Unknown, Неизвестное
         /// </summary>
-        public static string blend_reports { get; set; } = "Отчетность";
+        public static string blend_unknown_person { get; set; } = "Неизвестное";
 
         /// <summary>
-        /// Calculation is impossible - more than 3 mismatched alleles, Расчет невозможен - более 3 несовпадающих аллелей
+        /// Cancel, Отменить
         /// </summary>
-        public static string researcherror_allelenotmarched { get; set; } = "Расчет невозможен - более 3 несовпадающих аллелей";
+        public static string button_cancel { get; set; } = "Отменить";
 
         /// <summary>
-        /// Direct identification, Прямая идентификация
+        /// Close, Закрыть
         /// </summary>
-        public static string r_method_direct { get; set; } = "Прямая идентификация";
+        public static string button_close { get; set; } = "Закрыть";
 
         /// <summary>
-        /// Child, Ребенок
+        /// Ok, Ok
         /// </summary>
-        public static string r_child { get; set; } = "Ребенок";
+        public static string button_ok { get; set; } = "Ok";
 
         /// <summary>
-        /// Faces, Лица
+        /// Do you really want to delete the selected allelies?, Вы действительно хотите удалить выбранные аллели?
         /// </summary>
-        public static string r_faces { get; set; } = "Лица";
+        public static string confirm_allele_delete { get; set; } = "Вы действительно хотите удалить выбранные аллели?";
 
         /// <summary>
-        /// P - probability of a random match, P – вероятность случайного совпадения
+        /// Do you really want to delete the selected locuses?, Вы действительно хотите удалить выбранные локусы?
         /// </summary>
-        public static string r_method_option_p { get; set; } = "P – вероятность случайного совпадения";
+        public static string confirm_locus_delete { get; set; } = "Вы действительно хотите удалить выбранные локусы?";
 
         /// <summary>
-        /// LR - likelihood ratio, LR – отношение правдоподобия
+        /// Do you really want to delete the selected synonym?, Вы действительно хотите удалить выбранные синонимы?
         /// </summary>
-        public static string r_method_option_lr { get; set; } = "LR – отношение правдоподобия";
+        public static string confirm_synonym_delete { get; set; } = "Вы действительно хотите удалить выбранные синонимы?";
 
         /// <summary>
-        /// PP - probability of identity/kinship, PP – вероятность идентичности/родства
+        /// The string must not be empty, Строка не должна быть пустой
         /// </summary>
-        public static string r_method_option_pp { get; set; } = "PP – вероятность идентичности/родства";
+        public static string exception_emty_string { get; set; } = "Строка не должна быть пустой";
 
         /// <summary>
-        /// Known parent, Известный родитель
+        /// The probability value cannot be less than 0 and greater than 1, Значение вероятности не может быть меньше 0 и больше 1
         /// </summary>
-        public static string r_known_parent_name { get; set; } = "Известный родитель";
+        public static string exception_freq_out_range { get; set; } = "Значение вероятности не может быть меньше 0 и больше 1";
 
         /// <summary>
-        /// Alleged parent, Предполагаемый родитель
+        /// The frequency of occurrence cannot be greater than 1, Частота встречаемости не может быть больше 1
         /// </summary>
-        public static string r_alleged_parent_name { get; set; } = "Предполагаемый родитель";
+        public static string exception_min_freq { get; set; } = "Частота встречаемости не может быть больше 1";
 
         /// <summary>
-        /// Grandmother/Grandfather, Бабушка/Дедушка
+        /// The expression must be a number, Выражение должно быть числом
         /// </summary>
-        public static string r_grandparent_name { get; set; } = "Бабушка/Дедушка";
+        public static string exception_not_double { get; set; } = "Выражение должно быть числом";
 
         /// <summary>
-        /// Brother/Sister, Брат/Сестра
+        /// Add locus, Создать локус
         /// </summary>
-        public static string r_brother_name { get; set; } = "Брат/Сестра";
+        public static string locus_add { get; set; } = "Создать локус";
 
         /// <summary>
-        /// Two children and one alleged parent, Двое детей и один предполагаемый родитель
+        /// Min. frequency, Мин. частота
         /// </summary>
-        public static string r_child_child_alleged { get; set; } = "Двое детей и один предполагаемый родитель";
+        public static string locus_dlg_min_freq { get; set; } = "Мин. частота";
 
         /// <summary>
-        /// Three children and one alleged parent, Трое детей и один предполагаемый родитель
+        /// Probability of mutation, Вероятность мутации
         /// </summary>
-        public static string r_child_child_child_alleged { get; set; } = "Трое детей и один предполагаемый родитель";
+        public static string locus_dlg_mutant { get; set; } = "Вероятность мутации";
 
         /// <summary>
-        /// Child, one known and one alleged parent, Ребенок, один известный и один предполагаемый родитель
+        /// Name of locus, Имя локуса
         /// </summary>
-        public static string r_child_known_alleged { get; set; } = "Ребенок, один известный и один предполагаемый родитель";
+        public static string locus_dlg_name { get; set; } = "Имя локуса";
 
         /// <summary>
-        /// Two children, one known and one alleged parent, Двое детей, один известный и один предполагаемый родитель
+        /// Move down, Вниз
         /// </summary>
-        public static string r_child_child_known_alleged { get; set; } = "Двое детей, один известный и один предполагаемый родитель";
+        public static string locus_down { get; set; } = "Вниз";
 
         /// <summary>
-        /// Child and two alleged parents, Ребенок и два предполагаемых родителя
+        /// Edit locus, Редактировать локус
         /// </summary>
-        public static string r_child_alleged_alleged { get; set; } = "Ребенок и два предполагаемых родителя";
+        public static string locus_edit { get; set; } = "Редактировать локус";
 
         /// <summary>
-        /// Two children and two alleged parents, Двое детей и два предполагаемых родителя
+        /// Locuses, Локусы
         /// </summary>
-        public static string r_child_child_alleged_alleged { get; set; } = "Двое детей и два предполагаемых родителя";
+        public static string locus_name { get; set; } = "Локусы";
 
         /// <summary>
-        /// Three children and two alleged parents, Трое детей и два предполагаемых родителя
+        /// Participates in calculations, Участвует в расчетах
         /// </summary>
-        public static string r_child_child_child_alleged_alleged { get; set; } = "Трое детей и два предполагаемых родителя";
+        public static string locus_take_calc { get; set; } = "Участвует в расчетах";
 
         /// <summary>
-        /// The child, the grandmother (grandfather) and the verified parent of the child, Ребенок, бабушка (дедушка) и проверяемый родитель ребенка
+        /// Move up, Вверх
         /// </summary>
-        public static string r_child_grand_verifed { get; set; } = "Ребенок, бабушка (дедушка) и проверяемый родитель ребенка";
+        public static string locus_up { get; set; } = "Вверх";
 
         /// <summary>
-        /// Verified parent, Проверяемый родитель
+        /// The allele name must be unique, Имя аллели должно быть уникально
         /// </summary>
-        public static string r_verified_name { get; set; } = "Проверяемый родитель";
+        public static string message_allele_unique { get; set; } = "Имя аллели должно быть уникально";
 
         /// <summary>
-        /// A child, one known parent, a grandparent and a verifiable parent of a child, Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка
+        /// The locus name must be unique, Имя локуса должно быть уникально
         /// </summary>
-        public static string r_child_known_grand_verified { get; set; } = "Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка";
+        public static string message_locus_unique { get; set; } = "Имя локуса должно быть уникально";
 
         /// <summary>
-        /// Tree children, one known and one alleged parent, Трое детей, один известный и один предполагаемый родитель
+        /// The synonym nameы for locusуы must be unique, Имена синонимов для локуса должны быть уникальны
         /// </summary>
-        public static string r_child_child_child_known_alleged { get; set; } = "Трое детей, один известный и один предполагаемый родитель";
+        public static string message_synonym_unique { get; set; } = "Имена синонимов для локуса должны быть уникальны";
+
+        /// <summary>
+        /// Messages, Сообщения
+        /// </summary>
+        public static string messages_caption { get; set; } = "Сообщения";
 
         /// <summary>
         /// mut., мут.
@@ -255,9 +270,234 @@ namespace LiteGL.CommonSet
         public static string p_mut { get; set; } = "мут.";
 
         /// <summary>
+        /// Add population, Новая популяция
+        /// </summary>
+        public static string population_add { get; set; } = "Новая популяция";
+
+        /// <summary>
+        /// Edit population, Редактировать популяцию
+        /// </summary>
+        public static string population_edit { get; set; } = "Редактировать популяцию";
+
+        /// <summary>
+        /// Population, Популяция
+        /// </summary>
+        public static string population_name { get; set; } = "Популяция";
+
+        /// <summary>
+        /// Alleged parent, Предполагаемый родитель
+        /// </summary>
+        public static string r_alleged_parent_name { get; set; } = "Предполагаемый родитель";
+
+        /// <summary>
+        /// Brother/Sister, Брат/Сестра
+        /// </summary>
+        public static string r_brother_name { get; set; } = "Брат/Сестра";
+
+        /// <summary>
+        /// Child, Ребенок
+        /// </summary>
+        public static string r_child { get; set; } = "Ребенок";
+
+        /// <summary>
+        /// Child and two alleged parents, Ребенок и два предполагаемых родителя
+        /// </summary>
+        public static string r_child_alleged_alleged { get; set; } = "Ребенок и два предполагаемых родителя";
+
+        /// <summary>
+        /// Two children and one alleged parent, Двое детей и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_alleged { get; set; } = "Двое детей и один предполагаемый родитель";
+
+        /// <summary>
+        /// Two children and two alleged parents, Двое детей и два предполагаемых родителя
+        /// </summary>
+        public static string r_child_child_alleged_alleged { get; set; } = "Двое детей и два предполагаемых родителя";
+
+        /// <summary>
+        /// Three children and one alleged parent, Трое детей и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_child_alleged { get; set; } = "Трое детей и один предполагаемый родитель";
+
+        /// <summary>
+        /// Three children and two alleged parents, Трое детей и два предполагаемых родителя
+        /// </summary>
+        public static string r_child_child_child_alleged_alleged { get; set; } = "Трое детей и два предполагаемых родителя";
+
+        /// <summary>
+        /// Tree children, one known and one alleged parent, Трое детей, один известный и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_child_known_alleged { get; set; } = "Трое детей, один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// Two children, one known and one alleged parent, Двое детей, один известный и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_child_known_alleged { get; set; } = "Двое детей, один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// The child, the grandmother (grandfather) and the verified parent of the child, Ребенок, бабушка (дедушка) и проверяемый родитель ребенка
+        /// </summary>
+        public static string r_child_grand_verifed { get; set; } = "Ребенок, бабушка (дедушка) и проверяемый родитель ребенка";
+
+        /// <summary>
+        /// Child, one known and one alleged parent, Ребенок, один известный и один предполагаемый родитель
+        /// </summary>
+        public static string r_child_known_alleged { get; set; } = "Ребенок, один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// A child, one known parent, a grandparent and a verifiable parent of a child, Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка
+        /// </summary>
+        public static string r_child_known_grand_verified { get; set; } = "Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка";
+
+        /// <summary>
+        /// Faces, Лица
+        /// </summary>
+        public static string r_faces { get; set; } = "Лица";
+
+        /// <summary>
+        /// Grandmother/Grandfather, Бабушка/Дедушка
+        /// </summary>
+        public static string r_grandparent_name { get; set; } = "Бабушка/Дедушка";
+
+        /// <summary>
+        /// Known parent, Известный родитель
+        /// </summary>
+        public static string r_known_parent_name { get; set; } = "Известный родитель";
+
+        /// <summary>
         /// The genotype of the alleged parent must contain alleles of each of the children, Генотип предполагаемого родителя должен содержать аллели каждого из детей
         /// </summary>
         public static string r_list_allele_error_1 { get; set; } = "Генотип предполагаемого родителя должен содержать аллели каждого из детей";
+
+        /// <summary>
+        /// Direct identification, Прямая идентификация
+        /// </summary>
+        public static string r_method_direct { get; set; } = "Прямая идентификация";
+
+        /// <summary>
+        /// LR - likelihood ratio, LR – отношение правдоподобия
+        /// </summary>
+        public static string r_method_option_lr { get; set; } = "LR – отношение правдоподобия";
+
+        /// <summary>
+        /// P - probability of a random match, P – вероятность случайного совпадения
+        /// </summary>
+        public static string r_method_option_p { get; set; } = "P – вероятность случайного совпадения";
+
+        /// <summary>
+        /// PP - probability of identity/kinship, PP – вероятность идентичности/родства
+        /// </summary>
+        public static string r_method_option_pp { get; set; } = "PP – вероятность идентичности/родства";
+
+        /// <summary>
+        /// Verified parent, Проверяемый родитель
+        /// </summary>
+        public static string r_verified_name { get; set; } = "Проверяемый родитель";
+
+        /// <summary>
+        /// Calculation is impossible - more than 3 mismatched alleles, Расчет невозможен - более 3 несовпадающих аллелей
+        /// </summary>
+        public static string researcherror_allelenotmarched { get; set; } = "Расчет невозможен - более 3 несовпадающих аллелей";
+
+        /// <summary>
+        /// Add synonym, Создать синоним
+        /// </summary>
+        public static string synonym_add { get; set; } = "Создать синоним";
+
+        /// <summary>
+        /// Edit synonym, Редактировать синоним
+        /// </summary>
+        public static string synonym_edit { get; set; } = "Редактировать синоним";
+
+        /// <summary>
+        /// Synonyms, Синонимы
+        /// </summary>
+        public static string synonym_name { get; set; } = "Синонимы";
+
+        /// <summary>
+        /// Close, Закрыть
+        /// </summary>
+        public static string win_close { get; set; } = "Закрыть";
+
+        /// <summary>
+        /// Message, Сообщение
+        /// </summary>
+        public static string win_error_wnd_caption { get; set; } = "Сообщение";
+
+        /// <summary>
+        /// Help, Помощь
+        /// </summary>
+        public static string win_help { get; set; } = "Помощь";
+
+        /// <summary>
+        /// Maximize, На весь экран
+        /// </summary>
+        public static string win_max { get; set; } = "На весь экран";
+
+        /// <summary>
+        /// Minimize, Свернуть
+        /// </summary>
+        public static string win_min { get; set; } = "Свернуть";
+
+        /// <summary>
+        /// LiteGL, LiteGL
+        /// </summary>
+        public static string win_name { get; set; } = "LiteGL";
+
+        /// <summary>
+        /// Restore, Восстановить
+        /// </summary>
+        public static string win_normal { get; set; } = "Восстановить";
+
+        /// <summary>
+        /// Delete locus, Удалить локус
+        /// </summary>
+        public static string locus_del { get; set; } = "Удалить локус";
+
+        /// <summary>
+        /// Synonyms, Синонимы
+        /// </summary>
+        public static string locus_synonym { get; set; } = "Синонимы";
+
+        /// <summary>
+        /// Upload locuses to Excel, Выгрузить локусы в Excel
+        /// </summary>
+        public static string locus_excel { get; set; } = "Выгрузить локусы в Excel";
+
+        /// <summary>
+        /// Add allele, Создать аллель
+        /// </summary>
+        public static string locus_add_allele { get; set; } = "Создать аллель";
+
+        /// <summary>
+        /// Edit allele, Редактировать аллель
+        /// </summary>
+        public static string locus_edit_allele { get; set; } = "Редактировать аллель";
+
+        /// <summary>
+        /// Alleles, Аллели
+        /// </summary>
+        public static string allele_name { get; set; } = "Аллели";
+
+        /// <summary>
+        /// Delete synonym, Удалить синоним
+        /// </summary>
+        public static string synonym_del { get; set; } = "Удалить синоним";
+
+        /// <summary>
+        /// Delete allele, Удалить аллель
+        /// </summary>
+        public static string locus_del_allele { get; set; } = "Удалить аллель";
+
+        /// <summary>
+        /// Frequency, Частота
+        /// </summary>
+        public static string allele_freq { get; set; } = "Частота";
+
+        /// <summary>
+        /// Alleles, Аллели
+        /// </summary>
+        public static string allele_names { get; set; } = "Аллели";
 
     }
 }

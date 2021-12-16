@@ -1,14 +1,14 @@
-﻿using HLibCore;
-using HLibCore.Models;
-using HLibCore.MVVM;
+﻿using HLibCore.MVVM;
 using HLibCore.Observer;
 using HLibCore.Ordinary;
+using LiteGL.CommonSet;
+using LiteGL.Data;
+using LiteGL.Handlers;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
@@ -29,7 +29,7 @@ namespace HelLocus.MVVM
 
         public ListCollectionView ViewSynonym { get; set; }
 
-        public ObservableCollection<Synonym> Synonyms { get; } = Synonym.Load();
+        public ObservableCollection<Synonym> Synonyms { get; } = new ObservableCollection<Synonym>(Fb.Locus.LoadSynonym());
 
         #endregion
 
@@ -44,20 +44,17 @@ namespace HelLocus.MVVM
             {
                 CreateDialog(new SynonymDialogVM()
                 {
-                    Caption = Res.synonym_add,
+                    Caption = PluggersRes.synonym_add,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
                         Mouse.OverrideCursor = Cursors.Arrow;
                         try
                         {
-                            Synonym synonym = new Synonym()
-                            {
-                                Name = ((SynonymDialogVM)sender).Name,
-                                Locus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus,
-                            };
+                            string currentName = ((SynonymDialogVM)sender).Name;
+                            Locus currentLocus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus;
 
-                            Synonym.InsertDb(synonym);
+                            Synonym synonym = LocusHandler.Item.AddSynonym(currentLocus, currentName);
 
                             // Update view
                             ViewSynonym.AddNewItem(synonym);
@@ -65,17 +62,16 @@ namespace HelLocus.MVVM
                             ViewSynonym.MoveCurrentTo(synonym);
                             InteractionMsg = new InteractionMsg { Name = "AddSynonymCommand" };
 
-
                             this.Close();
                         }
                         catch (Exception ex)
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                Common.UserMessage.Send(Res.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                HLibCore.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -90,7 +86,6 @@ namespace HelLocus.MVVM
                 });
             }));
 
-
         /// <summary>
         /// Edit synonym
         /// </summary>
@@ -102,7 +97,7 @@ namespace HelLocus.MVVM
                 {
                     CreateDialog(new SynonymDialogVM(synonym)
                     {
-                        Caption = Res.synonym_edit,
+                        Caption = PluggersRes.synonym_edit,
                         DialogType = DialogType.Modal,
                         OnOk = (sender) =>
                         {
@@ -112,14 +107,17 @@ namespace HelLocus.MVVM
 
                                 // copying the object in case the method UpdateDb throws an exception
                                 Synonym copySynonym = synonym.ShallowCopy;
+                                Locus currentLocus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus;
 
+                                copySynonym.LocusName = currentLocus.Name;
                                 copySynonym.Name = ((SynonymDialogVM)sender).Name;
-                                copySynonym.Locus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus;
+                                copySynonym.LocusId = currentLocus.Id;
 
-                                Synonym.UpdateDb(copySynonym);
+                                LocusHandler.Item.EditSynonym(copySynonym);
 
+                                synonym.LocusName = copySynonym.LocusName;
                                 synonym.Name = copySynonym.Name;
-                                synonym.Locus = copySynonym.Locus;
+                                synonym.LocusId = copySynonym.LocusId;
 
                                 // Update view
                                 ViewSynonym.Refresh();
@@ -131,10 +129,10 @@ namespace HelLocus.MVVM
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    Common.UserMessage.Send(Res.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -156,7 +154,7 @@ namespace HelLocus.MVVM
         public RelayCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(Res.confirm_synonym_delete, Settings.Get.ConfirmSynonymDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete))
                     return;
 
                 IList<Synonym> synonyms = (obj as IList<Object>).Cast<Synonym>().ToList();
@@ -164,7 +162,7 @@ namespace HelLocus.MVVM
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    Synonym.DeleteDb(synonyms.ToList());
+                    LocusHandler.Item.DeleteSynonym(synonyms.ToList());
 
                     // Update view
                     foreach (Synonym item in synonyms.ToList())
@@ -174,7 +172,7 @@ namespace HelLocus.MVVM
                 }
                 catch (Exception ex)
                 {
-                    Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {

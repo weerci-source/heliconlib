@@ -276,7 +276,6 @@ namespace LiteGL.ViewModels
 
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-
 #else
                             LocusHandler.Item.AddAllele(allele);
 #endif

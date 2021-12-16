@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Converters;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -10,6 +11,11 @@ namespace LiteGL.Model
 {
     public class Locus : BaseNotify
     {
+        /// <summary>
+        /// Shallow copying of a class object
+        /// </summary>
+        public Locus ShallowCopy => (Locus)this.MemberwiseClone();
+
         /// <summary>
         /// Копирующий конструктор
         /// </summary>
@@ -168,8 +174,14 @@ namespace LiteGL.Model
         /// <summary>
         /// Вероятность мутации локуса
         /// </summary>
-        private string _Mutant;
-        public string Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
+        private double _Mutant = 1;
+        public double Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
+
+        private Population _Population = new Population();
+        /// <summary>
+        /// The population to which the locus belongs
+        /// </summary>
+        public Population Population { get => _Population; set { _Population = value; OnPropertyChanged("Population"); } }
 
         #endregion
 
@@ -334,6 +346,17 @@ namespace LiteGL.Model
         public int Compare(Locus x, Locus y)
         {
             return Locus.Ordering(x, y);
+        }
+    }
+
+    /// <summary>
+    /// Comparer for ordering locuses in ListCollectionView
+    /// </summary>
+    public class SortLocusesView : IComparer
+    {
+        public int Compare(object x, object y)
+        {
+            return Locus.Ordering((Locus)x, (Locus)y);
         }
     }
 

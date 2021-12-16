@@ -1,19 +1,9 @@
-﻿using HLibCore;
-using HLibCore.Mef;
-using HLibCore.Models;
-using HLibCore.MVVM;
-using HelLocus.MVVM;
+﻿using HLibCore.MVVM;
 using HLibCore.Ordinary;
 using HLibCore.Win;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.Composition;
-using System.Diagnostics;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 
 namespace HelLocus
 {

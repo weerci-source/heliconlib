@@ -1,9 +1,17 @@
 ﻿using LiteGL.CommonSet;
+using System.Collections;
+using System.Collections.Generic;
 
 namespace LiteGL.Model
 {
     public class Synonym : BaseNotify
     {
+
+        /// <summary>
+        /// Shallow copying of a class object
+        /// </summary>
+        public Synonym ShallowCopy => (Synonym)this.MemberwiseClone();
+
         public Synonym() { }
 
         public Synonym(Synonym synonym)
@@ -11,7 +19,7 @@ namespace LiteGL.Model
             Id = synonym.Id;
             Name = synonym.Name;
             LocusName = synonym.LocusName;
-            LoucsId = synonym.LoucsId;
+            LocusId = synonym.LocusId;
             Ord = synonym.Ord;
             AllowCalc = synonym.AllowCalc;
         }
@@ -43,7 +51,7 @@ namespace LiteGL.Model
         /// Идентификатор локуса
         /// </summary>
         private int _LocusId;
-        public int LoucsId
+        public int LocusId
         {
             get => _LocusId;
             set
@@ -51,7 +59,7 @@ namespace LiteGL.Model
                 if (value != _LocusId)
                 {
                     _LocusId = value;
-                    OnPropertyChanged("LoucsId");
+                    OnPropertyChanged("LocusId");
                 }
             }
         }
@@ -105,5 +113,35 @@ namespace LiteGL.Model
             }
         }
 
+        public static int Ordering(Synonym a, Synonym b)
+        {
+            int result = b.AllowCalc.CompareTo(a.AllowCalc); //OrderByDescending - first b, then a
+            if (result == 0)
+                result = a.Ord.CompareTo(b.Ord);
+            return result;
+        }
+
+    }
+
+    /// <summary>
+    /// Comparer for locus for Linq extention
+    /// </summary>
+    public class SortSynonymLinq : IComparer<Synonym>
+    {
+        public int Compare(Synonym x, Synonym y)
+        {
+            return Synonym.Ordering(x, y);
+        }
+    }
+
+    /// <summary>
+    /// Comparer for ordering locuses in ListCollectionView
+    /// </summary>
+    public class SortSynonymView : IComparer
+    {
+        public int Compare(object x, object y)
+        {
+            return Synonym.Ordering((Synonym)x, (Synonym)y);
+        }
     }
 }
