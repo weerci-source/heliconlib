@@ -126,7 +126,8 @@ namespace LiteGL.Data
                             l.LocusName,
                             l.IsCalc,
                             l.LocusOrd,
-                            l.MinFreq
+                            l.MinFreq,
+                            l.Mutant
                         } into locus
                         select new Locus
                         {
@@ -135,6 +136,7 @@ namespace LiteGL.Data
                             AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
                             Ord = locus.Key.LocusOrd,
                             MinFreq = locus.Key.MinFreq,
+                            Mutant = locus.Key.Mutant,
                             Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId > 0)
                                 .Select(n => new Allele { Id = n.AlleleId, Name = n.AlleleName, Freq = n.Freq, LocusId = n.LocusId, Unknown = n.Unknown }))
                         }).ToList();
@@ -146,7 +148,8 @@ namespace LiteGL.Data
                             l.LocusName,
                             l.IsCalc,
                             l.LocusOrd,
-                            l.MinFreq
+                            l.MinFreq,
+                            l.Mutant
                         } into locus
                         select new Locus
                         {
@@ -155,6 +158,7 @@ namespace LiteGL.Data
                             AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
                             Ord = locus.Key.LocusOrd,
                             MinFreq = locus.Key.MinFreq,
+                            Mutant = locus.Key.Mutant,
                             Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
                                 .Select(n => new Allele { Id = n.AlleleId, Name = n.AlleleName, Freq = n.Freq, LocusId = n.LocusId, Unknown = n.Unknown }))
                         }).ToList();
@@ -201,11 +205,12 @@ namespace LiteGL.Data
         {
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "update locus set name = @name, is_calc = @is_calc, min_freq = @min_freq where id = @id";
+                cmd.CommandText = "update locus set name = @name, is_calc = @is_calc, min_freq = @min_freq, mutant = @mutant where id = @id";
                 cmd.Parameters.Add("@id", DbType.UInt32).Value = locus.Id;
                 cmd.Parameters.Add("@name", DbType.String).Value = locus.Name;
                 cmd.Parameters.Add("@is_calc", DbType.Int32).Value = Convert.ToInt32(locus.AllowCalc);
                 cmd.Parameters.Add("@min_freq", DbType.Double).Value = locus.MinFreq;
+                cmd.Parameters.Add("@mutant", DbType.Double).Value = locus.Mutant;
                 cmd.ExecuteNonQuery();
             }
         }

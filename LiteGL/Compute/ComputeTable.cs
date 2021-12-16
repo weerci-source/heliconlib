@@ -87,7 +87,7 @@ namespace LiteGL.Compute
             if (row.IsTotal)
                 return;
 
-            Diff = row.IsMutant ? Diff++ : Diff;
+            Diff = row.IsMutant ? Diff+1 : Diff;
             Direct = Direct == 0 ? row.DirectResult : Direct * row.DirectResult;
             Reverse = Reverse == 0 ? row.ReversResult : Reverse * row.ReversResult;
         }

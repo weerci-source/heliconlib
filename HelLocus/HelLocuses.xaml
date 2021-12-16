@@ -170,7 +170,8 @@
                     </MenuItem>
                 </ContextMenu>
             </ListView.ContextMenu>
-        </ListView>        <ListView 
+        </ListView>
+        <ListView 
             x:Name="lvLocuses" 
             Grid.Row="1" 
             ItemsSource="{Binding ViewLocuses, Mode=TwoWay}" 

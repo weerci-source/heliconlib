@@ -66,7 +66,7 @@ namespace LiteGL.CommonSet
         public int PassLength { get; set; }
         public int Lang { get; set; }
         public TimeSpan UserMessageElapsed { get; set; }
-        public int MutationCount { get; set; }
+        public int MutationCount { get; set; } = 2;
         #endregion
 
         #region Serialize
@@ -123,6 +123,8 @@ namespace LiteGL.CommonSet
             AdminTimeElapsed = megaCSettings.AdminTimeElapsed;
             ModerTimeElapsed = megaCSettings.ModerTimeElapsed;
             Lang = megaCSettings.Lang;
+            UserMessageElapsed = megaCSettings.UserMessageElapsed;
+            MutationCount = megaCSettings.MutationCount;
 
             Save(this);
         }

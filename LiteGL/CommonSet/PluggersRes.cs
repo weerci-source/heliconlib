@@ -499,5 +499,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string allele_names { get; set; } = "Аллели";
 
+        /// <summary>
+        /// The number of mutations in locuses exceeds the specified limit, Число мутаций в локусах превышает заданный предел
+        /// </summary>
+        public static string error_count_mutation { get; set; } = "Число мутаций в локусах превышает заданный предел";
+
     }
 }

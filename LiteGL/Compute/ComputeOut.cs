@@ -91,7 +91,7 @@ namespace LiteGL.Compute
             StringBuilder sb = new StringBuilder();
             if (b == null)
                 //(pa * (2 – pa))^2
-                sb.Append($@"{pn(a.Name)}*(2-{pn(a.Name)}){pq(2)}");
+                sb.Append($@"({pn(a.Name)}*(2-{pn(a.Name)})){pq(2)}");
             else
                 //2pa * (2 - pa) * pb(2 - pb) - 2pa* pb*2pa* pb
                 sb.Append($@"2{pn(a.Name)}*(2-{pn(a.Name)})*{pn(b.Name)}*(2-{pn(b.Name)})-2*{pn(a.Name)}{pn(b.Name)}*2{pn(a.Name)}{pn(b.Name)}");

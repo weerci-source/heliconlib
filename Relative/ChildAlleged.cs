@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Linq;
 using lc = LiteGL.Compute;
 
@@ -97,17 +98,36 @@ namespace Relative
                         First = l1.Allelies.AlleleOrder(),
                     };
 
-                    // Проверка наличия мутаций, если мутаций больше определенного в настройках количества - прекращаем расчет
-                    if (ct.Diff > Common.Settings.MutationCount)
-                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
+                    Debug.WriteLine(item.Name);
+                    Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Родитель: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+
+                    // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
+                    IEnumerable<Allele> mut = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    
+                    row.IsMutant = mut.Count() == 0;
+                    if(row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount) 
+                    {
+                        ct.Clear();
+                        ct.Reason = PluggersRes.error_count_mutation;
+                        return;
+                    }
 
                     if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                         CommonMethods.CA_D(row);
                     else
                         CommonMethods.CA_R(row);
 
+                    Debug.WriteLine($"Direct formula: {row.DirectFormula}");
+                    Debug.WriteLine($"Direct result: {row.DirectResult}");
+                    Debug.WriteLine($"Reverse formula: {row.ReversFormula}");
+                    Debug.WriteLine($"Reverse result: {row.ReversResult}");
+                    Debug.WriteLine($"Freuqency: {row.Freq}");
+
                     ct.Add(row);
 
+                    Debug.WriteLine($"Diff: {ct.Diff}");
+                    Debug.WriteLine("");
 
                 }
 
@@ -165,7 +185,7 @@ namespace Relative
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
             else
             {
-                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this)) ?
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this))?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
