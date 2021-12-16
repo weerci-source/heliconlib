@@ -80,10 +80,10 @@ namespace Relative
                     if (!item.AllowCalc || item.Allelies.Count == 0)
                         continue;
 
-                    // Получаем локус предполагаемого родителя
+                    // Получаем локус предполагаемого родителя, по имени локуса ребенка
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
-                    // Расчет ведется только по общим локусам
+                    // Если локус у родителя не найден - пропускаем такой локус. Расчет ведется только по совпадающим локусам
                     if (l1 == null)
                         continue;
 
@@ -97,6 +97,10 @@ namespace Relative
                         First = l1.Allelies.AlleleOrder(),
                     };
 
+                    // Проверка наличия мутаций, если мутаций больше определенного в настройках количества - прекращаем расчет
+                    if (ct.Diff > Common.Settings.MutationCount)
+                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
+
                     if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                         CommonMethods.CA_D(row);
                     else
@@ -104,8 +108,6 @@ namespace Relative
 
                     ct.Add(row);
 
-                    if (ct.Diff > 2)
-                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
 

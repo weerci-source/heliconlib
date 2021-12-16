@@ -31,10 +31,10 @@ namespace LiteGL.Compute
         /// <summary>
         /// Флаг показывает является ли локус мутантным (Если аллели от детей не совпадают с аллелями родителя)
         /// </summary>
-        public bool IsMutant { get; set; }
+        public bool IsMutant => MutantAllele.Count > 0;
 
         /// <summary>
-        /// Список мутированных аллелей
+        /// Список мутированных (не совпавших) аллелей
         /// </summary>
         public List<Allele> MutantAllele { get; set; }
 
@@ -49,7 +49,7 @@ namespace LiteGL.Compute
 
         #endregion
 
-        #region Fields
+        #region Properties
 
 
         /// <summary>

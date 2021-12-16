@@ -83,6 +83,8 @@ namespace LiteGL.CommonSet
                 AdminTimeElapsed = s.AdminTimeElapsed == 0 ? ADMIN_TIME_ELAPSED : s.AdminTimeElapsed;
                 ModerTimeElapsed = s.ModerTimeElapsed == 0 ? MODER_TIME_ELAPSED : s.ModerTimeElapsed;
                 Lang = s.Lang;
+                UserMessageElapsed = s.UserMessageElapsed;
+                MutationCount = s.MutationCount;
             }
             else // Set value by default
             {
@@ -108,6 +110,8 @@ namespace LiteGL.CommonSet
                 AdminTimeElapsed = ADMIN_TIME_ELAPSED;
                 ModerTimeElapsed = MODER_TIME_ELAPSED;
                 Lang = LANG_DEFAULT;
+                UserMessageElapsed = TIME_CLOSE_MESSAGE;
+                MutationCount = MUTATION_COUNT;
             }
         }
 
@@ -567,36 +571,48 @@ namespace LiteGL.CommonSet
 
         #region Setting
 
+        private bool _Pmin;
         /// <summary>
         /// Определяются параметры расчета, если true - расчет ведется по минимальной частоте заданной в базе данных
         /// </summary>
-        private bool _Pmin;
         public bool Pmin { get => _Pmin; set { _Pmin = value; OnPropertyChanged("Pmin"); } }
+        
+        private int _AdminTimeElapsed;
         /// <summary>
         /// Определяет время отображения функционала администратора
         /// </summary>
-        private int _AdminTimeElapsed;
         public int AdminTimeElapsed { get => _AdminTimeElapsed; set { _AdminTimeElapsed = value; IsEnabledAdminButton = true; OnPropertyChanged("AdminTimeElapsed"); } }
 
+        private bool _IsEnabledAdminButton = false;
         /// <summary>
         /// Доступность кнопки сохранить изменения в параметрах администрирования
         /// </summary>
         // TODO Разобраться  зачем это здесь, может лучше перенести в SettingsVM ?
-        private bool _IsEnabledAdminButton = false;
         public bool IsEnabledAdminButton { get => _IsEnabledAdminButton; set { _IsEnabledAdminButton = value; OnPropertyChanged("IsEnabledAdminButton"); } }
 
+        private int _ModerTimeElapsed;
         /// <summary>
         /// Определяет время отображения функционала модератора
         /// </summary>
-        private int _ModerTimeElapsed;
         public int ModerTimeElapsed { get => _ModerTimeElapsed; set { _ModerTimeElapsed = value; OnPropertyChanged("ModerTimeElapsed"); } }
 
+        private int _Lang = 2;
         /// <summary>
         /// Выбор языка по умолчанию
         /// </summary>
-        private int _Lang = 2;
         public int Lang { get => _Lang; set { _Lang = value; OnPropertyChanged("Lang"); } }
 
+        private TimeSpan _UserMessageElapsed = new TimeSpan(0, 0, 5);
+        /// <summary>
+        /// Определяет время отображения сообщения о возникшей ошибке
+        /// </summary>
+        public TimeSpan UserMessageElapsed { get => _UserMessageElapsed; set { _UserMessageElapsed = value; OnPropertyChanged("UserMessageElapsed"); } }
+
+        private int _MutationCount = 2;
+        /// <summary>
+        /// Определяет количество мутаций в разных локусах, после которого расчет прекращается, поскольку генотипы считаются не совпадающими
+        /// </summary>
+        public int MutationCount { get => _MutationCount; set { _MutationCount = value; OnPropertyChanged("MutationCount"); } }
         #endregion
 
         #region Constants
@@ -660,6 +676,15 @@ namespace LiteGL.CommonSet
         public int MODER_TIME_ELAPSED = 15;
         public int LANG_DEFAULT = 2;
         public TimeSpan TIMER_INTERVAL = new TimeSpan(0,0,5);
+        
+        /// <summary>
+        /// Интервал времения для закрытия сообщения пользователю
+        /// </summary>
         public TimeSpan TIME_CLOSE_MESSAGE = new TimeSpan(0, 0, 5);
+
+        /// <summary>
+        /// Количество мутаций после превышения которой генотип считается не совпадающим
+        /// </summary>
+        public int MUTATION_COUNT = 2;
     }
 }

@@ -65,7 +65,8 @@ namespace LiteGL.CommonSet
         public int ModerTimeElapsed { get; set; }
         public int PassLength { get; set; }
         public int Lang { get; set; }
-
+        public TimeSpan UserMessageElapsed { get; set; }
+        public int MutationCount { get; set; }
         #endregion
 
         #region Serialize
