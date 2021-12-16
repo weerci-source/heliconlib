@@ -127,7 +127,6 @@ namespace HelLocus
                             LocusHandler.Item.Add(locus);
 #endif
 
-                            Locus.InsertDb(locus);
 
                             // Update view
                             Locuses.Add(locus);
@@ -189,7 +188,6 @@ namespace HelLocus
                                 LocusHandler.Item.Edit(copyLocus);
 #endif
 
-                                Locus.UpdateDb(copyLocus);
 
                                 locus.Name = copyLocus.Name;
                                 locus.AllowCalc = copyLocus.AllowCalc;
