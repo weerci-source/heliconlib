@@ -427,7 +427,7 @@ namespace HelLocus
         public RelayCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new RelayCommand(
             obj =>
             {
-                if (!Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleDelete))
+                if (!Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleAllDelete))
                     return;
 
                 IList<Allele> allelies = (obj as IList<Object>).Cast<Allele>().ToList();

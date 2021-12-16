@@ -74,7 +74,7 @@ namespace HLibCore.Ordinary
 
         public static bool Confirm(string text, bool confirm)
         {
-            if (confirm || Application.Current == null)
+            if (!confirm || Application.Current == null)
                 return true;
 
             return MessageBox.Show(text, Application.Current.MainWindow.Name, MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK;

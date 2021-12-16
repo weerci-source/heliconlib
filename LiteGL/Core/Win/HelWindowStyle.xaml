@@ -112,7 +112,7 @@
                                         BorderThickness="0" >
                                         <Grid Height="32" x:Name="grid">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="44"/>
+                                                <ColumnDefinition Width="32"/>
                                                 <ColumnDefinition />
                                                 <ColumnDefinition Width="34"/>
                                                 <ColumnDefinition Width="34"/>
@@ -125,8 +125,8 @@
                                                 Source="../../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
-                                                Height="28"
-                                                Width="28"
+                                                Height="26"
+                                                Width="18"
                                                 Stretch="Fill"
                                                 MouseUp="IconMouseUp"
                                                 MouseLeftButtonDown="IconMouseLeftButtonDown"
@@ -310,7 +310,7 @@
                                         BorderThickness="0">
                                         <Grid Height="32" x:Name="grid">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="44"/>
+                                                <ColumnDefinition Width="32"/>
                                                 <ColumnDefinition />
                                                 <ColumnDefinition Width="34"/>
                                                 <ColumnDefinition Width="34"/>
@@ -321,8 +321,8 @@
                                                 Source="../../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
-                                                Height="28"
-                                                Width="28"
+                                                Height="26"
+                                                Width="18"
                                                 Stretch="Fill"
                                                 MouseUp="IconMouseUp"
                                                 MouseLeftButtonDown="IconMouseLeftButtonDown"
@@ -459,7 +459,7 @@
                                         BorderThickness="0">
                                         <Grid Height="32" x:Name="grid">
                                             <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="44"/>
+                                                <ColumnDefinition Width="32"/>
                                                 <ColumnDefinition />
                                                 <ColumnDefinition Width="34"/>
                                                 <ColumnDefinition Width="34"/>
@@ -469,8 +469,8 @@
                                                 Source="../../img/Main.png" 
                                                 HorizontalAlignment="Right" 
                                                 Margin="4,2" 
-                                                Height="28"
-                                                Width="28"
+                                                Height="26"
+                                                Width="18"
                                                 Stretch="Fill"
                                                 MouseUp="IconMouseUp"
                                                 MouseLeftButtonDown="IconMouseLeftButtonDown"
