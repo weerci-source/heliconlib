@@ -265,9 +265,9 @@ namespace LiteGL.CommonSet
         public static string messages_caption { get; set; } = "Сообщения";
 
         /// <summary>
-        /// mut., мут.
+        /// mut., mut.
         /// </summary>
-        public static string p_mut { get; set; } = "мут.";
+        public static string p_mut { get; set; } = "mut.";
 
         /// <summary>
         /// Add population, Новая популяция

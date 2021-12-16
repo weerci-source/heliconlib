@@ -20,16 +20,18 @@ namespace Relative
                2   |   ab          |   an или bn   | (pa+pb)*(2-(pa+pb)) 
             */
             Allele a = row.Zero.ElementAt(0);
+            double res;
 
             if (row.Zero.Count() == 1) // Гомозиготный локус - все аллели от известного лица
             {
-                row.DirectFormula = ComputeOut.P_GA(a, out double res);
+                row.DirectFormula = row.IsMutant ? ComputeOut.P_GA_MUT(a, row.Locus.Mutant, out res) : ComputeOut.P_GA(a, out res);
                 row.DirectResult = res;
                 row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
             }
             else // Локус гетерозиготный
             {
-                row.DirectFormula = ComputeOut.P_AB(a, row.Zero.ElementAt(1), out double res);
+                row.DirectFormula = row.IsMutant ? ComputeOut.P_AB_MUT(a, row.Zero.ElementAt(1), row.Locus.Mutant, out res) 
+                    : ComputeOut.P_AB(a, row.Zero.ElementAt(1), out res);
                 row.DirectResult = res;
                 row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }

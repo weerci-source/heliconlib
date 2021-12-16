@@ -291,6 +291,18 @@ namespace LiteGL.Compute
         }
 
         /// <summary>
+        /// pa * (2 – pa) - вероятность генотипа с аллелем а
+        /// </summary>
+        /// <param name="a">Аллель</param>
+        /// <returns></returns>
+        public static string P_GA_MUT(Allele a, double pMut, out double res)
+        {
+            res = a.Freq * (2 - a.Freq) * pMut;
+            //return $@"{pn(a.Name)}(2-{pn(a.Name)}) * p\sub {mut6}}}}}";
+            return "p{\\sub mut6}";
+        }
+
+        /// <summary>
         /// (pa+pb)*(2-pa+pb) - вероятность встречаемости генотипа с аллелем а или b
         /// </summary>
         /// <param name="a">Первый аллель</param>
@@ -300,6 +312,18 @@ namespace LiteGL.Compute
         {
             res = (a.Freq + b.Freq) * (2 - (a.Freq + b.Freq));    
             return $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)}))";
+        }
+
+        /// <summary>
+        /// (pa+pb)*(2-pa+pb) - вероятность встречаемости генотипа с аллелем а или b
+        /// </summary>
+        /// <param name="a">Первый аллель</param>
+        /// <param name="b">Второй аллель</param>
+        /// <returns></returns>
+        public static string P_AB_MUT(Allele a, Allele b, double pMut, out double res)
+        {
+            res = (a.Freq + b.Freq) * (2 - (a.Freq + b.Freq)) * pMut;
+            return $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)})) * {pn(PluggersRes.p_mut)}";
         }
 
         #endregion
