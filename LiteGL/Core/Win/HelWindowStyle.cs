@@ -44,9 +44,29 @@ namespace HelWidowStyle.CustomizedWindow
                 Routine.HelpCommand.Execute(bw.Help);
             }
         }
+        
         void UserMessageClick(object sender, RoutedEventArgs e)
         {
             Routine.UserMessagesShowCommand.Execute(null);
+        }
+
+        void CloseButtonClick(object sender, RoutedEventArgs e)
+        {
+            sender.ForWindowFromTemplate(w => SystemCommands.CloseWindow(w));
+        }
+
+        void MinButtonClick(object sender, RoutedEventArgs e)
+        {
+            sender.ForWindowFromTemplate(w => SystemCommands.MinimizeWindow(w));
+        }
+
+        void MaxButtonClick(object sender, RoutedEventArgs e)
+        {
+            sender.ForWindowFromTemplate(w =>
+            {
+                if (w.WindowState == WindowState.Maximized) SystemCommands.RestoreWindow(w);
+                else SystemCommands.MaximizeWindow(w);
+            });
         }
 
         void IconMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -92,23 +112,5 @@ namespace HelWidowStyle.CustomizedWindow
             }
         }
 
-        void CloseButtonClick(object sender, RoutedEventArgs e)
-        {
-            sender.ForWindowFromTemplate(w => SystemCommands.CloseWindow(w));
-        }
-
-        void MinButtonClick(object sender, RoutedEventArgs e)
-        {
-            sender.ForWindowFromTemplate(w => SystemCommands.MinimizeWindow(w));
-        }
-
-        void MaxButtonClick(object sender, RoutedEventArgs e)
-        {
-            sender.ForWindowFromTemplate(w =>
-            {
-                if (w.WindowState == WindowState.Maximized) SystemCommands.RestoreWindow(w);
-                else SystemCommands.MaximizeWindow(w);
-            });
-        }
     }
 }

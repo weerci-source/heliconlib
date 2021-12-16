@@ -287,6 +287,9 @@
     <Compile Include="Core\Common.cs" />
     <Compile Include="Core\Extensions\Converts.cs" />
     <Compile Include="Core\Extensions\WpfExtensions.cs" />
+    <Compile Include="Core\MessageView.xaml.cs">
+      <DependentUpon>MessageView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Core\MVVM\BaseVM.cs" />
     <Compile Include="Core\MVVM\DialogBehavior.cs" />
     <Compile Include="Core\MVVM\InteractionBehavior.cs" />
@@ -483,8 +486,8 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Core\MessageView.xaml">
-      <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Core\PlugWindow.xaml">
       <SubType>Designer</SubType>

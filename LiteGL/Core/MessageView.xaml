@@ -6,9 +6,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-        xmlns:cs="clr-namespace:LiteGL.CommonSet"
         xmlns:local="clr-namespace:HLibCore"
         mc:Ignorable="d" 
+        xmlns:cs="clr-namespace:LiteGL.CommonSet"
         xmlns:res="clr-namespace:HLibCore.Ordinary"
         xmlns:ext="clr-namespace:HLibCore.Extensions"
         ext:WpfExtensions.HeightParent="360"
@@ -19,7 +19,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/HLibCore;component/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -30,41 +30,39 @@
         </Grid.RowDefinitions>
         <Grid Margin="5">
             <ScrollViewer
-                VerticalScrollBarVisibility="Auto"
-                >
+                VerticalScrollBarVisibility="Auto">
                 <ScrollViewer.Resources>
                     <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">8</sys:Double>
                 </ScrollViewer.Resources>
                 <ItemsControl 
-                    ItemsSource="{Binding Source={x:Static res:UserMessage.Get}, Path=Msgs}"
-                >
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Margin="5" BorderThickness="1" BorderBrush="SteelBlue" CornerRadius="4" Width="350">
-                            <Grid Margin="3,2">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition/>
-                                    <RowDefinition/>
-                                </Grid.RowDefinitions>
+                    ItemsSource="{Binding Source={x:Static res:UserMessage.Get}, Path=Msgs}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="5" BorderThickness="1" BorderBrush="SteelBlue" CornerRadius="4" Width="350">
+                                <Grid Margin="3,2">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition/>
+                                        <RowDefinition/>
+                                    </Grid.RowDefinitions>
                                     <StackPanel Orientation="Horizontal">
-                                    <Image 
-                                        Width="18" 
-                                        Height="18" 
-                                        Margin="-10 -14 0 0" 
-                                        Stretch="Fill"
-                                        Source="{Binding TypeMessage, Converter={x:Static ext:Converters.ConvertMessageType}}"/>
+                                        <Image 
+                                            Width="18" 
+                                            Height="18" 
+                                            Margin="-10 -14 0 0" 
+                                            Stretch="Fill"
+                                            Source="{Binding TypeMessage, Converter={x:Static ext:Converters.ConvertMessageType}}"/>
                                         <TextBlock FontWeight="Bold" Margin="5 0"
                                             Text="{Binding TimeOccur, StringFormat=yyyy-MM-dd HH:mm:ss}"/>
                                     </StackPanel>
-                                <TextBlock 
+                                    <TextBlock 
                                     Grid.Row="1" 
                                     TextWrapping="Wrap"
                                     Text="{Binding Text}"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
             </ScrollViewer>
         </Grid>
         <Border Style="{StaticResource BorderCommon}" 

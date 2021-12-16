@@ -19,16 +19,16 @@ namespace HLibCore.Extensions
             switch (img)
             {
                 case MessageBoxImage.Question:
-                    return "img/messagebox_question.ico";
+                    return "../img/messagebox_question.ico";
                 case MessageBoxImage.Error:
-                    return "img/messagebox_error.ico";
+                    return "../img/messagebox_error.ico";
                 case MessageBoxImage.Warning:
-                    return "img/messagebox_warning.ico";
+                    return "../img/messagebox_warning.ico";
                 case MessageBoxImage.Information:
-                    return "img/messagebox_inform.ico";
+                    return "../img/messagebox_inform.ico";
             }
 
-            return "img/messagebox_inform.ico";
+            return "../img/messagebox_inform.ico";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
