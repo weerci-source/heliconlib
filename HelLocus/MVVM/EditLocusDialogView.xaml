@@ -10,6 +10,7 @@
              xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
              xmlns:mvvm="clr-namespace:HLibCore.MVVM;assembly=LiteGL"
              ext:WpfExtensions.WithParent="290"
+             Help="locus_id.html"
              ext:WpfExtensions.HeightParent="215"
              Background="White"
              d:DesignHeight="175" d:DesignWidth="290">
