@@ -462,9 +462,10 @@ namespace LiteGL.Data
         {
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "update synonym set name = @name where id = @id";
+                cmd.CommandText = "update synonym set name = @name, locus_id = @locus_id where id = @id";
                 cmd.Parameters.Add("@id", DbType.Int32).Value = synonym.Id;
                 cmd.Parameters.Add("@name", DbType.String).Value = synonym.Name;
+                cmd.Parameters.Add("locus_id", DbType.Int32).Value = synonym.LocusId;
                 cmd.ExecuteNonQuery();
             }
         }

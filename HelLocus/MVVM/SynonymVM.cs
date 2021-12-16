@@ -115,6 +115,10 @@ namespace HelLocus.MVVM
 
                                 LocusHandler.Item.EditSynonym(copySynonym);
 
+                                synonym.LocusName = copySynonym.LocusName;
+                                synonym.Name = copySynonym.Name;
+                                synonym.LocusId = copySynonym.LocusId;
+
                                 // Update view
                                 ViewSynonym.Refresh();
                                 InteractionMsg = new InteractionMsg { Name = "EditSynonymCommand" };
