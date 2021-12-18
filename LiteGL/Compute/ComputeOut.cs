@@ -249,6 +249,11 @@ namespace LiteGL.Compute
         {
             return $@"{{\fs23\i p\i0{{\sub {name}}}}}";
         }
+        private static string p_mut()
+        {
+            return $@"{{\fs23\i p\i0\fs13 {PluggersRes.p_mut}}}";
+        }
+
         /// <summary>
         /// Отображает степень
         /// </summary>
@@ -298,8 +303,7 @@ namespace LiteGL.Compute
         public static string P_GA_MUT(Allele a, double pMut, out double res)
         {
             res = a.Freq * (2 - a.Freq) * pMut;
-            //return $@"{pn(a.Name)}(2-{pn(a.Name)}) * p\sub {mut6}}}}}";
-            return "p{\\sub mut6}";
+            return $@"{pn(a.Name)}(2-{pn(a.Name)}) * {p_mut()}";
         }
 
         /// <summary>
@@ -323,9 +327,8 @@ namespace LiteGL.Compute
         public static string P_AB_MUT(Allele a, Allele b, double pMut, out double res)
         {
             res = (a.Freq + b.Freq) * (2 - (a.Freq + b.Freq)) * pMut;
-            return $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)})) * {pn(PluggersRes.p_mut)}";
+            return $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)})) * {p_mut()}";
         }
-
         #endregion
     }
 
