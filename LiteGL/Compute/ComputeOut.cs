@@ -86,6 +86,25 @@ namespace LiteGL.Compute
             return sb.ToString();
         }
 
+        public static string CAP_MUT(Allele a, Allele b, OutFormat format, bool withHeader = false)
+        {
+            StringBuilder sb = new StringBuilder(withHeader ? Header(format) : "");
+            if (b == null)
+                //pa * (2 – pa) 
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"{pn(a.Name)}*(2-{pn(a.Name)}) * {p_mut()}" :
+                    $"P{a.Name}*(2-P{a.Name}) * Pmut"
+                    );
+            else
+                //(pa+pb)*(2-(pa+pb))
+                sb.Append(format == OutFormat.Rtf ?
+                    $@"({pn(a.Name)}+{pn(b.Name)})*(2-({pn(a.Name)}+{pn(b.Name)})) * {p_mut()}" :
+                    $"(P{a.Name}+P{b.Name})*(2-(P{a.Name}+P{b.Name})) * Pmut"
+                    );
+
+            return sb.ToString();
+        }
+
         public static string CAP_R(Allele a, Allele b)
         {
             StringBuilder sb = new StringBuilder();

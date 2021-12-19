@@ -28,13 +28,13 @@ namespace Relative
             {
                 row.DirectFormula = row.IsMutant ? ComputeOut.P_GA_MUT(a, row.Locus.Mutant, out res) : ComputeOut.P_GA(a, out res);
                 row.DirectResult = res;
-                row.Freq = row.IsMutant ? 
-                    ComputeOut.Freq(row.Zero.Take(1).Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant} }).ToArray(), lc.OutFormat.Rtf) 
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero.Take(1).Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }).ToArray(), lc.OutFormat.Rtf)
                     : ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
             }
             else // Локус гетерозиготный
             {
-                row.DirectFormula = row.IsMutant ? ComputeOut.P_AB_MUT(a, row.Zero.ElementAt(1), row.Locus.Mutant, out res) 
+                row.DirectFormula = row.IsMutant ? ComputeOut.P_AB_MUT(a, row.Zero.ElementAt(1), row.Locus.Mutant, out res)
                     : ComputeOut.P_AB(a, row.Zero.ElementAt(1), out res);
                 row.DirectResult = res;
                 row.Freq = row.IsMutant ?
@@ -64,8 +64,10 @@ namespace Relative
 
             if (row.Zero.Count() == 1) // Гомозиготный локус - все аллели от известного лица
             {
-                row.DirectResult = pa * (2 - pa);
-                row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.DirectResult = row.IsMutant ? pa * (2 - pa) * row.Locus.Mutant : pa * (2 - pa);
+                row.DirectFormula = row.IsMutant ?
+                    ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf) 
+                    : ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
 
                 row.ReversResult = Math.Pow(pa * (2 - pa), 2);
                 row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), null);
@@ -78,7 +80,7 @@ namespace Relative
                 if (row.Zero.Except(row.First, new AlleleNameComparer()).Count() == 0)
                 {
                     // Гетерозиготные  аллели у родителя и ребенка совпадают
-                    row.DirectResult = (pa + pb) * (2 - (pa + pb));
+                    row.DirectResult = row.IsMutant ? (pa + pb) * (2 - (pa + pb)) * row.Locus.Mutant : (pa + pb) * (2 - (pa + pb));
                     row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                 }
                 else
