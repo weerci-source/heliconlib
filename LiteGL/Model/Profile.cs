@@ -30,6 +30,7 @@ namespace LiteGL.Model
                     Ord = l.Ord,
                     AllowCalc = l.AllowCalc,
                     MinFreq = l.MinFreq,
+                    Mutant = l.Mutant,
                     Panel = l.Panel,
                     Run = l.Run,
                     Allelies = new ObservableCollection<Allele>(

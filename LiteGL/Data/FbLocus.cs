@@ -104,7 +104,7 @@ namespace LiteGL.Data
                             Freq = r[8] == DBNull.Value ? 0 : Convert.ToDouble(r[8]),
                             MinFreq = Convert.ToDouble(r[9]),
                             Sname = r[10].ToString(),
-                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11]),
+                            Mutant = r[12] == DBNull.Value ? 1 : Convert.ToDouble(r[12]),
                         });
                 }
                 return result.ToList();

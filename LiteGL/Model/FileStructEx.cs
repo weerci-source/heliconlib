@@ -75,6 +75,7 @@ namespace LiteGL.Model
                     locus.Name = ll.LocusName;
                     locus.AllowCalc = ll.IsCalc;
                     locus.MinFreq = ll.MinFreq;
+                    locus.Mutant = ll.Mutant;
                 }
 
                 // Добавляем аллели

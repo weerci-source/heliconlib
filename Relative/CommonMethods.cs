@@ -1,6 +1,8 @@
-﻿using LiteGL.Compute;
+﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using lc = LiteGL.Compute;
 
@@ -26,14 +28,18 @@ namespace Relative
             {
                 row.DirectFormula = row.IsMutant ? ComputeOut.P_GA_MUT(a, row.Locus.Mutant, out res) : ComputeOut.P_GA(a, out res);
                 row.DirectResult = res;
-                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+                row.Freq = row.IsMutant ? 
+                    ComputeOut.Freq(row.Zero.Take(1).Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant} }).ToArray(), lc.OutFormat.Rtf) 
+                    : ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
             }
             else // Локус гетерозиготный
             {
                 row.DirectFormula = row.IsMutant ? ComputeOut.P_AB_MUT(a, row.Zero.ElementAt(1), row.Locus.Mutant, out res) 
                     : ComputeOut.P_AB(a, row.Zero.ElementAt(1), out res);
                 row.DirectResult = res;
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero.Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }).ToArray(), lc.OutFormat.Rtf)
+                    : ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
 

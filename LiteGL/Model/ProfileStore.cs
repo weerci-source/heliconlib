@@ -41,6 +41,13 @@ namespace LiteGL.Model
                     ProfileStore result = (ProfileStore)formatter.Deserialize(fs);
                     IList<LocusAlleleSyn> la = Fb.Locus.LoadLocusAlleleSyn;
 
+                    // Locus mutation update from db value
+                    result.Profiles.SelectMany(n => n.Locuses).ToList()
+                        .ForEach( l => {
+                            l.MinFreq = la.Where(ln => ln.LocusId == l.Id).Select(n => n.MinFreq).FirstOrDefault();
+                            l.Mutant = la.Where(ln => ln.LocusId == l.Id).Select(n => n.Mutant).FirstOrDefault();
+                        });
+
                     // Freq for alleles from file updated by db value
                     result.Profiles.SelectMany(n => n.Locuses).SelectMany(n => n.Allelies).ToList()
                         .ForEach(n => n.Freq = la.Where(ln => ln.AlleleId == n.Id).Select(l => l.Freq).FirstOrDefault());
@@ -53,5 +60,6 @@ namespace LiteGL.Model
                 throw new LoadProfileException(e, Common.Res.ExceptionLoadFile);
             }
         }
+
     }
 }

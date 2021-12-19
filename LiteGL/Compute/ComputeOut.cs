@@ -24,12 +24,12 @@ namespace LiteGL.Compute
             for (int i = 0; i < alleles.Count; i++)
                 if (i < alleles.Count - 1)
                     sb.Append(format == OutFormat.Rtf ?
-                            $@"\fs23{{\i p}}{{\i0\sub {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}; " :
+                            $@"\fs23{{\i p}}{{\i0\fs13 {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}; " :
                             $"P{alleles[i].Name}={alleles[i].Freq}; "
                             );
                 else
                     sb.Append(format == OutFormat.Rtf ?
-                        $@"\fs23{{\i p}}{{\i0\sub {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}" :
+                        $@"\fs23{{\i p}}{{\i0\fs13 {alleles[i].Name}}}=\i0\fs19 {alleles[i].Freq}" :
                         $"P{alleles[i].Name}={alleles[i].Freq}"
                         );
             return sb.ToString();
