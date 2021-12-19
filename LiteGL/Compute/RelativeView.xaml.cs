@@ -103,8 +103,19 @@ namespace LiteGL.Compute
         {
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
+                System.Collections.Generic.IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(gbOptions);
+                foreach (RadioButton item in buttons)
+                    item.Checked -= Options_Checked;
+                
+                RadioButton btn = buttons.Where(n => n.IsEnabled).ElementAt(0);
+                btn.IsChecked = true;                                
+                ComputeCommon.SetOptions(dc.CurrentMethod, ComputeCommon.GetComputeOptionTypeByName(btn.Name));
+
                 dc.SelectMethodCommand.Execute(rb.DataContext);
-                Common.Routing.FindVisualChildren<RadioButton>(gbOptions).Where(n=>n.IsEnabled).ElementAt(0).IsChecked = true;
+                
+                foreach (RadioButton item in buttons)
+                    item.Checked += Options_Checked;
+
                 SetFielsWidth(dc);
             }
         }
@@ -113,19 +124,7 @@ namespace LiteGL.Compute
         {
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
-                switch (rb.Name)
-                {
-                    case "rbP":
-                        dc.SelectOptionCommand.Execute(ComputeOptionType.P);
-                        break;
-                    case "rbLR":
-                        dc.SelectOptionCommand.Execute(ComputeOptionType.LR);
-                        break;
-                    default:
-                        dc.SelectOptionCommand.Execute(ComputeOptionType.PP);
-                        break;
-                }
-
+                dc.SelectOptionCommand.Execute(ComputeCommon.GetComputeOptionTypeByName(rb.Name));
                 SetFielsWidth(dc);
             }
         }

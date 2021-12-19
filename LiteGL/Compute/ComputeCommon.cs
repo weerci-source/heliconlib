@@ -111,6 +111,19 @@ namespace LiteGL.Compute
             cm.Options[ct].Value = true;
         }
 
+        public static ComputeOptionType GetComputeOptionTypeByName(string name)
+        {
+            switch (name)
+            {
+                case "rbP":
+                    return ComputeOptionType.P;
+                case "rbLR":
+                    return ComputeOptionType.LR;
+                default:
+                    return ComputeOptionType.PP;
+            }
+        }
+
         /// <summary>
         /// Определяет является ли метод расчета методом для смеси
         /// </summary>
