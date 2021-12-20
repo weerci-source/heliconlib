@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Linq;
 using static LiteGL.Handlers.BuilderComparer;
 using lc = LiteGL.Compute;
@@ -93,7 +94,7 @@ namespace Relative
                     if (!item.AllowCalc || item.Allelies.Count == 0)
                         continue;
 
-                    // Получаем локусы предполагаемых родителей
+                    // Получаем локусы известного и предполагаемого родителей
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
@@ -112,15 +113,28 @@ namespace Relative
                         Second = l2.Allelies.AlleleOrder()
                     };
 
+                    Debug.WriteLine(item.Name);
+                    Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Известный родитель: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Предполагаемый родитель: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+
+                    //// Проверка наличия мутаций - генотипы ребенка и предполагаемого родителя должны пересекаться
+                    //IEnumerable<Allele> mut = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+
+                    //row.IsMutant = mut.Count() == 0;
+                    //if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
+                    //{
+                    //    ct.Clear();
+                    //    ct.Reason = PluggersRes.error_count_mutation;
+                    //    return;
+                    //}
+
                     if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                         calc_P(row);
                     else
                         calc_R(row);
 
                     ct.Add(row);
-
-                    if (ct.Diff > 2)
-                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
 
