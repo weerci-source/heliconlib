@@ -66,21 +66,28 @@ namespace Relative
             {
                 row.DirectResult = row.IsMutant ? pa * (2 - pa) * row.Locus.Mutant : pa * (2 - pa);
                 row.DirectFormula = row.IsMutant ?
-                    ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf) 
+                    ComputeOut.CAP_MUT(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf) 
                     : ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
 
                 row.ReversResult = Math.Pow(pa * (2 - pa), 2);
                 row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), null);
 
-                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero.Take(1).Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }).ToArray(), lc.OutFormat.Rtf)
+                    : ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
 
             }
             else // Локус гетерозиготный
             {
-                if (row.Zero.Except(row.First, new AlleleNameComparer()).Count() == 0)
+                if (row.IsMutant)
+                {
+                    row.DirectResult = (pa + pb) * (2 - (pa + pb)) * row.Locus.Mutant;
+                    row.DirectFormula = ComputeOut.CAP_MUT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                } 
+                else if (row.Zero.Except(row.First, new AlleleNameComparer()).Count() == 0)
                 {
                     // Гетерозиготные  аллели у родителя и ребенка совпадают
-                    row.DirectResult = row.IsMutant ? (pa + pb) * (2 - (pa + pb)) * row.Locus.Mutant : (pa + pb) * (2 - (pa + pb));
+                    row.DirectResult = (pa + pb) * (2 - (pa + pb));
                     row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                 }
                 else
@@ -92,7 +99,9 @@ namespace Relative
                 row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - (2 * pa * pb * 2 * pa * pb);
                 row.ReversFormula = ComputeOut.CAP_R(row.Zero.ElementAt(0), row.Zero.ElementAt(1));
 
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero.Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }).ToArray(), lc.OutFormat.Rtf)
+                    : ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
 
             }
         }
