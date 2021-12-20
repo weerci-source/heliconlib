@@ -37,12 +37,11 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void ChildAllegedTest()
         {
-            Project project = Project.Get;
-            project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
-    
+            #region Вероятность случайного совпадения, отношение вероятностей
+            
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
 
-
+            // Вероятность случайного совпадения
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -52,6 +51,21 @@ namespace LiteGLTests.Compute
 
             Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
+
+            // Отношение вероятностей
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+            cm.Compute(ct);
+
+            Assert.AreEqual("3,259-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,003E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("5,429E+009", ct.LR.ToString("E3"));
+
+            #endregion
+
+            //Project project = Project.Get;
+            //project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
+
         }
 
         /// <summary>

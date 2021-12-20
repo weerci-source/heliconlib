@@ -1,11 +1,6 @@
 ﻿using LiteGL.CommonSet;
-using LiteGL.Converters;
-using LiteGL.Model;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using System.Windows;
 
 namespace LiteGL.Compute
 {
@@ -87,11 +82,11 @@ namespace LiteGL.Compute
             if (row.IsTotal)
                 return;
 
-            Diff = row.IsMutant ? Diff+1 : Diff;
+            Diff = row.IsMutant ? Diff + 1 : Diff;
             Direct = Direct == 0 ? row.DirectResult : Direct * row.DirectResult;
             Reverse = Reverse == 0 ? row.ReversResult : Reverse * row.ReversResult;
         }
-               
+
         public void Clear()
         {
             Items.Clear();
