@@ -12,7 +12,7 @@ namespace LiteGLTests.Compute
     /// Класс содержит методы для тестирования правильности расчетов реализованных в Relative.dll
     /// </summary>
     [TestClass()]
-    public class RelativeTest
+    public class H_RelativeTest
     {
         /// <summary>
         /// Прямая идентификация - вероятность случайного совпадения
@@ -37,7 +37,12 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void ChildAllegedTest()
         {
+            Project project = Project.Get;
+            project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
+    
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+
+
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");

@@ -15,7 +15,7 @@ namespace LiteGLTests.Issues
     /// Баги на момент создания класса тестов для отслеживания багов
     /// </summary>
     [TestClass()]
-    public class ZeroIssues
+    public class H_ZeroIssuesTest
     {
         /// <summary>
         /// Check 6 alleies issue 19 https://gitlab.com/weerci/heliconlib/-/issues
