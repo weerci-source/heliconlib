@@ -110,6 +110,7 @@ namespace Build
             File.Copy($@"{c.BinDir}\Release\hel.res", $@"{c.OutDir}\hel.res");
             File.Copy($@"{c.BinDir}\Release\plugs\blend.dll", $@"{c.OutDir}\plugs\blend.dll");
             File.Copy($@"{c.BinDir}\Release\plugs\relative.dll", $@"{c.OutDir}\plugs\relative.dll");
+            File.Copy($@"{c.BinDir}\Release\plugs\HelLocus.dll", $@"{c.OutDir}\plugs\HelLocus.dll");
             File.Copy($@"{c.BinDir}\Release\LiteGLH.chm", $@"{c.OutDir}\LiteGLH.chm");
             File.Copy($@"{c.BinDir}\Release\System.Data.SQLite.dll", $@"{c.OutDir}\System.Data.SQLite.dll");
             File.Copy($@"{c.BinDir}\Release\Xceed.Wpf.Toolkit.dll", $@"{c.OutDir}\Xceed.Wpf.Toolkit.dll");

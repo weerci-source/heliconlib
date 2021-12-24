@@ -1,4 +1,5 @@
-﻿using LiteGL.Compute;
+﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -37,12 +38,11 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void ChildAllegedTest()
         {
-            Project project = Project.Get;
-            project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
-    
+            #region Вероятность случайного совпадения, отношение вероятностей
+            
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
 
-
+            // Вероятность случайного совпадения
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -52,6 +52,56 @@ namespace LiteGLTests.Compute
 
             Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
+
+            // Отношение вероятностей
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+            cm.Compute(ct);
+
+            Assert.AreEqual("3,259E-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("6,003E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("5,429E+009", ct.LR.ToString("E3"));
+
+            #endregion
+
+            #region Вероятность и отношение с учетом мутаций
+            ct.Clear();
+            
+            Project project = Project.Get;
+            project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
+
+            // Вероятность случайного совпадения с учетом мутаций
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
+            
+            cm.Compute(ct);
+            
+            Assert.AreEqual("3,893E-023", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,569E+022", ct.InvertDirect.ToString("E3"));
+
+            // Отношение гипотез с учетом мутаций
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+
+            cm.Compute(ct);
+            
+            Assert.AreEqual("1,100E-033", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,344E-001", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("3,288E-033", ct.LR.ToString("E3"));
+
+            // Загрузка профилей с количеством мутаций более определенного в файле настроек
+            project.LoadFromFile("RelativeFiles\\Ребенок с 3 мутациями и предполагаемый родитель.mgc");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
+
+            #endregion
+
         }
 
         /// <summary>

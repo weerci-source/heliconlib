@@ -200,6 +200,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="packages.config" />
+    <None Include="RelativeFiles\Ребенок с 3 мутациями и предполагаемый родитель.mgc" />
     <None Include="RelativeFiles\Ребенок с мутацией и предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
