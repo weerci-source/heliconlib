@@ -42,7 +42,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Результат прямой гипотезы
         /// </summary>
-        public double Direct { get; set; } = 0;
+        public double Direct { get; set; } = 1;
 
         /// <summary>
         /// 1 / Direct
@@ -52,7 +52,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Результат обратной гипотезы
         /// </summary>
-        public double Reverse { get; set; }
+        public double Reverse { get; set; } = 1;
 
         /// <summary>
         /// 1 / Reverse
@@ -83,15 +83,15 @@ namespace LiteGL.Compute
                 return;
 
             Diff = row.IsMutant ? Diff + 1 : Diff;
-            Direct = Direct == 0 ? row.DirectResult : Direct * row.DirectResult;
-            Reverse = Reverse == 0 ? row.ReversResult : Reverse * row.ReversResult;
+            Direct = Direct == 1 ? row.DirectResult : Direct * row.DirectResult;
+            Reverse = Reverse == 1 ? row.ReversResult : Reverse * row.ReversResult;
         }
 
         public void Clear()
         {
             Items.Clear();
-            Direct = 0;
-            Reverse = 0;
+            Direct = 1;
+            Reverse = 1;
             Diff = 0;
         }
 
