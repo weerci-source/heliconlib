@@ -50,7 +50,9 @@ namespace LiteGL.Model
 
                     // Freq for alleles from file updated by db value
                     result.Profiles.SelectMany(n => n.Locuses).SelectMany(n => n.Allelies).ToList()
-                        .ForEach(n => n.Freq = la.Where(ln => ln.AlleleId == n.Id).Select(l => l.Freq).FirstOrDefault());
+                        .ForEach(n => n.Freq = la.Where(
+                            ln => ln.LocusId == n.LocusId && ln.AlleleName == n.Name
+                            ).Select(l => l.Freq).FirstOrDefault());
 
                     return result;
                 }
