@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Linq;
 using lc = LiteGL.Compute;
 
@@ -68,6 +69,9 @@ namespace Relative
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                     };
 
+                    Debug.WriteLine(item.Name);
+                    Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Частоты: " + row.Zero.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
                     /*  N   |   Ребенок |  Формула 
                         1   |   aa      |   pa*pa     
                         2   |   ab      |  2*pa*pb
@@ -83,12 +87,18 @@ namespace Relative
                         row.DirectResult = res;
                     }
 
+                    Debug.WriteLine($"Direct result: {row.DirectResult:E3}");
+                    Debug.WriteLine($"Total result: {ct.Direct:E3}");
+                    Debug.WriteLine($"1/direct: {ct.InvertDirect:E3}");
+                    Debug.WriteLine("");
+
                     ct.Add(row);
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
+                
                 ct.Add(new ComputeRow
                 {
                     Locus = new Locus { Name = Common.Res.CompareWindow_Total },
