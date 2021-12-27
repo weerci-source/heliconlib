@@ -504,5 +504,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_count_mutation { get; set; } = "Число мутаций в локусах превышает заданный предел";
 
+        /// <summary>
+        /// There cannot be two mutations at the same locus at the same time, В одном локусе не может быть одновременно две мутации
+        /// </summary>
+        public static string error_count_in_locus_mutation { get; set; } = "В одном локусе не может быть одновременно две мутации";
+
+        /// <summary>
+        /// Mutations have been detected. This calculation method is not intended for calculations with mutations., Обнаружены мутации. Этот метод расчета не предназначен для вычислений с мутациями.
+        /// </summary>
+        public static string error_no_mutation_compute { get; set; } = "Обнаружены мутации. Этот метод расчета не предназначен для вычислений с мутациями.";
+
     }
 }
