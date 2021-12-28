@@ -101,6 +101,8 @@ namespace Relative
                     Debug.WriteLine(item.Name);
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Родитель: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Частоты ребенка: " + row.Zero.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Частоты родителя: " + row.First.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
                     IEnumerable<Allele> mut = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
@@ -118,14 +120,15 @@ namespace Relative
                     else
                         CommonMethods.CA_R(row);
 
-                    Debug.WriteLine($"Direct formula: {row.DirectFormula}");
+                    //Debug.WriteLine($"Direct formula: {row.DirectFormula}");
                     Debug.WriteLine($"Direct result: {row.DirectResult}");
-                    Debug.WriteLine($"Reverse formula: {row.ReversFormula}");
+                    //Debug.WriteLine($"Reverse formula: {row.ReversFormula}");
                     Debug.WriteLine($"Reverse result: {row.ReversResult}");
-                    Debug.WriteLine($"Freuqency: {row.Freq}");
+                    //Debug.WriteLine($"Freuqency: {row.Freq}");
 
                     ct.Add(row);
 
+                    Debug.WriteLine($"Total result: {ct.Direct:E3}");
                     Debug.WriteLine($"Diff: {ct.Diff}");
                     Debug.WriteLine("");
 
