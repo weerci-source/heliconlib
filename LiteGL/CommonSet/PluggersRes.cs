@@ -514,5 +514,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_no_mutation_compute { get; set; } = "Обнаружены мутации. Этот метод расчета не предназначен для вычислений с мутациями.";
 
+        /// <summary>
+        /// The frequency of occurrence in the population is not set for all alleles of the profile, Не для всех аллелей профиля заданы частоты встречаемости в популяции
+        /// </summary>
+        public static string error_no_freq_for_allele { get; set; } = "Не для всех аллелей профиля заданы частоты встречаемости в популяции";
+
+        /// <summary>
+        /// The profile does not contain calculated locuses, Профиль не содержит расчетных локусов
+        /// </summary>
+        public static string error_no_calc_locuses { get; set; } = "Профиль не содержит расчетных локусов";
+
     }
 }

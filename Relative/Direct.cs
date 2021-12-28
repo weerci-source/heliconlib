@@ -41,20 +41,20 @@ namespace Relative
 
         public override void Compute(ComputeTable ct)
         {
-            // Проверка возможности проведения расчета
-            if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)
-                return;
-
             ct.Clear();
 
             try
             {
                 // Копирование профилей
-                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+                List<Profile> profiles = Profiles.Where(n => n.Profile != null).Take(1).Select(n => new Profile(n.Profile)).ToList();
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
+
+                // Проверка возможности проведения расчета
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles)) != string.Empty)
+                    return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
                 {
@@ -72,6 +72,7 @@ namespace Relative
                     Debug.WriteLine(item.Name);
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Частоты: " + row.Zero.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
+                    
                     /*  N   |   Ребенок |  Формула 
                         1   |   aa      |   pa*pa     
                         2   |   ab      |  2*pa*pb

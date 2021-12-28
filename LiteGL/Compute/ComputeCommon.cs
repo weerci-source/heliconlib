@@ -52,228 +52,237 @@ namespace LiteGL.Compute
             return string.Empty;
         }
 
-        public static string CheckRelativeReason(IComputeMethod cm)
+        public static string CheckRelativeReason(List<Profile> profiles)
         {
-            // Проверка наличия всех нужных для расчета профилей
-            if (cm.Profiles.Where(n => n.Profile == null).Count() > 0)
-                return Common.Res.BlendWindow_Reason2;
+            for (int i = 0; i < profiles.Count(); i++)
+            {
+                profiles[i].Locuses = profiles[i].Locuses
+                    .Where(n => n.Id != 0 && n.AllowCalc == true && n.Allelies.Count() > 0).LocusOrder();
+
+                if (profiles[i].Locuses.Count() == 0)
+                    return PluggersRes.error_no_calc_locuses;
+            }
+
+            // Преверка наличия у всех аллелей частоты встречаемости
+            if (profiles.SelectMany(n=>n.Locuses).SelectMany(n=>n.Allelies).Any(n=>n.Freq == 0 || n.Freq == 1))
+                return PluggersRes.error_no_freq_for_allele;
 
             return String.Empty;
         }
 
-        public static string CheckBlendReason(IComputeMethod cm)
-        {
-            // Проверка наличия всех нужных для расчета профилей
-            if (cm.Profiles.Where(n => n.IsUnknown == false).Where(n => n.Profile == null).Count() > 0)
-                return Common.Res.BlendWindow_Reason2;
-
-            return String.Empty;
-        }
-
-        /// <summary>
-        /// Сравнивает аллели в списке и отмечает совпадающиее, присваивая значение true свойству расширения IsMatchedAlleleProperty
-        /// </summary>
-        /// <param name="alleles"></param>
-        public static void SetIsMatchedProperty(List<IEnumerable<Allele>> alleles)
-        {
-            // First profile is blend
-            foreach (Allele item in alleles[0])
-                foreach (IEnumerable<Allele> selected in alleles.Skip(1))
-                    foreach (Allele allele in selected)
-                        if (allele.Id == item.Id)
-                        {
-                            allele.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
-                            item.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
-                        }
-        }
-
-        /// <summary>
-        /// Возвращает выбранный способ расчета
-        /// </summary>
-        /// <param name="cm">Метод расчета</param>
-        /// <returns>Способ расчета</returns>
-        public static ComputeOptionType SelectedOptionsType(IComputeMethod cm)
-        {
-            return cm.Options.Items.FirstOrDefault(n => n.Value == true).Type;
-        }
-
-        /// <summary>
-        /// Задает способ расчета (P, LR, PP)
-        /// </summary>
-        /// <param name="cm">Метод расчета</param>
-        /// <param name="ct">Способ расчета</param>
-        public static void SetOptions(IComputeMethod cm, ComputeOptionType ct)
-        {
-            if (cm == null)
-                return;
-
-            cm.Options.Items.ToList().ForEach(n => n.Value = false);
-            cm.Options[ct].Value = true;
-        }
-
-        public static ComputeOptionType GetComputeOptionTypeByName(string name)
-        {
-            switch (name)
-            {
-                case "rbP":
-                    return ComputeOptionType.P;
-                case "rbLR":
-                    return ComputeOptionType.LR;
-                default:
-                    return ComputeOptionType.PP;
-            }
-        }
-
-        /// <summary>
-        /// Определяет является ли метод расчета методом для смеси
-        /// </summary>
-        /// <param name="cm">Метод расчета</param>
-        /// <returns>True - если смесь</returns>
-        public static bool IsBlend(IComputeMethod cm)
-        {
-            switch (cm.Type)
-            {
-                case "b_allaged_alleged":
-                case "b_known_alleged":
-                case "b_alleged_unknown":
-                case "b_alleged_alleged_alleged":
-                case "b_known_alleged_alleged":
-                case "b_known_alleged_unknown":
-                case "b_alleged_unknown_unknown":
-                case "b_alleged_alleged_unknown":
-                    return true;
-                default:
-                    return false;
-            }
-        }
-
-    }
-
-    public class GenotypeComparer
+    public static string CheckBlendReason(IComputeMethod cm)
     {
-       
-        public GenotypeComparer(IList<Allele> l1, IList<Allele> l2)
-        {
-            First = l1;
-            Second = l2; 
-            IsGM = Locus.IsGM(First) && Locus.IsGM(Second);
-            IsGT = !Locus.IsGM(First) && !Locus.IsGM(Second);
-            IsGMT = !IsGM && !IsGT;
+        // Проверка наличия всех нужных для расчета профилей
+        if (cm.Profiles.Where(n => n.IsUnknown == false).Where(n => n.Profile == null).Count() > 0)
+            return Common.Res.BlendWindow_Reason2;
 
-            Diff = Locus.DiffAllelies(First, Second);
-            Common = Locus.CommonAllelies(First, Second);
-            CompareResult = getResult();
-            GmGt = IsGMT && First.Count == 1 ? new Tuple<IList<Allele>, IList<Allele>>(First, Second) : new Tuple<IList<Allele>, IList<Allele>>(Second, First);
-        }
-        
-        /// <summary>
-        /// Показывает, что пара локусов гомозиготна
-        /// </summary>
-        public bool IsGM { get; private set; }
-        
-        /// <summary>
-        /// Показывает, что пара локусов гетерозиготна
-        /// </summary>
-        public bool IsGT { get; private set; }
-
-        /// <summary>
-        /// Показывает, что пара локусов содержит один гомозиготный и один гетерозиготный локус
-        /// </summary>
-        public bool IsGMT { get; private set; }
-
-        /// <summary>
-        /// Первый локус в перечислении
-        /// </summary>
-        public IList<Allele> First { get; private set; }
-
-        /// <summary>
-        /// Второй локус в перечислении
-        /// </summary>
-        public IList<Allele> Second { get; private set; }
-        
-        /// <summary>
-        /// Возвращает разницу между локусами
-        /// </summary>
-        public List<Allele> Diff { get; private set; }
-
-        /// <summary>
-        /// Возвращает список совпадающих аллелей локусов в порядке сортировки
-        /// </summary>
-        public List<Allele> Common { get; private set; }
-
-        /// <summary>
-        /// Результат пересечения двух локусов
-        /// </summary>
-        public GenotypeCompareResult CompareResult { get; private set; }
-
-        /// <summary>
-        /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
-        /// </summary>
-        public Tuple<IList<Allele>, IList<Allele>> GmGt { get; private set; }
-
-        #region Helper
-
-        private GenotypeCompareResult getResult()
-        {
-
-            if (IsGM)
-                return Diff.Count == 0 ? GenotypeCompareResult.GM_EQUAL : GenotypeCompareResult.GM_NOT_EQUAL;
-
-            if (IsGT)
-                switch (Diff.Count)
-                {
-                    case 0:     return GenotypeCompareResult.GT_EQUAL;
-                    case 4 :    return GenotypeCompareResult.GT_NOT_EQUAL;
-                    default:    return GenotypeCompareResult.GT_INTERSECT;
-                }
-            else
-                return Common.Count == 0 ? GenotypeCompareResult.GM_GT_NOT_EQUAL : GenotypeCompareResult.GM_GT_INTERSECT;
-
-        }
-
-        #endregion
-
+        return String.Empty;
     }
 
     /// <summary>
-    /// Перечисение представляет результат пересечения двух локусов 
+    /// Сравнивает аллели в списке и отмечает совпадающиее, присваивая значение true свойству расширения IsMatchedAlleleProperty
     /// </summary>
-    public enum GenotypeCompareResult
+    /// <param name="alleles"></param>
+    public static void SetIsMatchedProperty(List<IEnumerable<Allele>> alleles)
     {
-        /// <summary>
-        /// Гомозиготный совпадающий
-        /// </summary>
-        GM_EQUAL, 
-
-        /// <summary>
-        /// Гомозиготный не совпадающий
-        /// </summary>
-        GM_NOT_EQUAL,
-
-        /// <summary>
-        /// Гетерозиготный совпадающий
-        /// </summary>
-        GT_EQUAL,
-
-        /// <summary>
-        /// Гетерозиготный не совпадающий
-        /// </summary>
-        GT_NOT_EQUAL,
-
-        /// <summary>
-        /// Гетерозиготный пересекающийся
-        /// </summary>
-        GT_INTERSECT,
-
-        /// <summary>
-        /// Гомогетерозиготные не совпадающие
-        /// </summary>
-        GM_GT_NOT_EQUAL,
-
-        /// <summary>
-        /// Гомогетерозиготные пересекающиеся
-        /// </summary>
-        GM_GT_INTERSECT,
+        // First profile is blend
+        foreach (Allele item in alleles[0])
+            foreach (IEnumerable<Allele> selected in alleles.Skip(1))
+                foreach (Allele allele in selected)
+                    if (allele.Id == item.Id)
+                    {
+                        allele.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
+                        item.SetValue(WpfExtensions.IsMatchedAlleleProperty, true);
+                    }
     }
+
+    /// <summary>
+    /// Возвращает выбранный способ расчета
+    /// </summary>
+    /// <param name="cm">Метод расчета</param>
+    /// <returns>Способ расчета</returns>
+    public static ComputeOptionType SelectedOptionsType(IComputeMethod cm)
+    {
+        return cm.Options.Items.FirstOrDefault(n => n.Value == true).Type;
+    }
+
+    /// <summary>
+    /// Задает способ расчета (P, LR, PP)
+    /// </summary>
+    /// <param name="cm">Метод расчета</param>
+    /// <param name="ct">Способ расчета</param>
+    public static void SetOptions(IComputeMethod cm, ComputeOptionType ct)
+    {
+        if (cm == null)
+            return;
+
+        cm.Options.Items.ToList().ForEach(n => n.Value = false);
+        cm.Options[ct].Value = true;
+    }
+
+    public static ComputeOptionType GetComputeOptionTypeByName(string name)
+    {
+        switch (name)
+        {
+            case "rbP":
+                return ComputeOptionType.P;
+            case "rbLR":
+                return ComputeOptionType.LR;
+            default:
+                return ComputeOptionType.PP;
+        }
+    }
+
+    /// <summary>
+    /// Определяет является ли метод расчета методом для смеси
+    /// </summary>
+    /// <param name="cm">Метод расчета</param>
+    /// <returns>True - если смесь</returns>
+    public static bool IsBlend(IComputeMethod cm)
+    {
+        switch (cm.Type)
+        {
+            case "b_allaged_alleged":
+            case "b_known_alleged":
+            case "b_alleged_unknown":
+            case "b_alleged_alleged_alleged":
+            case "b_known_alleged_alleged":
+            case "b_known_alleged_unknown":
+            case "b_alleged_unknown_unknown":
+            case "b_alleged_alleged_unknown":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+}
+
+public class GenotypeComparer
+{
+
+    public GenotypeComparer(IList<Allele> l1, IList<Allele> l2)
+    {
+        First = l1;
+        Second = l2;
+        IsGM = Locus.IsGM(First) && Locus.IsGM(Second);
+        IsGT = !Locus.IsGM(First) && !Locus.IsGM(Second);
+        IsGMT = !IsGM && !IsGT;
+
+        Diff = Locus.DiffAllelies(First, Second);
+        Common = Locus.CommonAllelies(First, Second);
+        CompareResult = getResult();
+        GmGt = IsGMT && First.Count == 1 ? new Tuple<IList<Allele>, IList<Allele>>(First, Second) : new Tuple<IList<Allele>, IList<Allele>>(Second, First);
+    }
+
+    /// <summary>
+    /// Показывает, что пара локусов гомозиготна
+    /// </summary>
+    public bool IsGM { get; private set; }
+
+    /// <summary>
+    /// Показывает, что пара локусов гетерозиготна
+    /// </summary>
+    public bool IsGT { get; private set; }
+
+    /// <summary>
+    /// Показывает, что пара локусов содержит один гомозиготный и один гетерозиготный локус
+    /// </summary>
+    public bool IsGMT { get; private set; }
+
+    /// <summary>
+    /// Первый локус в перечислении
+    /// </summary>
+    public IList<Allele> First { get; private set; }
+
+    /// <summary>
+    /// Второй локус в перечислении
+    /// </summary>
+    public IList<Allele> Second { get; private set; }
+
+    /// <summary>
+    /// Возвращает разницу между локусами
+    /// </summary>
+    public List<Allele> Diff { get; private set; }
+
+    /// <summary>
+    /// Возвращает список совпадающих аллелей локусов в порядке сортировки
+    /// </summary>
+    public List<Allele> Common { get; private set; }
+
+    /// <summary>
+    /// Результат пересечения двух локусов
+    /// </summary>
+    public GenotypeCompareResult CompareResult { get; private set; }
+
+    /// <summary>
+    /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
+    /// </summary>
+    public Tuple<IList<Allele>, IList<Allele>> GmGt { get; private set; }
+
+    #region Helper
+
+    private GenotypeCompareResult getResult()
+    {
+
+        if (IsGM)
+            return Diff.Count == 0 ? GenotypeCompareResult.GM_EQUAL : GenotypeCompareResult.GM_NOT_EQUAL;
+
+        if (IsGT)
+            switch (Diff.Count)
+            {
+                case 0: return GenotypeCompareResult.GT_EQUAL;
+                case 4: return GenotypeCompareResult.GT_NOT_EQUAL;
+                default: return GenotypeCompareResult.GT_INTERSECT;
+            }
+        else
+            return Common.Count == 0 ? GenotypeCompareResult.GM_GT_NOT_EQUAL : GenotypeCompareResult.GM_GT_INTERSECT;
+
+    }
+
+    #endregion
+
+}
+
+/// <summary>
+/// Перечисение представляет результат пересечения двух локусов 
+/// </summary>
+public enum GenotypeCompareResult
+{
+    /// <summary>
+    /// Гомозиготный совпадающий
+    /// </summary>
+    GM_EQUAL,
+
+    /// <summary>
+    /// Гомозиготный не совпадающий
+    /// </summary>
+    GM_NOT_EQUAL,
+
+    /// <summary>
+    /// Гетерозиготный совпадающий
+    /// </summary>
+    GT_EQUAL,
+
+    /// <summary>
+    /// Гетерозиготный не совпадающий
+    /// </summary>
+    GT_NOT_EQUAL,
+
+    /// <summary>
+    /// Гетерозиготный пересекающийся
+    /// </summary>
+    GT_INTERSECT,
+
+    /// <summary>
+    /// Гомогетерозиготные не совпадающие
+    /// </summary>
+    GM_GT_NOT_EQUAL,
+
+    /// <summary>
+    /// Гомогетерозиготные пересекающиеся
+    /// </summary>
+    GM_GT_INTERSECT,
+}
 
 }

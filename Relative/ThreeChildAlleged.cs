@@ -58,21 +58,21 @@ namespace Relative
         /// <param name="ct"></param>
         public override void Compute(ComputeTable ct)
         {
-
-            // Проверка возможности проведения расчета
-            if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)
-                return;
-
             ct.Clear();
 
             try
             {
                 // Копирование профилей
-                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+                List<Profile> profiles = Profiles.Where(n => n.Profile != null).Take(4).Select(n => new Profile(n.Profile)).ToList();
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
+
+                // Проверка возможности проведения расчета
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles)) != string.Empty)
+                    return;
+
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
                 {
