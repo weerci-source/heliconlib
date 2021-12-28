@@ -52,10 +52,15 @@ namespace LiteGL.Data
         /// </summary>
         public static void ClearDb()
         {
-            using (LglCommand cmd = new LglCommand(File.ReadAllText(@"..\..\..\dbsql\lvl.sql"), Fb.Connect))
-            {
-                int rows = cmd.ExecuteNonQuery();
-            }
+            //Fb.Connect.Close();
+            string db_from = @"C:\temp\helicon\dbsql\ld";
+            string db_to = @"C:\temp\helicon\LiteGLTests\bin\no_access\ld";
+            File.Copy(db_from, db_to, true);
+            //Fb.Connect.Open();
+            //using (LglCommand cmd = new LglCommand(File.ReadAllText(@"..\..\..\dbsql\lvl.sql"), Fb.Connect))
+            //{
+            //    int rows = cmd.ExecuteNonQuery();
+            //}
         }
         
         public static void UpdateDb()

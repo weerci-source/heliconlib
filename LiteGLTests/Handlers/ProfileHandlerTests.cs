@@ -18,13 +18,8 @@ namespace LiteGLTests.Handlers
         [ClassInitialize()]
         public static void MyClassInitialize(TestContext testContext)
         {
-            if (testContext == null)
-            {
-                throw new ArgumentNullException(nameof(testContext));
-            }
-
             Common.Res.Load();
-          Fb.ClearDb();
+            Fb.ClearDb();
         }
 
         [TestMethod()]
@@ -49,12 +44,12 @@ namespace LiteGLTests.Handlers
             ProfileHandler.Item.Add(profile);
 
             // Проверяем observer
-            Assert.AreEqual(6, observer.Profiles.Count);
+            Assert.AreEqual(1, observer.Profiles.Count);
             Assert.AreEqual(3, observer.Profiles.Where(n => n.Id == profile.Id).First().Locuses.Count);
-            Assert.AreEqual(7, observer.Profiles.Where(n => n.Id == profile.Id).First().Locuses.SelectMany(n => n.Allelies).Count());
+            Assert.AreEqual(2, observer.Profiles.Where(n => n.Id == profile.Id).First().Locuses.SelectMany(n => n.Allelies).Count());
 
             // Проверяем базу
-            Assert.AreEqual(6, Fb.Profile.Load().Count);
+            Assert.AreEqual(1, Fb.Profile.Load().Count);
 
             // Редактируем профиль
             profile.Name = "editedProfile";
@@ -84,20 +79,20 @@ namespace LiteGLTests.Handlers
             };
             ProfileHandler.Item.Delete(list);
 
-            Assert.AreEqual(5, observer.Profiles.Count);
-            Assert.AreEqual(5, Fb.Profile.Load().Count);
+            Assert.AreEqual(0, observer.Profiles.Count);
+            Assert.AreEqual(0, Fb.Profile.Load().Count);
 
             // Отписываемся от подписки на получение уведомлений
             cancellation.Dispose();
 
             // Отправляем сообщение 
             ProfileHandler.Item.Add(profile);
-            Assert.AreEqual(5, observer.Profiles.Count);
-            Assert.AreEqual(6, Fb.Profile.Load().Count);
+            Assert.AreEqual(0, observer.Profiles.Count);
+            Assert.AreEqual(1, Fb.Profile.Load().Count);
 
             ProfileHandler.Item.Delete(list);
-            Assert.AreEqual(5, observer.Profiles.Count);
-            Assert.AreEqual(5, Fb.Profile.Load().Count);
+            Assert.AreEqual(0, observer.Profiles.Count);
+            Assert.AreEqual(0, Fb.Profile.Load().Count);
 
         }
 
@@ -114,33 +109,33 @@ namespace LiteGLTests.Handlers
                 Name = "zzz",
                 TypeId = ProfileType.ID_EXPERT,
                 Locuses = new ObservableCollection<Locus>(new[] {
-                    Common.BuildLocus(1, new[] {4, 6, 8}),
-                    Common.BuildLocus(2, new[] {20, 19, 18}),
-                    Common.BuildLocus(3, new[] {34, 36, 38}),
+                    Common.BuildLocus(1, new[] {9, 10, 11}),
+                    Common.BuildLocus(2, new[] {24, 25, 26}),
+                    Common.BuildLocus(3, new[] {39, 40, 41}),
                 })
             };
             ProfileHandler.Item.Add(profile);
 
             // В существующий профиль добавляется локус
-            Locus locus = Common.BuildLocus(4, new[] { 58, 45, 46 });
+            Locus locus = Common.BuildLocus(4, new[] { 58, 59, 60 });
             ProfileHandler.Item.AddLocus(profile, locus);
 
             // Проверяем observer
-            profile = observer.Profiles.Where(n => n.Id == profile.Id).First();
+            profile = observer.Profiles.First(n => n.Id == profile.Id);
             Assert.AreEqual(4, profile.Locuses.Count());
             Assert.AreEqual(12, profile.Locuses.SelectMany(n => n.Allelies).Count());
             // Проверяем базу
-            profile = Fb.Profile.Load().Where(n => n.Id == profile.Id).FirstOrDefault();
+            profile = Fb.Profile.Load().First(n => n.Id == profile.Id);
             Assert.AreEqual(4, profile.Locuses.Count());
             Assert.AreEqual(12, profile.Locuses.SelectMany(n => n.Allelies).Count());
 
             // Локус может редактироваться только в смысле добавления и удаления аллелей
             // Удаляется аллель
-            Allele allele = profile.Locuses.SelectMany(n => n.Allelies).Where(n => n.Id == 58).First();
+            Allele allele = profile.Locuses.SelectMany(n => n.Allelies).First(n => n.Id == 58);
 
             ProfileHandler.Item.DeleteAllele(profile, allele);
             // Проверяем observer
-            Assert.AreEqual(2, observer.Profiles.Where(n => n.Id == profile.Id).First()
+            Assert.AreEqual(2, observer.Profiles.First(n => n.Id == profile.Id)
                 .Locuses.Where(n => n.Id == locus.Id).First()
                 .Allelies.Count());
             // Проверяем базу

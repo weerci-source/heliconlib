@@ -117,25 +117,17 @@ namespace LiteGL.Data.Tests
         }
 
         [TestMethod()]
-        public void ClearDbTest()
-        {
-            Fb.ClearDb();
-            List<Profile> list = Fb.Profile.Load();
-            Assert.AreEqual(5, list.Count);
-        }
-
-        [TestMethod()]
         public void AddEditDeleteSynTest()
         {
             List<Synonym> list = Fb.Locus.LoadSynonym();
-            Assert.AreEqual(1, list.Count);
+            Assert.AreEqual(0, list.Count);
 
             Locus locus = Fb.Locus.Load(21)[0];
 
             // Доабвление нового синонима
             Synonym sNew = Fb.Locus.AddSyn(locus, "test");
             list = Fb.Locus.LoadSynonym();
-            Assert.AreEqual(2, list.Count);
+            Assert.AreEqual(1, list.Count);
 
             // Редактирование синонима
             Synonym s = list.Where(n => n.Id == sNew.Id).FirstOrDefault();
@@ -146,7 +138,7 @@ namespace LiteGL.Data.Tests
 
             // Удаление синонима
             Fb.Locus.DeleteSyn(new List<Synonym> { s });
-            Assert.AreEqual(1, Fb.Locus.LoadSynonym().Count());
+            Assert.AreEqual(0, Fb.Locus.LoadSynonym().Count());
         }
 
         [TestMethod()]
@@ -178,7 +170,7 @@ namespace LiteGL.Data.Tests
             DataTable db = Fb.Dictionary.GetDataTable(Fb.Connect, "ALLELE");
             List<string> list = Fb.Dictionary.GetInsertStatement(db);
 
-            Assert.AreEqual(672, list.Count());
+            Assert.AreEqual(383, list.Count());
 
             db = Fb.Dictionary.GetDataTable(Fb.Connect, "LOCUS");
 
@@ -205,7 +197,7 @@ namespace LiteGL.Data.Tests
             Assert.AreEqual(3, dt2.Rows.Count);
 
             int versionDb = loadFrom.TryGetDbVersion();
-            Assert.AreEqual(1, versionDb);
+            Assert.AreEqual(2, versionDb);
 
             versionDb = loadFrom.TryGetDbVersion(TargetBase.otherDb);
             Assert.AreEqual(0, versionDb);

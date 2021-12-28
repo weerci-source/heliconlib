@@ -15,6 +15,12 @@ namespace LiteGLTests.Compute
     [TestClass()]
     public class H_RelativeTest
     {
+        [ClassInitialize()]
+        public static void MyClassInitialize(TestContext testContext)
+        {
+            Fb.ClearDb();
+        }
+
         /// <summary>
         /// Прямая идентификация - вероятность случайного совпадения
         /// </summary>
@@ -91,6 +97,7 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("3,288E-033", ct.LR.ToString("E3"));
 
             // Загрузка профилей с количеством мутаций более определенного в файле настроек
+            project.Clear();
             project.LoadFromFile("RelativeFiles\\Ребенок с 3 мутациями и предполагаемый родитель.mgc");
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
