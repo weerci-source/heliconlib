@@ -55,7 +55,7 @@ namespace LiteGLTests.Compute
             cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "mama");
 
             cm.Compute(ct);
-
+            Assert.AreEqual(string.Empty, ct.Reason);
             Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
 
@@ -63,6 +63,7 @@ namespace LiteGLTests.Compute
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             ct.Clear();
             cm.Compute(ct);
+            Assert.AreEqual(string.Empty, ct.Reason);
 
             Assert.AreEqual("3,259E-015", ct.Direct.ToString("E3"));
             Assert.AreEqual("6,003E-025", ct.Reverse.ToString("E3"));
@@ -81,6 +82,7 @@ namespace LiteGLTests.Compute
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
             cm.Compute(ct);
+            Assert.AreEqual(string.Empty, ct.Reason);
             Assert.AreEqual("3,893E-023", ct.Direct.ToString("E3"));
             Assert.AreEqual("2,569E+022", ct.InvertDirect.ToString("E3"));
 

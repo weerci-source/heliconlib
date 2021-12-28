@@ -54,6 +54,9 @@ namespace LiteGL.Compute
 
         public static string CheckRelativeReason(List<Profile> profiles)
         {
+            if (profiles.Count() == 0)
+                return Common.Res.BlendWindow_Reason2;
+
             for (int i = 0; i < profiles.Count(); i++)
             {
                 profiles[i].Locuses = profiles[i].Locuses

@@ -22,7 +22,7 @@ namespace LiteGL.Research
                     foreach (var l in p.Locuses)
                         if (l != null)
                             foreach (var a in l.Allelies)
-                                if (a != null)
+                                if (a != null && a.Id != 0)
                                     if (a.Freq < l.MinFreq)
                                         a.Freq = l.MinFreq;
         }
