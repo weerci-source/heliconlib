@@ -72,7 +72,7 @@ namespace Relative
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
-                
+
                 // Проверка возможности проведения расчета
                 if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
                     return;
@@ -102,9 +102,38 @@ namespace Relative
                         Second = l2.Allelies.AlleleOrder()
                     };
 
+                    // Проверка наличия мутаций с первым предполагаемым родителем
+                    IEnumerable<Allele> oneParent = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    // Проверка наличия мутации с предполагаемым родителем
+                    IEnumerable<Allele> secondParent = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
+
+                    if (oneParent.Count() == 0 && secondParent.Count() == 0) // В одном локусе не может быть одновременно две мутации 
+                    {
+                        ct.Clear();
+                        ct.Reason = PluggersRes.error_count_in_locus_mutation;
+                        return;
+                    }
+
+                    row.IsMutant = oneParent.Count() == 0 || secondParent.Count() == 0;
+                    if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
+                    {
+                        ct.Clear();
+                        ct.Reason = PluggersRes.error_count_mutation;
+                        return;
+                    }
+
                     if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                    {
+                        if (row.IsMutant)
+                        {
+                            ct.Clear();
+                            ct.Reason = PluggersRes.error_no_mutation_compute;
+                            return;
+                        }
                         calc_P(row);
+                    }
                     else
+
                         calc_R(row);
 
                     ct.Add(row);
@@ -167,8 +196,8 @@ namespace Relative
                     .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile.Name)
                     .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile.Name)
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
-            else    
-                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this)) ?
+            else
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this))?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
@@ -229,19 +258,27 @@ namespace Relative
 
             if (row.Zero.Count() == 1) // Гомозиготный локус
             {
-                row.DirectFormula = "{\\fs21\\i 1}";
-                row.DirectResult = 1;
+                row.DirectFormula = row.IsMutant ? ComputeOut.p_mut() : "{\\fs21\\i 1}";
+                row.DirectResult = row.IsMutant ? row.Locus.Mutant : 1;
                 row.ReversResult = Math.Pow(pa * (2 - pa), 2);
                 row.ReversFormula = ComputeOut.TPP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero.Take(1)
+                        .Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } })
+                        .ToArray(), lc.OutFormat.Rtf) :
+                    ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
             }
             else // Локус гетерозиготный
             {
-                row.DirectFormula = "{\\fs21\\i 1}";
-                row.DirectResult = 1;
+                row.DirectFormula = row.IsMutant ? ComputeOut.p_mut() : "{\\fs21\\i 1}";
+                row.DirectResult = row.IsMutant ? row.Locus.Mutant : 1;
                 row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - 2 * pa * pb * 2 * pa * pb;
                 row.ReversFormula = ComputeOut.TPP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero
+                    .Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } })
+                    .ToArray(), lc.OutFormat.Rtf) :
+                    ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
 
