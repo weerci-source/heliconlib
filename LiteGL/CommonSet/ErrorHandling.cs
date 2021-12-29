@@ -100,7 +100,7 @@ namespace LiteGL.CommonSet
 
         private static void LoadProfileExceptionMessage(LoadProfileException e)
         {
-            MessageBox.Show($"{e.Text}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show($"{LoadProfileException.error_load_profile_file}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         private static void ReportExceptionMessage(ReportException e)
         {
@@ -125,7 +125,7 @@ namespace LiteGL.CommonSet
 
         public static string extension_file_error = Common.Res.ExceptionFileExError;
         public static string not_find_locus_allele_error = Common.Res.ExceptionLocusFileFound;
-
+        public static string error_load_profile_file = PluggersRes.error_load_profile_file;
     }
 
     [Serializable]

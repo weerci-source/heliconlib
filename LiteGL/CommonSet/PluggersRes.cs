@@ -524,5 +524,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_no_calc_locuses { get; set; } = "Профиль не содержит расчетных локусов";
 
+        /// <summary>
+        /// Profile file upload error, Ошибка загрузки файла профиля
+        /// </summary>
+        public static string error_load_profile_file { get; set; } = "Ошибка загрузки файла профиля";
+
     }
 }
