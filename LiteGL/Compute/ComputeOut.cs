@@ -264,11 +264,11 @@ namespace LiteGL.Compute
         /// </summary>
         /// <param name="name">Имя аллели</param>
         /// <returns>Имя аллеля в подстрочнике</returns>
-        private static string pn(string name)
+        public static string pn(string name)
         {
             return $@"{{\fs23\i p\i0{{\sub {name}}}}}";
         }
-        private static string p_mut()
+        public static string p_mut()
         {
             return $@"{{\fs23\i p\i0\fs13 {PluggersRes.p_mut}}}";
         }

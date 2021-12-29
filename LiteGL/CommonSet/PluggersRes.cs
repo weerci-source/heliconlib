@@ -504,5 +504,30 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_count_mutation { get; set; } = "Число мутаций в локусах превышает заданный предел";
 
+        /// <summary>
+        /// There cannot be two mutations at the same locus at the same time, В одном локусе не может быть одновременно две мутации
+        /// </summary>
+        public static string error_count_in_locus_mutation { get; set; } = "В одном локусе не может быть одновременно две мутации";
+
+        /// <summary>
+        /// Mutations have been detected. This calculation method is not intended for calculations with mutations., Обнаружены мутации. Этот метод расчета не предназначен для вычислений с мутациями.
+        /// </summary>
+        public static string error_no_mutation_compute { get; set; } = "Обнаружены мутации. Этот метод расчета не предназначен для вычислений с мутациями.";
+
+        /// <summary>
+        /// The frequency of occurrence in the population is not set for all alleles of the profile, Не для всех аллелей профиля заданы частоты встречаемости в популяции
+        /// </summary>
+        public static string error_no_freq_for_allele { get; set; } = "Не для всех аллелей профиля заданы частоты встречаемости в популяции";
+
+        /// <summary>
+        /// The profile does not contain calculated locuses, Профиль не содержит расчетных локусов
+        /// </summary>
+        public static string error_no_calc_locuses { get; set; } = "Профиль не содержит расчетных локусов";
+
+        /// <summary>
+        /// Profile file upload error, Ошибка загрузки файла профиля
+        /// </summary>
+        public static string error_load_profile_file { get; set; } = "Ошибка загрузки файла профиля";
+
     }
 }

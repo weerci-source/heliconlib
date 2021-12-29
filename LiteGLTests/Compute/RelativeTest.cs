@@ -22,12 +22,37 @@ namespace LiteGLTests.Compute
         }
 
         /// <summary>
+        /// Загружаются файлы с ошибками для отслеживания обработки ошибок
+        /// </summary>
+        [TestMethod()]
+        public void FileForErrorTest()
+        {
+            // Файл с тремя мутациями не должен обрабатываться
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new ChildAlleged();
+
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\ForError\\Ребенок с 3 мутациями и предполагаемый родитель.mgc");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
+            ct.Clear();
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
+
+            
+        }
+
+        /// <summary>
         /// Прямая идентификация - вероятность случайного совпадения
         /// </summary>
         [TestMethod()]
         public void DirectTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new Direct();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -46,7 +71,7 @@ namespace LiteGLTests.Compute
         {
             #region Вероятность случайного совпадения, отношение вероятностей
             
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
 
             // Вероятность случайного совпадения
             ComputeTable ct = new ComputeTable();
@@ -55,7 +80,7 @@ namespace LiteGLTests.Compute
             cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "mama");
 
             cm.Compute(ct);
-
+            Assert.AreEqual(string.Empty, ct.Reason);
             Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
 
@@ -63,6 +88,7 @@ namespace LiteGLTests.Compute
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             ct.Clear();
             cm.Compute(ct);
+            Assert.AreEqual(string.Empty, ct.Reason);
 
             Assert.AreEqual("3,259E-015", ct.Direct.ToString("E3"));
             Assert.AreEqual("6,003E-025", ct.Reverse.ToString("E3"));
@@ -71,53 +97,37 @@ namespace LiteGLTests.Compute
             #endregion
 
             #region Вероятность и отношение с учетом мутаций
-            ct.Clear();
             
             Project project = Project.Get;
             project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
-
+            ct.Clear();
+            
             // Вероятность случайного совпадения с учетом мутаций
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
-            
             cm.Compute(ct);
-            
-            Assert.AreEqual("3,893E-023", ct.Direct.ToString("E3"));
-            Assert.AreEqual("2,569E+022", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual(string.Empty, ct.Reason);
+            Assert.AreEqual("4,160E-023", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,404E+022", ct.InvertDirect.ToString("E3"));
 
             // Отношение гипотез с учетом мутаций
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
-            ct.Clear();
-
             cm.Compute(ct);
-            
             Assert.AreEqual("1,100E-033", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,344E-001", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("3,288E-033", ct.LR.ToString("E3"));
-
-            // Загрузка профилей с количеством мутаций более определенного в файле настроек
-            project.Clear();
-            project.LoadFromFile("RelativeFiles\\Ребенок с 3 мутациями и предполагаемый родитель.mgc");
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
-            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
-
-            cm.Compute(ct);
-
-            Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
+            Assert.AreEqual("3,315E-047", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("3,317E+013", ct.LR.ToString("E3"));
 
             #endregion
-
         }
 
         /// <summary>
-        /// Два предполагаемых родителя
+        /// Ребенок и два предполагаемых родителя
         /// </summary>
         [TestMethod()]
         public void TwoAllegedParentsTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildTwoAllegedParents();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -136,7 +146,7 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void ChildKnownAllegedTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildKnownAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");

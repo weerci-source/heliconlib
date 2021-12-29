@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Linq;
 using static LiteGL.Handlers.BuilderComparer;
 using lc = LiteGL.Compute;
@@ -72,20 +73,21 @@ namespace Relative
                2   |   ab          |   an(n!=b)    |   bn          |       1           |   pb(2 – pb)
                3   |   ab          |   ab          |   an(bn)      |       1           |   (pa + pb) * (2 – (pa + pb))
            */
-            // Проверка возможности проведения расчета
-            if ((ct.Reason = ComputeCommon.CheckRelativeReason(this)) != string.Empty)
-                return;
-
+            
             ct.Clear();
 
             try
             {
                 // Копирование профилей
-                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+                List<Profile> profiles = Profiles.Where(n => n.Profile != null).Take(3).Select(n => new Profile(n.Profile)).ToList();
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
+                
+                // Проверка возможности проведения расчета
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
+                    return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
                 {
@@ -93,7 +95,7 @@ namespace Relative
                     if (!item.AllowCalc || item.Allelies.Count == 0)
                         continue;
 
-                    // Получаем локусы предполагаемых родителей
+                    // Получаем локусы известного и предполагаемого родителей
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
@@ -112,15 +114,50 @@ namespace Relative
                         Second = l2.Allelies.AlleleOrder()
                     };
 
+                    Debug.WriteLine(item.Name);
+                    Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Известный родитель: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Предполагаемый родитель: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+
+                    // Проверка наличия мутаций с известным родителем
+                    IEnumerable<Allele> mutKnown = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    // Проверка наличия мутации с предполагаемым родителем
+                    IEnumerable<Allele> mutUnknown = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
+                    
+                    if (mutKnown.Count() == 0 && mutUnknown.Count() == 0) // В одном локусе не может быть одновременно две мутации 
+                    {
+                        ct.Clear();
+                        ct.Reason = PluggersRes.error_count_in_locus_mutation;
+                        return;
+                    }
+
+                    row.IsMutant = mutKnown.Count() == 0 || mutUnknown.Count() == 0;
+                    if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
+                    {
+                        ct.Clear();
+                        ct.Reason = PluggersRes.error_count_mutation;
+                        return;
+                    }
+
                     if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                    {
+                        if (row.IsMutant)
+                        {
+                            ct.Clear();
+                            ct.Reason = PluggersRes.error_no_mutation_compute;
+                            return;
+                        }
                         calc_P(row);
+                    }
                     else
-                        calc_R(row);
+                    {
+                        if (mutKnown.Count() == 0) // Мутация в известном родителе
+                            calc_R_K(row);
+                        else
+                            calc_R(row);
+                    }
 
                     ct.Add(row);
-
-                    if (ct.Diff > 2)
-                        throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
 
@@ -179,7 +216,7 @@ namespace Relative
                     .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile.Name)
                     .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile.Name)
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
-            else    
+            else
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + optionType)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
@@ -193,41 +230,41 @@ namespace Relative
         private void calc_P(ComputeRow row)
         {
             int c_count = row.Zero.Count();
-           
-                // Ребенок гомозиготен => 1
-                if (c_count == 1)
-                {
-                    row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                    row.DirectResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
 
-                    // Частоты аллелей ребенка 
-                    row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            // Ребенок гомозиготен => 1
+            if (c_count == 1)
+            {
+                row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.DirectResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
+
+                // Частоты аллелей ребенка 
+                row.Freq = ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            }
+            else
+            {
+                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
+                if (a.Count() == 1)
+                {
+                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
+                    row.DirectFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
+                    row.DirectResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
                 }
                 else
                 {
-                    IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
-                    if (a.Count() == 1)
-                    {
-                        //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
-                        row.DirectFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
-                        row.DirectResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
-                    }
-                    else
-                    {
-                        row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                        row.DirectResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
-                    }
-                
-                    row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+                    row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                    row.DirectResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
                 }
+
+                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+            }
         }
 
         private void calc_R(ComputeRow row)
         {
             int c_count = row.Zero.Count();
 
-            row.DirectFormula = "{\\fs21\\i 1}";
-            row.DirectResult = 1;
+            row.DirectFormula = row.IsMutant ? $@"{{\fs21\i {ComputeOut.p_mut()}}}" : "{\\fs21\\i 1}";
+            row.DirectResult = row.IsMutant ? row.Locus.Mutant : 1;
 
             // Ребенок гомозиготен => 1
             if (c_count == 1)
@@ -255,6 +292,51 @@ namespace Relative
 
                 // Частоты аллелей ребенка
                 row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+            }
+        }
+
+        private void calc_R_K(ComputeRow row)
+        {
+            int c_count = row.Zero.Count();
+
+            row.DirectFormula = row.IsMutant ? $@"{{\fs21\i {ComputeOut.p_mut()}}}" : "{\\fs21\\i 1}";
+            row.DirectResult = row.IsMutant ? row.Locus.Mutant : 1;
+
+            // Ребенок гомозиготен => 1
+            if (c_count == 1)
+            {
+                row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf) + $" * {ComputeOut.p_mut()}";
+                row.ReversResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq) * row.Locus.Mutant;
+
+                // Частоты аллелей ребенка 
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero.Take(1)
+                        .Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } })
+                        .ToArray(), lc.OutFormat.Rtf) :
+                    ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+            }
+            else
+            {
+                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
+                if (a.Count() == 1)
+                {
+                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
+                    row.ReversFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf) + $" * {ComputeOut.p_mut()}";
+                    row.ReversResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq))) * row.Locus.Mutant;
+                }
+                else
+                {
+                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf) + $" * {ComputeOut.p_mut()}";
+                    row.ReversResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq))
+                        * row.Locus.Mutant;
+                }
+
+                // Частоты аллелей ребенка
+                row.Freq = row.IsMutant ?
+                    ComputeOut.Freq(row.Zero
+                        .Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } })
+                        .ToArray(), lc.OutFormat.Rtf) :
+                    ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
     }

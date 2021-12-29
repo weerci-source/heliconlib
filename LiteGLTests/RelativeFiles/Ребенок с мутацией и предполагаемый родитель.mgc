@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ProfileStore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Name>C:\temp\helicon\doc\Для калькулятора\мама папа ребенок\Родство 2.0\Ребенок с мутацией и предполагаемый родитель.mgc</Name>
+  <Name>C:\temp\helicon\LiteGLTests\RelativeFiles\Ребенок с мутацией и предполагаемый родитель.mgc</Name>
   <Profiles>
     <Profile>
       <Id>b2d07395-31af-4be0-a1d9-d0329621113e</Id>
@@ -1293,20 +1293,20 @@
           <MinFreq>0.0072</MinFreq>
           <Allelies>
             <Allele>
+              <Id>554</Id>
+              <Name>13</Name>
+              <Freq>0.0101</Freq>
+              <LocusId>28</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
               <Id>557</Id>
               <Name>11</Name>
               <Freq>0.1358</Freq>
               <LocusId>28</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>0</Id>
-              <Name>12</Name>
-              <Freq>0</Freq>
-              <LocusId>28</LocusId>
-              <Ord>12</Ord>
-              <Unknown>1</Unknown>
             </Allele>
           </Allelies>
           <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>

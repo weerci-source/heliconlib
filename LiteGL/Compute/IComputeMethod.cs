@@ -61,7 +61,9 @@ namespace LiteGL.Compute
         /// <summary>
         /// Расчет вероятности 
         /// </summary>
-        public virtual void Compute(ComputeTable ct) { }
+        public virtual void Compute(ComputeTable ct) 
+        { 
+        }
 
         /// <summary>
         /// Выгружается отчет в rtf
