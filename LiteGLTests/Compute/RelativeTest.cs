@@ -43,15 +43,7 @@ namespace LiteGLTests.Compute
 
             Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
 
-            // Загрузка профилей с количеством мутаций более определенного в файле настроек
-            project.Clear();
-            project.LoadFromFile("RelativeFiles\\ForError\\Родитель с неизвестными аллелями.mgc");
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
-            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
-            ct.Clear();
-
-            cm.Compute(ct);
-            Assert.AreEqual(PluggersRes.error_no_freq_for_allele, ct.Reason);
+            
         }
 
         /// <summary>
@@ -60,7 +52,7 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void DirectTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new Direct();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -79,7 +71,7 @@ namespace LiteGLTests.Compute
         {
             #region Вероятность случайного совпадения, отношение вероятностей
             
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
 
             // Вероятность случайного совпадения
             ComputeTable ct = new ComputeTable();
@@ -130,12 +122,12 @@ namespace LiteGLTests.Compute
         }
 
         /// <summary>
-        /// Два предполагаемых родителя
+        /// Ребенок и два предполагаемых родителя
         /// </summary>
         [TestMethod()]
         public void TwoAllegedParentsTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildTwoAllegedParents();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -154,7 +146,7 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void ChildKnownAllegedTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\MahterFatherChild.txt");
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildKnownAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");

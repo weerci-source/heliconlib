@@ -68,7 +68,7 @@ namespace Relative
                 List<Profile> profiles = Profiles.Where(n => n.Profile != null).Take(2).Select(n => new Profile(n.Profile)).ToList();
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles)) != string.Empty)
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
                     return;
 
                 // Правка частот локусов, если выбран расчет по Pmin

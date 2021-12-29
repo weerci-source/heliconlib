@@ -70,7 +70,7 @@ namespace Relative
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles)) != string.Empty)
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
                     return;
 
 

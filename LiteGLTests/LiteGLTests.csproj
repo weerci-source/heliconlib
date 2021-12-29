@@ -240,7 +240,10 @@
     <Content Include="not_full_unknown.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="RelativeFiles\MahterFatherChild.txt">
+    <Content Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="RelativeFiles\Ребенок и два предполагаемых родителя.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Smes 2x Genotypes Table.txt">

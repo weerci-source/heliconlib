@@ -52,8 +52,12 @@ namespace LiteGL.Compute
             return string.Empty;
         }
 
-        public static string CheckRelativeReason(List<Profile> profiles)
+        public static string CheckRelativeReason(List<Profile> profiles, IComputeMethod cm)
         {
+            // Проверка наличия всех нужных для расчета профилей
+            if (cm.Profiles.Where(n => n.Profile == null).Count() > 0)
+                return Common.Res.BlendWindow_Reason2;
+
             if (profiles.Count() == 0)
                 return Common.Res.BlendWindow_Reason2;
 
@@ -66,9 +70,10 @@ namespace LiteGL.Compute
                     return PluggersRes.error_no_calc_locuses;
             }
 
-            // Преверка наличия у всех аллелей частоты встречаемости
-            if (profiles.SelectMany(n=>n.Locuses).SelectMany(n=>n.Allelies).Any(n=>n.Freq == 0 || n.Freq == 1))
-                return PluggersRes.error_no_freq_for_allele;
+            // На основании https://gitlab.com/weerci/heliconlib/-/issues/27
+            //// Преверка наличия у всех аллелей частоты встречаемости
+            //if (profiles.SelectMany(n=>n.Locuses).SelectMany(n=>n.Allelies).Any(n=>n.Freq == 0 || n.Freq == 1))
+            //    return PluggersRes.error_no_freq_for_allele;
 
             return String.Empty;
         }
