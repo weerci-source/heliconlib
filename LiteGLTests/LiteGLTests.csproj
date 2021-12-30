@@ -206,6 +206,7 @@
     <None Include="RelativeFiles\ForError\Родитель с неизвестными аллелями.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt.mgc" />
     <None Include="RelativeFiles\Ребенок с мутацией и предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -239,9 +240,6 @@
     </Content>
     <Content Include="not_full_unknown.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="RelativeFiles\Ребенок и два предполагаемых родителя.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
