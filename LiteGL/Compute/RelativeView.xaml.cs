@@ -57,46 +57,31 @@ namespace LiteGL.Compute
         {
             if (DataContext is RelativeVM bvm && sender is ComboBox cb)
             {
-                switch (cb.Name)
-                {
-                    case "cbxZero":
-                        bvm.SelectProfileCommand.Execute(
-                            new Tuple<int, Profile, Profile>(
-                                0,
-                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
-                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;
-                    case "cbxFirst":
-                        bvm.SelectProfileCommand.Execute(
-                            new Tuple<int, Profile, Profile>(
-                                1,
-                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
-                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;
-                    case "cbxSecond":
-                        bvm.SelectProfileCommand.Execute(
-                            new Tuple<int, Profile, Profile>(
-                                2,
-                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
-                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;
-                    case "cbxThird":
-                        bvm.SelectProfileCommand.Execute(
-                            new Tuple<int, Profile, Profile>(
-                                3,
-                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
-                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;
-                    case "cbxFourth":
-                        bvm.SelectProfileCommand.Execute(
-                            new Tuple<int, Profile, Profile>(
-                                4,
-                                e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
-                                e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
-                        break;
-                    default:
-                        break;
-                }
+                int i = getIndexByName(cb.Name);
+                bvm.SelectProfileCommand.Execute(
+                    new Tuple<int, Profile, Profile>(
+                         i,
+                         e.RemovedItems.Count == 0 ? null : e.RemovedItems[0] as Profile,
+                         e.AddedItems.Count == 0 ? null : e.AddedItems[0] as Profile));
+            }
+        }
+
+        private int getIndexByName(string name)
+        {
+            switch (name)
+            {
+                case "cbxZero":
+                    return 0;
+                case "cbxFirst":
+                    return 1;
+                case "cbxSecond":
+                    return 2;
+                case "cbxThird":
+                    return 3;
+                case "cbxFourth":
+                    return 4;
+                default:
+                    return -1;
             }
         }
 
@@ -152,7 +137,10 @@ namespace LiteGL.Compute
             if (sender is ComboBox cb && !Convert.ToBoolean(e.NewValue) && DataContext is RelativeVM rvm)
             {
                 Debug.WriteLine(cb.Name);
-                rvm.ProfileList.Remove(cb.SelectedItem as Profile, new SortProfileLinq());
+                cb.SelectionChanged -= ComboBox_SelectionChanged;
+                rvm.ProfileList.Select(getIndexByName(cb.Name), cb.SelectedItem as Profile, null, new SortProfileLinq());
+                cb.SelectedIndex = -1;
+                cb.SelectionChanged += ComboBox_SelectionChanged;
             }
             
         }

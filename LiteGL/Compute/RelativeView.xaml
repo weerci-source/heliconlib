@@ -140,6 +140,7 @@
                             SelectionChanged="ComboBox_SelectionChanged"
                             Visibility="{Binding CurrentMethod.Fields[3].Visible}"
                             IsEnabled="{Binding CurrentMethod.Fields[3].Enabled}"
+                            IsVisibleChanged="cbVisibleChanged"
                             />
                     <Button
                             x:Name="btnSecondClear"
@@ -172,6 +173,7 @@
                             SelectionChanged="ComboBox_SelectionChanged"
                             Visibility="{Binding CurrentMethod.Fields[4].Visible}"
                             IsEnabled="{Binding CurrentMethod.Fields[4].Enabled}"
+                            IsVisibleChanged="cbVisibleChanged"
                             />
                     <Button
                             x:Name="btnThirdClear"
