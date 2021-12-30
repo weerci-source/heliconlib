@@ -2,6 +2,7 @@
 using LiteGL.Core;
 using LiteGL.Model;
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
@@ -99,7 +100,7 @@ namespace LiteGL.Compute
             }
         }
 
-        private void RadioButton_Checked(object sender, RoutedEventArgs e)
+        private void Method_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
@@ -117,6 +118,8 @@ namespace LiteGL.Compute
                     item.Checked += Options_Checked;
 
                 SetFielsWidth(dc);
+
+
             }
         }
 
@@ -142,6 +145,16 @@ namespace LiteGL.Compute
             gvcReversFormula.Width = dc.CurrentMethod.Fields[ComputeFields.ReversFormula].Width;
             gvcResult.Width = dc.CurrentMethod.Fields[ComputeFields.Result].Width;
             gvcRevers.Width = dc.CurrentMethod.Fields[ComputeFields.Revers].Width;
+        }
+
+        private void cbVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is ComboBox cb && !Convert.ToBoolean(e.NewValue) && DataContext is RelativeVM rvm)
+            {
+                Debug.WriteLine(cb.Name);
+                rvm.ProfileList.Remove(cb.SelectedItem as Profile, new SortProfileLinq());
+            }
+            
         }
     }
 }

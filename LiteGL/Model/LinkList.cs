@@ -70,5 +70,21 @@ namespace LiteGL.Model
             else
                 Currents[idx] = default;
         }
+    
+        public void Remove(T removed, IComparer<T> comparer = null)
+        {
+            if (removed != null)
+            {
+                foreach (ObservableCollection<T> item in _Items)
+                {
+                    int ii = 0;
+                    for (int i = 0; i < item.Count; i++)
+                        ii += comparer.Compare(removed, item[i]) > 0 ? 1 : 0;
+
+                    item.Insert(ii, removed);
+                }
+            };
+        }
+    
     }
 }
