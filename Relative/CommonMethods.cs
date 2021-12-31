@@ -66,7 +66,7 @@ namespace Relative
             {
                 row.DirectResult = row.IsMutant ? pa * (2 - pa) * row.Locus.Mutant : pa * (2 - pa);
                 row.DirectFormula = row.IsMutant ?
-                    ComputeOut.CAP_MUT(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf) 
+                    ComputeOut.CAP_MUT(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf)
                     : ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
 
                 row.ReversResult = Math.Pow(pa * (2 - pa), 2);
@@ -83,17 +83,21 @@ namespace Relative
                 {
                     row.DirectResult = (pa + pb) * (2 - (pa + pb)) * row.Locus.Mutant;
                     row.DirectFormula = ComputeOut.CAP_MUT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                } 
-                else if (row.Zero.Except(row.First, new AlleleNameComparer()).Count() == 0)
-                {
-                    // Гетерозиготные  аллели у родителя и ребенка совпадают
-                    row.DirectResult = (pa + pb) * (2 - (pa + pb));
-                    row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                 }
                 else
                 {
-                    row.DirectResult = pa * (2 - pa);
-                    row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                    List<Allele> difs = row.Zero.Except(row.First, new AlleleNameComparer()).ToList();
+                    if (difs.Count() == 0)
+                    {
+                        // Гетерозиготные  аллели у родителя и ребенка совпадают
+                        row.DirectResult = (pa + pb) * (2 - (pa + pb));
+                        row.DirectFormula = ComputeOut.CAP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                    }
+                    else
+                    {
+                        row.DirectResult = difs[0].Freq * (2 - difs[0].Freq);
+                        row.DirectFormula = ComputeOut.CAP(difs[0], null, lc.OutFormat.Rtf);
+                    }
                 }
 
                 row.ReversResult = 2 * pa * (2 - pa) * pb * (2 - pb) - (2 * pa * pb * 2 * pa * pb);

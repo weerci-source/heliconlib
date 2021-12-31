@@ -90,9 +90,9 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
             Assert.AreEqual(string.Empty, ct.Reason);
 
-            Assert.AreEqual("3,259E-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("5,460E-015", ct.Direct.ToString("E3"));
             Assert.AreEqual("6,003E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("5,429E+009", ct.LR.ToString("E3"));
+            Assert.AreEqual("9,096E+009", ct.LR.ToString("E3"));
 
             #endregion
 
@@ -114,9 +114,9 @@ namespace LiteGLTests.Compute
             // Отношение гипотез с учетом мутаций
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
-            Assert.AreEqual("1,100E-033", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,388E-027", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,315E-047", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("3,317E+013", ct.LR.ToString("E3"));
+            Assert.AreEqual("7,203E+019", ct.LR.ToString("E3"));
 
             #endregion
         }
