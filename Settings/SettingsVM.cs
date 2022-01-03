@@ -564,6 +564,28 @@ namespace Settings
                 }
             }));
 
+        private mvvm.RelayCommand _SetMutationCount;
+        public mvvm.RelayCommand SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.RelayCommand(
+            obj=>
+            {
+                if (obj is int mc)
+                {
+                    Common.Settings.MutationCount = mc;
+                    Common.Settings.Save();
+                }
+            }));
+
+        private mvvm.RelayCommand _SetDecimalPlaceCount;
+        public mvvm.RelayCommand SetDecimalPlaceCount => _SetDecimalPlaceCount ?? (_SetDecimalPlaceCount = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is int dpc)
+                {
+                    Common.Settings.DecimalPlaceCount = dpc;
+                    Common.Settings.Save();
+                }
+            }));
+
 
         #endregion
 

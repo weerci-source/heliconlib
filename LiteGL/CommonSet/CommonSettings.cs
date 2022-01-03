@@ -620,11 +620,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public TimeSpan UserMessageElapsed { get => _UserMessageElapsed; set { _UserMessageElapsed = value; OnPropertyChanged("UserMessageElapsed"); } }
 
-        private int _MutationCount = 4;
+        private int _MutationCount = 2;
         /// <summary>
         /// Определяет количество мутаций в разных локусах, после которого расчет прекращается, поскольку генотипы считаются не совпадающими
         /// </summary>
         public int MutationCount { get => _MutationCount; set { _MutationCount = value; OnPropertyChanged("MutationCount"); } }
+
+        private int _DecimalPlaceCount = 3;
+        /// <summary>
+        /// Определяет количество знаков отображаемых после запятой в десятичных цифрах
+        /// </summary>
+        public int DecimalPlaceCount { get => _DecimalPlaceCount; set { _DecimalPlaceCount = value; OnPropertyChanged("DecimalPlaceCount"); } }
+
+        
+
         #endregion
 
         #region Constants
