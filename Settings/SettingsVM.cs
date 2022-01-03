@@ -1,17 +1,1135 @@
 ﻿using HLibCore.MVVM;
+using LiteGL.CommonSet;
+using LiteGL.Data;
+using LiteGL.Handlers;
+using LiteGL.Model;
+using LiteGL.ViewModels;
+using MegaC.Reports;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using cs = LiteGL.CommonSet;
+using mvvm = HLibCore.MVVM;
 
 namespace Settings
 {
     public class SettingsVM : BaseVM
     {
+        public ObservableCollection<IDialogViewModel> Dialogs { get; set; } = new ObservableCollection<IDialogViewModel>();
+
         public SettingsVM(bool isObserver = true) : base(isObserver)
         {
             DialogType = DialogType.Modal;
+            Common.Settings.IsEnabledAdminButton = false;
+            LangView = Fb.Dictionary.LoadLang();
+            CurrentLang = LangView.Where(n => n.Id == Common.Settings.Lang).FirstOrDefault();
+
+#if NACCESS
+            AdminVisible = Visibility.Visible;
+            ModeratorVisible = Visibility.Visible;
+#endif
+#if TRIAL
+            ModeratorVisible = Visibility.Visible;
+#endif
         }
+
+        private int _CurrIndex = 0;
+        public int CurrIndex { get => _CurrIndex; set { _CurrIndex = value; OnPropertyChanged("CurrIndex"); } }
+
+        #region Properties
+
+        /// <summary>
+        /// Заголовок формы
+        /// </summary>
+        public string Title => Common.Res.SettingsWindow_Title;
+
+        /// <summary>
+        /// Определяет видимость функционала администратора
+        /// </summary>
+        private Visibility _AdminVisible = Visibility.Collapsed;
+        public Visibility AdminVisible { get => _AdminVisible; set { _AdminVisible = value; OnPropertyChanged("AdminVisible"); } }
+
+        /// <summary>
+        /// Определяет видимость функционала модератора
+        /// </summary>
+        private Visibility _ModeratorVisible = Visibility.Collapsed;
+        public Visibility ModeratorVisible { get => _ModeratorVisible; set { _ModeratorVisible = value; OnPropertyChanged("ModeratorVisible"); } }
+
+        #endregion
+
+        #region Confirms command settings
+
+        /// <summary>
+        /// Установка отображения окна подтверждения удаления локуса
+        /// </summary>
+        private mvvm.RelayCommand comfirmDeleteLocusAllCommand;
+        public mvvm.RelayCommand ComfirmDeleteLocusAllCommand => comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.EnableConfirmLocusAllDelete = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения окна подтверждения удаления аллели для всех пользователей
+        /// </summary>
+        private mvvm.RelayCommand comfirmDeleteAlleleAllCommand;
+        public mvvm.RelayCommand ComfirmDeleteAlleleAllCommand => comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.EnableConfirmAlleleAllDelete = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения окна подтверждения удаления локуса для всех пользователей
+        /// </summary>
+        private mvvm.RelayCommand comfirmDeleteLocusCommand;
+        public mvvm.RelayCommand ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.EnableConfirmLocusDelete = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения окна подтверждения удаления аллели
+        /// </summary>
+        private mvvm.RelayCommand comfirmDeleteAlleleCommand;
+        public mvvm.RelayCommand ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.EnableConfirmAlleleDelete = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения окна подтверждения удаления профиля
+        /// </summary>
+        private mvvm.RelayCommand comfirmDeleteProfileCommand;
+        public mvvm.RelayCommand ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.EnableConfirmProfileDelete = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        private mvvm.RelayCommand comfirmDeleteSynonymCommand;
+        /// <summary>
+        /// Установка отображения окна подтверждения удаления синонима
+        /// </summary>
+        public mvvm.RelayCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.EnableConfirmSynonymDelete = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        #endregion
+
+        #region Colors
+
+        private bool IsChanged;
+
+        /// <summary>
+        /// Цвет для профиля загруженного из файла
+        /// </summary>
+        private SolidColorBrush pFromFile = new SolidColorBrush();
+        public SolidColorBrush PFromFile { get => pFromFile; set { pFromFile = value; OnPropertyChanged("PFromFile"); } }
+
+        /// <summary>
+        /// Цвет для профиля созданного вручную
+        /// </summary>
+        private SolidColorBrush pCreated = new SolidColorBrush();
+        public SolidColorBrush PCreated { get => pCreated; set { pCreated = value; OnPropertyChanged("PCreated"); } }
+
+        /// <summary>
+        /// Цвет для пофиля эксперта
+        /// </summary>
+        private SolidColorBrush pExpert = new SolidColorBrush();
+        public SolidColorBrush PExpert { get => pExpert; set { pExpert = value; OnPropertyChanged("PExpert"); } }
+
+        /// <summary>
+        /// Цвет для контроля
+        /// </summary>
+        private SolidColorBrush pControl = new SolidColorBrush();
+        public SolidColorBrush PControl { get => pControl; set { pControl = value; OnPropertyChanged("PControl"); } }
+
+        /// <summary>
+        /// Цвет для совпавших профилей
+        /// </summary>
+        private SolidColorBrush pEqualProfile = new SolidColorBrush();
+        public SolidColorBrush PEqualProfile { get => pEqualProfile; set { pEqualProfile = value; OnPropertyChanged("PEqualProfile"); } }
+
+        /// <summary>
+        /// Цвет для совпавших аллелей
+        /// </summary>
+        private SolidColorBrush pEqualAllele = new SolidColorBrush();
+        public SolidColorBrush PEqualAllele { get => pEqualAllele; set { pEqualAllele = value; OnPropertyChanged("PEqualAllele"); } }
+
+        /// <summary>
+        /// Цвет для совпавших не совпавших аллелей
+        /// </summary>
+        private SolidColorBrush pNotEqualAllele = new SolidColorBrush();
+        public SolidColorBrush PNotEqualAllele { get => pNotEqualAllele; set { pNotEqualAllele = value; OnPropertyChanged("PNotEqualAllele"); } }
+
+        /// <summary>
+        /// Цвет для неправильных локусов и аллелей
+        /// </summary>
+        private SolidColorBrush pWrongLocusAllele = new SolidColorBrush();
+        public SolidColorBrush PWrongLocusAllele { get => pWrongLocusAllele; set { pWrongLocusAllele = value; OnPropertyChanged("PWrongLocusAllele"); } }
+
+        /// <summary>
+        /// Цвет для не расчетных локусов
+        /// </summary>
+        private SolidColorBrush pNotCalcLocus = new SolidColorBrush();
+        public SolidColorBrush PNotCalcLocus { get => pNotCalcLocus; set { pNotCalcLocus = value; OnPropertyChanged("PNotCalcLocus"); } }
+
+        /// <summary>
+        /// Вызывается окно выбора цвета для элемента
+        /// </summary>
+        private mvvm.RelayCommand loadColorBoxCommand;
+        public mvvm.RelayCommand LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                string name = obj as string;
+                var dlg = new ColorBoxDialogVM
+                {
+                    Color = getSB(name)
+                };
+
+                if (dlg.Show(this.Dialogs))
+                {
+                    getSB(name).Color = dlg.Color.Color;
+                    IsChanged = true;
+                }
+            }));
+        private SolidColorBrush getSB(string name)
+        {
+            switch (name)
+            {
+                case "btnCreated":
+                    return pCreated;
+                case "btnExpert":
+                    return pExpert;
+                case "btnControl":
+                    return pControl;
+                case "btnEqualProfile":
+                    return pEqualProfile;
+                case "btnEqualAllele":
+                    return pEqualAllele;
+                case "btnNotEqualAllele":
+                    return pNotEqualAllele;
+                case "btnWrongLocusAllele":
+                    return pWrongLocusAllele;
+                case "btnNotCalcLocus":
+                    return pNotCalcLocus;
+                default:
+                    return pFromFile;
+            }
+        }
+
+        /// <summary>
+        /// Вызывается окно выбора цвета для элемента
+        /// </summary>
+        private mvvm.RelayCommand saveColorCommand;
+        public mvvm.RelayCommand SaveColorCommand => saveColorCommand ?? (saveColorCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                // Color
+                Common.Settings.PFromFile = pFromFile;
+                Common.Settings.PCreated = pCreated;
+                Common.Settings.PControl = pControl;
+                Common.Settings.PExpert = pExpert;
+                Common.Settings.PEqualProfile = pEqualProfile;
+                Common.Settings.PEqualAllele = pEqualAllele;
+                Common.Settings.PNotEqualAllele = pNotEqualAllele;
+                Common.Settings.PWrongLocusAllele = pWrongLocusAllele;
+                Common.Settings.PNotCalcLocus = pNotCalcLocus;
+
+                Common.Settings.Save();
+                IsChanged = false;
+            }, obj => IsChanged
+            ));
+
+        /// <summary>
+        /// Восстанавливаются установки цветов из класса Common.Settings
+        /// </summary>
+        private mvvm.RelayCommand cancelColorCommand;
+        public mvvm.RelayCommand CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                // Color
+                PFromFile.Color = Common.Settings.PFromFile.Color;
+                PCreated.Color = Common.Settings.PCreated.Color;
+                PControl.Color = Common.Settings.PControl.Color;
+                PExpert.Color = Common.Settings.PExpert.Color;
+                PEqualProfile.Color = Common.Settings.PEqualProfile.Color;
+                PEqualAllele.Color = Common.Settings.PEqualAllele.Color;
+                PNotEqualAllele.Color = Common.Settings.PNotEqualAllele.Color;
+                PWrongLocusAllele.Color = Common.Settings.PWrongLocusAllele.Color;
+                PNotCalcLocus.Color = Common.Settings.PNotCalcLocus.Color;
+
+                IsChanged = false;
+            }, obj => IsChanged
+            ));
+
+        /// <summary>
+        /// Вызывается окно выбора цвета для элемента
+        /// </summary>
+        private mvvm.RelayCommand restoreColorCommand;
+        public mvvm.RelayCommand RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (new MessageBoxVM
+                {
+                    Caption = Common.Res.MainWindow_Title,
+                    Message = String.Format(Common.Res.MessageRestoreColor),
+                    Buttons = MessageBoxButton.YesNo,
+                    Image = MessageBoxImage.Question
+                }
+                    .Show(this.Dialogs) == MessageBoxResult.Yes)
+                {
+                    Common.Settings.RestoreColor();
+                    Common.Settings.Save();
+                    CancelColorCommand.Execute(null);
+                    IsChanged = false;
+                }
+            }));
+
+        #endregion
+
+        #region View
+
+        /// <summary>
+        /// Установка отображения профиля типа Control на основной форме
+        /// </summary>
+        private mvvm.RelayCommand _SetVisibleControlCommand;
+        public mvvm.RelayCommand SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.VisibleControl = isChecked;
+                    Common.Settings.Save();
+                    ProfileHandler.Item.ChangeVisibleProfilies();
+                }
+
+            }));
+
+        /// <summary>
+        /// Установка отображения профиля типа Expert на основной форме
+        /// </summary>
+        private mvvm.RelayCommand _SetVisibleExpertCommand;
+        public mvvm.RelayCommand SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.VisibleExpert = isChecked;
+                    Common.Settings.Save();
+                    ProfileHandler.Item.ChangeVisibleProfilies();
+                }
+
+            }));
+
+        /// <summary>
+        /// Установка отображения профиля типа Profile на основной форме
+        /// </summary>
+        private mvvm.RelayCommand _SetVisibleProfileCommand;
+        public mvvm.RelayCommand SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.VisibleProfile = isChecked;
+                    Common.Settings.Save();
+                    ProfileHandler.Item.ChangeVisibleProfilies();
+                }
+
+            }));
+
+        #endregion
+
+        #region Interface
+
+        /// <summary>
+        /// Список языков поддерживаемый системой
+        /// </summary>
+        private List<Lang> _LangView;
+        public List<Lang> LangView { get => _LangView; set { _LangView = value; OnPropertyChanged("LangView"); } }
+
+        private Lang _CurrentLang;
+        public Lang CurrentLang { get => _CurrentLang; set { _CurrentLang = value; OnPropertyChanged("CurrentLang"); } }
+
+        private mvvm.RelayCommand _SetPminCommand;
+        public mvvm.RelayCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.Pmin = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        private mvvm.RelayCommand _SetLang;
+        public mvvm.RelayCommand SetLang => _SetLang ?? (_SetLang = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is Lang lg)
+                {
+                    CurrentLang = lg;
+                    Common.Settings.Lang = CurrentLang.Id;
+                    Common.Settings.Save();
+                    Common.Res.Load();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения меню
+        /// </summary>
+        private mvvm.RelayCommand _SetShowMenuCommand;
+        public mvvm.RelayCommand SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.VisibleMenu = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения панели инструментов
+        /// </summary>
+        private mvvm.RelayCommand _SetShowToolBarCommand;
+        public mvvm.RelayCommand SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.VisibleToolBar = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Установка отображения строки состояния
+        /// </summary>
+        private mvvm.RelayCommand _SetShowStatusBarCommand;
+        public mvvm.RelayCommand SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.VisibleStatusBar = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Отображение кнопок ToolBar
+        /// </summary>
+        private mvvm.RelayCommand _SetVisibleButtonCommand;
+        public mvvm.RelayCommand SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is CheckBox cb)
+                {
+                    switch (cb.Name)
+                    {
+                        case "cbNewProject":
+                            Common.Settings.VisibleNewProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbLoadProject":
+                            Common.Settings.VisibleLoadProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbSaveProject":
+                            Common.Settings.VisibleSaveProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbOpenProfile":
+                            Common.Settings.VisibleOpenProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbLoadProfile":
+                            Common.Settings.VisibleLoadProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbAddProfile":
+                            Common.Settings.VisibleAddProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbEditProfile":
+                            Common.Settings.VisibleEditProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbDeleteProfile":
+                            Common.Settings.VisibleDeleteProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbGenTable":
+                            Common.Settings.VisibleGenTable = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbCompare":
+                            Common.Settings.VisibleCompare = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbCognation":
+                            Common.Settings.VisibleCognation = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbBlend":
+                            Common.Settings.VisibleBlend = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbSettings":
+                            Common.Settings.VisibleSettings = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbLocus":
+                            Common.Settings.VisibleLocus = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbExpert":
+                            Common.Settings.VisibleExpertButton = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        case "cbHelp":
+                            Common.Settings.VisibleHelp = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                            break;
+                        default:
+                            break;
+                    }
+                    Common.Settings.Save();
+                }
+            }));
+
+        #endregion
+
+        #region Import/Export
+
+        private mvvm.RelayCommand _ImportExpert;
+        public mvvm.RelayCommand ImportExpert => _ImportExpert ?? (_ImportExpert = new mvvm.RelayCommand(
+            obj =>
+            {
+#if TRIAL
+                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave1, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#endif
+            }));
+
+        private mvvm.RelayCommand _ExportExpert;
+        public mvvm.RelayCommand ExportExpert => _ExportExpert ?? (_ExportExpert = new mvvm.RelayCommand(
+            obj =>
+            {
+#if TRIAL
+                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave1, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#endif
+            }));
+
+        private mvvm.RelayCommand _ImportLocusLibrary;
+        public mvvm.RelayCommand ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new mvvm.RelayCommand(
+            obj =>
+            {
+#if TRIAL
+                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave1, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#endif
+            }));
+
+        private mvvm.RelayCommand _ExportLocusLibrary;
+        public mvvm.RelayCommand ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new mvvm.RelayCommand(
+            obj =>
+            {
+#if TRIAL
+                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave1, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#endif
+            }));
+
+        #endregion
+
+        #region Admin
+
+        /// <summary>
+        /// Новый пароль пользователя
+        /// </summary>
+        private string _NewAdminPswd;
+        public string NewAdminPswd
+        {
+            get => _NewAdminPswd;
+            set
+            {
+                _NewAdminPswd = value;
+                if (!string.IsNullOrEmpty(value))
+                    CheckAdminConfirm();
+                OnPropertyChanged("NewAdminPswd");
+            }
+        }
+
+        /// <summary>
+        /// Подтверждение пароля
+        /// </summary>
+        private string _ConfirmAdminPswd;
+        public string ConfirmAdminPswd
+        {
+            get => _ConfirmAdminPswd;
+            set
+            {
+                _ConfirmAdminPswd = value;
+                CheckAdminConfirm();
+                OnPropertyChanged("ConfirmAdminPswd");
+            }
+        }
+
+        /// <summary>
+        /// Именяется пароль пользователя, время сокрытия от пользователя функционала администратора и длина пароля
+        /// </summary>
+        private mvvm.RelayCommand _SavePasswordAdminCommand;
+        public mvvm.RelayCommand SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                ScPswd.SaveAdminPswd(NewAdminPswd);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                NewAdminPswd = string.Empty;
+                ConfirmAdminPswd = string.Empty;
+            }));
+
+        /// <summary>
+        /// Сбрасывается пароль администратора и привязка к диску
+        /// </summary>
+        private mvvm.RelayCommand _ClearAdminCommand;
+        public mvvm.RelayCommand ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+                    ScPswd.Clear();
+                    new MessageBoxVM(Common.Res.SettingsWindows_ClearPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
+            }));
+
+        /// <summary>
+        /// Вкладка с настройками для администратора закрывается
+        /// </summary>
+        private mvvm.RelayCommand _CloseAdminCommand;
+        public mvvm.RelayCommand CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                SCHandler.Item.ActivateAdmin(false);
+            }));
+
+        private bool _ButtonAdminIsEnabled;
+        public bool ButtonAdminIsEnabled
+        {
+            get => _ButtonAdminIsEnabled;
+            set { _ButtonAdminIsEnabled = value; OnPropertyChanged("ButtonAdminIsEnabled"); }
+        }
+
+        private void CheckAdminConfirm()
+        {
+            if (String.IsNullOrEmpty(NewAdminPswd) || String.IsNullOrEmpty(ConfirmAdminPswd))
+                ButtonAdminIsEnabled = false;
+            else
+            {
+                ScPswd.CheckAdminPswd(NewAdminPswd);
+                ButtonAdminIsEnabled = NewAdminPswd == ConfirmAdminPswd;
+            }
+        }
+
+        /// <summary>
+        /// Копирование данных из другой базы данных
+        /// </summary>
+        private mvvm.RelayCommand _CopyDbCommand;
+        public mvvm.RelayCommand CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                var dlg = new OpenFileDialogVM
+                {
+                    Title = Common.Res.CopyDb_Title,
+                    Filter = "Database files (*.fdb)|*.fdb|All files (*.*)|*.*",
+                    Multiselect = false
+                };
+
+                if (dlg.Show(this.Dialogs))
+                {
+                    LoadFromDb loadFrom = new LoadFromDb(dlg.FileName);
+                    List<GroupTable> groupTables = loadFrom.LoadGroup(TargetBase.otherDb);
+                    List<CopyTable> copyTables = loadFrom.LoadCopyTable(groupTables, TargetBase.otherDb);
+                    loadFrom.Load(copyTables);
+                    MessageBox.Show(Common.Res.SettingsWindows_CopySaved, Common.Res.MainWindow_Title,
+                        MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    // Refresh main form
+                    SCHandler.Item.LoadedOtherDb();
+                }
+            }));
+
+        #endregion
+
+        #region Moderator
+
+        /// <summary>
+        /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
+        /// </summary>
+        private mvvm.RelayCommand _OpenLocusViewCommand;
+        public mvvm.RelayCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                this.Dialogs.Add(new LocusVM());
+            }));
+
+        /// <summary>
+        /// Новый пароль модератора
+        /// </summary>
+        private string _NewModeratorPswd;
+        public string NewModeratorPswd
+        {
+            get => _NewModeratorPswd;
+            set
+            {
+                _NewModeratorPswd = value;
+                if (!string.IsNullOrEmpty(value))
+                    CheckConfirmModerator();
+                OnPropertyChanged("NewModeratorPswd");
+            }
+        }
+
+        /// <summary>
+        /// Подтверждение нового пароля модератора
+        /// </summary>
+        private string _ConfirmModeratorPswd;
+        public string ConfirmModeratorPswd
+        {
+            get => _ConfirmModeratorPswd;
+            set
+            {
+                _ConfirmModeratorPswd = value;
+                CheckConfirmModerator();
+                OnPropertyChanged("ConfirmModeratorPswd");
+            }
+        }
+
+        /// <summary>
+        /// Возвращает ture - если новый пароль модератора совпадает с его подтверждением
+        /// </summary>
+        private bool _ButtonModeratorIsEnabled;
+        public bool ButtonModeratorIsEnabled
+        {
+            get => _ButtonModeratorIsEnabled;
+            set { _ButtonModeratorIsEnabled = value; OnPropertyChanged("ButtonModeratorIsEnabled"); }
+        }
+
+        private void CheckConfirmModerator()
+        {
+            if (String.IsNullOrEmpty(NewModeratorPswd) || String.IsNullOrEmpty(ConfirmModeratorPswd))
+                ButtonModeratorIsEnabled = false;
+            else
+            {
+                ScPswd.CheckModeratorPswd(NewModeratorPswd);
+                ButtonModeratorIsEnabled = NewModeratorPswd == ConfirmModeratorPswd;
+            }
+        }
+
+        private mvvm.RelayCommand _SetTimeElapsed;
+        public mvvm.RelayCommand SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is string elapsed)
+                {
+                    try
+                    {
+                        Convert.ToInt32(elapsed);
+                        Common.Settings.Save();
+                        new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Dialogs);
+                    }
+                    catch (Exception err)
+                    {
+                        new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Dialogs);
+                    }
+                }
+            }));
+
+        /// <summary>
+        /// Задается новый пароль для модератора
+        /// </summary>
+        private mvvm.RelayCommand _NewModeratorPswdCommand;
+        public mvvm.RelayCommand SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                ScPswd.SaveModeratorPswd(NewModeratorPswd);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                NewModeratorPswd = string.Empty;
+                ConfirmModeratorPswd = string.Empty;
+
+            }));
+
+        private mvvm.RelayCommand _CheckModeratorCommand;
+        public mvvm.RelayCommand CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                PasswordBox ps = obj as PasswordBox;
+                if (ps != null && ps.Password.Length > 0 && SC.Item.CheckModeratorPassword(ps.Password))
+                    SCHandler.Item.ActivateModerator(true);
+                else
+                    SCHandler.Item.ActivateModerator(false);
+
+                ps.Clear();
+            }));
+
+        #endregion
+
+        #region Report
+
+        /// <summary>
+        /// Вызывает диалог выбора файла для загрузки шаблона отчета
+        /// </summary>
+        private mvvm.RelayCommand _LoadReportCommand;
+        public mvvm.RelayCommand LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                string fileName;
+                if (obj is string name)
+                {
+                    switch (name)
+                    {
+                        case "btnLoadDirW":
+                            fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.direct), fileName);
+                            break;
+                        case "btnLoadDirE":
+                            fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.direct), fileName);
+                            break;
+                        case "btnLoadGeneW":
+                            fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.genetable), fileName);
+                            break;
+                        case "btnLoadGeneE":
+                            fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.genetable), fileName);
+                            break;
+                        case "btnLoad_CH_1S_PR_W":
+                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.cognition_s), fileName);
+                            break;
+                        case "btnLoad_CH_1S_PR_E":
+                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_s), fileName);
+                            break;
+                        case "btnLoad_2S_PR_W":
+                            fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.cognition_ss), fileName);
+                            break;
+                        case "btnLoad_2S_PR_E":
+                            fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_ss), fileName);
+                            break;
+                        case "btnLoad_1KN_1S_PR_W":
+                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.cognition_ks), fileName);
+                            break;
+                        case "btnLoad_1KN_1S_PR_E":
+                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_ks), fileName);
+                            break;
+                        case "btnLoad_BL_2_S_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method1, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ss), fileName);
+                            break;
+                        case "btnLoad_BL_KN_S_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method2, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ks), fileName);
+                            break;
+                        case "btnLoad_BL_S_U_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method3, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_su), fileName);
+                            break;
+                        case "btnLoad_BL_3S_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method4, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_sss), fileName);
+                            break;
+                        case "btnLoad_BL_K_2S_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method5, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_kss), fileName);
+                            break;
+                        case "btnLoad_BL_K_S_U_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method6, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ksu), fileName);
+                            break;
+                        case "btnLoad_BL_S_2U_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method7, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_suu), fileName);
+                            break;
+                        case "btnLoad_BL_2S_U_W":
+                            fileName = GetFileName(Common.Res.BlendWindow_Method8, Common.Settings.FILE_WORD);
+                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ssu), fileName);
+                            break;
+                        case "btnLoad_ikl":
+                            fileName = GetFileName(Common.Res.TemplateIKL, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.template_ikl), fileName);
+                            break;
+                        case "btnLoad_ik2":
+                            fileName = GetFileName(Common.Res.TemplateIK2, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.template_ik2), fileName);
+                            break;
+                        case "btnLoad_dnk":
+                            fileName = GetFileName(Common.Res.TemplateDNK, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(cs.Settings.ToExcel(NC.template_dnk), fileName);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }));
+        private string GetFileName(string title, string filter)
+        {
+            var dlg = new OpenFileDialogVM
+            {
+                Title = title,
+                Filter = filter,
+                Multiselect = false
+            };
+
+            if (dlg.Show(this.Dialogs))
+                return dlg.FileName;
+            else
+                return String.Empty;
+        }
+        private void SaveWordToDb(string title, string fileName)
+        {
+            if (String.IsNullOrEmpty(fileName))
+                return;
+#if TRIAL
+            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+            Fb.Dictionary.SaveSettingToDb(title, title, File.ReadAllText(fileName));
+            MessageBox.Show(Common.Res.SettingsWindows_TemplateSaved, Common.Res.MainWindow_Title,
+                MessageBoxButton.OK, MessageBoxImage.Information);
+#endif
+        }
+        private void SaveExcelToDb(string title, string fileName)
+        {
+            if (String.IsNullOrEmpty(fileName))
+                return;
+#if TRIAL
+            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+            byte[] b = File.ReadAllBytes(fileName);
+            Fb.Dictionary.SaveSettingToDb(title, title, Convert.ToBase64String(b));
+            MessageBox.Show(Common.Res.SettingsWindows_TemplateSaved, Common.Res.MainWindow_Title,
+                MessageBoxButton.OK, MessageBoxImage.Information);
+#endif
+        }
+
+        /// <summary>
+        /// Загружает документ шаблона для просмотра
+        /// </summary>
+        private mvvm.RelayCommand _ShowReportCommand;
+        public mvvm.RelayCommand ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
+                try
+                {
+                    if (obj is string name)
+                        switch (name)
+                        {
+                            case "btnShowDirW":
+                                new ReportTemplates().ShowWordReport(NC.direct);
+                                break;
+                            case "btnShowDirE":
+                                new ReportTemplates().ShowExcelReport(NC.direct);
+                                break;
+                            case "btnShowGeneW":
+                                new ReportTemplates().ShowWordReport(NC.genetable);
+                                break;
+                            case "btnShowGeneE":
+                                new ReportTemplates().ShowExcelReport(NC.genetable);
+                                break;
+                            case "btnShow_CH_1S_PR_W":
+                                new ReportTemplates().ShowWordReport(NC.cognition_s);
+                                break;
+                            case "btnShow_CH_1S_PR_E":
+                                new ReportTemplates().ShowExcelReport(NC.cognition_s);
+                                break;
+                            case "btnShow_2S_PR_W":
+                                new ReportTemplates().ShowWordReport(NC.cognition_ss);
+                                break;
+                            case "btnShow_2S_PR_E":
+                                new ReportTemplates().ShowExcelReport(NC.cognition_ss);
+                                break;
+                            case "btnShow_1KN_1S_PR_W":
+                                new ReportTemplates().ShowWordReport(NC.cognition_ks);
+                                break;
+                            case "btnShow_1KN_1S_PR_E":
+                                new ReportTemplates().ShowExcelReport(NC.cognition_ks);
+                                break;
+                            case "btnShow_BL_2_S_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_ss);
+                                break;
+                            case "btnShow_BL_KN_S_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_ks);
+                                break;
+                            case "btnShow_BL_S_U_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_su);
+                                break;
+                            case "btnShow_BL_3S_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_sss);
+                                break;
+                            case "btnShow_BL_K_2S_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_kss);
+                                break;
+                            case "btnShow_BL_K_S_U_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_ksu);
+                                break;
+                            case "btnShow_BL_S_2U_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_suu);
+                                break;
+                            case "btnShow_BL_2S_U_W":
+                                new ReportTemplates().ShowWordReport(NC.blend_ssu);
+                                break;
+                            case "btnShow_ikl":
+                                new ReportTemplates().ShowExcelReport(NC.template_ikl);
+                                break;
+                            case "btnShow_ik2":
+                                new ReportTemplates().ShowExcelReport(NC.template_ik2);
+                                break;
+                            case "btnShow_dnk":
+                                new ReportTemplates().ShowExcelReport(NC.template_dnk);
+                                break;
+                            default:
+                                break;
+                        }
+                }
+                finally
+                {
+                    System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.Default;
+                }
+            }));
+
+        #endregion
+
+        private mvvm.RelayCommand _HelpCommand;
+        public mvvm.RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is TabControl tc)
+                {
+                    switch (tc.SelectedIndex)
+                    {
+                        case 0:
+                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsInterface);
+                            break;
+                        case 1:
+                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsReports);
+                            break;
+                        case 2:
+                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsExport);
+                            break;
+                        case 3:
+                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsModerator);
+                            break;
+                        default:
+                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Settings);
+                            break;
+                    }
+                }
+            }));
+
+        #region Observer
+        public void OnNext(MessageInfo value)
+        {
+            switch (value.MessageType)
+            {
+                case MessageType.ActivateAdmin:
+                    ActivateAdminInterface(value);
+                    break;
+                case MessageType.ActivateModerator:
+                    ActivateModeratorInterface(value);
+                    break;
+                default:
+                    break;
+            }
+        }
+        public void OnError(Exception error)
+        {
+            //throw new NotImplementedException();
+        }
+        public void OnCompleted()
+        {
+            //throw new NotImplementedException();
+        }
+
+        private void ActivateAdminInterface(MessageInfo value)
+        {
+            if (value.obj is bool activeAdminInterfase)
+            {
+                if (AdminVisible == Visibility.Visible && !activeAdminInterfase)
+                {
+                    AdminVisible = Visibility.Collapsed;
+                    CurrIndex = 0;
+                    return;
+                }
+                else
+                    AdminVisible = activeAdminInterfase ? Visibility.Visible : Visibility.Collapsed;
+
+            }
+        }
+        private void ActivateModeratorInterface(MessageInfo value)
+        {
+            if (value.obj is bool v)
+            {
+                ModeratorVisible = v ? Visibility.Visible : Visibility.Collapsed;
+            }
+        }
+
+        #endregion
+
+        #region DataError
+
+        public string Error => throw new NotImplementedException();
+
+        public string this[string columnName]
+        {
+            get
+            {
+                string error = String.Empty;
+                switch (columnName)
+                {
+                    case "NewModeratorPswd":
+                        string check = ScPswd.CheckModeratorPswd(NewModeratorPswd);
+                        if (!string.IsNullOrEmpty(check))
+                            error = check;
+                        break;
+                    case "NewAdminPswd":
+                        string checkAdmin = ScPswd.CheckAdminPswd(NewAdminPswd);
+                        if (!string.IsNullOrEmpty(checkAdmin))
+                            error = checkAdmin;
+                        break;
+                }
+                return error;
+            }
+        }
+
+        #endregion
+
+
     }
 }

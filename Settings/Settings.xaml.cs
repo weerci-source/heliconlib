@@ -1,4 +1,5 @@
 ﻿using HLibCore.Win;
+using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,6 +26,30 @@ namespace Settings
         {
             InitializeComponent();
             DataContext = new SettingsVM();
+        }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is SettingsVM sm)
+            {
+                sm.SetLang.Execute(e.AddedItems[0]);
+            }
+        }
+
+        private void TabControl_TextInput(object sender, TextCompositionEventArgs e)
+        {
+            SC.Item.SendAndCheckAdmin(e.Text);
+        }
+
+        private void tbModerator_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (DataContext is SettingsVM sm)
+            {
+                if (e.Key == Key.Enter)
+                {
+                    sm.CheckModeratorCommand.Execute(tbModerator);
+                }
+            }
         }
     }
 }
