@@ -602,6 +602,18 @@ namespace LiteGL.CommonSet
         /// </summary>
         public int Lang { get => _Lang; set { _Lang = value; OnPropertyChanged("Lang"); } }
 
+        private int _ViewResult = 1;
+        /// <summary>
+        /// Выбор метода отображения десятичного значения
+        /// </summary>
+        public int ViewResult { get => _ViewResult; set { _ViewResult = value; OnPropertyChanged("ViewResult"); } }
+
+        private int _CalcAvg;
+        /// <summary>
+        /// Выбор метода вычисления среднего значения
+        /// </summary>
+        public int CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }
+
         private TimeSpan _UserMessageElapsed = new TimeSpan(0, 0, 5);
         /// <summary>
         /// Определяет время отображения сообщения о возникшей ошибке

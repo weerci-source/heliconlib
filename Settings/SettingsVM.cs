@@ -28,7 +28,7 @@ namespace Settings
             DialogType = DialogType.Modal;
             Common.Settings.IsEnabledAdminButton = false;
             LangView = Fb.Dictionary.LoadLang();
-            CurrentLang = LangView.Where(n => n.Id == Common.Settings.Lang).FirstOrDefault();
+            CurrentLang = LangView.FirstOrDefault(n => n.Id == Common.Settings.Lang);
 
 #if NACCESS
             AdminVisible = Visibility.Visible;
@@ -386,17 +386,6 @@ namespace Settings
         private Lang _CurrentLang;
         public Lang CurrentLang { get => _CurrentLang; set { _CurrentLang = value; OnPropertyChanged("CurrentLang"); } }
 
-        private mvvm.RelayCommand _SetPminCommand;
-        public mvvm.RelayCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.RelayCommand(
-            obj =>
-            {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.Pmin = isChecked;
-                    Common.Settings.Save();
-                }
-            }));
-
         private mvvm.RelayCommand _SetLang;
         public mvvm.RelayCommand SetLang => _SetLang ?? (_SetLang = new mvvm.RelayCommand(
             obj =>
@@ -517,6 +506,64 @@ namespace Settings
                     Common.Settings.Save();
                 }
             }));
+
+        #endregion
+
+        #region Calculation
+
+        private mvvm.RelayCommand _SetPminCommand;
+        public mvvm.RelayCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is bool isChecked)
+                {
+                    Common.Settings.Pmin = isChecked;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Список методов отображения десятичных значений, поддерживаемый системой
+        /// </summary>
+        private List<Tuple<int, string>> _ViewResult;
+        public List<Tuple<int, string>> ViewResult { get => _ViewResult; set { _ViewResult = value; OnPropertyChanged("ViewResult"); } }
+
+        private Tuple<int, string> _CurrentViewResult;
+        public Tuple<int, string> CurrentViewResult { get => _CurrentViewResult; set { _CurrentViewResult = value; OnPropertyChanged("CurrentViewResult"); } }
+
+        private mvvm.RelayCommand _SetViewResult;
+        public mvvm.RelayCommand SetViewResult => _SetViewResult ?? (_SetViewResult = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is Tuple<int, string> vr)
+                {
+                    CurrentViewResult = vr;
+                    Common.Settings.ViewResult = CurrentViewResult.Item1;
+                    Common.Settings.Save();
+                }
+            }));
+
+        /// <summary>
+        /// Список методов вычисления среднего значения, поддерживаемый системой
+        /// </summary>
+        private List<Tuple<int, string>> _CalcAvg;
+        public List<Tuple<int, string>> CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }
+
+        private Tuple<int, string> _CurrentCalcAvg;
+        public Tuple<int, string> CurrentCalcAvg { get => _CurrentCalcAvg; set { _CurrentCalcAvg = value; OnPropertyChanged("CurrentCalcAvg"); } }
+
+        private mvvm.RelayCommand _SetCalcAvg;
+        public mvvm.RelayCommand SetCalcAvg => _SetCalcAvg ?? (_SetCalcAvg = new mvvm.RelayCommand(
+            obj =>
+            {
+                if (obj is Tuple<int, string> ca)
+                {
+                    CurrentCalcAvg = ca;
+                    Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
+                    Common.Settings.Save();
+                }
+            }));
+
 
         #endregion
 

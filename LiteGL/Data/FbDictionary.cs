@@ -155,6 +155,42 @@ namespace LiteGL.Data
         }
 
         /// <summary>
+        /// Из базы выгружается методы отображения значений
+        /// </summary>
+        /// <returns></returns>
+        public List<Tuple<int, string>> LoadViewMethods()
+        {
+            List<Tuple<int, string>> result = new List<Tuple<int, string>>();
+            using (LglCommand cmd = new LglCommand(Fb.Res.CreateCommand()))
+            {
+                cmd.CommandText = "select * from view_settings";
+                SQLiteDataReader r = cmd.ExecuteReader();
+                while (r.Read())
+                    result.Add(new Tuple<int, string>
+                    (Convert.ToInt32(r[0]), r[1].ToString()));
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Из базы выгружается методы расчета среднего в мутациях
+        /// </summary>
+        /// <returns></returns>
+        public List<Tuple<int, string>> LoadCalcAvg()
+        {
+            List<Tuple<int, string>> result = new List<Tuple<int, string>>();
+            using (LglCommand cmd = new LglCommand(Fb.Res.CreateCommand()))
+            {
+                cmd.CommandText = "select * from view_settings";
+                SQLiteDataReader r = cmd.ExecuteReader();
+                while (r.Read())
+                    result.Add(new Tuple<int, string>
+                    (Convert.ToInt32(r[0]), r[1].ToString()));
+            }
+            return result;
+        }
+
+        /// <summary>
         /// Из базы выгружается группы таблиц
         /// </summary>
         /// <returns>Если набор данных пуст - возвращается null</returns>
