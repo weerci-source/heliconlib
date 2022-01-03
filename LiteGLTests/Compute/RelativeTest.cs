@@ -146,6 +146,9 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void ChildKnownAllegedTest()
         {
+
+            #region Вероятность случайного совпадения
+
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildKnownAlleged();
@@ -157,6 +160,33 @@ namespace LiteGLTests.Compute
 
             Assert.AreEqual("5,460E-015", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,832E+014", ct.InvertDirect.ToString("E3"));
+
+            #endregion
+
+            #region Ребенок с мутацией по предполагаемому родителю и по известному родителю
+
+            CommonSettings.Get.MutationCount = 5;
+
+            Project project = Project.Get;
+            project.LoadFromFile("RelativeFiles\\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc");
+            ct.Clear();
+
+            // Отношение гипотез с учетом мутаций
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Известный");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый");
+
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            cm.Compute(ct);
+            
+            CommonSettings.Get.MutationCount = 2;
+            
+            Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,416E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,449E+008", ct.LR.ToString("E3"));
+
+            #endregion
+
         }
 
         /// <summary>

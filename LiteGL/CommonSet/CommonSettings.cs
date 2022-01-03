@@ -608,7 +608,7 @@ namespace LiteGL.CommonSet
         /// </summary>
         public TimeSpan UserMessageElapsed { get => _UserMessageElapsed; set { _UserMessageElapsed = value; OnPropertyChanged("UserMessageElapsed"); } }
 
-        private int _MutationCount = 2;
+        private int _MutationCount = 4;
         /// <summary>
         /// Определяет количество мутаций в разных локусах, после которого расчет прекращается, поскольку генотипы считаются не совпадающими
         /// </summary>

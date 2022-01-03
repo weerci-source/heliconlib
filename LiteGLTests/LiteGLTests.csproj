@@ -206,6 +206,9 @@
     <None Include="RelativeFiles\ForError\Родитель с неизвестными аллелями.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt.mgc" />
     <None Include="RelativeFiles\Ребенок с мутацией и предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
