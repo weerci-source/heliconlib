@@ -22,6 +22,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blend", "Blend\Blend.csproj
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelLocus", "HelLocus\HelLocus.csproj", "{71042429-8778-404C-857C-BBF7EEEF725B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Settings", "Settings\Settings.csproj", "{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -206,6 +208,30 @@ Global
 		{71042429-8778-404C-857C-BBF7EEEF725B}.test|x64.Build.0 = Debug|x64
 		{71042429-8778-404C-857C-BBF7EEEF725B}.test|x86.ActiveCfg = Debug|Any CPU
 		{71042429-8778-404C-857C-BBF7EEEF725B}.test|x86.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Debug|x64.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Debug|x86.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.no_access|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.no_access|Any CPU.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.no_access|x64.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.no_access|x64.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.no_access|x86.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.no_access|x86.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Release|x64.ActiveCfg = Release|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Release|x64.Build.0 = Release|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Release|x86.ActiveCfg = Release|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.Release|x86.Build.0 = Release|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.test|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.test|Any CPU.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.test|x64.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.test|x64.Build.0 = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.test|x86.ActiveCfg = Debug|Any CPU
+		{2D5E06C8-5AF6-4089-9F00-8BFEB240FC7B}.test|x86.Build.0 = Debug|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

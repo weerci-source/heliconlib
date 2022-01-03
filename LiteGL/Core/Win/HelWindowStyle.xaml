@@ -259,6 +259,7 @@
             </Style>
         </Style.Resources>
     </Style>
+    
     <Style x:Key="HelDialogWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
@@ -414,6 +415,7 @@
             </Style>
         </Style.Resources>
     </Style>
+    
     <Style x:Key="HelMessageWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
