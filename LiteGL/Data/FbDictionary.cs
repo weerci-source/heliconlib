@@ -163,11 +163,11 @@ namespace LiteGL.Data
             List<Tuple<int, string>> result = new List<Tuple<int, string>>();
             using (LglCommand cmd = new LglCommand(Fb.Res.CreateCommand()))
             {
-                cmd.CommandText = "select * from view_settings";
+                cmd.CommandText = _GetSqlGroupSetting("method_view_result");
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
                     result.Add(new Tuple<int, string>
-                    (Convert.ToInt32(r[0]), r[1].ToString()));
+                    (Convert.ToInt32(r[2]), r[3].ToString()));
             }
             return result;
         }
@@ -181,11 +181,11 @@ namespace LiteGL.Data
             List<Tuple<int, string>> result = new List<Tuple<int, string>>();
             using (LglCommand cmd = new LglCommand(Fb.Res.CreateCommand()))
             {
-                cmd.CommandText = "select * from view_settings";
+                cmd.CommandText = _GetSqlGroupSetting("calc_avg"); ;
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
                     result.Add(new Tuple<int, string>
-                    (Convert.ToInt32(r[0]), r[1].ToString()));
+                    (Convert.ToInt32(r[2]), r[3].ToString()));
             }
             return result;
         }
@@ -361,6 +361,31 @@ namespace LiteGL.Data
                 }
                 return _FbDictionary;
             }
+        }
+
+        #endregion
+
+        #region Helper
+
+        /// <summary>
+        /// Выгружается значение конкретной настройки по имени в таблице settings
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private string _GetSqlSetting(string name)
+        {
+            return $"select s.id, r.value from settings s left join LG_{PluggersRes.GetLang(Common.Settings.Lang)} r on s.lg_name = r.name where s.name = '{name}'";
+        }
+
+        /// <summary>
+        /// Выгружается группа настроек
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        private string _GetSqlGroupSetting(string name)
+        {
+            return $"select s.id, r.value from settings s left join LG_{PluggersRes.GetLang(Common.Settings.Lang)} r on s.lg_name = r.name " +
+                   $" left join set_group sg on sg.id = s.group_id where sg.name = '{name}' order by s.ord";
         }
 
         #endregion

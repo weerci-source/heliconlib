@@ -51,5 +51,21 @@ namespace Settings
                 }
             }
         }
+
+        private void ViewResult_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is SettingsVM sm)
+            {
+                sm.SetViewResult.Execute(e.AddedItems[0]);
+            }
+        }
+
+        private void ViewCalcAvg_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is SettingsVM sm)
+            {
+                sm.SetCalcAvg.Execute(e.AddedItems[0]);
+            }
+        }
     }
 }

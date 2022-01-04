@@ -27,8 +27,15 @@ namespace Settings
         {
             DialogType = DialogType.Modal;
             Common.Settings.IsEnabledAdminButton = false;
+            
             LangView = Fb.Dictionary.LoadLang();
             CurrentLang = LangView.FirstOrDefault(n => n.Id == Common.Settings.Lang);
+            
+            ViewResult = Fb.Dictionary.LoadViewMethods();
+            CurrentViewResult = ViewResult.FirstOrDefault(n => n.Item1 == Common.Settings.ViewResult);
+
+            ViewCalcAvg = Fb.Dictionary.LoadCalcAvg();
+            CurrentCalcAvg = ViewCalcAvg.FirstOrDefault(n => n.Item1 == Common.Settings.CalcAvg);
 
 #if NACCESS
             AdminVisible = Visibility.Visible;
@@ -546,8 +553,8 @@ namespace Settings
         /// <summary>
         /// Список методов вычисления среднего значения, поддерживаемый системой
         /// </summary>
-        private List<Tuple<int, string>> _CalcAvg;
-        public List<Tuple<int, string>> CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }
+        private List<Tuple<int, string>> _ViewCalcAvg;
+        public List<Tuple<int, string>> ViewCalcAvg { get => _ViewCalcAvg; set { _ViewCalcAvg = value; OnPropertyChanged("ViewCalcAvg"); } }
 
         private Tuple<int, string> _CurrentCalcAvg;
         public Tuple<int, string> CurrentCalcAvg { get => _CurrentCalcAvg; set { _CurrentCalcAvg = value; OnPropertyChanged("CurrentCalcAvg"); } }

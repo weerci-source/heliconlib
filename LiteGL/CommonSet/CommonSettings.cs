@@ -79,12 +79,17 @@ namespace LiteGL.CommonSet
                 VisibleHelp = Common.Routing.BoolToCollapsed(s.VisibleHelp);
 
                 // Setting
-                Pmin = s.Pmin;
                 AdminTimeElapsed = s.AdminTimeElapsed == 0 ? ADMIN_TIME_ELAPSED : s.AdminTimeElapsed;
                 ModerTimeElapsed = s.ModerTimeElapsed == 0 ? MODER_TIME_ELAPSED : s.ModerTimeElapsed;
                 Lang = s.Lang;
                 UserMessageElapsed = s.UserMessageElapsed;
+
+                // Calculation
+                Pmin = s.Pmin;
                 MutationCount = s.MutationCount;
+                DecimalPlaceCount = s.DecimalPlaceCount;
+                ViewResult = s.ViewResult;
+                CalcAvg = s.CalcAvg;
             }
             else // Set value by default
             {
@@ -106,12 +111,17 @@ namespace LiteGL.CommonSet
                 VisibleLocus = VisibleExpertButton = VisibleHelp = Visibility.Visible;
 
                 // Setting
-                Pmin = true;
                 AdminTimeElapsed = ADMIN_TIME_ELAPSED;
                 ModerTimeElapsed = MODER_TIME_ELAPSED;
                 Lang = LANG_DEFAULT;
                 UserMessageElapsed = TIME_CLOSE_MESSAGE;
+
+                // Calculation
+                Pmin = true;
                 MutationCount = MUTATION_COUNT;
+                DecimalPlaceCount = 3;
+                ViewResult = 3;
+                CalcAvg = 1;
             }
         }
 

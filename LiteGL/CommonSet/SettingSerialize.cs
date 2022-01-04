@@ -60,13 +60,18 @@ namespace LiteGL.CommonSet
         public bool VisibleHelp { get; set; }
 
         // Setting
-        public bool Pmin { get; set; }
         public int AdminTimeElapsed { get; set; }
         public int ModerTimeElapsed { get; set; }
         public int PassLength { get; set; }
         public int Lang { get; set; }
         public TimeSpan UserMessageElapsed { get; set; }
-        public int MutationCount { get; set; }
+
+        // Calculation
+        public bool Pmin { get; set; }
+        public int MutationCount { get; set; } = 2;
+        public int ViewResult { get; set; } = 3;
+        public int CalcAvg { get; set; } = 1;
+        public int DecimalPlaceCount { get; set; } = 3;
         #endregion
 
         #region Serialize
@@ -119,12 +124,17 @@ namespace LiteGL.CommonSet
             VisibleHelp = Common.Routing.CollapsedToBool(megaCSettings.VisibleHelp);
 
             // Setting
-            Pmin = megaCSettings.Pmin;
             AdminTimeElapsed = megaCSettings.AdminTimeElapsed;
             ModerTimeElapsed = megaCSettings.ModerTimeElapsed;
             Lang = megaCSettings.Lang;
             UserMessageElapsed = megaCSettings.UserMessageElapsed;
+
+            // Calculation
+            Pmin = megaCSettings.Pmin;
             MutationCount = megaCSettings.MutationCount;
+            ViewResult = megaCSettings.ViewResult;
+            CalcAvg = megaCSettings.CalcAvg;
+            DecimalPlaceCount = megaCSettings.DecimalPlaceCount;
 
             Save(this);
         }

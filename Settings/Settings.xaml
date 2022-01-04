@@ -216,8 +216,14 @@
                                     <ColumnDefinition Width="100"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Style="{StaticResource TextBlock14}" Margin="5,0" Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_Lang}" VerticalAlignment="Center"/>
-                                <ComboBox Grid.Column="1" ItemsSource="{Binding LangView}" VerticalAlignment="Center" SelectionChanged="ComboBox_SelectionChanged"
-                                      SelectedItem="{Binding CurrentLang}"  DisplayMemberPath="Name" Margin="0,2"/>
+                                <ComboBox 
+                                    Grid.Column="1" 
+                                    ItemsSource="{Binding LangView}" 
+                                    VerticalAlignment="Center" 
+                                    SelectionChanged="ComboBox_SelectionChanged"
+                                    SelectedItem="{Binding CurrentLang}"  
+                                    DisplayMemberPath="Name" 
+                                    Margin="0,2"/>
                             </Grid>
                             <CheckBox x:Name="cbShowMenu" Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_ShowMenu}"
                                       Command="{Binding SetShowMenuCommand}" CommandParameter="{Binding ElementName=cbShowMenu, Path=IsChecked}"
@@ -253,6 +259,11 @@
                             <ComboBox
                                 x:Name="cbxViewResult"
                                 Width="200"
+                                ItemsSource="{Binding ViewResult}"
+                                VerticalAlignment="Center" 
+                                SelectionChanged="ViewResult_Changed"
+                                SelectedItem="{Binding CurrentViewResult}"  
+                                DisplayMemberPath="Item2"
                                 />
                         </StackPanel>
                         <StackPanel 
@@ -283,6 +294,11 @@
                             <ComboBox
                                 x:Name="cbxCalcAvg"
                                 Width="143"
+                                ItemsSource="{Binding ViewCalcAvg}"
+                                VerticalAlignment="Center" 
+                                SelectionChanged="ViewCalcAvg_Changed"
+                                SelectedItem="{Binding CurrentCalcAvg}"  
+                                DisplayMemberPath="Item2"
                                 />
                         </StackPanel>
                     </StackPanel>
