@@ -273,6 +273,8 @@
                             <TextBlock Text="{x:Static cmn:PluggersRes.calc_decimal_places}" Width="292"/>
                             <TextBox
                                 x:Name="tbDecimalPlaces"
+                                Text="{Binding Source={x:Static cmn:Common.Settings}, Path=DecimalPlaceCount}"
+                                TextAlignment="Right"
                                 Width="60"
                                 />
                         </StackPanel>
@@ -283,6 +285,8 @@
                             <TextBlock Text="{x:Static cmn:PluggersRes.number_mutation}" Width="292"/>
                             <TextBox
                                 x:Name="tbNumberMutation"
+                                Text="{Binding Source={x:Static cmn:Common.Settings}, Path=MutationCount}"
+                                TextAlignment="Right"
                                 Width="60"
                                 />
                         </StackPanel>
