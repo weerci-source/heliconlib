@@ -98,7 +98,7 @@ namespace HelLocus
                         if (cnt % 2 == 0)
                             return (allelies.ElementAt(cnt / 2 - 1).Freq + allelies.ElementAt(cnt / 2).Freq) / 2;
                         else
-                            return allelies.ElementAt(cnt / 2 + 1).Freq;
+                            return allelies.ElementAt(cnt / 2 ).Freq;
                             default:
                         return 1;
                 }
