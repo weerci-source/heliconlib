@@ -34,6 +34,11 @@ namespace LiteGL.CommonSet
         /// Желательное расположение пункта меню и кнопки доступа в итоговом списке действий
         /// </summary>
         int Ord { get; }
+
+        /// <summary>
+        /// Интерфейс для вызова метода реализованого в плагине
+        /// </summary>
+        PlugCallback PlugCallback { get; }
     }
 
 }

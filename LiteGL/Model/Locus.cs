@@ -30,7 +30,7 @@ namespace LiteGL.Model
             MinFreq = locus.MinFreq;
             Panel = locus.Panel;
             Run = locus.Run;
-            Mutant = locus.Mutant;
+            //Mutant = locus.Mutant;
             if (deep)
             {
                 this.Allelies = new ObservableCollection<Allele>(
@@ -175,7 +175,7 @@ namespace LiteGL.Model
         /// Вероятность мутации локуса
         /// </summary>
         private double _Mutant = 1;
-        public double Mutant { get => _Mutant; set { _Mutant = value; OnPropertyChanged("Mutant"); } }
+        public double Mutant => Common.Routing.GetLocusMutant(this);
 
         private Population _Population = new Population();
         /// <summary>

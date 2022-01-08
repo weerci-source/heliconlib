@@ -71,5 +71,6 @@ namespace Settings
         }
         public int Ord => 30;
 
+        public PlugCallback PlugCallback => throw new NotImplementedException();
     }
 }

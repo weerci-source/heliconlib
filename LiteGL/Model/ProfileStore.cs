@@ -45,7 +45,7 @@ namespace LiteGL.Model
                     result.Profiles.SelectMany(n => n.Locuses).ToList()
                         .ForEach( l => {
                             l.MinFreq = la.Where(ln => ln.LocusId == l.Id).Select(n => n.MinFreq).FirstOrDefault();
-                            l.Mutant = la.Where(ln => ln.LocusId == l.Id).Select(n => n.Mutant).FirstOrDefault();
+                            //l.Mutant = la.Where(ln => ln.LocusId == l.Id).Select(n => n.Mutant).FirstOrDefault();
                         });
 
                     // Freq for alleles from file updated by db value

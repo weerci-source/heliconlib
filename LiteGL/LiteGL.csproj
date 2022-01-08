@@ -251,6 +251,8 @@
     <Compile Include="CommonSet\Hooks.cs" />
     <Compile Include="CommonSet\IObserverLg.cs" />
     <Compile Include="CommonSet\MenuBuilder.cs" />
+    <Compile Include="CommonSet\PlugCallback.cs" />
+    <Compile Include="CommonSet\Pluggers.cs" />
     <Compile Include="CommonSet\PluggersRes.cs" />
     <Compile Include="CommonSet\SC.cs" />
     <Compile Include="CommonSet\Settings.cs" />

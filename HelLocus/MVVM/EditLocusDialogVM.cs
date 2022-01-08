@@ -21,7 +21,7 @@ namespace HelLocus.MVVM
         {
             _LocusName = locus.Name;
             _MinFreq = locus.MinFreq.ToString();
-            _Mutant = locus.Mutant.ToString();
+            _Mutant = locus.Mutant.ToString("0.0000");
             _AllowCalculate = locus.AllowCalc;
             Init();
         }

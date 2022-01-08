@@ -119,7 +119,7 @@ namespace HelLocus
                                 AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate,
                                 MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ',')),
                                 Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population,
-                                Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
+                                //Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
                             };
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
@@ -184,7 +184,7 @@ namespace HelLocus
                                 copyLocus.AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate;
                                 copyLocus.MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ','));
                                 copyLocus.Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population;
-                                copyLocus.Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
+                                //copyLocus.Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
                                 LocusHandler.Item.Edit(copyLocus);
 #endif
 
@@ -193,7 +193,7 @@ namespace HelLocus
                                 locus.AllowCalc = copyLocus.AllowCalc;
                                 locus.MinFreq = copyLocus.MinFreq;
                                 locus.Population = copyLocus.Population;
-                                locus.Mutant = copyLocus.Mutant;
+                                //locus.Mutant = copyLocus.Mutant;
 
                                 // Update view
                                 ViewLocuses.Refresh();

@@ -65,9 +65,11 @@
             <TextBox 
                 Grid.Row="2" 
                 Grid.Column="1" 
-                Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                Text="{Binding Mutant}" 
                 MinWidth="70" 
                 HorizontalAlignment="Right"
+                TextAlignment="Right"
+                IsReadOnly="True"
                 Template="{StaticResource TextBoxWithError}"/>
 
             <CheckBox 

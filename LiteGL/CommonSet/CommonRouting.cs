@@ -267,6 +267,11 @@ namespace LiteGL.CommonSet
             return (MainVM)Application.Current.MainWindow.DataContext;
         }
 
+        public MainWindow GetMainWindow()
+        {
+            return Application.Current == null ? null : (MainWindow)Application.Current.MainWindow;
+        }
+
         public bool MessageConfirm(bool confirm, string caption, string message, ObservableCollection<IDialogViewModel> dialogs)
         {
             return !confirm || new MessageBoxVM
@@ -315,6 +320,15 @@ namespace LiteGL.CommonSet
                         yield return childOfChild;
                 }
             }
+        }
+
+        public double GetLocusMutant(Locus locus)
+        {
+            IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == "LocusMenu");
+            if (v == null)
+                return 1;
+
+            return v.PlugCallback.GetDouble(Tuple.Create("calc_avg", locus));
         }
 
         /// <summary>

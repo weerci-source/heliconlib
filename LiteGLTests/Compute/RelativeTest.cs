@@ -42,7 +42,6 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
-
             
         }
 
@@ -64,16 +63,20 @@ namespace LiteGLTests.Compute
         }
 
         /// <summary>
-        /// Ребенок и один предполагаемый родитель
+        /// Ребенок и один предполагаемый родитель.
+        /// Существует 3 метода расчета:
+        ///     1. Вероятность случайного совпадения
+        ///     2. Отношение вероятностей
+        ///     3. Отношение вероятностей с учетом мутационных данных
+        ///     4. Вероятность случайного совпадения с учетом мутаций
         /// </summary>
         [TestMethod()]
         public void ChildAllegedTest()
         {
-            #region Вероятность случайного совпадения, отношение вероятностей
-            
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
+            #region Вероятность случайного совпадения
 
-            // Вероятность случайного совпадения
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
+            
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -84,7 +87,9 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
 
-            // Отношение вероятностей
+            #endregion
+
+            #region Отношение вероятностей
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             ct.Clear();
             cm.Compute(ct);
@@ -99,6 +104,7 @@ namespace LiteGLTests.Compute
             #region Вероятность и отношение с учетом мутаций
             
             Project project = Project.Get;
+            project.Clear();
             project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
             ct.Clear();
             
@@ -123,10 +129,15 @@ namespace LiteGLTests.Compute
 
         /// <summary>
         /// Ребенок и два предполагаемых родителя
+        /// Существует два метода расчета:
+        ///     1. Вероятность случайного совпадения
+        ///     2. Отношение вероятностей с учетом мутационных данных
         /// </summary>
         [TestMethod()]
         public void TwoAllegedParentsTest()
         {
+            #region Верояность случайного совпадения
+
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildTwoAllegedParents();
@@ -138,6 +149,12 @@ namespace LiteGLTests.Compute
 
             Assert.AreEqual("6,003E-025", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,666E+024", ct.InvertDirect.ToString("E3"));
+
+            #endregion
+
+            #region Отношение вероятностей с учетом мутационных данных
+
+            #endregion
         }
 
         /// <summary>
@@ -168,6 +185,7 @@ namespace LiteGLTests.Compute
             CommonSettings.Get.MutationCount = 5;
 
             Project project = Project.Get;
+            project.Clear();
             project.LoadFromFile("RelativeFiles\\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc");
             ct.Clear();
 

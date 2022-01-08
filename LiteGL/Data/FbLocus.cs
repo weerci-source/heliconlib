@@ -1,4 +1,5 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -62,7 +63,7 @@ namespace LiteGL.Data
                     cmd.CommandText = "select * from LOCUS_ALLELE_VIEW";
                     SQLiteDataReader r = cmd.ExecuteReader();
                     while (r.Read())
-                          result.Add(new LocusAllele
+                        result.Add(new LocusAllele
                         {
                             LocusId = Convert.ToInt32(r[2]),
                             LocusName = r[3].ToString(),
@@ -73,8 +74,8 @@ namespace LiteGL.Data
                             Freq = r[8] == DBNull.Value ? 0 : Convert.ToDouble(r[8]),
                             MinFreq = Convert.ToDouble(r[9]),
                             Unknown = r[10] == DBNull.Value ? 0 : Convert.ToInt32(r[10]),
-                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11])    
-                          });;
+                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11])
+                        }); ;
                 }
                 return result;
             }
@@ -116,32 +117,40 @@ namespace LiteGL.Data
         /// </summary>
         public List<Locus> Load(int idx = 0, bool onlyBase = true)
         {
-            var view = idx == 0 ? LoadLocusAllele : LoadLocusAllele.Where(n => n.LocusId == idx);
+            IEnumerable<LocusAllele> view = idx == 0 ? LoadLocusAllele : LoadLocusAllele.Where(n => n.LocusId == idx);
+            List<Locus> result = new List<Locus>();
 
             if (onlyBase)
-                return (from l in view
-                        group l by new
-                        {
-                            l.LocusId,
-                            l.LocusName,
-                            l.IsCalc,
-                            l.LocusOrd,
-                            l.MinFreq,
-                            l.Mutant
-                        } into locus
-                        select new Locus
-                        {
-                            Id = locus.Key.LocusId,
-                            Name = locus.Key.LocusName,
-                            AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
-                            Ord = locus.Key.LocusOrd,
-                            MinFreq = locus.Key.MinFreq,
-                            Mutant = locus.Key.Mutant,
-                            Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId > 0)
-                                .Select(n => new Allele { Id = n.AlleleId, Name = n.AlleleName, Freq = n.Freq, LocusId = n.LocusId, Unknown = n.Unknown }))
-                        }).ToList();
+                result = (from l in view
+                          group l by new
+                          {
+                              l.LocusId,
+                              l.LocusName,
+                              l.IsCalc,
+                              l.LocusOrd,
+                              l.MinFreq,
+                              l.Mutant
+                          } into locus
+                          select new Locus
+                          {
+                              Id = locus.Key.LocusId,
+                              Name = locus.Key.LocusName,
+                              AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
+                              Ord = locus.Key.LocusOrd,
+                              MinFreq = locus.Key.MinFreq,
+                              //Mutant = locus.Key.Mutant,
+                              Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId > 0)
+                                  .Select(n => new Allele
+                                  {
+                                      Id = n.AlleleId,
+                                      Name = n.AlleleName,
+                                      Freq = n.Freq,
+                                      LocusId = n.LocusId,
+                                      Unknown = n.Unknown
+                                  }))
+                          }).ToList();
             else
-                return (from l in view
+                result = (from l in view
                         group l by new
                         {
                             l.LocusId,
@@ -158,11 +167,17 @@ namespace LiteGL.Data
                             AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
                             Ord = locus.Key.LocusOrd,
                             MinFreq = locus.Key.MinFreq,
-                            Mutant = locus.Key.Mutant,
+                            //Mutant = locus.Key.Mutant,
                             Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
                                 .Select(n => new Allele { Id = n.AlleleId, Name = n.AlleleName, Freq = n.Freq, LocusId = n.LocusId, Unknown = n.Unknown }))
                         }).ToList();
+
+            //foreach (Locus item in result)
+                //item.Mutant = getMutant(item);
+
+            return result;
         }
+      
 
         /// <summary>
         /// Локус добавляется в базу данных
@@ -507,7 +522,10 @@ namespace LiteGL.Data
                 lock (obj)
                 {
                     if (_FbLocus == null)
+                    {
                         _FbLocus = new FbLocus();
+                    }
+
                 }
                 return _FbLocus;
             }

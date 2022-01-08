@@ -63,13 +63,17 @@ namespace LiteGL
                 if (DataContext is MainVM mv)
                 {
                     foreach (IComputeMethod plug in _ComputeMethods)
+                    { 
+                        Pluggers.ComputeMethods.Add(plug);
                         if (ComputeCommon.IsBlend(plug))
                             mv.BlendPluggs.Add(plug);
                         else
                             mv.RelativePlugs.Add(plug);
+                    }
 
                     foreach (IHelMenu plug in _HelMenu)
                     {
+                        Pluggers.HelMenus.Add(plug);
                         MenuBuilder.MixMenu(mainMenu, plug);
                         MenuBuilder.MixButton(dpActions, plug);
                     }
