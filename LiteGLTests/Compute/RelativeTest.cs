@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Data;
+using HelLocus;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
@@ -102,7 +103,8 @@ namespace LiteGLTests.Compute
             #endregion
 
             #region Вероятность и отношение с учетом мутаций
-            
+            Pluggers.HelMenus.Add(new LocusMenu());
+
             Project project = Project.Get;
             project.Clear();
             project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");

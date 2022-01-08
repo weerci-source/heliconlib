@@ -6,6 +6,9 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiteGL", "LiteGL\LiteGL.csproj", "{10369E7F-C52E-4F2A-A0F5-A2BA5B86CD19}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LiteGLTests", "LiteGLTests\LiteGLTests.csproj", "{AEEE3E88-982B-465A-92C8-AA21A5193573}"
+	ProjectSection(ProjectDependencies) = postProject
+		{71042429-8778-404C-857C-BBF7EEEF725B} = {71042429-8778-404C-857C-BBF7EEEF725B}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Build", "Build\Build.csproj", "{F7144535-94A6-4485-8A5D-51096B3E7374}"
 EndProject

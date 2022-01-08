@@ -132,6 +132,9 @@
       <EmbedInteropTypes>True</EmbedInteropTypes>
       <HintPath>..\LiteGL\outer\Microsoft.Office.Interop.Excel.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.QualityTools.Testing.Fakes, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
     <Reference Include="Microsoft.VisualStudio.TestPlatform.TestFramework, Version=14.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>..\packages\MSTest.TestFramework.1.4.0\lib\net45\Microsoft.VisualStudio.TestPlatform.TestFramework.dll</HintPath>
     </Reference>
@@ -193,6 +196,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="App.config" />
+    <Fakes Include="Fakes\HelLocus.fakes" />
     <None Include="GE-295 Genotypes Table.txt.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
@@ -215,6 +219,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\HelLocus\HelLocus.csproj">
+      <Project>{71042429-8778-404c-857c-bbf7eeef725b}</Project>
+      <Name>HelLocus</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LiteGL\LiteGL.csproj">
       <Project>{10369E7F-C52E-4F2A-A0F5-A2BA5B86CD19}</Project>
       <Name>LiteGL</Name>
