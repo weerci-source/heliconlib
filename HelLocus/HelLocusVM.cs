@@ -1,5 +1,6 @@
 ﻿using HelLocus.MVVM;
 using HLibCore.MVVM;
+using HLibCore.Observer;
 using HLibCore.Ordinary;
 using LiteGL.CommonSet;
 using LiteGL.Data;
@@ -326,14 +327,19 @@ namespace HelLocus
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
-                            LocusHandler.Item.AddAllele(allele);
-#endif
-
                             // Update view
                             ViewAllelies.AddNewItem(allele);
                             ViewAllelies.CommitNew();
                             ViewAllelies.MoveCurrentTo(allele);
                             InteractionMsg = new InteractionMsg { Name = "AddAlleleCommand" };
+
+                            SysMessage.Get.Start(new SysMessageInfo
+                            {
+                                MessageType = HLibCore.Observer.MessageType.AddAllele,
+                                obj = allele,
+                            });
+                            LocusHandler.Item.AddAllele(allele);
+#endif
 
                             this.Close();
                         }
@@ -386,9 +392,6 @@ namespace HelLocus
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
-                                LocusHandler.Item.EditAllele(copyAllele);
-#endif
-
                                 allele.Name = copyAllele.Name;
                                 allele.Freq = copyAllele.Freq;
 
@@ -396,6 +399,8 @@ namespace HelLocus
                                 ViewAllelies.Refresh();
                                 InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
 
+                                LocusHandler.Item.EditAllele(copyAllele);
+#endif
                                 this.Close();
                             }
                             catch (Exception ex)
@@ -440,13 +445,19 @@ namespace HelLocus
 #if TRIAL
                         new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
-                    LocusHandler.Item.DeleteAllele(allelies);
-#endif
-
                     // Update view
                     foreach (Allele item in allelies.ToList())
                         ViewAllelies.Remove(item);
                     InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
+
+                    SysMessage.Get.Start(new SysMessageInfo
+                    {
+                        MessageType = HLibCore.Observer.MessageType.DeleteAllele,
+                        obj = allelies
+
+                    });
+                    LocusHandler.Item.DeleteAllele(allelies);
+#endif
 
                 }
                 catch (Exception ex)
@@ -461,5 +472,38 @@ namespace HelLocus
 
         #endregion
 
+        public override void OnNext(SysMessageInfo value)
+        {
+            base.OnNext(value);
+            switch (value.MessageType)
+            {
+                case HLibCore.Observer.MessageType.AddAllele:
+                    {
+                        Allele allele = (Allele)value.obj;
+                        Locuses.FirstOrDefault(n => n.Id == allele.LocusId).Allelies.Add(allele);
+                    }
+                    break;
+                case HLibCore.Observer.MessageType.EditAllele:
+                    {
+                        //Allele allele = (Allele)value.obj;
+                        //var v = Locuses.FirstOrDefault(n => n.Id == allele.LocusId).Allelies.ToList()
+                        //    .FirstOrDefault(n => n.Id == allele.Id);
+                        //v = allele;
+                        
+                    }
+                    break;
+                case HLibCore.Observer.MessageType.DeleteAllele:
+                    {
+                        List<Allele> allele = (List<Allele>)value.obj;
+                       
+                        // Update view
+                        foreach (Allele item in allele)
+                            Locuses.FirstOrDefault(n=>n.Id == item.LocusId).Allelies.Remove(item);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 }

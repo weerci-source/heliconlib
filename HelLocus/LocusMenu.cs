@@ -96,7 +96,7 @@ namespace HelLocus
                         if (cnt == 2)
                             return allelies.Average((n) => n.Freq);
                         if (cnt % 2 == 0)
-                            return allelies.ElementAt(cnt / 2).Freq * allelies.ElementAt(cnt / 2 + 1).Freq / 2;
+                            return (allelies.ElementAt(cnt / 2 - 1).Freq + allelies.ElementAt(cnt / 2).Freq) / 2;
                         else
                             return allelies.ElementAt(cnt / 2 + 1).Freq;
                             default:
