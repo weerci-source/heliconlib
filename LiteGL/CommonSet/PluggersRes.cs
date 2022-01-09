@@ -574,5 +574,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string calc_view_exp { get; set; } = "Экспоненциальный";
 
+        /// <summary>
+        /// From base, Из базы
+        /// </summary>
+        public static string calc_from_base { get; set; } = "Из базы";
+
     }
 }

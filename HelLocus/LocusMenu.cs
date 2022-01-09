@@ -83,27 +83,12 @@ namespace HelLocus
         {
             if (obj is Tuple<string, Locus> t && t.Item1 == "calc_avg")
             {
-                switch (Common.Settings.CalcAvg)
-                {
-                    case 1: // Average
-                        return t.Item2.Allelies.Average(n => n.Freq);
-                    case 2: // Median
-                        IOrderedEnumerable<Allele> allelies = t.Item2.Allelies.OrderBy(n => n.Freq);
-                        int cnt = allelies.Count();
-                        
-                        if (cnt == 1)
-                            return allelies.ElementAt(0).Freq;
-                        if (cnt == 2)
-                            return allelies.Average((n) => n.Freq);
-                        if (cnt % 2 == 0)
-                            return (allelies.ElementAt(cnt / 2 - 1).Freq + allelies.ElementAt(cnt / 2).Freq) / 2;
-                        else
-                            return allelies.ElementAt(cnt / 2 ).Freq;
-                            default:
-                        return 1;
-                }
+                if (t.Item2.Allelies.Count == 0)
+                    return 1;
+
+                return Mutations.Locus(t.Item2.Id);
             }
-            return 1;
+            return 0;
         }
     }
 }

@@ -103,6 +103,7 @@ namespace LiteGLTests.Compute
             #endregion
 
             #region Вероятность и отношение с учетом мутаций
+            
             Pluggers.HelMenus.Add(new LocusMenu());
 
             Project project = Project.Get;

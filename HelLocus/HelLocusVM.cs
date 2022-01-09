@@ -333,12 +333,13 @@ namespace HelLocus
                             ViewAllelies.MoveCurrentTo(allele);
                             InteractionMsg = new InteractionMsg { Name = "AddAlleleCommand" };
 
+                            LocusHandler.Item.AddAllele(allele);
                             SysMessage.Get.Start(new SysMessageInfo
                             {
                                 MessageType = HLibCore.Observer.MessageType.AddAllele,
                                 obj = allele,
                             });
-                            LocusHandler.Item.AddAllele(allele);
+                            
 #endif
 
                             this.Close();
@@ -400,6 +401,11 @@ namespace HelLocus
                                 InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
 
                                 LocusHandler.Item.EditAllele(copyAllele);
+                                SysMessage.Get.Start(new SysMessageInfo
+                                {
+                                    MessageType = HLibCore.Observer.MessageType.EditAllele,
+                                    obj = allele,
+                                });
 #endif
                                 this.Close();
                             }
@@ -450,13 +456,13 @@ namespace HelLocus
                         ViewAllelies.Remove(item);
                     InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 
+                    LocusHandler.Item.DeleteAllele(allelies);
                     SysMessage.Get.Start(new SysMessageInfo
                     {
                         MessageType = HLibCore.Observer.MessageType.DeleteAllele,
                         obj = allelies
 
                     });
-                    LocusHandler.Item.DeleteAllele(allelies);
 #endif
 
                 }
@@ -477,29 +483,10 @@ namespace HelLocus
             base.OnNext(value);
             switch (value.MessageType)
             {
-                case HLibCore.Observer.MessageType.AddAllele:
-                    {
-                        Allele allele = (Allele)value.obj;
-                        Locuses.FirstOrDefault(n => n.Id == allele.LocusId).Allelies.Add(allele);
-                    }
-                    break;
                 case HLibCore.Observer.MessageType.EditAllele:
-                    {
-                        //Allele allele = (Allele)value.obj;
-                        //var v = Locuses.FirstOrDefault(n => n.Id == allele.LocusId).Allelies.ToList()
-                        //    .FirstOrDefault(n => n.Id == allele.Id);
-                        //v = allele;
-                        
-                    }
-                    break;
                 case HLibCore.Observer.MessageType.DeleteAllele:
-                    {
-                        List<Allele> allele = (List<Allele>)value.obj;
-                       
-                        // Update view
-                        foreach (Allele item in allele)
-                            Locuses.FirstOrDefault(n=>n.Id == item.LocusId).Allelies.Remove(item);
-                    }
+                case HLibCore.Observer.MessageType.AddAllele:
+                    Mutations.Load();
                     break;
                 default:
                     break;
