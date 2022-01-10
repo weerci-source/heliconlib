@@ -112,7 +112,7 @@ namespace LiteGLTests.Compute
             ct.Clear();
             
             // Вероятность случайного совпадения с учетом мутаций
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок"); 
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
             cm.Compute(ct);
