@@ -126,13 +126,22 @@ namespace HelLocus
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
                             LocusHandler.Item.Add(locus);
-#endif
 
-
+                            if (Common.Settings.CalcAvg == 5)
+                            {
+                                Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
+                            }
+                            
+                            SysMessage.Get.Start(new SysMessageInfo
+                            {
+                                MessageType = HLibCore.Observer.MessageType.AddLocus,
+                                obj = locus,
+                            });
                             // Update view
                             Locuses.Add(locus);
                             ViewLocuses.MoveCurrentTo(locus);
                             InteractionMsg = new InteractionMsg { Name = "AddLocusCommand" };
+#endif
 
                             this.Close();
                         }
@@ -186,7 +195,20 @@ namespace HelLocus
                                 copyLocus.MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ','));
                                 copyLocus.Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population;
                                 //copyLocus.Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
+                                
                                 LocusHandler.Item.Edit(copyLocus);
+
+                                if (Common.Settings.CalcAvg == 5)
+                                {
+                                    Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
+                                }
+
+                                SysMessage.Get.Start(new SysMessageInfo
+                                {
+                                    MessageType = HLibCore.Observer.MessageType.EditLocus,
+                                    obj = copyLocus,
+                                });
+
 #endif
 
 
@@ -486,6 +508,8 @@ namespace HelLocus
                 case HLibCore.Observer.MessageType.EditAllele:
                 case HLibCore.Observer.MessageType.DeleteAllele:
                 case HLibCore.Observer.MessageType.AddAllele:
+                case HLibCore.Observer.MessageType.AddLocus:
+                case HLibCore.Observer.MessageType.EditLocus:
                     Mutations.Load();
                     break;
                 default:

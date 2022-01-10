@@ -17,6 +17,8 @@ namespace LiteGL.Converters
     {
         public static ProfileNameWithCountPersonConverter ProfileNameWithCountPersonConverter { get; } = new ProfileNameWithCountPersonConverter();
 
+        public static ConvertMutantIsReadOnly ConvertMutantIsReadOnly { get; } = new ConvertMutantIsReadOnly();
+
         /// <summary>
         /// Converts bool to visible, if bool, then visible, otherwise collapsed
         /// </summary>
@@ -43,7 +45,18 @@ namespace LiteGL.Converters
 
         public static AccessLevelToVisibilityConverter AccessLevelToVisibilityConverter { get; } = new AccessLevelToVisibilityConverter();
     }
-
+    
+    public class ConvertMutantIsReadOnly : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (int)value != 5;
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
     public class ConvertBoolToVisible : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

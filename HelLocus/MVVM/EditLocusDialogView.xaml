@@ -7,6 +7,7 @@
              xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
              mc:Ignorable="d" 
              xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
+             xmlns:cnv="clr-namespace:LiteGL.Converters;assembly=LiteGL"                 
              xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
              xmlns:mvvm="clr-namespace:HLibCore.MVVM;assembly=LiteGL"
              ext:WpfExtensions.WithParent="290"
@@ -65,11 +66,11 @@
             <TextBox 
                 Grid.Row="2" 
                 Grid.Column="1" 
-                Text="{Binding Mutant}" 
+                Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                 MinWidth="70" 
                 HorizontalAlignment="Right"
                 TextAlignment="Right"
-                IsReadOnly="True"
+                IsReadOnly="{Binding Source={x:Static cs:Common.Settings}, Path=CalcAvg, Converter={x:Static cnv:Converters.ConvertMutantIsReadOnly}}"
                 Template="{StaticResource TextBoxWithError}"/>
 
             <CheckBox 

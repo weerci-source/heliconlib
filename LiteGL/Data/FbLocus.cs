@@ -252,6 +252,17 @@ namespace LiteGL.Data
             }
         }
 
+        public void UpdateMutation(Locus locus, double mut)
+        {
+            using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
+            {
+                cmd.CommandText = "update locus set mutant = @mutant where id = @id";
+                cmd.Parameters.Add("@id", DbType.UInt32).Value = locus.Id;
+                cmd.Parameters.Add("@mutant", DbType.Double).Value = mut;
+                int i = cmd.ExecuteNonQuery();
+            }
+        }
+
         /// <summary>
         /// Изменение порядка сортировки локусов
         /// </summary>
