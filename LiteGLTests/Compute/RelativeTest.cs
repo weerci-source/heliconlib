@@ -105,6 +105,7 @@ namespace LiteGLTests.Compute
             #region Вероятность и отношение с учетом мутаций
             
             Pluggers.HelMenus.Add(new LocusMenu());
+            Common.Settings.CalcAvg = 5;
 
             Project project = Project.Get;
             project.Clear();
@@ -186,6 +187,8 @@ namespace LiteGLTests.Compute
             #region Ребенок с мутацией по предполагаемому родителю и по известному родителю
 
             CommonSettings.Get.MutationCount = 5;
+            Pluggers.HelMenus.Add(new LocusMenu());
+            Common.Settings.CalcAvg = 5;
 
             Project project = Project.Get;
             project.Clear();
@@ -200,11 +203,20 @@ namespace LiteGLTests.Compute
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
             
-            CommonSettings.Get.MutationCount = 2;
             
             Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
             Assert.AreEqual("4,416E-025", ct.Reverse.ToString("E3"));
             Assert.AreEqual("1,449E+008", ct.LR.ToString("E3"));
+
+            Common.Settings.CalcAvg = 1;
+            ct.Clear();
+            cm.Compute(ct);
+
+            Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,416E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,449E+008", ct.LR.ToString("E3"));
+            
+            CommonSettings.Get.MutationCount = 2;
 
             #endregion
 
