@@ -151,5 +151,9 @@ namespace HLibCore.Observer
         /// Извещение об изменении свойств программы
         /// </summary>
         EditSetting,
+        /// <summary>
+        /// ИЗвещение о том, что мутация для локуса установленна в значение = 1
+        /// </summary>
+        ClearMutation,
     }
 }

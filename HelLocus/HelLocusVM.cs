@@ -211,7 +211,6 @@ namespace HelLocus
 
 #endif
 
-
                                 locus.Name = copyLocus.Name;
                                 locus.AllowCalc = copyLocus.AllowCalc;
                                 locus.MinFreq = copyLocus.MinFreq;
@@ -510,6 +509,7 @@ namespace HelLocus
                 case HLibCore.Observer.MessageType.AddAllele:
                 case HLibCore.Observer.MessageType.AddLocus:
                 case HLibCore.Observer.MessageType.EditLocus:
+                case HLibCore.Observer.MessageType.ClearMutation:
                     Mutations.Load();
                     break;
                 default:

@@ -57,21 +57,31 @@
                 Grid.Column="1" 
                 Text="{Binding MinFreq, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True }" 
                 Template="{StaticResource TextBoxWithError}"/>
-
             <TextBlock 
                 Grid.Row="2" 
                 Grid.ColumnSpan="2" 
                 Text="{x:Static cs:PluggersRes.locus_dlg_mutant}" 
                 Style="{StaticResource TextBlock14}"/>
-            <TextBox 
+            <StackPanel        
+                Margin="0 0 6 0"
                 Grid.Row="2" 
-                Grid.Column="1" 
-                Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
-                MinWidth="70" 
-                HorizontalAlignment="Right"
-                TextAlignment="Right"
-                IsReadOnly="{Binding Source={x:Static cs:Common.Settings}, Path=CalcAvg, Converter={x:Static cnv:Converters.ConvertMutantIsReadOnly}}"
-                Template="{StaticResource TextBoxWithError}"/>
+                Grid.Column="1"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right">
+                <TextBox 
+                    Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                    MinWidth="70" 
+                    TextAlignment="Right"
+                    IsReadOnly="{Binding Source={x:Static cs:Common.Settings}, Path=CalcAvg, Converter={x:Static cnv:Converters.ConvertMutantIsReadOnly}}"
+                    Template="{StaticResource TextBoxWithError}"/>
+                <Button 
+                    Width="18"
+                    Height="18"
+                    HorizontalAlignment="Right"
+                    Command="{Binding MutationClearCommand}">
+                    <Image Source="/LiteGL;Component/img/Clear_32.png" />
+                </Button>
+            </StackPanel>
 
             <CheckBox 
                 Grid.Row="3" 

@@ -160,7 +160,7 @@ namespace Settings
 
         #region Colors
 
-        private bool IsChanged;
+        //private bool IsChanged;
 
         /// <summary>
         /// Цвет для профиля загруженного из файла

@@ -1,5 +1,7 @@
 ﻿using HLibCore.MVVM;
+using HLibCore.Observer;
 using HLibCore.Ordinary;
+using LiteGL.Data;
 using LiteGL.Model;
 using System;
 using System.Collections.ObjectModel;
@@ -19,6 +21,7 @@ namespace HelLocus.MVVM
         }
         public EditLocusDialogVM(Locus locus)
         {
+            _LocusId = locus.Id;
             _LocusName = locus.Name;
             _MinFreq = locus.MinFreq.ToString();
             _Mutant = locus.Mutant.ToString("0.0000");
@@ -39,6 +42,8 @@ namespace HelLocus.MVVM
 
         public ListCollectionView ViewPopulations { get; set; }
         public ObservableCollection<Population> Populations { get; set; } = Population.Load();
+
+        private int _LocusId;
 
         private string _LocusName = String.Empty;
         /// <summary>
@@ -121,6 +126,17 @@ namespace HelLocus.MVVM
             obj =>
             {
                 AllowCalculate = (bool)obj;
+            }));
+
+        private RelayCommand _MutationClearCommand;
+        public RelayCommand MutationClearCommand => _MutationClearCommand ?? (_MutationClearCommand = new RelayCommand(
+            obj =>
+            {
+                Fb.Locus.MutationClear(_LocusId);
+                SysMessage.Get.Start(new SysMessageInfo
+                {
+                    MessageType = MessageType.ClearMutation
+                });
             }));
 
         #endregion

@@ -112,6 +112,16 @@ namespace LiteGL.Data
             }
         }
 
+        public void MutationClear(int locusId)
+        {
+            using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
+            {
+                cmd.CommandText = "update locus set mutant = 1 where id = @id";
+                cmd.Parameters.Add("@id", DbType.UInt32).Value = locusId;
+                cmd.ExecuteNonQuery();
+            }
+        }
+
         /// <summary>
         /// Загружает список локусов из базы
         /// </summary>
