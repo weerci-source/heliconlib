@@ -47,6 +47,19 @@ namespace Build
 
         }
 
+        internal static void DecriptDb(Common c)
+        {
+            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDir}\ld;Password={c.DbKey}"))
+            {
+                connect.Open();
+                string hash = GetHash($@"{c.OutDir}\LiteGL.exe");
+                SQLiteCommand command = new SQLiteCommand($"PRAGMA rekey = '';", connect);
+
+                int i = command.ExecuteNonQuery();
+                connect.Dispose();
+            }
+        }
+
         internal static void EncryptDbAndCrc(Common c)
         {
             using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDir}\ld;"))

@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Build
 {
@@ -11,40 +8,62 @@ namespace Build
     {
         static void Main(string[] args)
         {
+            List<string> list = new List<string>();
+            if (args.Length == 0)
+                list.Add("");
+            else
+                list.Add(args[0]);
+
             try
             {
-                Console.WriteLine("Load settings from file setting.ini");
-                Common set = Common.Init("setting.ini");
+                switch (list[0].ToLower())
+                {
+                    case "decript":
+                        Console.WriteLine("База данных разархивируется.");
 
-                Console.WriteLine("Clear output directory");
-                if (Directory.Exists(set.OutDir))
-                    Directory.Delete(set.OutDir, true);
-                DirectoryInfo di = Directory.CreateDirectory(set.OutDir);
-                Directory.CreateDirectory($"{di.FullName}\\plugs");
+                        Common.DecriptDb(Common.Init("setting.ini"));
 
-                Console.WriteLine("Устанавливается очередная версия программы");
-                Common.SetVersion(set);
+                        Console.WriteLine("Дешифровка базы данных прошла успешно. Press any key.");
 
-                Console.WriteLine("Устанавливается ключ доступа к базе");
-                Common.SetKey(set);
+                        break;
+                    default:
+                        {
+                            Console.WriteLine("Load settings from file setting.ini");
+                            Common set = Common.Init("setting.ini");
 
-                Console.WriteLine("Компилируется Release версия");
-                Common.Compile(set);
+                            Console.WriteLine("Clear output directory");
+                            if (Directory.Exists(set.OutDir))
+                                Directory.Delete(set.OutDir, true);
+                            DirectoryInfo di = Directory.CreateDirectory(set.OutDir);
+                            Directory.CreateDirectory($"{di.FullName}\\plugs");
 
-                Console.WriteLine("Файлы копируются в итоговую директорию");
-                Common.CopyProjectFile(set);
+                            Console.WriteLine("Устанавливается очередная версия программы");
+                            Common.SetVersion(set);
 
-                Console.WriteLine("База данных шифруется и в базе сохраняется hash exe-шника");
-                Common.EncryptDbAndCrc(set);
+                            Console.WriteLine("Устанавливается ключ доступа к базе");
+                            Common.SetKey(set);
 
-                Console.WriteLine("Программа добавляется в архив");
-                Common.AddToZip(set);
+                            Console.WriteLine("Компилируется Release версия");
+                            Common.Compile(set);
 
-                Console.WriteLine("Построение завершено успешно. Press any key.");
+                            Console.WriteLine("Файлы копируются в итоговую директорию");
+                            Common.CopyProjectFile(set);
+
+                            Console.WriteLine("База данных шифруется и в базе сохраняется hash exe-шника");
+                            Common.EncryptDbAndCrc(set);
+
+                            Console.WriteLine("Программа добавляется в архив");
+                            Common.AddToZip(set);
+
+                            Console.WriteLine("Построение завершено успешно. Press any key.");
+
+                        }
+                        break;
+                }
             }
             catch (Exception err)
             {
-                Console.WriteLine("Построение завершено с ошибками:");
+                Console.WriteLine("Работа завершена с ошибками:");
                 Console.WriteLine(err.Message + "\r\n" + err.StackTrace);
                 Console.WriteLine("Press any key");
             }
