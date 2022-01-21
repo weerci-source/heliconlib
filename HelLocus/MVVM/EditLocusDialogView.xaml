@@ -78,8 +78,11 @@
                     Width="18"
                     Height="18"
                     HorizontalAlignment="Right"
-                    Command="{Binding MutationClearCommand}">
-                    <Image Source="/LiteGL;Component/img/Clear_32.png" />
+                    Command="{Binding MutationClearCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                    <Image 
+                        Source="/LiteGL;Component/img/Clear_32.png" 
+                        ToolTip="{x:Static cs:PluggersRes.locus_edit_allele}"/>
                 </Button>
             </StackPanel>
 

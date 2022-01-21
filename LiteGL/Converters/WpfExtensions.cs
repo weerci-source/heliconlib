@@ -62,7 +62,7 @@ namespace LiteGL.Converters
         }
 
         /// <summary>
-        /// An extension for the allele class showing that the allele is at the locus of the mixture
+        /// An extension for the allele class showing that the allele is at the locus of the blend
         /// </summary>
         public static readonly DependencyProperty IsMatchedAlleleProperty = DependencyProperty.RegisterAttached(
             "IsMatchedAllele",
@@ -79,6 +79,22 @@ namespace LiteGL.Converters
             return (bool)element.GetValue(IsMatchedAlleleProperty);
         }
 
-
+        /// <summary>
+        /// Locus extension showing that the mutation frequency for the locus is entered manually, and its own
+        /// </summary>
+        public static readonly DependencyProperty IsOwnMutantProperty = DependencyProperty.RegisterAttached(
+            "IsOwnMutant",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false)
+        );
+        public static void SetIsOwnMutant(UIElement element, bool value)
+        {
+            element.SetValue(IsMatchedAlleleProperty, value);
+        }
+        public static bool GetIsOwnMutant(UIElement element)
+        {
+            return (bool)element.GetValue(IsMatchedAlleleProperty);
+        }
     }
 }

@@ -579,5 +579,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string calc_from_base { get; set; } = "Из базы";
 
+        /// <summary>
+        /// Reset the manually entered mutation frequency, Сбросить, введенную вручную частоту мутации
+        /// </summary>
+        public static string locus_clear_mutation { get; set; } = "Сбросить, введенную вручную частоту мутации";
+
     }
 }

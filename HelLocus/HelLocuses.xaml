@@ -123,7 +123,8 @@
                 Command="{Binding DeleteAlleleCommand}"
                 CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItems}"
                 ToolTip="{x:Static cs:PluggersRes.locus_del_allele}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" HorizontalAlignment="Left">
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                HorizontalAlignment="Left">
                 <Image Source="/LiteGL;Component/img/Delete.ico" />
             </Button>
         </DockPanel>
