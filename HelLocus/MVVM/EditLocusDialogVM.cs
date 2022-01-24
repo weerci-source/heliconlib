@@ -21,7 +21,7 @@ namespace HelLocus.MVVM
         }
         public EditLocusDialogVM(Locus locus)
         {
-            _LocusId = locus.Id;
+            LocusId = locus.Id;
             _LocusName = locus.Name;
             _MinFreq = locus.MinFreq.ToString();
             _Mutant = locus.Mutant.ToString("0.0000");
@@ -43,7 +43,7 @@ namespace HelLocus.MVVM
         public ListCollectionView ViewPopulations { get; set; }
         public ObservableCollection<Population> Populations { get; set; } = Population.Load();
 
-        private int _LocusId;
+        public int LocusId { get; set; }
 
         private string _LocusName = String.Empty;
         /// <summary>
@@ -132,7 +132,7 @@ namespace HelLocus.MVVM
         public RelayCommand MutationClearCommand => _MutationClearCommand ?? (_MutationClearCommand = new RelayCommand(
             obj =>
             {
-                Fb.Locus.MutationClear(_LocusId);
+                Fb.Locus.MutationClear(LocusId);
                 SysMessage.Get.Start(new SysMessageInfo
                 {
                     MessageType = MessageType.ClearMutation

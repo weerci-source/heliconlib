@@ -9,7 +9,7 @@ namespace HelLocus
 {
     public static class Mutations
     {
-        private static Dictionary<int, Tuple<double, double, double>> _Dic = new Dictionary<int, Tuple<double, double, double>>();
+        private static readonly Dictionary<int, Tuple<double, double, double, bool>> _Dic = new Dictionary<int, Tuple<double, double, double, bool>>();
         static Mutations()
         {
             Load();
@@ -30,7 +30,7 @@ namespace HelLocus
                             r["mutant"] == DBNull.Value ? 1 : Convert.ToDouble(r["mutant"])));
             }
 
-            foreach (Tuple<int, double, double, double> item in (from l in la
+            foreach (Tuple<int, double, double, double, bool> item in (from l in la
                                                  group l by new
                                                  {
                                                      l.Item1
@@ -40,9 +40,10 @@ namespace HelLocus
                                                          mutation.Key.Item1,
                                                          getMutation(mutation, 1),
                                                          getMutation(mutation, 2),
-                                                         getMutation(mutation, 0)
+                                                         getMutation(mutation, 0),
+                                                         mutation.Select(n=>n.Item3).First() == 1
                                                          )))
-                _Dic.Add(item.Item1, Tuple.Create(item.Item2, item.Item3, item.Item4));
+                _Dic.Add(item.Item1, Tuple.Create(item.Item2, item.Item3, item.Item4, item.Item5));
         }
 
         private static double getMutation(IGrouping<object, Tuple<int, double, double>> mutation, int index = 0)
@@ -68,18 +69,31 @@ namespace HelLocus
             }
         }
 
-        public static double Locus(int index)
+        /// <summary>
+        /// Возвращает частоту мутации локуса, в зависимости от настроек Common.Settings.CalcAvg
+        /// </summary>
+        /// <param name="locusId">Id локуса в базе данных</param>
+        /// Item1 - среднее значение
+        /// Item2 - медиана
+        /// Item3 - значение из базы данных
+        /// Item4 - IsCalculate - ture - если значение вычисляется, fasle - если значение взято из базы данных
+        /// <returns>Значение вероятности мутации локуса</returns>
+        public static double Locus(int locusId)
         {
             switch (Common.Settings.CalcAvg)
             {
                 case 1:
-                    return _Dic[index].Item1;
+                    return _Dic[locusId].Item1;
                 case 2:
-                    return _Dic[index].Item2;   
+                    return _Dic[locusId].Item2;   
                 default:
-                    return _Dic[index].Item3;
+                    return _Dic[locusId].Item3;
             }
-            
         }
+
+        /// <summary>
+        /// Возвращает словарь с частотами мутацйи локусов
+        /// </summary>
+        public static Dictionary<int, Tuple<double, double, double, bool>> Dic => _Dic;
     }
 }

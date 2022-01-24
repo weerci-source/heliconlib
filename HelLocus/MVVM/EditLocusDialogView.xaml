@@ -8,7 +8,6 @@
              mc:Ignorable="d" 
              xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
              xmlns:cnv="clr-namespace:LiteGL.Converters;assembly=LiteGL"                 
-             xmlns:res="clr-namespace:HLibCore.Ordinary;assembly=LiteGL"
              xmlns:mvvm="clr-namespace:HLibCore.MVVM;assembly=LiteGL"
              ext:WpfExtensions.WithParent="290"
              Help="locus_id.html"
@@ -19,6 +18,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/HelLocus;component/HelLocusDic.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
@@ -47,7 +47,6 @@
                 x:Name="textBoxLocusName" 
                 Text="{Binding LocusName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                 Template="{StaticResource TextBoxWithError}"/>
-
             <TextBlock 
                 Grid.Row="1" 
                 Text="{x:Static cs:PluggersRes.locus_dlg_min_freq}" 
@@ -71,18 +70,23 @@
                 <TextBox 
                     Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
                     MinWidth="70" 
+                    Margin="0 0 -6 0"
                     TextAlignment="Right"
                     IsReadOnly="{Binding Source={x:Static cs:Common.Settings}, Path=CalcAvg, Converter={x:Static cnv:Converters.ConvertMutantIsReadOnly}}"
                     Template="{StaticResource TextBoxWithError}"/>
                 <Button 
-                    Width="18"
-                    Height="18"
+                    Width="26"
+                    Height="26"
                     HorizontalAlignment="Right"
+                    Margin="4 0 -6 0"
                     Command="{Binding MutationClearCommand}"
+                    Visibility="{Binding LocusId, Converter={StaticResource mutationClearVisible}}"
+                    IsEnabled="{Binding LocusId, Converter={StaticResource mutationConvert}}"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                     <Image 
-                        Source="/LiteGL;Component/img/Clear_32.png" 
-                        ToolTip="{x:Static cs:PluggersRes.locus_edit_allele}"/>
+                        Stretch="Fill"
+                        Source="/LiteGL;Component/img/Delete.png" 
+                        ToolTip="{x:Static cs:PluggersRes.locus_clear_mutation}"/>
                 </Button>
             </StackPanel>
 
