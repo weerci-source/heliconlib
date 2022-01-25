@@ -114,12 +114,14 @@ namespace HelLocus
                         Mouse.OverrideCursor = Cursors.Wait;
                         try
                         {
+                            EditLocusDialogVM editLocusForm = (EditLocusDialogVM)sender;
+
                             Locus locus = new Locus()
                             {
-                                Name = ((EditLocusDialogVM)sender).LocusName,
-                                AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate,
-                                MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ',')),
-                                Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population,
+                                Name = editLocusForm.LocusName,
+                                AllowCalc = editLocusForm.AllowCalculate,
+                                MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ',')),
+                                Population = editLocusForm.ViewPopulations.CurrentItem as Population,
                                 //Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
                             };
 #if TRIAL
@@ -127,16 +129,14 @@ namespace HelLocus
 #else
                             LocusHandler.Item.Add(locus);
 
-                            if (Common.Settings.CalcAvg == 5)
-                            {
-                                Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
-                            }
-                            
+                            Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
+
                             SysMessage.Get.Start(new SysMessageInfo
                             {
                                 MessageType = HLibCore.Observer.MessageType.AddLocus,
                                 obj = locus,
                             });
+
                             // Update view
                             Locuses.Add(locus);
                             ViewLocuses.MoveCurrentTo(locus);
@@ -186,22 +186,29 @@ namespace HelLocus
                             {
                                 // copying the object in case the method UpdateDb throws an exception
                                 Locus copyLocus = locus.ShallowCopy;
+                                EditLocusDialogVM editLocusForm = (EditLocusDialogVM)sender;
 
 #if TRIAL
                                 new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
-                                copyLocus.Name = ((EditLocusDialogVM)sender).LocusName;
-                                copyLocus.AllowCalc = ((EditLocusDialogVM)sender).AllowCalculate;
-                                copyLocus.MinFreq = Convert.ToDouble(((EditLocusDialogVM)sender).MinFreq.Replace('.', ','));
-                                copyLocus.Population = ((EditLocusDialogVM)sender).ViewPopulations.CurrentItem as Population;
-                                //copyLocus.Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
-                                
+                                copyLocus.Name = editLocusForm.LocusName;
+                                copyLocus.AllowCalc = editLocusForm.AllowCalculate;
+                                copyLocus.MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','));
+                                copyLocus.Population = editLocusForm.ViewPopulations.CurrentItem as Population;
+
                                 LocusHandler.Item.Edit(copyLocus);
 
-                                if (Common.Settings.CalcAvg == 5)
+                                if (editLocusForm.IsCleared)
                                 {
-                                    Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
+                                    Fb.Locus.MutationClear(locus.Id);
+                                    SysMessage.Get.Start(new SysMessageInfo
+                                    {
+                                        MessageType = HLibCore.Observer.MessageType.ClearMutation,
+                                        obj = locus,
+                                    });
                                 }
+                                else
+                                    Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
 
                                 SysMessage.Get.Start(new SysMessageInfo
                                 {
@@ -215,7 +222,6 @@ namespace HelLocus
                                 locus.AllowCalc = copyLocus.AllowCalc;
                                 locus.MinFreq = copyLocus.MinFreq;
                                 locus.Population = copyLocus.Population;
-                                //locus.Mutant = copyLocus.Mutant;
 
                                 // Update view
                                 ViewLocuses.Refresh();
@@ -360,7 +366,7 @@ namespace HelLocus
                                 MessageType = HLibCore.Observer.MessageType.AddAllele,
                                 obj = allele,
                             });
-                            
+
 #endif
 
                             this.Close();

@@ -65,7 +65,7 @@ namespace HelLocus
                     else
                         return value.ElementAt(cnt / 2);
                 default:
-                    return mutation.Select(n => n.Item3).First();
+                    return mutation.Select(n => n.Item3).First(); ;
             }
         }
 
@@ -73,22 +73,44 @@ namespace HelLocus
         /// Возвращает частоту мутации локуса, в зависимости от настроек Common.Settings.CalcAvg
         /// </summary>
         /// <param name="locusId">Id локуса в базе данных</param>
+        /// /// <param name="fromBase">Если true - возвращает то значение параметра, которое сохранено в базе данных</param>
         /// Item1 - среднее значение
         /// Item2 - медиана
         /// Item3 - значение из базы данных
         /// Item4 - IsCalculate - ture - если значение вычисляется, fasle - если значение взято из базы данных
         /// <returns>Значение вероятности мутации локуса</returns>
-        public static double Locus(int locusId)
+        public static double Locus(int locusId, bool calc = false)
         {
-            switch (Common.Settings.CalcAvg)
+            if (locusId == 0)
+                return 1;
+
+            if (calc)
             {
-                case 1:
-                    return _Dic[locusId].Item1;
-                case 2:
-                    return _Dic[locusId].Item2;   
-                default:
-                    return _Dic[locusId].Item3;
+                switch (Common.Settings.CalcAvg)
+                {
+                    case 1:
+                        return _Dic[locusId].Item1;
+                    case 2:
+                        return _Dic[locusId].Item2;
+                    default:
+                        return 1;
+                }
             }
+
+            if (_Dic[locusId].Item4)
+            {
+                switch (Common.Settings.CalcAvg)
+                {
+                    case 1:
+                        return _Dic[locusId].Item1;
+                    case 2:
+                        return _Dic[locusId].Item2;
+                    default:
+                        return _Dic[locusId].Item3;
+                }
+            }
+            else
+                return _Dic[locusId].Item3;
         }
 
         /// <summary>

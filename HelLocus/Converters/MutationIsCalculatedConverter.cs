@@ -17,7 +17,7 @@ namespace HelLocus.Converters
         /// <returns>Если значение мутации вычисляемое - false, иначе - true</returns>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is int locusId)
+            if (value is int locusId && locusId != 0)
                 return !Mutations.Dic[locusId].Item4;
 
             return false;

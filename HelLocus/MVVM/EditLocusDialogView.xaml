@@ -68,11 +68,10 @@
                 Orientation="Horizontal"
                 HorizontalAlignment="Right">
                 <TextBox 
-                    Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
+                    Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, StringFormat={}{0:#.###}}" 
                     MinWidth="70" 
                     Margin="0 0 -6 0"
                     TextAlignment="Right"
-                    IsReadOnly="{Binding Source={x:Static cs:Common.Settings}, Path=CalcAvg, Converter={x:Static cnv:Converters.ConvertMutantIsReadOnly}}"
                     Template="{StaticResource TextBoxWithError}"/>
                 <Button 
                     Width="26"

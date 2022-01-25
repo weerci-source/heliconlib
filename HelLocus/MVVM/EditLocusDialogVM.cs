@@ -114,6 +114,7 @@ namespace HelLocus.MVVM
             }
         }
 
+        public bool IsCleared;
         #endregion
 
         #region Command
@@ -132,11 +133,8 @@ namespace HelLocus.MVVM
         public RelayCommand MutationClearCommand => _MutationClearCommand ?? (_MutationClearCommand = new RelayCommand(
             obj =>
             {
-                Fb.Locus.MutationClear(LocusId);
-                SysMessage.Get.Start(new SysMessageInfo
-                {
-                    MessageType = MessageType.ClearMutation
-                });
+                Mutant = Mutations.Locus(LocusId, true).ToString("0.0000");
+                IsCleared = true;
             }));
 
         #endregion

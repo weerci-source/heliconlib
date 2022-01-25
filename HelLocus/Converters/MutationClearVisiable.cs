@@ -9,8 +9,9 @@ namespace HelLocus.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if (value is int locusId)
+            if (value is int locusId && locusId != 0)
                 return Mutations.Dic[locusId].Item4 ? Visibility.Collapsed : Visibility.Visible;
+            
             return Visibility.Collapsed;
         }
 

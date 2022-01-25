@@ -83,9 +83,6 @@ namespace HelLocus
         {
             if (obj is Tuple<string, Locus> t && t.Item1 == "calc_avg")
             {
-                if (t.Item2.Allelies.Count == 0)
-                    return 1;
-
                 return Mutations.Locus(t.Item2.Id);
             }
             return 0;
