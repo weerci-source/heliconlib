@@ -26,25 +26,25 @@ namespace LiteGL.ViewModels.Tests
             cognationVM.SelectedChild.Execute(cognationVM._Profiles.Where(n => n.Name == "rebenok").FirstOrDefault());
             cognationVM.PresenterView.MoveCurrentToLast();
             CognationPresenter cp = (CognationPresenter)cognationVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,630E+036", cp.DirectR.ToString("E3"));
+            Assert.AreEqual("1,201E+036", cp.DirectR.ToString("E3"));
 
             //Ребенок и один предполпгпемый родитель
             cognationVM.SelectedFirstParent.Execute(cognationVM._Profiles.Where(n => n.Name == "mama").FirstOrDefault());
             cognationVM.PresenterView.MoveCurrentToLast();
             cp = (CognationPresenter)cognationVM.PresenterView.CurrentItem;
-            Assert.AreEqual("3,191E+008", cp.DirectR.ToString("E3"));
+            Assert.AreEqual("3,465E+008", cp.DirectR.ToString("E3"));
 
             // Два предполагаемых родителя
             cognationVM.SelectedSecondParent.Execute(cognationVM._Profiles.Where(n => n.Name == "papa").FirstOrDefault());
             cognationVM.PresenterView.MoveCurrentToLast();
             cp = (CognationPresenter)cognationVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,666E+024", cp.DirectR.ToString("E3"));
+            Assert.AreEqual("1,271E+024", cp.DirectR.ToString("E3"));
 
             // Один известный и один предполагаемый родитель
             cognationVM.CheckKnown.Execute(true);
             cognationVM.PresenterView.MoveCurrentToLast();
             cp = (CognationPresenter)cognationVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,832E+014", cp.DirectR.ToString("E3"));
+            Assert.AreEqual("1,253E+014", cp.DirectR.ToString("E3"));
         }
 
         [TestMethod]
@@ -81,8 +81,8 @@ namespace LiteGL.ViewModels.Tests
             Profile second = profiles.Where(n => n.Name == "Face-2").FirstOrDefault();
 
             List<CognationPresenter> res = CognationPresenter.Build(child, first, second, false, false);
-            Assert.AreEqual("1,913E-004", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("5,227E+003", res[res.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("7,650E-005", res[res.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("1,307E+004", res[res.Count - 1].DirectRR.ToString("E3"));
 
         }
 
@@ -102,14 +102,14 @@ namespace LiteGL.ViewModels.Tests
             // Устанавливаем расчет с приоритетом P min
             Common.Settings.Pmin = true;
             List<CognationPresenter> res = CognationPresenter.Build(child, first, second, false, false);
-            Assert.AreEqual("5,936E-007", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("1,685E+006", res[res.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("1,006E-007", res[res.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("9,942E+006", res[res.Count - 1].DirectRR.ToString("E3"));
 
             // Устанавливаем расчет с приоритетом для частот из базы
             Common.Settings.Pmin = false;
             res = CognationPresenter.Build(child, first, second, false, false);
-            Assert.AreEqual("8,484E-008", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("1,179E+007", res[res.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("3,353E-008", res[res.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("2,982E+007", res[res.Count - 1].DirectRR.ToString("E3"));
         }
     }
 }

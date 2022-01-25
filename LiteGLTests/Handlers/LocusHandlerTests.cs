@@ -35,7 +35,7 @@ namespace LiteGL.Handlers.Tests
             Assert.AreEqual(observerLocus.Name, locus.Name);
             Assert.AreEqual(observerLocus.MinFreq, 0);
             Assert.AreEqual(observerLocus.AllowCalc, false);
-            Assert.AreEqual(39, to.Locuses.Count);
+            Assert.AreEqual(40, to.Locuses.Count);
 
             // Проверяем базу
             List<Locus> baseLocuses = Fb.Locus.Load();
@@ -43,7 +43,7 @@ namespace LiteGL.Handlers.Tests
             Assert.AreEqual(baseLocus.Name, locus.Name);
             Assert.AreEqual(baseLocus.MinFreq, 0);
             Assert.AreEqual(baseLocus.AllowCalc, false);
-            Assert.AreEqual(39, baseLocuses.Count);
+            Assert.AreEqual(40, baseLocuses.Count);
             #endregion
 
             #region Edit locus
@@ -70,20 +70,20 @@ namespace LiteGL.Handlers.Tests
                 locus
             };
             LocusHandler.Item.Delete(list);
-            Assert.AreEqual(38, to.Locuses.Count);
-            Assert.AreEqual(38, Fb.Locus.Load().Count);
+            Assert.AreEqual(39, to.Locuses.Count);
+            Assert.AreEqual(39, Fb.Locus.Load().Count);
 
             // Отписываемся от подписки на получение уведомлений
             cancellation.Dispose();
 
             // Отправляем сообщение 
             LocusHandler.Item.Add(locus);
-            Assert.AreEqual(38, to.Locuses.Count);
-            Assert.AreEqual(39, Fb.Locus.Load().Count);
+            Assert.AreEqual(39, to.Locuses.Count);
+            Assert.AreEqual(40, Fb.Locus.Load().Count);
 
             LocusHandler.Item.Delete(list);
-            Assert.AreEqual(38, to.Locuses.Count);
-            Assert.AreEqual(38, Fb.Locus.Load().Count);
+            Assert.AreEqual(39, to.Locuses.Count);
+            Assert.AreEqual(39, Fb.Locus.Load().Count);
 
             #endregion
         }

@@ -170,11 +170,11 @@ namespace LiteGL.Data.Tests
             DataTable db = Fb.Dictionary.GetDataTable(Fb.Connect, "ALLELE");
             List<string> list = Fb.Dictionary.GetInsertStatement(db);
 
-            Assert.AreEqual(383, list.Count());
+            Assert.AreEqual(484, list.Count());
 
             db = Fb.Dictionary.GetDataTable(Fb.Connect, "LOCUS");
 
-            Assert.AreEqual(38, db.Rows.Count);
+            Assert.AreEqual(39, db.Rows.Count);
         }
 
         [TestMethod()]

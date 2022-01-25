@@ -59,8 +59,8 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("6,133E-037", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,630E+036", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("8,328E-037", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,201E+036", ct.InvertDirect.ToString("E3"));
         }
 
         /// <summary>
@@ -85,8 +85,8 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
             Assert.AreEqual(string.Empty, ct.Reason);
-            Assert.AreEqual("3,134E-009", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,191E+008", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("2,886E-009", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,465E+008", ct.InvertDirect.ToString("E3"));
 
             #endregion
 
@@ -96,9 +96,9 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
             Assert.AreEqual(string.Empty, ct.Reason);
 
-            Assert.AreEqual("5,460E-015", ct.Direct.ToString("E3"));
-            Assert.AreEqual("6,003E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("9,096E+009", ct.LR.ToString("E3"));
+            Assert.AreEqual("7,982E-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("7,869E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,014E+010", ct.LR.ToString("E3"));
 
             #endregion
 
@@ -118,15 +118,15 @@ namespace LiteGLTests.Compute
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
             cm.Compute(ct);
             Assert.AreEqual(string.Empty, ct.Reason);
-            Assert.AreEqual("4,160E-023", ct.Direct.ToString("E3"));
-            Assert.AreEqual("2,404E+022", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("1,353E-023", ct.Direct.ToString("E3"));
+            Assert.AreEqual("7,389E+022", ct.InvertDirect.ToString("E3"));
 
             // Отношение гипотез с учетом мутаций
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
-            Assert.AreEqual("2,388E-027", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,315E-047", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("7,203E+019", ct.LR.ToString("E3"));
+            Assert.AreEqual("3,477E-028", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,677E-049", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("7,435E+020", ct.LR.ToString("E3"));
 
             #endregion
         }
@@ -151,8 +151,8 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("6,003E-025", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,666E+024", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("7,869E-025", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,271E+024", ct.InvertDirect.ToString("E3"));
 
             #endregion
 
@@ -179,8 +179,8 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("5,460E-015", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,832E+014", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("7,982E-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,253E+014", ct.InvertDirect.ToString("E3"));
 
             #endregion
 
@@ -205,16 +205,16 @@ namespace LiteGLTests.Compute
             
             
             Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
-            Assert.AreEqual("4,416E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,449E+008", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
 
             Common.Settings.CalcAvg = 1;
             ct.Clear();
             cm.Compute(ct);
 
             Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
-            Assert.AreEqual("4,416E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,449E+008", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
             
             CommonSettings.Get.MutationCount = 2;
 
@@ -237,9 +237,9 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("2,257E-054", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,432E-097", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("6,576E+042", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,301E-054", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,597E-097", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("8,145E+042", ct.LR.ToString("E3"));
 
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "sled-2");
             cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "sled-1");
@@ -247,9 +247,9 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual("2,257E-054", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,432E-097", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("6,576E+042", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,301E-054", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,597E-097", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("8,145E+042", ct.LR.ToString("E3"));
         }
 
         /// <summary>

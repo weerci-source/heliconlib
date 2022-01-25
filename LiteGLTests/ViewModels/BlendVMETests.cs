@@ -46,38 +46,38 @@ namespace LiteGL.ViewModels.Tests
             blendVM.SelectPerson.Execute(comboBox);
             blendVM.PresenterView.MoveCurrentToLast();
             BlendPresenter bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,182E+041", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("2,327E+040", bp.DirectRR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("8,462E-042", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("1,182E+041", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("4,298E-041", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("2,327E+040", bp.DirectRR.ToString("E3"));
 
             // Смесь двух лиц: одно известное, одно предполагаемое
             radioButton.Name = "rbKnownP1";
             blendVM.SelectMethod.Execute(radioButton);
             blendVM.PresenterView.MoveCurrentToLast();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("7,990E+026", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("8,188E+025", bp.DirectRR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,252E-027", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("7,990E+026", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("1,221E-026", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("8,188E+025", bp.DirectRR.ToString("E3"));
 
             // Смесь двух лиц: одно предполагаемое, одно неизвестное
             radioButton.Name = "rbP1Unknown";
             blendVM.SelectMethod.Execute(radioButton);
             blendVM.PresenterView.MoveCurrentToLast();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,479E+014", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("2,841E+014", bp.ReverceLR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("6,761E-015", bp.ReverceLRR.ToString("E3"));
-            Assert.AreEqual("1,252E-027", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("7,990E+026", bp.DirectRR.ToString("E3"));
-            Assert.AreEqual("8,462E-042", bp.ReverceR.ToString("E3"));
-            Assert.AreEqual("1,182E+041", bp.ReverceRR.ToString("E3"));
-            Assert.AreEqual("1,479E+014", bp.ReverceLR.ToString("E3"));
-            Assert.AreEqual("6,761E-015", bp.ReverceLRR.ToString("E3"));
+            Assert.AreEqual("3,519E-015", bp.ReverceLRR.ToString("E3"));
+            Assert.AreEqual("1,221E-026", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("8,188E+025", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("4,298E-041", bp.ReverceR.ToString("E3"));
+            Assert.AreEqual("2,327E+040", bp.ReverceRR.ToString("E3"));
+            Assert.AreEqual("2,841E+014", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("3,519E-015", bp.ReverceLRR.ToString("E3"));
 
             // Загркжаем профили из файла GE-291 Genotypes Table.txt
             profiles = Fb.Profile.LoadFromFile("GE-291 Genotypes Table.txt");
@@ -101,68 +101,68 @@ namespace LiteGL.ViewModels.Tests
             blendVM.SelectPerson.Execute(comboBox);
             blendVM.PresenterView.MoveCurrentToLast();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("5,380E+045", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("3,769E+046", bp.DirectRR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,859E-046", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("5,380E+045", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("2,653E-047", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("3,769E+046", bp.DirectRR.ToString("E3"));
 
             // Смесь трех лиц. Одно известное и два предполагаемых лица
             radioButton.Name = "rbKnownP1P";
             blendVM.SelectMethod.Execute(radioButton);
             blendVM.PresenterView.MoveCurrentToLast();
-            bp = (BlendPresenter)blendVM.PresenterView.CurrentItem; 
-            Assert.AreEqual("6,806E+033", bp.DirectRR.ToString("E3"));
+            bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
+            Assert.AreEqual("5,771E+034", bp.DirectRR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,469E-034", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("6,806E+033", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("1,733E-035", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("5,771E+034", bp.DirectRR.ToString("E3"));
 
             // Смесь трех лиц. Одно известное и одно предполагаемое, одно неизвестное
             radioButton.Name = "rpKnownP1Unknown";
             blendVM.SelectMethod.Execute(radioButton);
             blendVM.PresenterView.MoveCurrentToLast();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,109E+014", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("2,083E+014", bp.ReverceLR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,629E-020", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("6,139E+019", bp.DirectRR.ToString("E3"));
-            Assert.AreEqual("1,469E-034", bp.ReverceR.ToString("E3"));
-            Assert.AreEqual("6,806E+033", bp.ReverceRR.ToString("E3"));
-            Assert.AreEqual("1,109E+014", bp.ReverceLR.ToString("E3"));
-            Assert.AreEqual("9,020E-015", bp.ReverceLRR.ToString("E3"));
+            Assert.AreEqual("3,609E-021", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("2,771E+020", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("1,733E-035", bp.ReverceR.ToString("E3"));
+            Assert.AreEqual("5,771E+034", bp.ReverceRR.ToString("E3"));
+            Assert.AreEqual("2,083E+014", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("4,802E-015", bp.ReverceLRR.ToString("E3"));
 
             // Смесь трех лиц. Два предполагаемых, одно неизвестное
             radioButton.Name = "rpP1P1Unknown";
             blendVM.SelectMethod.Execute(radioButton);
             blendVM.PresenterView.MoveCurrentToLast();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("8,764E+025", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("1,360E+026", bp.ReverceLR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,629E-020", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("6,139E+019", bp.DirectRR.ToString("E3"));
-            Assert.AreEqual("1,859E-046", bp.ReverceR.ToString("E3"));
-            Assert.AreEqual("5,380E+045", bp.ReverceRR.ToString("E3"));
-            Assert.AreEqual("8,764E+025", bp.ReverceLR.ToString("E3"));
-            Assert.AreEqual("1,141E-026", bp.ReverceLRR.ToString("E3"));
+            Assert.AreEqual("3,609E-021", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("2,771E+020", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("2,653E-047", bp.ReverceR.ToString("E3"));
+            Assert.AreEqual("3,769E+046", bp.ReverceRR.ToString("E3"));
+            Assert.AreEqual("1,360E+026", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("7,352E-027", bp.ReverceLRR.ToString("E3"));
 
             // Смесь трех лиц. Одно предполагаемое, два неизвестных
             radioButton.Name = "rpP1UnknownUnknown";
             blendVM.SelectMethod.Execute(radioButton);
             blendVM.PresenterView.MoveCurrentToLast();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("7,905E+011", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("6,531E+011", bp.ReverceLR.ToString("E3"));
             blendVM.PresenterView.MoveCurrentToPrevious();
             bp = (BlendPresenter)blendVM.PresenterView.CurrentItem;
-            Assert.AreEqual("1,469E-034", bp.DirectR.ToString("E3"));
-            Assert.AreEqual("6,806E+033", bp.DirectRR.ToString("E3"));
-            Assert.AreEqual("1,859E-046", bp.ReverceR.ToString("E3"));
-            Assert.AreEqual("5,380E+045", bp.ReverceRR.ToString("E3"));
-            Assert.AreEqual("7,905E+011", bp.ReverceLR.ToString("E3"));
-            Assert.AreEqual("1,265E-012", bp.ReverceLRR.ToString("E3"));
+            Assert.AreEqual("1,733E-035", bp.DirectR.ToString("E3"));
+            Assert.AreEqual("5,771E+034", bp.DirectRR.ToString("E3"));
+            Assert.AreEqual("2,653E-047", bp.ReverceR.ToString("E3"));
+            Assert.AreEqual("3,769E+046", bp.ReverceRR.ToString("E3"));
+            Assert.AreEqual("6,531E+011", bp.ReverceLR.ToString("E3"));
+            Assert.AreEqual("1,531E-012", bp.ReverceLRR.ToString("E3"));
         }
 
         [TestMethod]
@@ -205,7 +205,7 @@ namespace LiteGL.ViewModels.Tests
             #endregion
 
             #region 3 blend
-            
+
             profiles = Fb.Profile.LoadFromFile("GE-291 Genotypes Table.txt");
 
             // Не выбран метод расчета 
@@ -260,20 +260,20 @@ namespace LiteGL.ViewModels.Tests
             Profile second = profiles.Where(n => n.Name == "Face-2").FirstOrDefault();
 
             List<BlendPresenter> bp = BlendPresenter.Build(NC.blend_ss, smes, first, second, null);
-            Assert.AreEqual("1,341E-016", bp[bp.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("7,454E+015", bp[bp.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("3,011E-016", bp[bp.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("3,321E+015", bp[bp.Count - 1].DirectRR.ToString("E3"));
 
             // Убираем из Face-1 аллели для локуса CSF1PO
             first.Locuses.Where(n => n.Name == "CSF1PO").FirstOrDefault().Allelies.Clear();
             bp = BlendPresenter.Build(NC.blend_ss, smes, first, second, null);
-            Assert.AreEqual("1,221E-015", bp[bp.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("8,191E+014", bp[bp.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("2,871E-015", bp[bp.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("3,483E+014", bp[bp.Count - 1].DirectRR.ToString("E3"));
 
             // Убираем из Face-2 аллели для локуса TH01
             first.Locuses.Where(n => n.Name == "TH01").FirstOrDefault().Allelies.Clear();
             bp = BlendPresenter.Build(NC.blend_ss, smes, first, second, null);
-            Assert.AreEqual("9,976E-015", bp[bp.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("1,002E+014", bp[bp.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("2,463E-014", bp[bp.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("4,060E+013", bp[bp.Count - 1].DirectRR.ToString("E3"));
 
         }
 
@@ -292,8 +292,8 @@ namespace LiteGL.ViewModels.Tests
             Profile second = profiles.Where(n => n.Name == "Face-2").FirstOrDefault();
 
             List<BlendPresenter> bp = BlendPresenter.Build(NC.blend_ss, smes, first, second, null);
-           // Assert.AreEqual("3,328E-019", bp[bp.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("3,004E+018", bp[bp.Count - 1].DirectRR.ToString("E3"));
+            // Assert.AreEqual("3,328E-019", bp[bp.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("3,202E+018", bp[bp.Count - 1].DirectRR.ToString("E3"));
         }
     }
 }

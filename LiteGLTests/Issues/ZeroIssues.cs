@@ -53,14 +53,14 @@ namespace LiteGLTests.Issues
             // Устанавливаем расчет с приоритетом P min
             Common.Settings.Pmin = true;
             List<BlendPresenter> res = BlendPresenter.Build(NC.blend_ss, smes, sled1, sled2, null);
-            Assert.AreEqual("2,510E-044", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("3,985E+043", res[res.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("6,024E-044", res[res.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("1,660E+043", res[res.Count - 1].DirectRR.ToString("E3"));
 
             // Устанавливаем расчет с приоритетом для частот из базы
             Common.Settings.Pmin = false;
             res = BlendPresenter.Build(NC.blend_ss, smes, sled1, sled2, null);
-            Assert.AreEqual("3,570E-045", res[res.Count - 1].DirectR.ToString("E3"));
-            Assert.AreEqual("2,801E+044", res[res.Count - 1].DirectRR.ToString("E3"));
+            Assert.AreEqual("2,005E-044", res[res.Count - 1].DirectR.ToString("E3"));
+            Assert.AreEqual("4,987E+043", res[res.Count - 1].DirectRR.ToString("E3"));
         }
     }
 }
