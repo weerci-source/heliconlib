@@ -1,4 +1,5 @@
-﻿using LiteGL.Data;
+﻿using HelLocus;
+using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.ViewModels;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -47,6 +48,8 @@ namespace LiteGL.Handlers.Tests
             #endregion
 
             #region Edit locus
+            Mutations.Load();
+
             // Редактируем локус
             locus.Name = "editedLocus";
             locus.AllowCalc = true;
