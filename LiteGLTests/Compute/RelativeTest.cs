@@ -43,7 +43,7 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
-            
+
         }
 
         /// <summary>
@@ -72,12 +72,12 @@ namespace LiteGLTests.Compute
         ///     4. Вероятность случайного совпадения с учетом мутаций
         /// </summary>
         [TestMethod()]
-        public void ChildAllegedTest()
+        public void CA_Test()
         {
             #region Вероятность случайного совпадения
 
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
-            
+
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildAlleged();
             cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -103,7 +103,7 @@ namespace LiteGLTests.Compute
             #endregion
 
             #region Вероятность и отношение с учетом мутаций
-            
+
             Pluggers.HelMenus.Add(new LocusMenu());
             Common.Settings.CalcAvg = 5;
 
@@ -111,9 +111,9 @@ namespace LiteGLTests.Compute
             project.Clear();
             project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
             ct.Clear();
-            
+
             // Вероятность случайного совпадения с учетом мутаций
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок"); 
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
             cm.Compute(ct);
@@ -138,7 +138,7 @@ namespace LiteGLTests.Compute
         ///     2. Отношение вероятностей с учетом мутационных данных
         /// </summary>
         [TestMethod()]
-        public void TwoAllegedParentsTest()
+        public void CAA_Test()
         {
             #region Верояность случайного совпадения
 
@@ -158,6 +158,32 @@ namespace LiteGLTests.Compute
 
             #region Отношение вероятностей с учетом мутационных данных
 
+            Pluggers.HelMenus.Add(new LocusMenu());
+            Project project = Project.Get;
+            project.Clear();
+            ct.Clear();
+            project.LoadFromFile(@"C:\temp\helicon\LiteGLTests\RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt.mgc");
+
+            cm = new ChildTwoAllegedParents();
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "rebenok");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "mama");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "papa");
+
+            // Проверка невозможности провдения расчета для вероятности случайного совпадения
+            cm.Compute(ct);
+            Assert.AreEqual(PluggersRes.error_no_mutation_compute, ct.Reason);
+
+            // Проверка невозможности предоставления расчета для PP (вероятность идентичности)
+            Assert.AreEqual(false, cm.Options[ComputeOptionType.PP].IsEnable);
+
+            // Вычисление итоговой вероятности
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            cm.Compute(ct);
+            Assert.AreEqual("", ct.Reason);
+            Assert.AreEqual("1,600E-006", ct.Direct.ToString("E3"));
+            Assert.AreEqual("7,869E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("2,033E+018", ct.LR.ToString("E3"));
+            
             #endregion
         }
 
@@ -165,7 +191,7 @@ namespace LiteGLTests.Compute
         /// Ребенок, один известный и один предполагаемый родитель
         /// </summary>
         [TestMethod()]
-        public void ChildKnownAllegedTest()
+        public void CKA_Test()
         {
 
             #region Вероятность случайного совпадения
@@ -202,8 +228,8 @@ namespace LiteGLTests.Compute
 
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
-            
-            
+
+
             Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
             Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
@@ -215,7 +241,7 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
             Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
-            
+
             CommonSettings.Get.MutationCount = 2;
 
             #endregion
@@ -226,7 +252,7 @@ namespace LiteGLTests.Compute
         /// Двое детей и один предполагаемый родитель
         /// </summary>
         [TestMethod()]
-        public void TwoChildrenAllegedTest()
+        public void CCA_Test()
         {
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("TwoChildParent.txt");
             ComputeTable ct = new ComputeTable();
@@ -256,7 +282,7 @@ namespace LiteGLTests.Compute
         /// Трое детей и один предполагаемый родитель
         /// </summary>
         [TestMethod()]
-        public void ThreeChildrenAllegedTest()
+        public void CCCA_Test()
         {
             //IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("ThreeChild.txt");
             //ComputeTable ct = new ComputeTable();
@@ -266,7 +292,7 @@ namespace LiteGLTests.Compute
             //cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "Face-2");
             //cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Face-3");
             //cm.Profiles[3].Profile = profiles.FirstOrDefault(n => n.Name == "smes");
-            
+
             //cm.Compute(ct);
 
             //Assert.AreEqual("9,841E-031", ct.Direct.ToString("E3"));

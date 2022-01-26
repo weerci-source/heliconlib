@@ -9,15 +9,17 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
+using System.Diagnostics;
 using System.Linq;
 using lc = LiteGL.Compute;
 
 namespace Relative
 {
+    
+    [Export(typeof(IComputeMethod))]
     /// <summary>
     /// Метод расчета - ребенок и два предполагаемых родителя
     /// </summary>
-    [Export(typeof(IComputeMethod))]
     public class ChildTwoAllegedParents : IComputeMethod
     {
         public ChildTwoAllegedParents()
@@ -102,9 +104,14 @@ namespace Relative
                         Second = l2.Allelies.AlleleOrder()
                     };
 
+                    Debug.WriteLine(item.Name);
+                    Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Родитель_1: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("Родитель_2: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+
                     // Проверка наличия мутаций с первым предполагаемым родителем
-                    IEnumerable<Allele> oneParent = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
-                    // Проверка наличия мутации с предполагаемым родителем
+                    IEnumerable <Allele> oneParent = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    // Проверка наличия мутации со вторым предполагаемым родителем
                     IEnumerable<Allele> secondParent = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
 
                     if (oneParent.Count() == 0 && secondParent.Count() == 0) // В одном локусе не может быть одновременно две мутации 
@@ -133,9 +140,13 @@ namespace Relative
                         calc_P(row);
                     }
                     else
-
                         calc_R(row);
 
+                    Debug.WriteLine($"Direct result: {row.DirectResult:0.0000}");
+                    Debug.WriteLine($"Reverse result: {row.ReversResult:0.0000}");
+                    Debug.WriteLine($"Reverse result: {ct.Diff}");
+                    Debug.WriteLine("");
+                    
                     ct.Add(row);
 
                     if (ct.Diff > 2)
@@ -179,6 +190,12 @@ namespace Relative
                         obj1 = "Last",
                     });
                 }
+                
+                Debug.WriteLine($"Total direct result: {ct.Direct:0.0000}");
+                Debug.WriteLine($"Total invert direct result: {ct.InvertDirect:0.0000}");
+                Debug.WriteLine($"Total revers result: {ct.Reverse:0.0000}");
+                Debug.WriteLine($"Total LR result: {ct.LR:0.0000}");
+                Debug.WriteLine($"Diff: {ct.Diff}");
             }
             catch (Exception e)
             {
