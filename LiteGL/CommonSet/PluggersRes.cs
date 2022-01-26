@@ -584,5 +584,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string locus_clear_mutation { get; set; } = "Сбросить, введенную вручную частоту мутации";
 
+        /// <summary>
+        /// This version of the program does not support the selected calculation method, Эта версия программы не поддерживает выбранный  метод расчета
+        /// </summary>
+        public static string error_not_method_in_version { get; set; } = "Эта версия программы не поддерживает выбранный  метод расчета";
+
     }
 }

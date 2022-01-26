@@ -162,7 +162,7 @@ namespace LiteGLTests.Compute
             Project project = Project.Get;
             project.Clear();
             ct.Clear();
-            project.LoadFromFile(@"C:\temp\helicon\LiteGLTests\RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt.mgc");
+            project.LoadFromFile(@"RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt.mgc");
 
             cm = new ChildTwoAllegedParents();
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "rebenok");
@@ -254,12 +254,20 @@ namespace LiteGLTests.Compute
         [TestMethod()]
         public void CCA_Test()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("TwoChildParent.txt");
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Двое детей и один предполагаемый родитель.mgc");
+
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new TwoChildrenAlleged();
-            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "sled-1");
-            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "sled-2");
-            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Smes");
+
+            // Для второго этапа метод расчета "Вероятность случайного совпадения" должен быть не доступен
+            Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Child_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Child_2");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Parent");
 
             cm.Compute(ct);
 
@@ -267,9 +275,9 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("1,597E-097", ct.Reverse.ToString("E3"));
             Assert.AreEqual("8,145E+042", ct.LR.ToString("E3"));
 
-            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "sled-2");
-            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "sled-1");
-            cm.Profiles[2].Profile = profiles.FirstOrDefault(n => n.Name == "Smes");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Child_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Child_2");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Parent");
 
             cm.Compute(ct);
 

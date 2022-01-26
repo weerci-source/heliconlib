@@ -41,6 +41,8 @@ namespace LiteGLTests.Issues
         [TestMethod]
         public void MinFreqAlleleTest()
         {
+            #region Метод расчета для LR
+
             Common.Res.Load();
 
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("Smes 2x Genotypes Table.txt");
@@ -61,6 +63,8 @@ namespace LiteGLTests.Issues
             res = BlendPresenter.Build(NC.blend_ss, smes, sled1, sled2, null);
             Assert.AreEqual("2,005E-044", res[res.Count - 1].DirectR.ToString("E3"));
             Assert.AreEqual("4,987E+043", res[res.Count - 1].DirectRR.ToString("E3"));
+            #endregion
+
         }
     }
 }
