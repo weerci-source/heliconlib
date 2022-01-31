@@ -127,6 +127,10 @@ namespace Relative
                             First = l3.Allelies.AlleleOrder()
                         };
                         ChildAlleged.CA_R(row);
+                        
+                        row.First = l1.Allelies.AlleleOrder();
+                        row.Second = l2.Allelies.AlleleOrder();
+                        row.Third = l3.Allelies.AlleleOrder();
                     }
                     // Если аллели двух из трех детей в локусе совпадают, то расчет ведется как и для случая 
                     // два ребенка и один предполагаемый родитель
@@ -144,6 +148,11 @@ namespace Relative
                                 Second = l3.Allelies.AlleleOrder()
                             };
                             TwoChildrenAlleged.CCA_R(row);
+
+                            row.Zero = item.Allelies.AlleleOrder();
+                            row.First = l1.Allelies.AlleleOrder();
+                            row.Second = l2.Allelies.AlleleOrder();
+                            row.Third = l3.Allelies.AlleleOrder();
                         }
                         else
                             CCCA_R(row);
@@ -203,7 +212,7 @@ namespace Relative
         /// </summary>
         /// <param name="row"></param>
         /// <exception cref="NotImplementedException"></exception>
-        private void CCCA_R(ComputeRow row)
+        public static void CCCA_R(ComputeRow row)
         {
             // Если есть гомозиготные дети
             List<IEnumerable<Allele>> locuses = new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second };
@@ -213,7 +222,8 @@ namespace Relative
                 case 1:
                     {
                         Allele a = gm.ElementAt(0).ElementAt(0); // Гомозиготный аллель
-                        Allele b = Locus.GetUniqueAllele(locuses.Where(n => n.Count() > 1).SelectMany(n => n));
+                        Allele b = Locus.GetUniqueAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third }
+                            .Where(n => n.Count() > 1).SelectMany(n => n));
 
                         row.DirectFormula = ComputeOut.P_GT(a, b, out double res);
                         row.DirectResult = res;
@@ -255,7 +265,6 @@ namespace Relative
                             row.ReversFormula = $"2 * {f1} * {f2} + 2 * {f1} * {f3} + 2 * {f3} * {f2}";
                             row.ReversResult = 2 * res * res1 + 2 * res * res3 + 2 * res3 * res1;
 
-                            
                         }
                         else
                         {
