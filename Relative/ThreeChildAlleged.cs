@@ -235,9 +235,47 @@ namespace Relative
 
                         row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
                         row.ReversResult = res * res;
+
+                        row.Freq = ComputeOut.Freq(new List<Allele> { a, b }, lc.OutFormat.Rtf);
                     }
                     break;
                 default: // Гомозиготных детей нет
+                    {
+                        List<Allele> alleles = Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
+                        int cnt = alleles.Count();
+                        if (cnt == 3)
+                        {
+                            string f1 = ComputeOut.P_GT(alleles[0], alleles[1], out double res);
+                            string f2 = ComputeOut.P_GT(alleles[1], alleles[2], out double res1);
+                            string f3 = ComputeOut.P_GT(alleles[0], alleles[2], out double res3);
+
+                            row.DirectFormula = $"{f1} + {f2}"; 
+                            row.DirectResult = res + res1;
+
+                            row.ReversFormula = $"2 * {f1} * {f2} + 2 * {f1} * {f3} + 2 * {f3} * {f2}";
+                            row.ReversResult = 2 * res * res1 + 2 * res * res3 + 2 * res3 * res1;
+
+                            
+                        }
+                        else
+                        {
+                            List<Allele> da = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second},
+                                new List<IList<Allele>> { row.Third});
+
+                            row.DirectFormula = ComputeOut.P_GT(da[0], da[1], out double res);
+                            row.DirectResult = res;
+
+                            string f2 = ComputeOut.P_GT(alleles[0], alleles[3], out double res1);
+                            string f3 = ComputeOut.P_GT(alleles[1], alleles[2], out double res3);
+
+
+                            row.ReversFormula = $"2 * {f2} * {f3}";
+                            row.ReversResult = 2 * res1 * res3;
+                        }
+
+                        row.Freq = ComputeOut.Freq(alleles, lc.OutFormat.Rtf);
+
+                    }
                     break;
             }
         }
