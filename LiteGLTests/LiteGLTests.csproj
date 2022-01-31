@@ -222,6 +222,9 @@
     <None Include="RelativeFiles\Ребенок с мутацией и предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Трое детей и один предполагаемый родтель.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\HelLocus\HelLocus.csproj">

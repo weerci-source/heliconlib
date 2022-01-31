@@ -206,6 +206,16 @@ namespace LiteGL.Model
         }
 
         /// <summary>
+        /// Определяет, является ли локус гомозиготным
+        /// </summary>
+        /// <param name="l">Локус, для которого определяется гомозиготность</param>
+        /// <returns>Возвращает 1 - если гомозиготен, 0 - если гетерозиготен</returns>
+        public static int IsIntGM(IList<Allele> l)
+        {
+            return l.Count == 1 ? 1 : 0;
+        }
+
+        /// <summary>
         /// Проверяет на совпадение (по количеству, по идентификату и по имени) аллели переданных локусов. Порядок аллелей в локусах не важен
         /// </summary>
         /// <param name="list">Список локусов, в которых проверяются аллели</param>
@@ -223,6 +233,54 @@ namespace LiteGL.Model
                     return false;
 
             return true;
+        }
+
+        /// <summary>
+        /// Сравнивает три переданных локуса на совпадение аллелей
+        /// </summary>
+        /// <param name="l1">Первый локус</param>
+        /// <param name="l2">Второй локус</param>
+        /// <param name="l3">Третий локус</param>
+        /// <returns>item1 - содержит совпавшие аллели, item2 - не совпавшие аллели</returns>
+        public static Tuple<List<Locus>, List<Locus>> GetEqualDiffAllele(Locus l1, Locus l2, Locus l3)
+        {
+            Tuple<List<Locus>, List<Locus>> res = Tuple.Create(new List<Locus>(), new List<Locus>());
+            IEnumerable<Allele> e1 = l1.Allelies.AlleleOrder();
+            IEnumerable<Allele> e2 = l2.Allelies.AlleleOrder();
+            IEnumerable<Allele> e3 = l3.Allelies.AlleleOrder();
+
+            if (e1.SequenceEqual(e2, new AlleleLocusIdNameComparer()))
+            {
+                res.Item1.Add(l1);
+                res.Item1.Add(l2);
+                if (e2.SequenceEqual(e3, new AlleleLocusIdNameComparer()))
+                    res.Item1.Add(l3);
+                else
+                    res.Item2.Add(l3);
+            }
+            else if (e1.SequenceEqual(e3, new AlleleLocusIdNameComparer()))
+            {
+                res.Item1.Add(l1);
+                res.Item1.Add(l3);
+                if (e2.SequenceEqual(e3, new AlleleLocusIdNameComparer()))
+                    res.Item1.Add(l2);
+                else
+                    res.Item2.Add(l2);
+            }
+            else if (e2.SequenceEqual(e3, new AlleleLocusIdNameComparer()))
+            {
+                res.Item1.Add(l2);
+                res.Item1.Add(l3);
+                res.Item2.Add(l1);
+            }
+            else 
+            {
+                res.Item2.Add(l1);
+                res.Item2.Add(l2);
+                res.Item2.Add(l3);
+            }
+            
+            return res;
         }
 
         /// <summary>
@@ -248,12 +306,13 @@ namespace LiteGL.Model
             return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
 
+      
         /// <summary>
-        /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord
+        /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord, без дубликатов
         /// </summary>
         /// <param name="list">Аллели локусов</param>
         /// <returns>Список одинаковых аллелей</returns>
-        public static List<Allele> AllAllelies(List<IList<Allele>> list)
+        public static List<Allele> AllAllelies(List<IEnumerable<Allele>> list)
         {
             IEnumerable<Allele> res = list.ElementAt(0);
             for (int i = 1; i < list.Count; i++)
@@ -295,6 +354,16 @@ namespace LiteGL.Model
         public static bool IncludeAllAllelies(List<Allele> a, IList<Allele> la)
         {
             return a.Except(la, new AlleleIdNameComparer()).Count() == 0;
+        }
+
+        /// <summary>
+        /// Группирует переданные аллели и возвращает ту, у которой нет парной
+        /// </summary>
+        /// <param name="alleles">Список аллелей</param>
+        /// <returns>Первая из непарных аллелей</returns>
+        public static Allele GetUniqueAllele(IEnumerable<Allele> alleles)
+        {
+            return alleles.GroupBy(n=>n, new AlleleIdNameComparer()).Single(n=>n.Count() == 1).Key;
         }
 
         #endregion

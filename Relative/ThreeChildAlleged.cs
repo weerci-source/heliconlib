@@ -118,19 +118,36 @@ namespace Relative
 
                     // Если аллели в локусе для всех детей совпадают, то расчет ведется также как и для случая 
                     // ребенок - один предполагаемый родитель
-                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Third }))
+                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }))
                     {
-                        CommonMethods.CA_R(row);
+                        row = new ComputeRow
+                        {
+                            Locus = item,
+                            Zero = item.Allelies.AlleleOrder(),
+                            First = l3.Allelies.AlleleOrder()
+                        };
+                        ChildAlleged.CA_R(row);
                     }
+                    // Если аллели двух из трех детей в локусе совпадают, то расчет ведется как и для случая 
+                    // два ребенка и один предполагаемый родитель
                     else
                     {
-                        // Ребенок гомозиготен 
-                        if (Locus.IsGM(item.Allelies))
-                            _Calc_GM(row);
+                        Tuple<List<Locus>, List<Locus>> v = Locus.GetEqualDiffAllele(item, l1, l2);
+
+                        if (v.Item1.Count == 2) // Два ребенка совпадают
+                        {
+                            row = new ComputeRow
+                            {
+                                Locus = item,
+                                Zero = v.Item1[0].Allelies.AlleleOrder(),
+                                First = v.Item2[0].Allelies.AlleleOrder(),
+                                Second = l3.Allelies.AlleleOrder()
+                            };
+                            TwoChildrenAlleged.CCA_R(row);
+                        }
                         else
-                            _Calc_GT(row);
+                            CCCA_R(row);
                     }
-                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
 
                     Debug.WriteLine($"Direct formula: {row.DirectFormula}");
                     Debug.WriteLine($"Direct result: {row.DirectResult}");
@@ -180,113 +197,49 @@ namespace Relative
                 .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
         }
 
-        /// <summary>
-        /// Расчет для случая, когда ребенок гомозиготен
-        /// </summary>
-        /// <param name="row"></param>
-        private void _Calc_GM(ComputeRow row)
-        {
-            List<Allele> ca = Locus.CommonAllelies(row.Zero, row.Second);
-
-            if (ca.Count > 0 && row.First.Count > 1 && row.Second.Count > 1)
-            // Если у перового и третьего ребенка есть совпадающие аллели и они гетерозиготны
-            {
-
-                row.DirectFormula = ComputeOut.P_GT(row.Second[0], row.Second[1], out double res);
-                row.DirectResult = res;
-                row.ReversFormula = $"2 * {ComputeOut.P_GT(row.First[0], row.First[1], out double res1)} * " +
-                    $"{ComputeOut.P_GT(row.Second[0], row.Second[1], out double res2)}";
-                row.ReversResult = 2 * res1 * res2;
-                return;
-            }
-
-            // Если локус второго ребенка гомозиготен
-            if (row.First.Count == 1)
-            {
-                row.DirectFormula = ComputeOut.P_GT(row.Second[0], row.Second[1], out double res);
-                row.DirectResult = res;
-                row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
-                row.ReversResult = res * res;
-                return;
-            }
-
-            // Если локус третьего ребенка гомозиготен
-            if (row.Second.Count == 1)
-            {
-                row.DirectFormula = ComputeOut.P_GT(row.First[0], row.First[1], out double res);
-                row.DirectResult = res;
-                row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
-                row.ReversResult = res * res;
-                return;
-            }
-
-            // Если аллели первого и третьего ребенка не совпадают
-            if (ca.Count == 0)
-            {
-                List<Allele> diff = Locus.DiffAllelies(row.First, row.Second);
-
-                row.DirectFormula = ComputeOut.P_GT(diff[0], diff[1], out double res);
-                row.DirectResult = res;
-
-                row.ReversFormula = $"2 * {ComputeOut.P_GT(row.Third[0], row.Third[1], out double res1)} * " +
-                    $"{row.DirectFormula}";
-                row.ReversResult = 2 * res1 * res;
-                return;
-            }
-        }
 
         /// <summary>
-        /// Расчет для случвая, когда ребенок гетерозиготен
+        /// Расчет для трех детей и одного предполагаемого родителя
         /// </summary>
         /// <param name="row"></param>
         /// <exception cref="NotImplementedException"></exception>
-        private void _Calc_GT(ComputeRow row)
+        private void CCCA_R(ComputeRow row)
         {
-            List<Allele> ca = Locus.CommonAllelies(row.First, row.Second);
-
-            // Если генотипы второго и трерьего ребенка имеют общие аллели и гетерозиготны 
-            if (ca.Count > 0 && row.First.Count > 1 && row.Second.Count > 1)
+            // Если есть гомозиготные дети
+            List<IEnumerable<Allele>> locuses = new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second };
+            List<IEnumerable<Allele>> gm = locuses.Where(n => n.Count() == 1).ToList();
+            switch (gm.Count())
             {
-                row.DirectFormula = $"{ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res)} + " +
-                        $"{ComputeOut.P_GT(row.Second[0], row.Second[1], out double res1)}";
-                row.DirectResult = res + res1;
+                case 1:
+                    {
+                        Allele a = gm.ElementAt(0).ElementAt(0); // Гомозиготный аллель
+                        Allele b = Locus.GetUniqueAllele(locuses.Where(n => n.Count() > 1).SelectMany(n => n));
 
-                row.ReversFormula = $"2 * {ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double r_res)} * " +
-                    $"{ComputeOut.P_GT(row.Second[0], row.Second[1], out double r_res1)} + 2 * " +
-                    $"{ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double r_res2)} * " +
-                    $"{ComputeOut.P_GT(row.First[0], row.First[1], out double r_res3)} + 2 * " +
-                    $"{ComputeOut.P_GT(row.First[0], row.First[1], out double r_res4)} * " +
-                    $"{ComputeOut.P_GT(row.Second[0], row.Second[1], out double r_res5)}";
+                        row.DirectFormula = ComputeOut.P_GT(a, b, out double res);
+                        row.DirectResult = res;
 
-                row.ReversResult = 2 * r_res * r_res1 + 2 * r_res2 * r_res3 + 2 * r_res4 * r_res5;
+                        Allele c = Locus.AllAllelies(locuses).Except(new List<Allele>() { a, b }, new AlleleIdNameComparer()).FirstOrDefault();
+                        row.ReversFormula = $"2 * {row.DirectFormula} * {ComputeOut.P_GT(a, c, out double res1)}";
+                        row.ReversResult = 2 * res * res1;
+
+                        row.Freq = ComputeOut.Freq(new List<Allele> { a, b, c }, lc.OutFormat.Rtf);
+                    }
+                    break;
+                case 2:
+                    {
+                        Allele a = gm.ElementAt(0).ElementAt(0); 
+                        Allele b = gm.ElementAt(1).ElementAt(0);
+
+                        row.DirectFormula = ComputeOut.P_GT(a, b, out double res);
+                        row.DirectResult = res;
+
+                        row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
+                        row.ReversResult = res * res;
+                    }
+                    break;
+                default: // Гомозиготных детей нет
+                    break;
             }
-
-            // Если второй ребенок гомозиготен
-            if (row.First.Count == 1)
-            {
-                row.DirectFormula = $"{ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res)}";
-                row.DirectResult = res;
-
-                row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
-                row.ReversResult = row.DirectResult * row.DirectResult;
-
-                return;
-            }
-
-            // Если генотипы второго и третьего ребенка не имеют общих аллелей
-            if (ca.Count == 0)
-            {
-                List<Allele> commonChild = Locus.AllAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second });
-                List<Allele> diffChild = Locus.DiffAllelies(row.Third, commonChild);
-
-                row.DirectFormula = $"{ComputeOut.P_GT(diffChild[0], diffChild[1], out double res)}";
-                row.DirectResult = res;
-
-                row.ReversFormula = $"2 * {ComputeOut.P_GT(diffChild[0], diffChild[1], out double res1)} * " +
-                    $"{ComputeOut.P_GT(row.Third[0], row.Third[1], out double res2)}";
-                row.ReversResult = 2 * res1 * res2;
-            }
-            return;
         }
 
     }
