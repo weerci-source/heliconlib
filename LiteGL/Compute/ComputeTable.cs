@@ -12,7 +12,7 @@ namespace LiteGL.Compute
 
         #region Properties
 
-        private string _Reason;
+        private string _Reason = string.Empty;
         /// <summary>
         /// A message string containing information about the reasons for not performing the calculation
         /// </summary>
@@ -21,7 +21,7 @@ namespace LiteGL.Compute
             get => _Reason;
             set
             {
-                _Reason = value;
+                _Reason = value ?? string.Empty;
                 if (value != string.Empty)
                     Clear();
 

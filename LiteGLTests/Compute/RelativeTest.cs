@@ -76,17 +76,20 @@ namespace LiteGLTests.Compute
         {
             #region Вероятность случайного совпадения
 
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
-
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ChildAlleged();
-            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
-            cm.Profiles[1].Profile = profiles.FirstOrDefault(n => n.Name == "mama");
+            Project project = Project.Get;
+            
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\1-2-3_детей_и_1_предполагаемый_родитель_LR.mgc");
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
 
             cm.Compute(ct);
             Assert.AreEqual(string.Empty, ct.Reason);
-            Assert.AreEqual("2,886E-009", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,465E+008", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("5,307E-022", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,884E+021", ct.InvertDirect.ToString("E3"));
 
             #endregion
 
@@ -96,9 +99,9 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
             Assert.AreEqual(string.Empty, ct.Reason);
 
-            Assert.AreEqual("7,982E-015", ct.Direct.ToString("E3"));
-            Assert.AreEqual("7,869E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,014E+010", ct.LR.ToString("E3"));
+            Assert.AreEqual("6,297E-030", ct.Direct.ToString("E3"));
+            Assert.AreEqual("9,815E-054", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("6,416E+023", ct.LR.ToString("E3"));
 
             #endregion
 
@@ -107,7 +110,6 @@ namespace LiteGLTests.Compute
             Pluggers.HelMenus.Add(new LocusMenu());
             Common.Settings.CalcAvg = 5;
 
-            Project project = Project.Get;
             project.Clear();
             project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
             ct.Clear();

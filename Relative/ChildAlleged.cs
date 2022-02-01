@@ -21,6 +21,9 @@ namespace Relative
     [Export(typeof(IComputeMethod))]
     public class ChildAlleged : IComputeMethod
     {
+        /// <summary>
+        /// Метод расчета: ребенок и один предполагаемый родитель
+        /// </summary>
         public ChildAlleged()
         {
             _P = new Fields();
