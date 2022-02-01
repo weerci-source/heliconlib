@@ -9,64 +9,52 @@ namespace HelLocus
 {
     public static class Mutations
     {
+        /// <summary>
+        /// Dictionary<int, Tuple<double, double, double, bool>>
+        /// int - locusId,  double1 - avg, double2 - mediana, double3 - value from base, bool - is calculated (from base value == 1)
+        /// </summary>
         private static readonly Dictionary<int, Tuple<double, double, double, bool>> _Dic = new Dictionary<int, Tuple<double, double, double, bool>>();
+
         static Mutations()
         {
             Load();
         }
-        
+
         public static void Load()
         {
             _Dic.Clear();
-            List<Tuple<int, double, double>> la = new List<Tuple<int, double, double>>();
+            List<Tuple<int, double>> la = new List<Tuple<int, double>>();
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "select id, freq, mutant from LOCUS_ALLELE_VIEW";
+                cmd.CommandText = "select id, mutant from locus";
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
                     la.Add(Tuple.Create(
                             Convert.ToInt32(r["id"]),
-                            r["freq"] == DBNull.Value ? 0 : Convert.ToDouble(r["freq"]),
                             r["mutant"] == DBNull.Value ? 1 : Convert.ToDouble(r["mutant"])));
             }
 
-            foreach (Tuple<int, double, double, double, bool> item in (from l in la
-                                                 group l by new
-                                                 {
-                                                     l.Item1
-                                                 } into mutation
-                                                 select
-                                                     Tuple.Create(
-                                                         mutation.Key.Item1,
-                                                         getMutation(mutation, 1),
-                                                         getMutation(mutation, 2),
-                                                         getMutation(mutation, 0),
-                                                         mutation.Select(n=>n.Item3).First() == 1
-                                                         )))
-                _Dic.Add(item.Item1, Tuple.Create(item.Item2, item.Item3, item.Item4, item.Item5));
+            double avg = la.Where(n => n.Item2 != 1).Average(n => n.Item2);
+            double mediana = getMediana(la);
+
+            foreach (Tuple<int, double> item in la)
+                _Dic.Add(item.Item1, Tuple.Create(avg, mediana, item.Item2, item.Item2 == 1));
+
         }
 
-        private static double getMutation(IGrouping<object, Tuple<int, double, double>> mutation, int index = 0)
+        private static double getMediana(List<Tuple<int, double>> la)
         {
-            switch (index)
-            {
-                case 1:// Average
-                    return mutation.Average(n => n.Item2);
-                case 2: // Median
-                    IOrderedEnumerable<double> value = mutation.Select(n => n.Item2).OrderBy(n => n);
-                    int cnt = value.Count();
+            IOrderedEnumerable<double> value = la.Select(n => n.Item2).Where(n=>n < 1).OrderBy(n => n);
+            int cnt = value.Count();
 
-                    if (cnt == 1)
-                        return value.ElementAt(0);
-                    if (cnt == 2)
-                        return value.Average();
-                    if (cnt % 2 == 0)
-                        return (value.ElementAt(cnt / 2 - 1) + value.ElementAt(cnt / 2)) / 2;
-                    else
-                        return value.ElementAt(cnt / 2);
-                default:
-                    return mutation.Select(n => n.Item3).First(); ;
-            }
+            if (cnt == 1)
+                return value.ElementAt(0);
+            if (cnt == 2)
+                return value.Average();
+            if (cnt % 2 == 0)
+                return (value.ElementAt(cnt / 2 - 1) + value.ElementAt(cnt / 2)) / 2;
+            else
+                return value.ElementAt(cnt / 2);
         }
 
         /// <summary>
@@ -77,12 +65,12 @@ namespace HelLocus
         /// Item1 - среднее значение
         /// Item2 - медиана
         /// Item3 - значение из базы данных
-        /// Item4 - IsCalculate - ture - если значение вычисляется, fasle - если значение взято из базы данных
+        /// Item4 - calc - ture - если значение вычисляется, fasle - если значение взято из базы данных
         /// <returns>Значение вероятности мутации локуса</returns>
         public static double Locus(int locusId, bool calc = false)
         {
             if (locusId == 0)
-                return 1;
+                return _Dic[locusId].Item1;
 
             if (calc)
             {
@@ -93,7 +81,7 @@ namespace HelLocus
                     case 2:
                         return _Dic[locusId].Item2;
                     default:
-                        return 1;
+                        return _Dic[locusId].Item1;
                 }
             }
 
