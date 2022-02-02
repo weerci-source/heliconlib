@@ -63,6 +63,20 @@ namespace Relative
 
         public override void Compute(ComputeTable ct)
         {
+            if (_Comute(ct))
+            {
+
+            }
+            
+        }
+
+        /// <summary>
+        /// Расчет вероятности
+        /// </summary>
+        /// <param name="ct">Таблица вычислений</param>
+        /// <returns>True - если в гентоипах обнаружены мутации, false - в обратном случае</returns>
+        private bool _Comute(ComputeTable ct)
+        {
             ct.Clear();
 
             try
@@ -72,7 +86,7 @@ namespace Relative
 
                 // Проверка возможности проведения расчета
                 if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
-                    return;
+                    return false;
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
@@ -109,13 +123,13 @@ namespace Relative
 
                     // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
                     IEnumerable<Allele> mut = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
-                    
+
                     row.IsMutant = mut.Count() == 0;
-                    if(row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount) 
+                    if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();
                         ct.Reason = PluggersRes.error_count_mutation;
-                        return;
+                        return false;
                     }
 
                     if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
@@ -173,10 +187,13 @@ namespace Relative
                         obj1 = "Last",
                     });
                 }
+
+                return ct.Items.Where(n => n.IsMutant).Count() > 0;
             }
             catch (Exception e)
             {
                 ct.Reason = e.Message;
+                return false;
             }
         }
 

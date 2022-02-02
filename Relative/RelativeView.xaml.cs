@@ -1,29 +1,32 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Core;
+﻿using HLibCore.Win;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace LiteGL.Compute
+namespace Relative
 {
     /// <summary>
     /// Логика взаимодействия для RelativeView.xaml
     /// </summary>
-    public partial class RelativeView : BaseWindow
+    public partial class RelativeView : BaseControl
     {
-        public RelativeView()
+        public RelativeView(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)
         {
             InitializeComponent();
+            DataContext = new RelativeVM(profiles, computeMethods);
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-           Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
-           rbP.IsChecked = true;
+            Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
+            rbP.IsChecked = true;
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)
@@ -92,13 +95,13 @@ namespace LiteGL.Compute
                 System.Collections.Generic.IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(gbOptions);
                 foreach (RadioButton item in buttons)
                     item.Checked -= Options_Checked;
-                
+
                 RadioButton btn = buttons.Where(n => n.IsEnabled).ElementAt(0);
-                btn.IsChecked = true;                                
+                btn.IsChecked = true;
                 ComputeCommon.SetOptions(dc.CurrentMethod, ComputeCommon.GetComputeOptionTypeByName(btn.Name));
 
                 dc.SelectMethodCommand.Execute(rb.DataContext);
-                
+
                 foreach (RadioButton item in buttons)
                     item.Checked += Options_Checked;
 
@@ -142,7 +145,7 @@ namespace LiteGL.Compute
                 cb.SelectedIndex = -1;
                 cb.SelectionChanged += ComboBox_SelectionChanged;
             }
-            
+
         }
     }
 }

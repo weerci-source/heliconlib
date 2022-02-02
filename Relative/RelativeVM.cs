@@ -1,16 +1,17 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Core;
+﻿using HLibCore.MVVM;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
-using LiteGL.ViewModels;
+using vm = LiteGL.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
 
-namespace LiteGL.Compute
+namespace Relative
 {
-    public class RelativeVM : CustomDialogVM
+    public class RelativeVM : BaseVM
     {
         public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods) : base(true)
         {
@@ -44,13 +45,13 @@ namespace LiteGL.Compute
             obj =>
             {
                 List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
-                CompareVM compareVM = new CompareVM(false)
+                vm.CompareVM compareVM = new vm.CompareVM(false)
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(profiles)
                 };
                 compareVM.SelectProfile(profiles);
-                Dialogs.Add(compareVM);
+                DialogsLg.Add(compareVM);
             }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
         private RelayCommand _ToWordCommand;

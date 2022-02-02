@@ -278,10 +278,6 @@
     <Compile Include="Compute\InteractionBehavior.cs" />
     <Compile Include="Compute\InteractionMsg.cs" />
     <Compile Include="Compute\Options.cs" />
-    <Compile Include="Compute\RelativeView.xaml.cs">
-      <DependentUpon>RelativeView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Compute\RelativeVM.cs" />
     <Compile Include="Compute\ResultFormula.cs" />
     <Compile Include="Converters\LinqExtensions.cs" />
     <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
@@ -482,10 +478,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Page>
-    <Page Include="Compute\RelativeView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Core\MessageView.xaml">
       <SubType>Designer</SubType>

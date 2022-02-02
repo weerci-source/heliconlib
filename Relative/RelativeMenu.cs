@@ -1,4 +1,6 @@
-﻿using LiteGL.CommonSet;
+﻿using HLibCore.MVVM;
+using HLibCore.Win;
+using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
@@ -14,12 +16,6 @@ namespace Relative
     [Export(typeof(IHelMenu))]
     public class RelativeMenu : IHelMenu
     {
-        private readonly ResourceDictionary _Res = new ResourceDictionary();
-
-        public RelativeMenu()
-        {
-            //_Res.Source = new Uri("pack://application:,,,/LiteGL;component/App.xaml", UriKind.Absolute);
-        }
 
         public string Name { get; } = "miCalculate";
 
@@ -43,12 +39,20 @@ namespace Relative
                     Header = Common.Res.MainWindow_Cognation,
                     Name = "miOpenCognation",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/CognationPng.png")) },
-                    Command = Common.Routing.GetMainVM().OpenRelativeVMCommand,
+                    Command = _Command
                 });
 
                 return _Menu;
             }
         }
+
+        private RelayCommand _Command =>  new RelayCommand(obj =>
+            {
+                BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);
+                HLibCore.PlugWindow.Create(uc).ShowDialog();
+            }, obj => Common.Routing.GetMainVM().ProjectNotEmpty);
+
+
 
         private Button _Button;
         public Button Button
@@ -65,7 +69,7 @@ namespace Relative
                 {
                     Name = "btnCognation",
                     ToolTip = Common.Res.MainWindow_Cognation,
-                    Command = Common.Routing.GetMainVM().OpenRelativeVMCommand,
+                    Command = _Command,
                     Content = image,
                 };
 
