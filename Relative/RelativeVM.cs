@@ -51,7 +51,7 @@ namespace Relative
                     Profiles = new ObservableCollection<Profile>(profiles)
                 };
                 compareVM.SelectProfile(profiles);
-                DialogsLg.Add(compareVM);
+                Common.Routing.GetMainVM().Dialogs.Add(compareVM);
             }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
         private RelayCommand _ToWordCommand;
