@@ -70,7 +70,7 @@ namespace HelLocus
         public static double Locus(int locusId, bool calc = false)
         {
             if (locusId == 0)
-                return _Dic[locusId].Item1;
+                return 1;
 
             if (calc)
             {

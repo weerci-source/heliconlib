@@ -231,7 +231,6 @@ namespace LiteGLTests.Compute
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
 
-
             Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
             Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
@@ -277,15 +276,6 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("1,597E-097", ct.Reverse.ToString("E3"));
             Assert.AreEqual("8,145E+042", ct.LR.ToString("E3"));
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Child_1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Child_2");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Parent");
-
-            cm.Compute(ct);
-
-            Assert.AreEqual("1,301E-054", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,597E-097", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("8,145E+042", ct.LR.ToString("E3"));
         }
 
         /// <summary>
@@ -296,7 +286,7 @@ namespace LiteGLTests.Compute
         {
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile("RelativeFiles\\Трое детей и один предполагаемый родтель.mgc");
+            project.LoadFromFile("RelativeFiles\\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc");
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new ThreeChildAlleged();
@@ -305,15 +295,44 @@ namespace LiteGLTests.Compute
             Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
             Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_3");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
             cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
 
             cm.Compute(ct);
-            
+
+            CheckCCCAResult(ct);
+
+            #region Перемешиваем детей (от перемены мест результаты не должны меняться
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+
+            cm.Compute(ct);
+
+            CheckCCCAResult(ct);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+
+            cm.Compute(ct);
+
+            CheckCCCAResult(ct);
+
+            #endregion
+
         }
 
+        private static void CheckCCCAResult(ComputeTable ct)
+        {
+            Assert.AreEqual(string.Empty, ct.Reason);
+            Assert.AreEqual("4,142E-052", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,963E-093", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,045E+041", ct.LR.ToString("E3"));
+        }
     }
 
 }

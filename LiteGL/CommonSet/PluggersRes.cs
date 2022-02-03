@@ -589,5 +589,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_not_method_in_version { get; set; } = "Эта версия программы не поддерживает выбранный  метод расчета";
 
+        /// <summary>
+        /// No common alleles have been identified in these locuses, В данных локусах не выявлены общие аллели
+        /// </summary>
+        public static string calc_no_common_locus { get; set; } = "В данных локусах не выявлены общие аллели";
+
+        /// <summary>
+        /// Confirm the presence of the mutation!, Подтвердите наличие мутации!
+        /// </summary>
+        public static string calc_presence_mutation { get; set; } = "Подтвердите наличие мутации!";
+
     }
 }
