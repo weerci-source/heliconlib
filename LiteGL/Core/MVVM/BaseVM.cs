@@ -13,10 +13,6 @@ namespace HLibCore.MVVM
                 SysMessage.Get.Subscribe(this);
         }
 
-        #region Properties
-
-        #endregion
-
         private string _Caption;
         public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
 
@@ -73,6 +69,16 @@ namespace HLibCore.MVVM
         public Action<BaseVM> OnOk { get; set; }
         public Action<BaseVM> OnCancel { get; set; }
         public Action<BaseVM> OnCloseRequest { get; set; }
+        public Action<BaseVM> OnExecute { get; set; }
+
+        public RelayCommand ExecuteCommand => new RelayCommand(
+            obj =>
+            {
+                if (OnExecute != null)
+                    OnExecute(this);
+                else
+                    Close();
+            }, obj => IsEnabled);
 
         public RelayCommand OkCommand => new RelayCommand(
             obj =>

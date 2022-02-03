@@ -599,5 +599,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string calc_presence_mutation { get; set; } = "Подтвердите наличие мутации!";
 
+        /// <summary>
+        /// Yes, it''s a mutation, Да, это мутация
+        /// </summary>
+        public static string calc_is_mutation { get; set; } = "Да, это мутация";
+
+        /// <summary>
+        /// No, I''s a genotype error. Calculate without them., Нет, это ошибка в генотипе. Рассчитать без них.
+        /// </summary>
+        public static string calc_is_no_mutation { get; set; } = "Нет, это ошибка в генотипе. Рассчитать без них.";
+
+        /// <summary>
+        /// Mutations, Мутации
+        /// </summary>
+        public static string calc_mutation_caption { get; set; } = "Мутации";
+
     }
 }

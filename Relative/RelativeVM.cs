@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using Relative.MVVM;
 
 namespace Relative
 {
@@ -18,14 +19,14 @@ namespace Relative
             ProfileList = new LinkList<Profile>(profiles);
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
-            
+
             Methods = computeMethods.OrderBy(n => n.Ord);
             CurrentMethod = Methods.ElementAt(0);
         }
 
         #region Properties
 
-        public IComputeMethod CurrentMethod { get; set; }   
+        public IComputeMethod CurrentMethod { get; set; }
 
         public LinkList<Profile> ProfileList { get; set; }
 
@@ -74,7 +75,7 @@ namespace Relative
                         CurrentMethod = cm;
                         OnPropertyChanged("CurrentMethod");
                         _SetMethod();
-                        CurrentMethod.Compute(ComputeTable);
+                        _Compute();
                     }
                     finally
                     {
@@ -100,7 +101,7 @@ namespace Relative
                     {
                         ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
                         CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
-                        CurrentMethod.Compute(ComputeTable);
+                        _Compute();
                     }
                     finally
                     {
@@ -120,7 +121,7 @@ namespace Relative
                     {
                         ComputeCommon.SetOptions(CurrentMethod, cot);
                         OnPropertyChanged("CurrentMethod");
-                        CurrentMethod?.Compute(ComputeTable);
+                        _Compute();
                     }
                     finally
                     {
@@ -129,8 +130,50 @@ namespace Relative
                 }
             }));
 
-       
         #endregion
 
+        #region Helper
+
+        private void _Compute()
+        {
+            ComputeTable ct = ComputeTable.DeepCopy;
+            CurrentMethod?.Compute(ct);
+            IEnumerable<ComputeRow> rows = ct.Mutants;
+
+            if (rows.Count() > 0)
+            {
+                Mouse.OverrideCursor = Cursors.Arrow;
+                CreateDialog(new MutationConfirmVM(ct)
+                {
+                    Caption = PluggersRes.calc_mutation_caption,
+                    DialogType = DialogType.Modal,
+                    OnOk = (sender) =>
+                    {
+                        ComputeTable = ct;
+                        OnPropertyChanged("ComputeTable");
+                        this.Close();
+                    },
+                    OnExecute = (sender) =>
+                    {
+
+                        CurrentMethod?.Compute(ct);
+                        ComputeTable = ct;
+                        OnPropertyChanged("ComputeTable");
+                        this.Close();
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        this.Close();
+                    }
+                });
+            }
+            else
+            {
+                ComputeTable = ct;
+                OnPropertyChanged("ComputeTable");
+            }
+        }
+
+        #endregion
     }
 }

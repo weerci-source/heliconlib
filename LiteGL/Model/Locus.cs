@@ -174,7 +174,7 @@ namespace LiteGL.Model
         /// <summary>
         /// Вероятность мутации локуса
         /// </summary>
-        private double _Mutant = 1;
+        //private double _Mutant = 1;
         public double Mutant => Common.Routing.GetLocusMutant(this);
 
         private Population _Population = new Population();

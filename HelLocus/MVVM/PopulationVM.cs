@@ -73,7 +73,6 @@ namespace HelLocus.MVVM
                 });
             }));
 
-
         /// <summary>
         /// Edit population
         /// </summary>

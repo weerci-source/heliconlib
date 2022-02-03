@@ -2,6 +2,7 @@
 using LiteGL.Model;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace LiteGL.Compute
 {

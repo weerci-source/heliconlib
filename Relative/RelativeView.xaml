@@ -11,6 +11,7 @@
                  xmlns:local="clr-namespace:LiteGL.Compute;assembly=LiteGL"
                  xmlns:cnv="clr-namespace:LiteGL.Converters;assembly=LiteGL"
                  xmlns:relative="clr-namespace:Relative"
+                 xmlns:mvvm="clr-namespace:Relative.MVVM"
                  xmlns:sys="clr-namespace:System;assembly=mscorlib"
                  d:DataContext="{d:DesignInstance Type=relative:RelativeVM}"
                  dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
@@ -23,6 +24,7 @@
                  d:DesignWidth="1100" d:DesignHeight="550"
                  Background="White">
     <UserControl.Resources>
+        <mvvm:MutationConfirmView x:Key="{x:Type mvvm:MutationConfirmVM}" x:Shared="False" />
         <Style TargetType="Border" x:Key="brListViewItemValue">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="Margin" Value="0 3 0 0"/>
