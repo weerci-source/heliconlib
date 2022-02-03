@@ -37,6 +37,7 @@ namespace HelLocus
             double avg = la.Where(n => n.Item2 != 1).Average(n => n.Item2);
             double mediana = getMediana(la);
 
+            _Dic.Add(0, Tuple.Create(avg, mediana, 1.0, true));
             foreach (Tuple<int, double> item in la)
                 _Dic.Add(item.Item1, Tuple.Create(avg, mediana, item.Item2, item.Item2 == 1));
 
@@ -61,7 +62,7 @@ namespace HelLocus
         /// Возвращает частоту мутации локуса, в зависимости от настроек Common.Settings.CalcAvg
         /// </summary>
         /// <param name="locusId">Id локуса в базе данных</param>
-        /// /// <param name="fromBase">Если true - возвращает то значение параметра, которое сохранено в базе данных</param>
+        /// <param name="fromBase">Если true - возвращает то значение параметра, которое сохранено в базе данных</param>
         /// Item1 - среднее значение
         /// Item2 - медиана
         /// Item3 - значение из базы данных
@@ -69,9 +70,6 @@ namespace HelLocus
         /// <returns>Значение вероятности мутации локуса</returns>
         public static double Locus(int locusId, bool calc = false)
         {
-            if (locusId == 0)
-                return 1;
-
             if (calc)
             {
                 switch (Common.Settings.CalcAvg)
