@@ -11,6 +11,7 @@ namespace LiteGL.Compute
     /// </summary>
     public class IComputeMethod : BaseNotify
     {
+        public virtual void AddLastRow(ComputeTable ct) { }
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>

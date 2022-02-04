@@ -143,22 +143,22 @@ namespace Relative
             if (rows.Count() > 0)
             {
                 Mouse.OverrideCursor = Cursors.Arrow;
+
                 CreateDialog(new MutationConfirmVM(ct)
                 {
                     Caption = PluggersRes.calc_mutation_caption,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
-                        ComputeTable = ct;
-                        OnPropertyChanged("ComputeTable");
-                        this.Close();
-                    },
-                    OnExecute = (sender) =>
-                    {
+                        if (sender is MutationConfirmVM m)
+                        {
+                            if (m.IsMutation == false)
+                                ct.Items = new ObservableCollection<ComputeRow>(ct.Items.Except(ct.Mutants));
 
-                        CurrentMethod?.Compute(ct);
-                        ComputeTable = ct;
-                        OnPropertyChanged("ComputeTable");
+                            ComputeTable = ct;
+                            CurrentMethod.AddLastRow(ct);
+                            OnPropertyChanged("ComputeTable");
+                        }
                         this.Close();
                     },
                     OnCancel = (sender) =>

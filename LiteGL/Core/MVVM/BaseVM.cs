@@ -48,6 +48,12 @@ namespace HLibCore.MVVM
         private bool isEnabled = false;
         public bool IsEnabled { get => isEnabled; set { isEnabled = value; OnPropertyChanged("IsEnabled"); } }
 
+        /// <summary>
+        /// Sets the availability of the Ok button
+        /// </summary>
+        private bool isEnabledExec = false;
+        public bool IsEnabledExec { get => isEnabledExec; set { isEnabledExec = value; OnPropertyChanged("IsEnabledExec"); } }
+
         #region Observer
 
         private bool _IsObserver;
@@ -78,8 +84,9 @@ namespace HLibCore.MVVM
                     OnExecute(this);
                 else
                     Close();
-            }, obj => IsEnabled);
+            }, obj => IsEnabledExec);
 
+        
         public RelayCommand OkCommand => new RelayCommand(
             obj =>
             {

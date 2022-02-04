@@ -7,12 +7,12 @@
                  xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
                  xmlns:mvvm="clr-namespace:Relative.MVVM" 
                  xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
-                 ext:WpfExtensions.WithParent="260"
-                 ext:WpfExtensions.HeightParent="200"
+                 ext:WpfExtensions.WithParent="396"
+                 ext:WpfExtensions.HeightParent="300"
                  mc:Ignorable="d"
                  Help="locus_id.html"
                  Background="White"
-                 d:DesignHeight="200" d:DesignWidth="296">
+                 d:DesignHeight="300" d:DesignWidth="396">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -27,38 +27,43 @@
         </Grid.RowDefinitions>
         <DockPanel
             Margin="0 4">
-            <StackPanel 
-                DockPanel.Dock="Bottom"
-                HorizontalAlignment="Center" >
-                <Button 
-                    BorderThickness="1"
-                    BorderBrush="Gray"
-                    Width="280"
-                    Margin="0 2"
-                    HorizontalAlignment="Center"
-                    IsDefault="True" 
-                    Command="{Binding OkCommand}" 
-                    Content="{x:Static cs:PluggersRes.calc_is_mutation}"
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                <Button 
-                    BorderThickness="1"
-                    BorderBrush="Gray"
-                    Width="280"
-                    Margin="0 2"
-                    Command="{Binding CalcWithoutMutationCommand}" 
-                    Content="{x:Static cs:PluggersRes.calc_is_no_mutation}" 
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-            </StackPanel>
+            <DockPanel 
+                DockPanel.Dock="Bottom">
+                <StackPanel DockPanel.Dock="Right" Margin="5" VerticalAlignment="Center">
+                    <Button 
+                        Command="{Binding OkCommand}"
+                        Height="25" Width="70"
+                        Content="{x:Static cs:PluggersRes.common_next}" Margin="0 4 0 0"
+                        />
+                </StackPanel>
+                <StackPanel>
+                    <RadioButton 
+                        Margin="5 2"
+                        Command="{Binding IsMutationCommand}" 
+                        CommandParameter="1"
+                        IsChecked="True"
+                        Content="{x:Static cs:PluggersRes.calc_is_mutation}"/>
+                    <RadioButton 
+                        Margin="5 0 0 2"
+                        Command="{Binding IsMutationCommand}" 
+                        CommandParameter="0"
+                        Content="{x:Static cs:PluggersRes.calc_is_no_mutation}"/>
+                </StackPanel>
+            </DockPanel>
             <DataGrid
                 ItemsSource="{Binding Mutations}"
                 Margin="5 4"/>
         </DockPanel>
-
         <Border 
             Style="{StaticResource BorderCommon}" 
             Panel.ZIndex="-1"/>
-        <StackPanel Grid.Row="1"  Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{x:Static cs:PluggersRes.button_cancel}" Style="{StaticResource ButtonDialog}"/>
+        <StackPanel Grid.Row="2"  Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button 
+                x:Name="btnCancel"
+                IsCancel="True" 
+                Command="{Binding CancelCommand}" 
+                Content="{x:Static cs:PluggersRes.button_cancel}" 
+                Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>
 

@@ -614,5 +614,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string calc_mutation_caption { get; set; } = "Мутации";
 
+        /// <summary>
+        /// Next >>, Далее >>
+        /// </summary>
+        public static string common_next { get; set; } = "Далее >>";
+
     }
 }

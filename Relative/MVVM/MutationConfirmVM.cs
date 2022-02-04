@@ -4,8 +4,6 @@ using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Relative.MVVM
 {
@@ -15,15 +13,24 @@ namespace Relative.MVVM
         public MutationConfirmVM(ComputeTable ct)
         {
             _ComputeTable = ct;
+            IsEnabled = true;
         }
 
-        public IEnumerable<ComputeRow> Mutations => _ComputeTable.Mutants.OrderBy(n=>n.Locus, new SortLocusesLinq());
+        /// <summary>
+        /// Список строк содержащих мутированные локусы
+        /// </summary>
+        public IEnumerable<ComputeRow> Mutations => _ComputeTable.Mutants;
 
-    }
+        /// <summary>
+        /// Флаг, показывающий, что несовпавшие аллели в локусе следует рассматривать как мутацию
+        /// </summary>
+        public bool IsMutation { get; set; } = true;
 
-    public class MutationLocus
-    {
-        public string Name { get; set; }
-        public string Description { get; set; }
+        private RelayCommand _IsMutationCommand;
+        public RelayCommand IsMutationCommand => _IsMutationCommand ?? (_IsMutationCommand = new RelayCommand(
+            obj =>
+            {
+                IsMutation = Convert.ToInt32(obj) == 1;
+            }));
     }
 }

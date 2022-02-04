@@ -1,4 +1,5 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.CommonSet;
+using LiteGL.Model;
 using System.Collections.Generic;
 
 namespace LiteGL.Compute
@@ -7,7 +8,7 @@ namespace LiteGL.Compute
     /// <summary>
     /// Строка расчета 
     /// </summary>
-    public class ComputeRow
+    public class ComputeRow : BaseNotify
     {
 
         #region Meta
@@ -103,7 +104,7 @@ namespace LiteGL.Compute
         public string ReversFormula { get; set; }
 
         #endregion
-
+       
     }
 
 }
