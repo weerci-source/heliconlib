@@ -5,14 +5,16 @@
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                  xmlns:Win="clr-namespace:HLibCore.Win;assembly=LiteGL"
                  xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
+                 xmlns:local="clr-namespace:LiteGL.Compute;assembly=LiteGL"
                  xmlns:mvvm="clr-namespace:Relative.MVVM" 
-                 xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
-                 ext:WpfExtensions.WithParent="396"
-                 ext:WpfExtensions.HeightParent="300"
+                 xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL" 
+                 Loaded="Window_Loaded"
+                 ext:WpfExtensions.WithParent="450"
+                 ext:WpfExtensions.HeightParent="320"
                  mc:Ignorable="d"
                  Help="locus_id.html"
                  Background="White"
-                 d:DesignHeight="300" d:DesignWidth="396">
+                 d:DesignHeight="320" d:DesignWidth="450">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -50,9 +52,110 @@
                         Content="{x:Static cs:PluggersRes.calc_is_no_mutation}"/>
                 </StackPanel>
             </DockPanel>
-            <DataGrid
+            <ListView
+                x:Name="lvLocuses" 
                 ItemsSource="{Binding Mutations}"
-                Margin="5 4"/>
+                Margin="5 4">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListViewItem}">
+                                    <Grid>
+                                        <Grid Margin="5 1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[0].Width}"/>
+                                                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[1].Width}"/>
+                                                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[2].Width}"/>
+                                                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[3].Width}"/>
+                                                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[4].Width}"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0">
+                                                <TextBlock 
+                                                    Margin="12 0 0 0"
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Locus.Name}"/>   
+                                            </Border>
+                                            <Border Grid.Column="1">
+                                                <local:ComputeAlleleFrame
+                                                    ItemsSource="{Binding Zero}" 
+                                                    Grid.Column="1" 
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <Border Grid.Column="2">
+                                                <local:ComputeAlleleFrame 
+                                                    ItemsSource="{Binding First}" 
+                                                    Grid.Column="1" 
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <Border Grid.Column="3">
+                                                <local:ComputeAlleleFrame 
+                                                    ItemsSource="{Binding Second}" 
+                                                    Grid.Column="1" 
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"/>
+                                            </Border>
+                                            <Border Grid.Column="4">
+                                                <local:ComputeAlleleFrame 
+                                                    ItemsSource="{Binding Third}" 
+                                                    Grid.Column="1" 
+                                                    VerticalAlignment="Center"
+                                                    HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                    </Grid>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn
+                            x:Name="gvcLocus">
+                            <GridViewColumn.Header>
+                                <TextBlock 
+                                Text="{Binding Source={x:Static cs:Common.Res}, Path=MainWindow_Locuses}"
+                                ToolTip="{Binding Source={x:Static cs:Common.Res}, Path=MainWindow_Locuses}"/>
+                            </GridViewColumn.Header>
+                        </GridViewColumn>
+                        <GridViewColumn 
+                        x:Name="gvcZero">
+                            <GridViewColumn.Header>
+                                <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[1].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[1].Caption}"/>
+                            </GridViewColumn.Header>
+                        </GridViewColumn>
+                        <GridViewColumn 
+                        x:Name="gvcFirst">
+                            <GridViewColumn.Header>
+                                <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[2].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[2].Caption}"/>
+                            </GridViewColumn.Header>
+                        </GridViewColumn>
+                        <GridViewColumn 
+                        x:Name="gvcSecond">
+                            <GridViewColumn.Header>
+                                <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[3].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[3].Caption}"/>
+                            </GridViewColumn.Header>
+                        </GridViewColumn>
+                        <GridViewColumn 
+                        x:Name="gvcThird">
+                            <GridViewColumn.Header>
+                                <TextBlock 
+                                Text="{Binding Path=CurrentMethod.Fields[4].Caption}"
+                                ToolTip="{Binding Path=CurrentMethod.Fields[4].Caption}"/>
+                            </GridViewColumn.Header>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
         </DockPanel>
         <Border 
             Style="{StaticResource BorderCommon}" 

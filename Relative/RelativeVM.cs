@@ -9,11 +9,14 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
 using Relative.MVVM;
+using System.Windows.Threading;
 
 namespace Relative
 {
     public class RelativeVM : BaseVM
     {
+        private DispatcherTimer _DispatcherTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+
         public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods) : base(true)
         {
             ProfileList = new LinkList<Profile>(profiles);
@@ -110,8 +113,8 @@ namespace Relative
                 }
             }));
 
-        private RelayCommand _SelectLRCommand;
-        public RelayCommand SelectOptionCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
+        private RelayCommand _SelectOptionCommand;
+        public RelayCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new RelayCommand(
             obj =>
             {
                 if (obj is ComputeOptionType cot)
@@ -144,7 +147,7 @@ namespace Relative
             {
                 Mouse.OverrideCursor = Cursors.Arrow;
 
-                CreateDialog(new MutationConfirmVM(ct)
+                CreateDialog(new MutationConfirmVM(ct, CurrentMethod)
                 {
                     Caption = PluggersRes.calc_mutation_caption,
                     DialogType = DialogType.Modal,
