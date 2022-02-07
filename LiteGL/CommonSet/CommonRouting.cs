@@ -331,6 +331,15 @@ namespace LiteGL.CommonSet
             return v.PlugCallback.GetDouble(Tuple.Create("calc_avg", locus));
         }
 
+        public object StartPluggin(string namePluggin)
+        {
+            IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == namePluggin);
+            if (v == null)
+                return 1;
+
+            return v.PlugCallback.GetObject(Tuple.Create("show_plugin", string.Empty));
+        }
+
         /// <summary>
         /// Задается ширина по умолчанию для столбцов таблицы расчетов ComputeTable
         /// </summary>

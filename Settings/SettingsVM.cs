@@ -7,7 +7,6 @@ using LiteGL.ViewModels;
 using MegaC.Reports;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Windows;
@@ -21,16 +20,15 @@ namespace Settings
 {
     public class SettingsVM : BaseVM
     {
-        public ObservableCollection<IDialogViewModel> Dialogs { get; set; } = new ObservableCollection<IDialogViewModel>();
 
         public SettingsVM(bool isObserver = true) : base(isObserver)
         {
             DialogType = DialogType.Modal;
             Common.Settings.IsEnabledAdminButton = false;
-            
+
             LangView = Fb.Dictionary.LoadLang();
             CurrentLang = LangView.FirstOrDefault(n => n.Id == Common.Settings.Lang);
-            
+
             ViewResult = Fb.Dictionary.LoadViewMethods();
             CurrentViewResult = ViewResult.FirstOrDefault(n => n.Item1 == Common.Settings.ViewResult);
 
@@ -44,6 +42,7 @@ namespace Settings
 #if TRIAL
             ModeratorVisible = Visibility.Visible;
 #endif
+            CancelColorCommand.Execute(null);
         }
 
         private int _CurrIndex = 0;
@@ -160,8 +159,6 @@ namespace Settings
 
         #region Colors
 
-        //private bool IsChanged;
-
         /// <summary>
         /// Цвет для профиля загруженного из файла
         /// </summary>
@@ -229,7 +226,7 @@ namespace Settings
                     Color = getSB(name)
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
                 {
                     getSB(name).Color = dlg.Color.Color;
                     IsChanged = true;
@@ -319,7 +316,7 @@ namespace Settings
                     Buttons = MessageBoxButton.YesNo,
                     Image = MessageBoxImage.Question
                 }
-                    .Show(this.Dialogs) == MessageBoxResult.Yes)
+                    .Show(Common.Routing.GetMainVM().Dialogs) == MessageBoxResult.Yes)
                 {
                     Common.Settings.RestoreColor();
                     Common.Settings.Save();
@@ -573,7 +570,7 @@ namespace Settings
 
         private mvvm.RelayCommand _SetMutationCount;
         public mvvm.RelayCommand SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.RelayCommand(
-            obj=>
+            obj =>
             {
                 if (obj is int mc)
                 {
@@ -677,7 +674,8 @@ namespace Settings
             obj =>
             {
                 ScPswd.SaveAdminPswd(NewAdminPswd);
-                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }
+                .Show(Common.Routing.GetMainVM().Dialogs);
                 NewAdminPswd = string.Empty;
                 ConfirmAdminPswd = string.Empty;
             }));
@@ -693,7 +691,8 @@ namespace Settings
                 try
                 {
                     ScPswd.Clear();
-                    new MessageBoxVM(Common.Res.SettingsWindows_ClearPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                    new MessageBoxVM(Common.Res.SettingsWindows_ClearPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }
+                    .Show(Common.Routing.GetMainVM().Dialogs);
                 }
                 finally
                 {
@@ -743,7 +742,7 @@ namespace Settings
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
                 {
                     LoadFromDb loadFrom = new LoadFromDb(dlg.FileName);
                     List<GroupTable> groupTables = loadFrom.LoadGroup(TargetBase.otherDb);
@@ -768,7 +767,7 @@ namespace Settings
         public mvvm.RelayCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new mvvm.RelayCommand(
             obj =>
             {
-                this.Dialogs.Add(new LocusVM());
+                Common.Routing.StartPluggin("LocusMenu");// GetMainVM().Dialogs.Add(new LocusVM());
             }));
 
         /// <summary>
@@ -833,11 +832,11 @@ namespace Settings
                     {
                         Convert.ToInt32(elapsed);
                         Common.Settings.Save();
-                        new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Dialogs);
+                        new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Common.Routing.GetMainVM().Dialogs);
                     }
                     catch (Exception err)
                     {
-                        new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Dialogs);
+                        new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Common.Routing.GetMainVM().Dialogs);
                     }
                 }
             }));
@@ -850,7 +849,7 @@ namespace Settings
             obj =>
             {
                 ScPswd.SaveModeratorPswd(NewModeratorPswd);
-                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Common.Routing.GetMainVM().Dialogs);
                 NewModeratorPswd = string.Empty;
                 ConfirmModeratorPswd = string.Empty;
 
@@ -983,7 +982,7 @@ namespace Settings
                 Multiselect = false
             };
 
-            if (dlg.Show(this.Dialogs))
+            if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
                 return dlg.FileName;
             else
                 return String.Empty;
