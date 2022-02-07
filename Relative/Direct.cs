@@ -100,26 +100,30 @@ namespace Relative
 
                 }
                 
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                    DirectResult = ct.InvertDirect,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-
             }
             catch (Exception e)
             {
                 ct.Reason = e.Message;
             }
+        }
+
+        public override void AddLastRow(ComputeTable ct)
+        {
+            base.AddLastRow(ct);
+            ct.Add(new ComputeRow
+            {
+                Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                DirectResult = ct.Direct,
+                IsTotal = true,
+                obj1 = "Last",
+            });
+            ct.Add(new ComputeRow
+            {
+                Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                DirectResult = ct.InvertDirect,
+                IsTotal = true,
+                obj1 = "Last",
+            });
         }
 
         public override void Report(ComputeTable ct)

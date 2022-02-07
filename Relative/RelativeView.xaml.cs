@@ -56,6 +56,7 @@ namespace Relative
             }
 
         }
+        
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is RelativeVM bvm && sender is ComboBox cb)
@@ -92,22 +93,37 @@ namespace Relative
         {
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
-                System.Collections.Generic.IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(gbOptions);
+                IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(gbOptions);
                 foreach (RadioButton item in buttons)
                     item.Checked -= Options_Checked;
+                try
+                {
+                    IComputeMethod method = rb.DataContext as IComputeMethod;
 
-                RadioButton btn = buttons.Where(n => n.IsEnabled).ElementAt(0);
-                btn.IsChecked = true;
-                ComputeCommon.SetOptions(dc.CurrentMethod, ComputeCommon.GetComputeOptionTypeByName(btn.Name));
+                    ComputeOptionType cot = method.Options.Items.Where(n => n.IsEnable).ElementAt(0).Type;
+                    switch (cot)
+                    {
+                        case ComputeOptionType.LR:
+                            rbLR.IsChecked = true;
+                            break;
+                        case ComputeOptionType.PP:
+                            rbPP.IsChecked = true;
+                            break;
+                        default:
+                            rbP.IsChecked = true;
+                            break;
+                    }
 
-                dc.SelectMethodCommand.Execute(rb.DataContext);
+                    ComputeCommon.SetOptions(method, cot);
 
-                foreach (RadioButton item in buttons)
-                    item.Checked += Options_Checked;
-
+                    dc.SelectMethodCommand.Execute(rb.DataContext);
+                }
+                finally
+                {
+                    foreach (RadioButton item in buttons)
+                        item.Checked += Options_Checked;
+                }
                 SetFielsWidth(dc);
-
-
             }
         }
 

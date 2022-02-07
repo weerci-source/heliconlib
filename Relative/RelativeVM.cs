@@ -146,6 +146,13 @@ namespace Relative
         {
             ComputeTable ct = ComputeTable.DeepCopy;
             CurrentMethod?.Compute(ct);
+
+            if (ct.Reason != String.Empty)
+            {
+                OnPropertyChanged("ComputeTable");
+                return;
+            }
+
             IEnumerable<ComputeRow> rows = ct.Mutants;
 
             if (rows.Count() > 0)
@@ -163,9 +170,10 @@ namespace Relative
                             if (m.IsMutation == false)
                                 ct.Items = new ObservableCollection<ComputeRow>(ct.Items.Except(ct.Mutants));
 
-                            ComputeTable = ct;
                             CurrentMethod.AddLastRow(ct);
+                            ComputeTable = ct;
                             OnPropertyChanged("ComputeTable");
+
                         }
                         this.Close();
                     },
@@ -177,6 +185,7 @@ namespace Relative
             }
             else
             {
+                CurrentMethod.AddLastRow(ct);
                 ComputeTable = ct;
                 OnPropertyChanged("ComputeTable");
             }
