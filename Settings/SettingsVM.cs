@@ -1,4 +1,5 @@
 ﻿using HLibCore.MVVM;
+using hco = HLibCore.Observer;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
@@ -1129,30 +1130,24 @@ namespace Settings
             }));
 
         #region Observer
-        public void OnNext(MessageInfo value)
+        
+        public  override void OnNext(hco.SysMessageInfo value)
         {
             switch (value.MessageType)
             {
-                case MessageType.ActivateAdmin:
+                case hco.MessageType.ActivateAdmin:
                     ActivateAdminInterface(value);
                     break;
-                case MessageType.ActivateModerator:
+                case hco.MessageType.ActivateModerator:
                     ActivateModeratorInterface(value);
                     break;
                 default:
                     break;
             }
         }
-        public void OnError(Exception error)
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnCompleted()
-        {
-            //throw new NotImplementedException();
-        }
+      
 
-        private void ActivateAdminInterface(MessageInfo value)
+        private void ActivateAdminInterface(hco.SysMessageInfo value)
         {
             if (value.obj is bool activeAdminInterfase)
             {
@@ -1167,13 +1162,14 @@ namespace Settings
 
             }
         }
-        private void ActivateModeratorInterface(MessageInfo value)
+        private void ActivateModeratorInterface(hco.SysMessageInfo value)
         {
             if (value.obj is bool v)
             {
                 ModeratorVisible = v ? Visibility.Visible : Visibility.Collapsed;
             }
         }
+
 
         #endregion
 

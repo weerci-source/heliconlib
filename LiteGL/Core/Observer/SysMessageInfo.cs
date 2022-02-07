@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace HLibCore.Observer
+﻿namespace HLibCore.Observer
 {
     /// <summary>
     /// The information is contained in the message

@@ -1,4 +1,6 @@
-﻿using System;
+﻿using HLibCore;
+using System;
+using hco = HLibCore.Observer;
 
 namespace LiteGL.Handlers
 {
@@ -31,14 +33,17 @@ namespace LiteGL.Handlers
         public void ActivateAdmin(bool flag)
         {
             Start(new MessageInfo { MessageType = MessageType.ActivateAdmin, obj = flag });
+            Common.SysMessage.Start(new hco.SysMessageInfo { MessageType = hco.MessageType.ActivateAdmin, obj = flag });
         }
 
         public void ActivateModerator(bool flag)
         {
 #if TRIAL
             Start(new MessageInfo { MessageType = MessageType.ActivateModerator, obj = true });
+            Common.SysMessage.Start(new hco.SysMessageInfo { MessageType = hco.MessageType.ActivateModerator,  obj = true });
 #else
             Start(new MessageInfo { MessageType = MessageType.ActivateModerator, obj = flag });
+            Common.SysMessage.Start(new hco.SysMessageInfo { MessageType = hco.MessageType.ActivateModerator,  obj = flag });
 #endif
         }
         /// <summary>

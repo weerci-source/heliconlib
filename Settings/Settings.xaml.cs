@@ -2,6 +2,7 @@
 using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -39,6 +40,7 @@ namespace Settings
         private void TabControl_TextInput(object sender, TextCompositionEventArgs e)
         {
             SC.Item.SendAndCheckAdmin(e.Text);
+            Debug.WriteLine(e.Text);
         }
 
         private void tbModerator_KeyDown(object sender, KeyEventArgs e)
