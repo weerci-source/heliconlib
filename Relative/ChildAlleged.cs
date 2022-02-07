@@ -21,6 +21,9 @@ namespace Relative
     [Export(typeof(IComputeMethod))]
     public class ChildAlleged : IComputeMethod
     {
+
+        public ChildAlleged ShallowCopy => (ChildAlleged)this.MemberwiseClone();
+
         /// <summary>
         /// Метод расчета: ребенок и один предполагаемый родитель
         /// </summary>
@@ -109,9 +112,9 @@ namespace Relative
 
                     // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
                     IEnumerable<Allele> mut = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
-                    
+
                     row.IsMutant = mut.Count() == 0;
-                    if(row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount) 
+                    if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();
                         ct.Reason = PluggersRes.error_count_mutation;
@@ -136,47 +139,50 @@ namespace Relative
                     Debug.WriteLine("");
 
                 }
-
-                if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
-                {
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                        DirectResult = ct.Direct,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                        DirectResult = ct.InvertDirect,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                }
-                else
-                {
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                        DirectResult = ct.Direct,
-                        ReversResult = ct.Reverse,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                        DirectResult = 0,
-                        ReversResult = ct.LR,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                }
             }
             catch (Exception e)
             {
                 ct.Reason = e.Message;
+            }
+        }
+
+        public override void AddLastRow(ComputeTable ct)
+        {
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            {
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                    DirectResult = ct.InvertDirect,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+            }
+            else
+            {
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    ReversResult = ct.Reverse,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                    DirectResult = 0,
+                    ReversResult = ct.LR,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
             }
         }
 

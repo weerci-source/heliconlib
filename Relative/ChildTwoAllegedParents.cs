@@ -154,43 +154,6 @@ namespace Relative
 
                 }
 
-                if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
-                {
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                        DirectResult = ct.Direct,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                        DirectResult = ct.InvertDirect,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                }
-                else
-                {
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                        DirectResult = ct.Direct,
-                        ReversResult = ct.Reverse,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                    ct.Add(new ComputeRow
-                    {
-                        Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                        DirectResult = 0,
-                        ReversResult = ct.LR,
-                        IsTotal = true,
-                        obj1 = "Last",
-                    });
-                }
-                
                 Debug.WriteLine($"Total direct result: {ct.Direct:0.0000}");
                 Debug.WriteLine($"Total invert direct result: {ct.InvertDirect:0.0000}");
                 Debug.WriteLine($"Total revers result: {ct.Reverse:0.0000}");
@@ -200,6 +163,47 @@ namespace Relative
             catch (Exception e)
             {
                 ct.Reason = e.Message;
+            }
+        }
+
+        public override void AddLastRow(ComputeTable ct)
+        {
+            base.AddLastRow(ct);
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            {
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                    DirectResult = ct.InvertDirect,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+            }
+            else
+            {
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    ReversResult = ct.Reverse,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                    DirectResult = 0,
+                    ReversResult = ct.LR,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
             }
         }
 

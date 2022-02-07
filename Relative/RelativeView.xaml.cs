@@ -1,29 +1,32 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Core;
+﻿using HLibCore.Win;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace LiteGL.Compute
+namespace Relative
 {
     /// <summary>
     /// Логика взаимодействия для RelativeView.xaml
     /// </summary>
-    public partial class RelativeView : BaseWindow
+    public partial class RelativeView : BaseControl
     {
-        public RelativeView()
+        public RelativeView(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)
         {
             InitializeComponent();
+            DataContext = new RelativeVM(profiles, computeMethods);
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-           Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
-           rbP.IsChecked = true;
+            Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
+            rbP.IsChecked = true;
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)
@@ -53,6 +56,7 @@ namespace LiteGL.Compute
             }
 
         }
+        
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is RelativeVM bvm && sender is ComboBox cb)
@@ -89,22 +93,37 @@ namespace LiteGL.Compute
         {
             if (sender is RadioButton rb && DataContext is RelativeVM dc)
             {
-                System.Collections.Generic.IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(gbOptions);
+                IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(gbOptions);
                 foreach (RadioButton item in buttons)
                     item.Checked -= Options_Checked;
-                
-                RadioButton btn = buttons.Where(n => n.IsEnabled).ElementAt(0);
-                btn.IsChecked = true;                                
-                ComputeCommon.SetOptions(dc.CurrentMethod, ComputeCommon.GetComputeOptionTypeByName(btn.Name));
+                try
+                {
+                    IComputeMethod method = rb.DataContext as IComputeMethod;
 
-                dc.SelectMethodCommand.Execute(rb.DataContext);
-                
-                foreach (RadioButton item in buttons)
-                    item.Checked += Options_Checked;
+                    ComputeOptionType cot = method.Options.Items.Where(n => n.IsEnable).ElementAt(0).Type;
+                    switch (cot)
+                    {
+                        case ComputeOptionType.LR:
+                            rbLR.IsChecked = true;
+                            break;
+                        case ComputeOptionType.PP:
+                            rbPP.IsChecked = true;
+                            break;
+                        default:
+                            rbP.IsChecked = true;
+                            break;
+                    }
 
+                    ComputeCommon.SetOptions(method, cot);
+
+                    dc.SelectMethodCommand.Execute(rb.DataContext);
+                }
+                finally
+                {
+                    foreach (RadioButton item in buttons)
+                        item.Checked += Options_Checked;
+                }
                 SetFielsWidth(dc);
-
-
             }
         }
 
@@ -142,7 +161,7 @@ namespace LiteGL.Compute
                 cb.SelectedIndex = -1;
                 cb.SelectionChanged += ComboBox_SelectionChanged;
             }
-            
+
         }
     }
 }

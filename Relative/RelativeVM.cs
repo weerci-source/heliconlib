@@ -1,30 +1,38 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Core;
+﻿using HLibCore.MVVM;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
-using LiteGL.ViewModels;
+using vm = LiteGL.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using Relative.MVVM;
+using System.Windows.Threading;
 
-namespace LiteGL.Compute
+namespace Relative
 {
-    public class RelativeVM : CustomDialogVM
+    public class RelativeVM : BaseVM
     {
+        private DispatcherTimer _AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+
+
         public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods) : base(true)
         {
             ProfileList = new LinkList<Profile>(profiles);
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
-            
+
             Methods = computeMethods.OrderBy(n => n.Ord);
             CurrentMethod = Methods.ElementAt(0);
+            _AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+            _AsyncCompute.Tick += (sender, e) => { _Compute(); _AsyncCompute.Stop(); };
         }
 
         #region Properties
 
-        public IComputeMethod CurrentMethod { get; set; }   
+        public IComputeMethod CurrentMethod { get; set; }
 
         public LinkList<Profile> ProfileList { get; set; }
 
@@ -44,13 +52,13 @@ namespace LiteGL.Compute
             obj =>
             {
                 List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
-                CompareVM compareVM = new CompareVM(false)
+                vm.CompareVM compareVM = new vm.CompareVM(false)
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(profiles)
                 };
                 compareVM.SelectProfile(profiles);
-                Dialogs.Add(compareVM);
+                Common.Routing.GetMainVM().Dialogs.Add(compareVM);
             }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
         private RelayCommand _ToWordCommand;
@@ -73,7 +81,7 @@ namespace LiteGL.Compute
                         CurrentMethod = cm;
                         OnPropertyChanged("CurrentMethod");
                         _SetMethod();
-                        CurrentMethod.Compute(ComputeTable);
+                        _Compute();
                     }
                     finally
                     {
@@ -99,7 +107,7 @@ namespace LiteGL.Compute
                     {
                         ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
                         CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
-                        CurrentMethod.Compute(ComputeTable);
+                        _Compute();
                     }
                     finally
                     {
@@ -108,8 +116,8 @@ namespace LiteGL.Compute
                 }
             }));
 
-        private RelayCommand _SelectLRCommand;
-        public RelayCommand SelectOptionCommand => _SelectLRCommand ?? (_SelectLRCommand = new RelayCommand(
+        private RelayCommand _SelectOptionCommand;
+        public RelayCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new RelayCommand(
             obj =>
             {
                 if (obj is ComputeOptionType cot)
@@ -119,7 +127,9 @@ namespace LiteGL.Compute
                     {
                         ComputeCommon.SetOptions(CurrentMethod, cot);
                         OnPropertyChanged("CurrentMethod");
-                        CurrentMethod?.Compute(ComputeTable);
+
+                        _AsyncCompute.Start();
+
                     }
                     finally
                     {
@@ -128,8 +138,60 @@ namespace LiteGL.Compute
                 }
             }));
 
-       
         #endregion
 
+        #region Helper
+
+        private void _Compute()
+        {
+            ComputeTable ct = ComputeTable.DeepCopy;
+            CurrentMethod?.Compute(ct);
+
+            if (ct.Reason != String.Empty)
+            {
+                ComputeTable = ct;
+                OnPropertyChanged("ComputeTable");
+                return;
+            }
+
+            IEnumerable<ComputeRow> rows = ct.Mutants;
+
+            if (rows.Count() > 0)
+            {
+                Mouse.OverrideCursor = Cursors.Arrow;
+
+                CreateDialog(new MutationConfirmVM(ct, CurrentMethod)
+                {
+                    Caption = PluggersRes.calc_no_common_locus,
+                    DialogType = DialogType.Modal,
+                    OnOk = (sender) =>
+                    {
+                        if (sender is MutationConfirmVM m)
+                        {
+                            if (m.IsMutation == false)
+                                ct.Items = new ObservableCollection<ComputeRow>(ct.Items.Except(ct.Mutants));
+
+                            CurrentMethod.AddLastRow(ct);
+                            ComputeTable = ct;
+                            OnPropertyChanged("ComputeTable");
+
+                        }
+                        this.Close();
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        this.Close();
+                    }
+                });
+            }
+            else
+            {
+                CurrentMethod.AddLastRow(ct);
+                ComputeTable = ct;
+                OnPropertyChanged("ComputeTable");
+            }
+        }
+
+        #endregion
     }
 }

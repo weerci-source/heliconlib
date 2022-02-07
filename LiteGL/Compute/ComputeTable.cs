@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -9,6 +10,17 @@ namespace LiteGL.Compute
     /// </summary>
     public class ComputeTable : BaseNotify
     {
+
+        public ComputeTable ShallowCopy => (ComputeTable) this.MemberwiseClone();
+        public ComputeTable DeepCopy  
+        {
+            get
+            {
+                ComputeTable other = (ComputeTable)this.MemberwiseClone();
+                other.Items = new ObservableCollection<ComputeRow>( this.Items.Select(n=>n));
+                return other;
+            }
+        }
 
         #region Properties
 
@@ -42,7 +54,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Результат прямой гипотезы
         /// </summary>
-        public double Direct { get; set; } = 1;
+        public double Direct => Items.Where(n=>!n.IsTotal).Select(n => n.DirectResult).Aggregate(1.0, (n, next) => n * next);
 
         /// <summary>
         /// 1 / Direct
@@ -52,7 +64,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Результат обратной гипотезы
         /// </summary>
-        public double Reverse { get; set; } = 1;
+        public double Reverse => Items.Where(n => !n.IsTotal).Select(n=>n.ReversResult).Aggregate(1.0, (n, next) => n * next);
 
         /// <summary>
         /// 1 / Reverse
@@ -64,6 +76,11 @@ namespace LiteGL.Compute
         /// Direct / Reverse
         /// </summary>
         public double LR => Direct / Reverse;
+
+        /// <summary>
+        /// Список мутированных локусов
+        /// </summary>
+        public IEnumerable<ComputeRow> Mutants => Items.Where(n=>n.IsMutant);
 
         #endregion
 
@@ -83,15 +100,11 @@ namespace LiteGL.Compute
                 return;
 
             Diff = row.IsMutant ? Diff + 1 : Diff;
-            Direct = Direct == 1 ? row.DirectResult : Direct * row.DirectResult;
-            Reverse = Reverse == 1 ? row.ReversResult : Reverse * row.ReversResult;
         }
 
         public void Clear()
         {
             Items.Clear();
-            Direct = 1;
-            Reverse = 1;
             Diff = 0;
         }
 

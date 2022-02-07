@@ -82,6 +82,11 @@ namespace LiteGL.ViewModels
         /// </summary>
         public bool ProjectNotEmpty => ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()).Count() > 0;
 
+        /// <summary>
+        /// Список загруженных проектов
+        /// </summary>
+        public IEnumerable<Profile> LoadedProjects => ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>());
+
         public ObservableCollection<IComputeMethod> RelativePlugs { get; set; } = new ObservableCollection<IComputeMethod>();
         public ObservableCollection<IComputeMethod> BlendPluggs { get; set; } = new ObservableCollection<IComputeMethod>();
         public int IsReseacheable => RelativePlugs.Count + BlendPluggs.Count;
@@ -235,24 +240,6 @@ namespace LiteGL.ViewModels
                         sender.Close();
                     }
                 }.Show(Dialogs);
-            }, obj => ProjectNotEmpty));
-
-        /// <summary>
-        /// Открывается форма исследования родства для подключаемого модуля
-        /// </summary>
-        private RelayCommand _OpenRelativeVMCommand;
-        public RelayCommand OpenRelativeVMCommand => _OpenRelativeVMCommand ?? (_OpenRelativeVMCommand = new RelayCommand(
-            obj =>
-            {
-                new RelativeVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), RelativePlugs)
-                {
-                    Caption = Common.Res.CognationWindow_Title,
-
-                    OnCancel = (sender) =>
-                    {
-                        sender.Close();
-                    }
-                }.Show(this.Dialogs);
             }, obj => ProjectNotEmpty));
 
         /// <summary>

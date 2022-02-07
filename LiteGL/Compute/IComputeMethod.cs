@@ -2,6 +2,7 @@
 using LiteGL.Model;
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace LiteGL.Compute
 {
@@ -10,6 +11,7 @@ namespace LiteGL.Compute
     /// </summary>
     public class IComputeMethod : BaseNotify
     {
+        public virtual void AddLastRow(ComputeTable ct) { }
         /// <summary>
         /// Название метода, отображаемое в интерфейсе пользователя
         /// </summary>
