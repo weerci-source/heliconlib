@@ -52,6 +52,12 @@
                         Content="{x:Static cs:PluggersRes.calc_is_no_mutation}"/>
                 </StackPanel>
             </DockPanel>
+            <Label 
+                DockPanel.Dock="Bottom" 
+                Content="{x:Static cs:PluggersRes.calc_presence_mutation}"
+                Margin="5 0"
+                FontSize="14"
+                FontWeight="DemiBold"/>
             <ListView
                 x:Name="lvLocuses" 
                 ItemsSource="{Binding Mutations}"

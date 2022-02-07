@@ -149,6 +149,7 @@ namespace Relative
 
             if (ct.Reason != String.Empty)
             {
+                ComputeTable = ct;
                 OnPropertyChanged("ComputeTable");
                 return;
             }
@@ -161,7 +162,7 @@ namespace Relative
 
                 CreateDialog(new MutationConfirmVM(ct, CurrentMethod)
                 {
-                    Caption = PluggersRes.calc_mutation_caption,
+                    Caption = PluggersRes.calc_no_common_locus,
                     DialogType = DialogType.Modal,
                     OnOk = (sender) =>
                     {
