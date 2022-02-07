@@ -7,6 +7,7 @@ using System.ComponentModel.Composition;
 using System.Linq;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 
 namespace HelLocus
 {
@@ -14,6 +15,12 @@ namespace HelLocus
     public class LocusMenu : IHelMenu
     {
         public string Name { get; } = "miAdmin";
+
+        public static RelayCommand RunPlugin = new RelayCommand(obj =>
+        {
+            BaseControl uc = new HelLocuses();
+            HLibCore.PlugWindow.Create(uc).ShowDialog();
+        });
 
         private Menu _Menu;
         public Menu Menu
@@ -35,16 +42,13 @@ namespace HelLocus
                     Header = Common.Res.MainWindow_Locuses,
                     Name = "miOpenLocuses",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/LocusesPng.png")) },
-                    Command = new RelayCommand(obj =>
-                        {
-                            BaseControl uc = new HelLocuses();
-                            HLibCore.PlugWindow.Create(uc).ShowDialog();
-                        })
+                    Command = RunPlugin
                 });
 
                 return _Menu;
             }
         }
+
         private Button _Button;
         public Button Button
         {
@@ -60,17 +64,14 @@ namespace HelLocus
                 {
                     Name = "btnLocus",
                     ToolTip = Common.Res.MainWindow_Locuses,
-                    Command = new RelayCommand(obj =>
-                    {
-                        BaseControl uc = new HelLocuses();
-                        HLibCore.PlugWindow.Create(uc).ShowDialog();
-                    }),
+                    Command = RunPlugin,
                     Content = image,
                 };
 
                 return _Button;
             }
         }
+
         public int Ord => 30;
 
         public PlugCallback PlugCallback { get; } = new LocusPlugCallback();
@@ -79,11 +80,29 @@ namespace HelLocus
 
     public class LocusPlugCallback : PlugCallback
     {
+        private DispatcherTimer _AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+
+        public LocusPlugCallback()
+        {
+            _AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+        }
+
         public override double GetDouble(object obj)
         {
             if (obj is Tuple<string, Locus> t && t.Item1 == "calc_avg")
             {
                 return Mutations.Locus(t.Item2.Id);
+            }
+            return 0;
+        }
+
+        public override object GetObject(object obj)
+        {
+            if (obj is Tuple<string, string> t && t.Item1 == "show_plugin")
+            {
+                _AsyncCompute.Tick += (sender, e) => { LocusMenu.RunPlugin.Execute(null); _AsyncCompute.Stop(); };
+                _AsyncCompute.Start();
+                return null;
             }
             return 0;
         }

@@ -644,8 +644,6 @@ namespace LiteGL.CommonSet
         /// </summary>
         public int DecimalPlaceCount { get => _DecimalPlaceCount; set { _DecimalPlaceCount = value; OnPropertyChanged("DecimalPlaceCount"); } }
 
-        
-
         #endregion
 
         #region Constants

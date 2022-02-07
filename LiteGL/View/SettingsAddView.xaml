@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         mc:Ignorable="d"
-        xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
+        xmlns:dlgs="clr-namespace:LiteGL.ViewModels" d:DataContext="{d:DesignInstance Type=dlgs:SettingsVM}"
         dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" 
         Title="{Binding Title}" Height="320" Width="540">
@@ -104,8 +104,9 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_FromFile}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,3"/>
                                 <Border Grid.Column="1" Background="{Binding PFromFile}" Margin="0,3" />
-                                <Button x:Name="btnFile" Grid.Column="2" ToolTip="Изменить цвет элемента" Command="{Binding LoadColorBoxCommand}" 
-                            CommandParameter="{Binding ElementName=btnFile, Path=Name}" Margin="3" >
+                                <Button x:Name="btnFile" Grid.Column="2" ToolTip="Изменить цвет элемента" 
+                                        Command="{Binding LoadColorBoxCommand}" 
+                                        CommandParameter="{Binding ElementName=btnFile, Path=Name}" Margin="3" >
                                     <StackPanel >
                                         <Image Source="/img/Brush.png" />
                                     </StackPanel>
