@@ -619,5 +619,65 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string common_next { get; set; } = "Далее >>";
 
+        /// <summary>
+        /// Parents, Родители
+        /// </summary>
+        public static string calc_parents { get; set; } = "Родители";
+
+        /// <summary>
+        /// Progenitors, Прародители
+        /// </summary>
+        public static string calc_progenitors { get; set; } = "Прародители";
+
+        /// <summary>
+        /// Siblings, Сиблинги
+        /// </summary>
+        public static string calc_siblings { get; set; } = "Сиблинги";
+
+        /// <summary>
+        /// Type of calculation, Тип расчета
+        /// </summary>
+        public static string calc_type_calculation { get; set; } = "Тип расчета";
+
+        /// <summary>
+        /// Calculation method, Метод расчета
+        /// </summary>
+        public static string calc_calculation_method { get; set; } = "Метод расчета";
+
+        /// <summary>
+        /// The person being checked and the alleged grandmother (grandfather), Проверяемое лицо и предполагаемая бабушка (дедушка)
+        /// </summary>
+        public static string r_checked_person_allaged_progenitor { get; set; } = "Проверяемое лицо и предполагаемая бабушка (дедушка)";
+
+        /// <summary>
+        /// The person being checked, the alleged grandparents, Проверяемое лицо, предполагаемые бабушка и дедушка
+        /// </summary>
+        public static string r_checked_person_allaged_grandf_grandm { get; set; } = "Проверяемое лицо, предполагаемые бабушка и дедушка";
+
+        /// <summary>
+        /// The person being checked, the alleged parent and the alleged grandmother (grandfather), Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка)
+        /// </summary>
+        public static string r_checked_person_allaged_parent_allaged_granparent { get; set; } = "Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка)";
+
+        /// <summary>
+        /// The person being checked, the alleged parent and the alleged grandparents, Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка
+        /// </summary>
+        public static string r_checked_person_allaged_parent_allaged_grndm_allaged_grandf { get; set; } = "Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка";
+
+        /// <summary>
+        /// The person being checked and one alleged brother (sister), Проверяемое лицо и один предполагаемый брат (сестра)
+        /// </summary>
+        public static string r_checked_person_allaged_sibling { get; set; } = "Проверяемое лицо и один предполагаемый брат (сестра)";
+
+        /// <summary>
+        /// The person being checked and two alleged brothers (sisters), Проверяемое лицо и два предполагаемых брата (сестры)
+        /// </summary>
+        public static string r_checked_person_alaged_sibling_allaged_sibling { get; set; } = "Проверяемое лицо и два предполагаемых брата (сестры)";
+
+        /// <summary>
+        /// The person being checked, the alleged parent and one alleged brother (sister), Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра)
+        /// </summary>
+        public static string r_checked_person_alleged_parent_alleged_sibling { get; set; } = "Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра)";
+
     }
 }

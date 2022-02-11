@@ -233,6 +233,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Blend\Blend.csproj">
+      <Project>{ebcf70e4-e576-4eb9-9a25-b0163a5ebee7}</Project>
+      <Name>Blend</Name>
+    </ProjectReference>
     <ProjectReference Include="..\HelLocus\HelLocus.csproj">
       <Project>{71042429-8778-404c-857c-bbf7eeef725b}</Project>
       <Name>HelLocus</Name>

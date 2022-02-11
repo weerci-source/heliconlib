@@ -11,6 +11,10 @@ namespace Blend
         public static class Ord
         {
             /// <summary>
+            /// Прямая иденификация
+            /// </summary>
+            public const int DIR_ORD = 90;
+            /// <summary>
             /// Смесь 2-х лиц (2 предполагаемых лица) (P) — [2]
             /// </summary>
             public const int AA_ORD = 100;
@@ -54,6 +58,11 @@ namespace Blend
         public static class Type
         {
             #region blend
+
+            /// <summary>
+            /// Прямой метод расчета
+            /// </summary>
+            public const string r_direct = "r_direct";
             /// <summary>
             /// Смесь двух лиц: два предполагаемых лица
             /// </summary>

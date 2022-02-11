@@ -15,7 +15,7 @@ namespace Relative
 {
     public class RelativeVM : BaseVM
     {
-        private DispatcherTimer _AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+        public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
 
         public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods) : base(true)
@@ -24,12 +24,14 @@ namespace Relative
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
 
-            Methods = computeMethods.OrderBy(n => n.Ord);
-            CurrentMethod = Methods.ElementAt(0);
-            _AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
-            _AsyncCompute.Tick += (sender, e) => { _Compute(); _AsyncCompute.Stop(); };
+            Parents = computeMethods.Where(n=>getMethod(n.Type, 1)).OrderBy(n => n.Ord);
+            Progenitors = computeMethods.Where(n => getMethod(n.Type, 2)).OrderBy(n => n.Ord);
+            CurrentMethod = Parents.ElementAt(0);
+            AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+            AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
         }
 
+        
         #region Properties
 
         public IComputeMethod CurrentMethod { get; set; }
@@ -37,9 +39,19 @@ namespace Relative
         public LinkList<Profile> ProfileList { get; set; }
 
         /// <summary>
-        /// List of methods available for calculation
+        /// Методы попадающие во вклаюку "Родители"
         /// </summary>
-        public IEnumerable<IComputeMethod> Methods { get; set; }
+        public IEnumerable<IComputeMethod> Parents { get; set; }
+
+        /// <summary>
+        /// Методы попадающие во вкладку "Прародители"
+        /// </summary>
+        public IEnumerable<IComputeMethod> Progenitors { get; set; }
+
+        /// <summary>
+        /// Методы попадающие во вкладку "Сиблинги"
+        /// </summary>
+        public IEnumerable<IComputeMethod> Siblings { get; set; }
 
         public ComputeTable ComputeTable { get; set; } = new ComputeTable();
 
@@ -128,7 +140,7 @@ namespace Relative
                         ComputeCommon.SetOptions(CurrentMethod, cot);
                         OnPropertyChanged("CurrentMethod");
 
-                        _AsyncCompute.Start();
+                        AsyncCompute.Start();
 
                     }
                     finally
@@ -141,6 +153,41 @@ namespace Relative
         #endregion
 
         #region Helper
+
+        /// <summary>
+        /// Parent = 1, Progenitors = 2, Siblings = 3
+        /// </summary>
+        /// <param name="type"></param>
+        /// <param name="v"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        private bool getMethod(string type, int v)
+        {
+            switch (v)
+            {
+                case 1:
+                    return (type == RelativeCommon.Type.r_child_alleged ||
+                        type == RelativeCommon.Type.r_child_alleged_alleged ||
+                        type == RelativeCommon.Type.r_child_known_alleged ||
+                        type == RelativeCommon.Type.r_child_child_alleged ||
+                        type == RelativeCommon.Type.r_child_child_alleged_alleged ||
+                        type == RelativeCommon.Type.r_child_child_known_alleged ||
+                        type == RelativeCommon.Type.r_child_child_child_alleged ||
+                        type == RelativeCommon.Type.r_child_child_child_alleged_alleged ||
+                        type == RelativeCommon.Type.r_child_child_child_known_alleged);
+                case 2:
+                    return (type == RelativeCommon.Type.r_child_grand_verifed ||
+                        type == RelativeCommon.Type.r_child_known_grand_verified ||
+                        type == RelativeCommon.Type.r_checked_person_allaged_progenitor ||
+                        type == RelativeCommon.Type.r_checked_person_allaged_grandf_grandm ||
+                        type == RelativeCommon.Type.r_checked_person_allaged_parent_allaged_granparent ||
+                        type == RelativeCommon.Type.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf);
+                default:
+                    return true;
+            }
+
+        }
+
 
         private void _Compute()
         {

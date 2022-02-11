@@ -21,11 +21,41 @@ namespace Relative
         {
             InitializeComponent();
             DataContext = new RelativeVM(profiles, computeMethods);
+            greateMethods("Parents", spParents);
+        }
+
+        private void greateMethods(string groupName, StackPanel sp)
+        {
+            if (DataContext is RelativeVM rvm)
+            {
+                IEnumerable<IComputeMethod> methods;
+                switch (groupName)
+                {
+                    case "Parents":
+                        methods = rvm.Parents;
+                        break;
+                    default:
+                        methods = rvm.Progenitors;
+                        break;
+                }
+                for (int i = 0; i < methods.Count(); i++)
+                {
+                    RadioButton rb = new RadioButton
+                    {
+                        Name = methods.ElementAt(i).Type,
+                        GroupName = "Methods",
+                        Content = methods.ElementAt(i).Caption,
+                        DataContext = methods.ElementAt(i)
+                    };
+                    rb.Checked += Method_Checked;
+                    sp.Children.Add(rb);
+                }
+            }
+
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
             rbP.IsChecked = true;
         }
 
@@ -56,7 +86,7 @@ namespace Relative
             }
 
         }
-        
+
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is RelativeVM bvm && sender is ComboBox cb)
@@ -162,6 +192,11 @@ namespace Relative
                 cb.SelectionChanged += ComboBox_SelectionChanged;
             }
 
+        }
+
+        private void tcTypeMethods_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+           
         }
     }
 }

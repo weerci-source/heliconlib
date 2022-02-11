@@ -13,7 +13,7 @@ using System.Diagnostics;
 using System.Linq;
 using lc = LiteGL.Compute;
 
-namespace Relative
+namespace Blend
 {
     /// <summary>
     /// Метод расчета - прямая идентификация (вероятность случайного совпадения)
@@ -30,8 +30,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = Common.Res.ProfileWindow_DirectIdentification;
-            Type = RelativeCommon.Type.r_direct;
-            Ord = RelativeCommon.Ord.DIREC_ORD;
+            Type = BlendCommon.Type.r_direct;
+            Ord = BlendCommon.Ord.DIR_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -72,7 +72,7 @@ namespace Relative
                     Debug.WriteLine(item.Name);
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Частоты: " + row.Zero.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
-                    
+
                     /*  N   |   Ребенок |  Формула 
                         1   |   aa      |   pa*pa     
                         2   |   ab      |  2*pa*pb
@@ -99,7 +99,7 @@ namespace Relative
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
-                
+
             }
             catch (Exception e)
             {
@@ -218,5 +218,5 @@ namespace Relative
             }
         }
     }
-}
 
+}

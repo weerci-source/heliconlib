@@ -1,4 +1,6 @@
-﻿using LiteGL.CommonSet;
+﻿using Blend;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.Research;
@@ -6,6 +8,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Controls;
+
+
 
 namespace LiteGL.ViewModels.Tests
 {
@@ -15,6 +19,23 @@ namespace LiteGL.ViewModels.Tests
     [TestClass()]
     public class ResearchBlendTests
     {
+
+        /// <summary>
+        /// Прямая идентификация - вероятность случайного совпадения
+        /// </summary>
+        [TestMethod()]
+        public void DirectTest()
+        {
+            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new  Direct();
+            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual("8,328E-037", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,201E+036", ct.InvertDirect.ToString("E3"));
+        }
 
         /// <summary>
         /// Тестирование правильности расчетов смеси

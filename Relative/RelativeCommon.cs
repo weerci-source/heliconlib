@@ -40,10 +40,7 @@ namespace Relative
         {
             #region Relative
 
-            /// <summary>
-            /// Прямой метод расчета
-            /// </summary>
-            public const string r_direct = "r_direct";
+            
             /// <summary>
             /// Ребенок и один предполагаемый родитель
             /// </summary>
@@ -88,6 +85,34 @@ namespace Relative
             /// Ребенок, известный родитель, бабушка(дедушка), проверяемый родитель
             /// </summary>
             public const string r_child_known_grand_verified = "r_child_known_grand_verified";
+            /// <summary>
+            /// Проверяемое лицо и предполагаемая бабушка (дедушка)
+            /// </summary>
+            public const string r_checked_person_allaged_progenitor = "r_checked_person_allaged_progenitor ";
+            /// <summary>
+            /// Проверяемое лицо, предполагаемые бабушка и дедушка
+            /// </summary>
+            public const string r_checked_person_allaged_grandf_grandm = "r_checked_person_allaged_grandf_grandm";
+            /// <summary>
+            /// Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка)
+            /// </summary>
+            public const string r_checked_person_allaged_parent_allaged_granparent = "r_checked_person_allaged_parent_allaged_granparent";
+            /// <summary>
+            /// Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка
+            /// </summary>
+            public const string r_checked_person_allaged_parent_allaged_grndm_allaged_grandf = "r_checked_person_allaged_parent_allaged_grndm_allaged_grandf";
+            /// <summary>
+            /// Проверяемое лицо и один предполагаемый брат (сестра)
+            /// </summary>
+            public const string r_checked_person_allaged_sibling = "r_checked_person_allaged_sibling";
+            /// <summary>
+            /// Проверяемое лицо и два предполагаемых брата (сестры)
+            /// </summary>
+            public const string r_checked_person_alaged_sibling_allaged_sibling = "r_checked_person_alaged_sibling_allaged_sibling";
+            /// <summary>
+            /// Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра)
+            /// </summary>
+            public const string r_checked_person_alleged_parent_alleged_sibling = "r_checked_person_alleged_parent_alleged_sibling";
 
             #endregion
 

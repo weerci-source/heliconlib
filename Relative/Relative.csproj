@@ -65,7 +65,6 @@
     <Compile Include="ChildAlleged.cs" />
     <Compile Include="ChildKnownAlleged.cs" />
     <Compile Include="ChildTwoAllegedParents.cs" />
-    <Compile Include="Direct.cs" />
     <Compile Include="MVVM\MutationConfirmView.xaml.cs">
       <DependentUpon>MutationConfirmView.xaml</DependentUpon>
     </Compile>

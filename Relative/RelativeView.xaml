@@ -228,36 +228,28 @@
         </GroupBox>
         <GroupBox 
             Grid.Column="1" 
-            Header="{x:Static cmn:PluggersRes.blend_methods_name}">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <ScrollViewer.Resources>
-                    <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
-                </ScrollViewer.Resources>
-                <ItemsControl 
-                    x:Name="icMethods"
-                    BorderThickness="0"
-                    Margin="0 1"
-                    HorizontalContentAlignment="Stretch"
-                    ItemsSource="{Binding Methods}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <RadioButton 
-                                Tag="{Binding Type}"
-                                Checked="Method_Checked"
-                                GroupName="Method_calc">
-                                <TextBlock 
-                                    Text="{Binding Caption}"/>
-                            </RadioButton>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
+            Header="{x:Static cmn:PluggersRes.calc_type_calculation}">
+            <TabControl
+                x:Name="tcTypeMethods"
+                SelectionChanged="tcTypeMethods_SelectionChanged">
+                <TabItem 
+                    Header="{x:Static cmn:PluggersRes.calc_parents}">
+                    <ScrollViewer 
+                        x:Name="vsParents"
+                        VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer.Resources>
+                            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+                        </ScrollViewer.Resources>
+                        <StackPanel x:Name="spParents"/>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
         </GroupBox>
         <GroupBox 
             x:Name="gbOptions"
             Grid.Column="2" 
             Margin="4 0"
-            Header="{x:Static cmn:PluggersRes.blend_reports}">
+            Header="{x:Static cmn:PluggersRes.calc_calculation_method}">
             <StackPanel>
                 <RadioButton 
                     x:Name="rbP"

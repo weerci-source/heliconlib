@@ -1,7 +1,7 @@
-﻿using LiteGL.CommonSet;
+﻿using HelLocus;
+using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Data;
-using HelLocus;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
@@ -44,23 +44,6 @@ namespace LiteGLTests.Compute
 
             Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason);
 
-        }
-
-        /// <summary>
-        /// Прямая идентификация - вероятность случайного совпадения
-        /// </summary>
-        [TestMethod()]
-        public void DirectTest()
-        {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
-            ComputeTable ct = new ComputeTable();
-            IComputeMethod cm = new Direct();
-            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
-
-            cm.Compute(ct);
-
-            Assert.AreEqual("8,328E-037", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,201E+036", ct.InvertDirect.ToString("E3"));
         }
 
         /// <summary>
