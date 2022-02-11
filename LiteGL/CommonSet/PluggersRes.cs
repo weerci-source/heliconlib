@@ -679,5 +679,30 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_checked_person_alleged_parent_alleged_sibling { get; set; } = "Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра)";
 
+        /// <summary>
+        /// The number of different alleles cannot be more than four, Число различных аллелей не может быть больше четырех
+        /// </summary>
+        public static string r_calc_error_count_alleles_4 { get; set; } = "Число различных аллелей не может быть больше четырех";
+
+        /// <summary>
+        /// In the presence of a homozygous profile, the number of alleles cannot be more than three, При наличии гомозиготного профиля число аллелей не может быть больше трех
+        /// </summary>
+        public static string r_calc_error_count_one_gm_alleles { get; set; } = "При наличии гомозиготного профиля число аллелей не может быть больше трех";
+
+        /// <summary>
+        /// In the presence of two different homozygous profiles, the number of alleys cannot exceed two, При наличии двух различных гомозиготных профилей, число аллей не может превышать двух
+        /// </summary>
+        public static string r_calc_error_count_two_gm_alleles { get; set; } = "При наличии двух различных гомозиготных профилей, число аллей не может превышать двух";
+
+        /// <summary>
+        /// If there are four alleles, the parents must be heterozygous, При наличии четырех аллелей, родители должны быть гетерозиготны
+        /// </summary>
+        public static string r_calc_error_gt_four_alleles { get; set; } = "При наличии четырех аллелей, родители должны быть гетерозиготны";
+
+        /// <summary>
+        /// In the presence of four alleles, the genotype of the child cannot coincide with the genotype of one of the parents, При наличии четырех аллелей, генотип ребенка не может совпадать с генотипом одного из родителей
+        /// </summary>
+        public static string r_calc_error_gt_four_child_equal_parent { get; set; } = "При наличии четырех аллелей, генотип ребенка не может совпадать с генотипом одного из родителей";
+
     }
 }

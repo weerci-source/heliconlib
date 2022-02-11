@@ -296,12 +296,13 @@
             Grid.ColumnSpan="3"
             Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertEmptyStringToVisible}}" 
             Panel.ZIndex="100" 
-            Height="27" 
+            MinHeight="27" 
             Background="#FFEBEBEB"  
             VerticalAlignment="Top" 
             Margin="9,30,9,0">
             <TextBlock 
                 Text="{Binding ComputeTable.Reason}" 
+                TextWrapping="Wrap"
                 HorizontalAlignment="Center" 
                 Margin="6"/>
         </StackPanel>
