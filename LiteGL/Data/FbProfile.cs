@@ -51,15 +51,15 @@ namespace LiteGL.Data
                             Id = r[0].ToString(),
                             Name = r[1].ToString(),
                             TypeId = Convert.ToInt32(r[2]),
-                            AlleleId = Convert.ToInt32(r[3]),
+                            AlleleId = r[3] == DBNull.Value ? 0 : Convert.ToInt32(r[3]),
                             AlleleName = r[4].ToString(),
-                            Freq = Convert.ToDouble(r[5]),
-                            LocusId = Convert.ToInt32(r[6]),
+                            Freq = r[5] == DBNull.Value ? 0 : Convert.ToDouble(r[5]),
+                            LocusId = r[6] == DBNull.Value ? 0 : Convert.ToInt32(r[6]),
                             LocusName = r[7].ToString(),
-                            Ord = Convert.ToInt32(r[8]),
-                            AllowCalc = Convert.ToBoolean(r[9]),
-                            Unknown = Convert.ToInt32(r[10])
-                        });
+                            Ord = r[8] == DBNull.Value ? 0 : Convert.ToInt32(r[8]),
+                            AllowCalc = r[9] == DBNull.Value ? false : Convert.ToBoolean(r[9]),
+                            Unknown = r[10] == DBNull.Value ? 0 : Convert.ToInt32(r[10])
+                        }); ;
                 }
                 return result;
             }
