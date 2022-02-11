@@ -235,6 +235,24 @@ namespace LiteGL.Model
             return true;
         }
 
+        /// Сравнивает заданный локус с массивом переданных локусов
+        /// В Item1 сохраняются совпавшие локусы, в Item2 - не совпавшие
+        /// </summary>
+        /// <param name="known">Локус, с которым сравнивается массив</param>
+        /// <param name="other">Массив локусов, который сравнивается с локусом</param>
+        /// <returns>Item1 - совпавшие локусы, Item2 - не совпавшие локусы</returns>
+        public static Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> GetEqualDiffLocusEx(IList<Allele> known, List<IList<Allele>> other)
+        {
+            var res = Tuple.Create(new List<IEnumerable<Allele>>(), new List<IEnumerable<Allele>>());
+            var k = known.AlleleOrder();
+            foreach (IList<Allele> item in other)
+                if (k.SequenceEqual(item.AlleleOrder(), new AlleleLocusIdNameComparer()))
+                    res.Item1.Add(item);
+                else
+                    res.Item2.Add(item);
+            return res;
+        }
+
         /// <summary>
         /// Сравнивает три переданных локуса на совпадение аллелей
         /// </summary>
