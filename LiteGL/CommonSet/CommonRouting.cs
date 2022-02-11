@@ -121,6 +121,13 @@ namespace LiteGL.CommonSet
                 return false;
             }
 
+            var locuses = profile.Locuses.Where(n=>n.Allelies.Count() == 0);
+            if (locuses.Count() > 0)
+            {
+                MessageEmptyLocuses(profile, dialogs, locuses);
+                return false;
+            }
+
             return true;
         }
 
@@ -238,6 +245,14 @@ namespace LiteGL.CommonSet
                     fs.Write(array, 0, array.Length);
                 }
             }
+        }
+
+        public void MessageEmptyLocuses(Profile profile, ObservableCollection<IDialogViewModel> dialogs, IEnumerable<Locus> locuses)
+        {
+            StringBuilder sb = new StringBuilder($"{Common.Res.ExceptionExistsAlleleForLocus}\r\n");
+            foreach (Locus item in locuses)
+                sb.Append($"{Common.Res.MessageLocuses} {item.Name} {Common.Res.MessageAllelies} \r\n");
+            new MessageBoxVM { Message = sb.ToString(), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(dialogs);
         }
 
         public void MessageWrongLocus(Profile profile, ObservableCollection<IDialogViewModel> dialogs, IEnumerable<Locus> locuses)

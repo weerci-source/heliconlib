@@ -217,6 +217,10 @@ namespace LiteGL.ViewModels
                                     TypeId = profileDialog.SelectedProfileType.Id
                                 };
 
+                                if (!Common.Routing.AbilitySave(profile, Dialogs))
+                                    return;
+
+
                                 ProfileHandler.Item.Add(profile);
                             }
                             sender.Close();
