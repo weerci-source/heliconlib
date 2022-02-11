@@ -44,6 +44,7 @@ namespace Relative
                     {
                         Name = methods.ElementAt(i).Type,
                         GroupName = "Methods",
+                        IsChecked = i == 0, 
                         Content = methods.ElementAt(i).Caption,
                         DataContext = methods.ElementAt(i)
                     };
@@ -191,12 +192,7 @@ namespace Relative
                 cb.SelectedIndex = -1;
                 cb.SelectionChanged += ComboBox_SelectionChanged;
             }
-
         }
 
-        private void tcTypeMethods_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-           
-        }
     }
 }

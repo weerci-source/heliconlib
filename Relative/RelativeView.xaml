@@ -230,8 +230,7 @@
             Grid.Column="1" 
             Header="{x:Static cmn:PluggersRes.calc_type_calculation}">
             <TabControl
-                x:Name="tcTypeMethods"
-                SelectionChanged="tcTypeMethods_SelectionChanged">
+                x:Name="tcTypeMethods">
                 <TabItem 
                     Header="{x:Static cmn:PluggersRes.calc_parents}">
                     <ScrollViewer 

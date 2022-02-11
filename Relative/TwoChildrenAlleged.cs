@@ -196,13 +196,11 @@ namespace Relative
                         row.DirectFormula = ComputeOut.P_GT(a[0], a[1], out double res);
                         row.DirectResult = res;
 
-                        // a b
-                        // c d
-                        //  => 2 * 2ac * 2ad + 2 * 2bc * 2bd
+                        //  2 × 2pa pd × 2pb pс + 2 × 2pa pс × 2pb pd
                         string f1 = ComputeOut.P_GT(row.Zero[0], row.First[1], out double res1);
                         string f2 = ComputeOut.P_GT(row.Zero[1], row.First[0], out double res2);
-                        string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
-                        string f4 = ComputeOut.P_GT(row.First[0], row.First[1], out double res4);
+                        string f3 = ComputeOut.P_GT(row.Zero[0], row.First[0], out double res3);
+                        string f4 = ComputeOut.P_GT(row.Zero[1], row.First[1], out double res4);
 
                         row.ReversFormula = $"2 * {f1} * {f2} + 2 * {f3} * {f4}";
                         row.ReversResult = 2 * res1 * res2 + 2 * res3 * res4;
@@ -235,7 +233,7 @@ namespace Relative
                             row.DirectResult = res1;
                         }
 
-                        row.Freq = ComputeOut.Freq(new List<Allele> { gm[0], gt[0], gt[1] }, lc.OutFormat.Rtf);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { gt[0], gt[1] }, lc.OutFormat.Rtf);
                     }
                     break;
                 case GenotypeCompareResult.GM_GT_NOT_EQUAL:
