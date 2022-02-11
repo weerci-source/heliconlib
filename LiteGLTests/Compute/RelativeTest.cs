@@ -312,9 +312,9 @@ namespace LiteGLTests.Compute
         private static void CheckCCCAResult(ComputeTable ct)
         {
             Assert.AreEqual(string.Empty, ct.Reason);
-            Assert.AreEqual("4,142E-052", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,963E-093", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,045E+041", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,012E-052", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,216E-093", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("8,329E+040", ct.LR.ToString("E3"));
         }
     }
 
