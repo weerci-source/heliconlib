@@ -17,9 +17,8 @@ namespace Build
                 Common set = Common.Init("setting.ini");
 
                 Console.WriteLine("Clear output directory");
-                if (Directory.Exists(set.OutDir))
-                    Directory.Delete(set.OutDir, true);
-                Directory.CreateDirectory(set.OutDir);
+                CreateOutDris(set, "trial");
+                CreateOutDris(set, string.Empty);
 
                 Console.WriteLine("Устанавливается очередная версия программы");
                 Common.SetVersion(set);
@@ -27,17 +26,25 @@ namespace Build
                 Console.WriteLine("Устанавливается ключ доступа к базе");
                 Common.SetKey(set);
 
+                Console.WriteLine("Устанавливается время окночания триального периода");
+                Common.SetTrialDate(set);
+
                 Console.WriteLine("Компилируется Release версия");
-                Common.Compile(set);
+                Common.Compile(set, string.Empty);
+                Console.WriteLine("Компилируется Trial версия");
+                Common.Compile(set, "trial");
 
                 Console.WriteLine("Файлы копируются в итоговую директорию");
-                Common.CopyProjectFile(set);
+                Common.CopyProjectFile(set, string.Empty);
+                Common.CopyProjectFile(set, "trial");
 
                 Console.WriteLine("База данных шифруется и в базе сохраняется hash exe-шника");
-                Common.EncryptDbAndCrc(set);
+                Common.EncryptDbAndCrc(set, string.Empty);
+                Common.EncryptDbAndCrc(set, "trial");
 
                 Console.WriteLine("Программа добавляется в архив");
-                Common.AddToZip(set);
+                Common.AddToZip(set, string.Empty);
+                Common.AddToZip(set, "trial");
 
                 Console.WriteLine("Построение завершено успешно. Press any key.");
             }
@@ -52,6 +59,14 @@ namespace Build
                 Console.ReadLine();
             }
 
+        }
+
+        private static void CreateOutDris(Common set, string option)
+        {
+            string outDir = option == "" ? set.OutDirR : set.OutDirT;
+            if (Directory.Exists(outDir))
+                Directory.Delete(outDir, true);
+            Directory.CreateDirectory(outDir);
         }
     }
 }
