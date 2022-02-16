@@ -91,6 +91,8 @@
                         <ComboBox 
                             Name="cbxFirst"
                             ItemsSource="{Binding ProfileList[1]}" 
+                            Visibility="{Binding CurrentMethod.Fields[2].Visible}"
+                            IsEnabled="{Binding CurrentMethod.Fields[2].Enabled}"
                             Margin="1" 
                             DisplayMemberPath="Name"
                             SelectionChanged="ComboBox_SelectionChanged"
@@ -102,10 +104,10 @@
                             HorizontalAlignment="Right"
                             Width="22"
                             Height="22"
+                            Visibility="{Binding CurrentMethod.Fields[2].Visible}"
                             IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
                             VerticalAlignment="Center"
-                            Click="Clear_Click"
-                            >
+                            Click="Clear_Click">
                             <Image
                                 Source="/LiteGL;component/img/Delete.png"/>
                         </Button>
@@ -217,7 +219,7 @@
                         ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Word}" 
                         Height="35"
                         Width="35">
-                            <Image Source="/LiteGL;component/img/Word_48.png" />
+                        <Image Source="/LiteGL;component/img/Word_48.png" />
                     </Button>
                     <Button 
                         Margin="4 1" 

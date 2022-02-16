@@ -126,6 +126,10 @@ namespace LiteGL.Compute
     public enum ComputeType
     {
         #region blend
+        // <summary>
+        /// Прямой метод расчета
+        /// </summary>
+        r_direct,
         /// <summary>
         /// Смесь двух лиц: два предполагаемых лица
         /// </summary>
@@ -162,10 +166,7 @@ namespace LiteGL.Compute
         #endregion
 
         #region Relative
-        /// <summary>
-        /// Прямой метод расчета
-        /// </summary>
-        r_direct,
+        
         /// <summary>
         /// Ребенок и один предполагаемый родитель
         /// </summary>
