@@ -154,10 +154,8 @@ namespace Build
         public static void AddToZip(Common c, string option)
         {
             string outDir = option == "" ? c.OutDirR : c.OutDirT;
-            DirectoryInfo d = new DirectoryInfo(c.OutZip);
-            foreach (FileInfo file in d.GetFiles())
-                file.Delete();
-            ZipFile.CreateFromDirectory(outDir, $@"{c.OutZip}\{c.Version}.zip");
+            string name = option == "" ? "" : "_trail";
+            ZipFile.CreateFromDirectory(outDir, $@"{c.OutZip}\{c.Version}{name}.zip");
         }
 
     }

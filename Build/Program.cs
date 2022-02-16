@@ -62,6 +62,10 @@ namespace Build
             if (Directory.Exists(outDir))
                 Directory.Delete(outDir, true);
             Directory.CreateDirectory(outDir);
+            DirectoryInfo d = new DirectoryInfo(set.OutZip);
+            foreach (FileInfo file in d.GetFiles())
+                file.Delete();
+
         }
     }
 }
