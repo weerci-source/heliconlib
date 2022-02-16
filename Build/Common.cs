@@ -56,10 +56,10 @@ namespace Build
 
         internal static void DecriptDb(Common c)
         {
-            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDir}\ld;Password={c.DbKey}"))
+            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDirR}\ld;Password={c.DbKey}"))
             {
                 connect.Open();
-                string hash = GetHash($@"{c.OutDir}\LiteGL.exe");
+                string hash = GetHash($@"{c.OutDirR}\LiteGL.exe");
                 SQLiteCommand command = new SQLiteCommand($"PRAGMA rekey = '';", connect);
 
                 int i = command.ExecuteNonQuery();
@@ -69,13 +69,13 @@ namespace Build
 
         internal static void EncryptDbAndCrc(Common c)
         {
-            string[] strs = File.ReadAllLines($@"{set.TrialFile}");
+            string[] strs = File.ReadAllLines($@"{c.TrialFile}");
             for (int i = 0; i < strs.Length; i++)
             {
                 if (strs[i].Contains("public DateTime DateEnd"))
-                    strs[i] = $"        public DateTime DateEnd = new DateTime({set.TrialDate});";
+                    strs[i] = $"        public DateTime DateEnd = new DateTime({c.TrialDate});";
             }
-            File.WriteAllLines($@"{set.TrialFile}", strs);
+            File.WriteAllLines($@"{c.TrialFile}", strs);
 
         }
 
@@ -140,23 +140,19 @@ namespace Build
         {
             string outDir = option == "" ? c.OutDirR : c.OutDirT;
             string dir = option == "" ? "Release" : "Trial";
+            DirectoryInfo di = Directory.CreateDirectory($@"{outDir}\plugs");
+
             File.Copy($@"{c.BinDir}\{dir}\LiteGL.exe", $@"{outDir}\LiteGL.exe");
             File.Copy($@"{c.BinDir}\{dir}\ld", $@"{outDir}\ld");
             File.Copy($@"{c.BinDir}\{dir}\LiteGLH.chm", $@"{outDir}\LiteGLH.chm");
             File.Copy($@"{c.BinDir}\{dir}\System.Data.SQLite.dll", $@"{outDir}\System.Data.SQLite.dll");
             File.Copy($@"{c.BinDir}\{dir}\Xceed.Wpf.Toolkit.dll", $@"{outDir}\Xceed.Wpf.Toolkit.dll");
             File.Copy($@"{c.BinDir}\{dir}\x86\SQLite.Interop.dll", $@"{outDir}\SQLite.Interop.dll");
-            File.Copy($@"{c.BinDir}\Release\LiteGL.exe", $@"{c.OutDir}\LiteGL.exe");
-            File.Copy($@"{c.BinDir}\Release\ld", $@"{c.OutDir}\ld");
-            File.Copy($@"{c.BinDir}\Release\hel.res", $@"{c.OutDir}\hel.res");
-            File.Copy($@"{c.BinDir}\Release\plugs\blend.dll", $@"{c.OutDir}\plugs\blend.dll");
-            File.Copy($@"{c.BinDir}\Release\plugs\relative.dll", $@"{c.OutDir}\plugs\relative.dll");
-            File.Copy($@"{c.BinDir}\Release\plugs\HelLocus.dll", $@"{c.OutDir}\plugs\HelLocus.dll");
-            File.Copy($@"{c.BinDir}\Release\plugs\Settings.dll", $@"{c.OutDir}\plugs\Settings.dll");
-            File.Copy($@"{c.BinDir}\Release\LiteGLH.chm", $@"{c.OutDir}\LiteGLH.chm");
-            File.Copy($@"{c.BinDir}\Release\System.Data.SQLite.dll", $@"{c.OutDir}\System.Data.SQLite.dll");
-            File.Copy($@"{c.BinDir}\Release\Xceed.Wpf.Toolkit.dll", $@"{c.OutDir}\Xceed.Wpf.Toolkit.dll");
-            File.Copy($@"{c.BinDir}\Release\x86\SQLite.Interop.dll", $@"{c.OutDir}\SQLite.Interop.dll");
+            File.Copy($@"{c.BinDir}\{dir}\hel.res", $@"{outDir}\hel.res");
+            File.Copy($@"{c.BinDir}\{dir}\plugs\blend.dll", $@"{outDir}\plugs\blend.dll");
+            File.Copy($@"{c.BinDir}\{dir}\plugs\relative.dll", $@"{outDir}\plugs\relative.dll");
+            File.Copy($@"{c.BinDir}\{dir}\plugs\HelLocus.dll", $@"{outDir}\plugs\HelLocus.dll");
+            File.Copy($@"{c.BinDir}\{dir}\plugs\Settings.dll", $@"{outDir}\plugs\Settings.dll");
         }
 
         public static void Compile(Common com, string option)
@@ -181,6 +177,22 @@ namespace Build
             string name = option == "" ? "" : "_trail";
             ZipFile.CreateFromDirectory(outDir, $@"{c.OutZip}\{c.Version}{name}.zip");
         }
+
+        /// <summary>
+        /// Устанавливается дата окончания триального периода в формате: 2021, 11, 12
+        /// </summary>
+        public static void SetTrialDate(Common c)
+        {
+
+            string[] strs = File.ReadAllLines($@"{c.TrialFile}");
+            for (int i = 0; i < strs.Length; i++)
+            {
+                if (strs[i].Contains("public DateTime DateEnd"))
+                    strs[i] = $"        public DateTime DateEnd = new DateTime({c.TrialDate});";
+            }
+            File.WriteAllLines($@"{c.TrialFile}", strs);
+        }
+
 
     }
 }
