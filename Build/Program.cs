@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Build
 {
@@ -58,7 +54,6 @@ namespace Build
             {
                 Console.ReadLine();
             }
-
         }
 
         private static void CreateOutDris(Common set, string option)

@@ -154,7 +154,7 @@ namespace LiteGL.CommonSet
         /// <summary>
         /// Время окончания триального периода
         /// </summary>
-        public DateTime DateEnd = new DateTime(2022, 11, 5);
+        public DateTime DateEnd = new DateTime(2022, 11, 01);
 
         /// <summary>
         /// Частота проверки (сек)

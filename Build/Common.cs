@@ -126,12 +126,13 @@ namespace Build
         public static void CopyProjectFile(Common c, string option)
         {
             string outDir = option == "" ? c.OutDirR : c.OutDirT;
-            File.Copy($@"{c.BinDir}\Release\LiteGL.exe", $@"{outDir}\LiteGL.exe");
-            File.Copy($@"{c.BinDir}\Release\ld", $@"{outDir}\ld");
-            File.Copy($@"{c.BinDir}\Release\LiteGLH.chm", $@"{outDir}\LiteGLH.chm");
-            File.Copy($@"{c.BinDir}\Release\System.Data.SQLite.dll", $@"{outDir}\System.Data.SQLite.dll");
-            File.Copy($@"{c.BinDir}\Release\Xceed.Wpf.Toolkit.dll", $@"{outDir}\Xceed.Wpf.Toolkit.dll");
-            File.Copy($@"{c.BinDir}\Release\x86\SQLite.Interop.dll", $@"{outDir}\SQLite.Interop.dll");
+            string dir = option == "" ? "Release" : "Trial";
+            File.Copy($@"{c.BinDir}\{dir}\LiteGL.exe", $@"{outDir}\LiteGL.exe");
+            File.Copy($@"{c.BinDir}\{dir}\ld", $@"{outDir}\ld");
+            File.Copy($@"{c.BinDir}\{dir}\LiteGLH.chm", $@"{outDir}\LiteGLH.chm");
+            File.Copy($@"{c.BinDir}\{dir}\System.Data.SQLite.dll", $@"{outDir}\System.Data.SQLite.dll");
+            File.Copy($@"{c.BinDir}\{dir}\Xceed.Wpf.Toolkit.dll", $@"{outDir}\Xceed.Wpf.Toolkit.dll");
+            File.Copy($@"{c.BinDir}\{dir}\x86\SQLite.Interop.dll", $@"{outDir}\SQLite.Interop.dll");
         }
 
         public static void Compile(Common com, string option)
