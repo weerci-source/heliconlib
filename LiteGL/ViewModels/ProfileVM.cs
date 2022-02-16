@@ -264,6 +264,10 @@ namespace LiteGL.ViewModels
                                 TypeId = pd.SelectedProfileType.Id
                             };
 
+
+                            if (!Common.Routing.AbilitySave(p, Dialogs))
+                                return;
+
                             // Если это профиль вязытый из файла, то его нужно сохранить в базе данных
                             if ((ViewProfiles.CurrentItem as Profile).TypeId == ProfileType.ID_FROM_FILE)
                             {
