@@ -12,16 +12,19 @@ namespace Build
 {
     public class Common
     {
-        public string OutDir { get; private set; }
+        public string OutDirR { get; private set; }
+        public string OutDirT { get; private set; }
         public string BinDir { get; private set; }
         public string VersionFile { get; private set; }
         public string PathMSBuild { get; private set; }
         public string ArgsMsBuild {get; private set; }
+        public string TriaBuild { get; private set; }
+        public string TrialDate { get; private set; }
         public string DbKey { get; private set; }
         public string Version { get; set; }
         public string OutZip { get; set; }
-
         public string KeyFile { get; set; }
+        public string TrialFile { get; set; }
 
         public static Common Init(string fileName)
         {
@@ -36,13 +39,17 @@ namespace Build
             return new Common
             {
                 ArgsMsBuild = dic["ARGSMSBUILD"],
+                TriaBuild = dic["TRIABUILD"],
+                TrialDate = dic["TRIALDATE"],
                 BinDir = dic["BINDIR"],
-                OutDir = dic["OUTDIR"],
+                OutDirR = dic["OUTDIRR"],
+                OutDirT = dic["OUTDIRT"],
                 PathMSBuild = dic["PATHMSBUILD"],
                 VersionFile = dic["VERSIONFILE"],
                 DbKey = dic["DBKEY"],
                 OutZip = dic["OUTZIP"],
                 KeyFile = dic["KEYFILE"],
+                TrialFile = dic["TRIALFILE"]
             };
 
         }
@@ -62,10 +69,23 @@ namespace Build
 
         internal static void EncryptDbAndCrc(Common c)
         {
-            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={c.OutDir}\ld;"))
+            string[] strs = File.ReadAllLines($@"{set.TrialFile}");
+            for (int i = 0; i < strs.Length; i++)
+            {
+                if (strs[i].Contains("public DateTime DateEnd"))
+                    strs[i] = $"        public DateTime DateEnd = new DateTime({set.TrialDate});";
+            }
+            File.WriteAllLines($@"{set.TrialFile}", strs);
+
+        }
+
+        internal static void EncryptDbAndCrc(Common c, string option)
+        {
+            string outDir = option == "" ? c.OutDirR : c.OutDirT;
+            using (SQLiteConnection connect = new SQLiteConnection($@"Data Source={outDir}\ld;"))
             {
                 connect.Open();
-                string hash = GetHash($@"{c.OutDir}\LiteGL.exe");
+                string hash = GetHash($@"{outDir}\LiteGL.exe");
                 SQLiteCommand command = new SQLiteCommand($"update db set crc = '{hash}' where id = 1", connect);
                 command.ExecuteNonQuery();
                 command.CommandText = $"PRAGMA rekey = '{c.DbKey}';";
@@ -116,8 +136,16 @@ namespace Build
             File.WriteAllLines($@"{c.KeyFile}", strs);
         }
 
-        public static void CopyProjectFile(Common c)
+        public static void CopyProjectFile(Common c, string option)
         {
+            string outDir = option == "" ? c.OutDirR : c.OutDirT;
+            string dir = option == "" ? "Release" : "Trial";
+            File.Copy($@"{c.BinDir}\{dir}\LiteGL.exe", $@"{outDir}\LiteGL.exe");
+            File.Copy($@"{c.BinDir}\{dir}\ld", $@"{outDir}\ld");
+            File.Copy($@"{c.BinDir}\{dir}\LiteGLH.chm", $@"{outDir}\LiteGLH.chm");
+            File.Copy($@"{c.BinDir}\{dir}\System.Data.SQLite.dll", $@"{outDir}\System.Data.SQLite.dll");
+            File.Copy($@"{c.BinDir}\{dir}\Xceed.Wpf.Toolkit.dll", $@"{outDir}\Xceed.Wpf.Toolkit.dll");
+            File.Copy($@"{c.BinDir}\{dir}\x86\SQLite.Interop.dll", $@"{outDir}\SQLite.Interop.dll");
             File.Copy($@"{c.BinDir}\Release\LiteGL.exe", $@"{c.OutDir}\LiteGL.exe");
             File.Copy($@"{c.BinDir}\Release\ld", $@"{c.OutDir}\ld");
             File.Copy($@"{c.BinDir}\Release\hel.res", $@"{c.OutDir}\hel.res");
@@ -131,18 +159,27 @@ namespace Build
             File.Copy($@"{c.BinDir}\Release\x86\SQLite.Interop.dll", $@"{c.OutDir}\SQLite.Interop.dll");
         }
 
-        public static void Compile(Common com)
+        public static void Compile(Common com, string option)
         {
-            Process proc = Process.Start($@"{com.PathMSBuild}", $@"{com.ArgsMsBuild}");
+            Process proc;
+            switch (option)
+            {
+                case "trial":
+                    proc = Process.Start($@"{com.PathMSBuild}", $@"{com.ArgsMsBuild}");
+                    break;
+                default:
+                    proc = Process.Start($@"{com.PathMSBuild}", $@"{com.TriaBuild}");
+                    break;
+            }
+            
             proc.WaitForExit();
         }
 
-        public static void AddToZip(Common c)
+        public static void AddToZip(Common c, string option)
         {
-            DirectoryInfo d = new DirectoryInfo(c.OutZip);
-            foreach (FileInfo file in d.GetFiles())
-                file.Delete();
-            ZipFile.CreateFromDirectory(c.OutDir, $@"{c.OutZip}\{c.Version}.zip");
+            string outDir = option == "" ? c.OutDirR : c.OutDirT;
+            string name = option == "" ? "" : "_trail";
+            ZipFile.CreateFromDirectory(outDir, $@"{c.OutZip}\{c.Version}{name}.zip");
         }
 
     }
