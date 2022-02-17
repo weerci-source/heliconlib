@@ -56,7 +56,7 @@
     <Grid>
         <TabControl 
             x:Name="tcSettings" 
-            Margin="1,0,10,0" 
+            Margin="1,0,1,0" 
             TextInput="TabControl_TextInput" 
             SelectedIndex="{Binding CurrIndex, UpdateSourceTrigger=PropertyChanged}" 
             >
