@@ -96,5 +96,23 @@ namespace LiteGL.Converters
         {
             return (bool)element.GetValue(IsMatchedAlleleProperty);
         }
+
+        /// <summary>
+        /// Если свойство возвращает значение false - то при расчете такой профиль нужно пропустить
+        /// </summary>
+        public static readonly DependencyProperty IsCalcProfileProperty = DependencyProperty.RegisterAttached(
+            "IsCalcProfile",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(true)
+        );
+        public static void SetIsCalcProfile(UIElement element, bool value)
+        {
+            element.SetValue(IsMatchedAlleleProperty, value);
+        }
+        public static bool GetIsCalcProfile(UIElement element)
+        {
+            return (bool)element.GetValue(IsMatchedAlleleProperty);
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using HLibCore.Win;
+using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.ViewModels;
 using System;
@@ -39,12 +40,18 @@ namespace Blend
                     Header = Common.Res.MainWindow_Mix,
                     Name = "miOpenBlend",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/MixPng.png")) }, 
-                    Command = Common.Routing.GetMainVM().OpenBlendVMCommand,
+                    Command = _Command,
                 });
 
                 return _Menu;
             }
         }
+
+        private RelayCommand _Command => new RelayCommand(obj =>
+        {
+            BaseControl uc = new BlendView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().BlendPluggs);
+            HLibCore.PlugWindow.Create(uc).ShowDialog();
+        }, obj => Common.Routing.GetMainVM().ProjectNotEmpty);
 
         private Button _Button;
         public Button Button
@@ -61,7 +68,7 @@ namespace Blend
                 {
                     Name = "btnBlend",
                     ToolTip = Common.Res.MainWindow_Mix,
-                    Command = Common.Routing.GetMainVM().OpenBlendVMCommand,
+                    Command = _Command,
                     Content = image,
                 };
 

@@ -89,12 +89,6 @@
     <Compile Include="TwoChildrenAlleged.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\LiteGL\LiteGL.csproj">
-      <Project>{10369e7f-c52e-4f2a-a0f5-a2ba5b86cd19}</Project>
-      <Name>LiteGL</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -111,6 +105,12 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LiteGL\LiteGL.csproj">
+      <Project>{10369e7f-c52e-4f2a-a0f5-a2ba5b86cd19}</Project>
+      <Name>LiteGL</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

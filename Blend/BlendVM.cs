@@ -1,18 +1,20 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Core;
+﻿using HLibCore.MVVM;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
-using LiteGL.ViewModels;
-using MegaC.Reports;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
+using System.Windows.Threading;
+using vm = LiteGL.ViewModels;
 
-namespace LiteGL.Compute
+namespace Blend
 {
-    public class BlendVM : CustomDialogVM
+    public class BlendVM : BaseVM
     {
+        public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
         public BlendVM(IEnumerable<Profile> profiles, IEnumerable<IComputeMethod> computeMethods) : base(true)
         {
@@ -23,6 +25,9 @@ namespace LiteGL.Compute
 
             Methods = computeMethods.OrderBy(n => n.Ord);
             CurrentMethod = Methods.ElementAt(0);
+            AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+            AsyncCompute.Tick += (sender, e) => { CurrentMethod.Compute(ComputeTable); ; AsyncCompute.Stop(); };
+
         }
 
         #region Properties
@@ -45,17 +50,17 @@ namespace LiteGL.Compute
 
         private RelayCommand _CompareCommand;
         public RelayCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new RelayCommand(
-            obj =>
-            {
-                List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
-                CompareVM compareVM = new CompareVM(false)
-                {
-                    Caption = Common.Res.MainWindow_Compare,
-                    Profiles = new ObservableCollection<Profile>(profiles)
-                };
-                compareVM.SelectProfile(profiles);
-                Dialogs.Add(compareVM);
-            }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
+          obj =>
+          {
+              List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
+              vm.CompareVM compareVM = new vm.CompareVM(false)
+              {
+                  Caption = Common.Res.MainWindow_Compare,
+                  Profiles = new ObservableCollection<Profile>(profiles)
+              };
+              compareVM.SelectProfile(profiles);
+              Common.Routing.GetMainVM().Dialogs.Add(compareVM);
+          }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
         private RelayCommand _ToWordCommand;
         public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
@@ -91,6 +96,29 @@ namespace LiteGL.Compute
             for (int i = 0; i < CurrentMethod.Profiles.Count; i++)
                 CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
         }
+
+        private RelayCommand _SelectOptionCommand;
+        public RelayCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new RelayCommand(
+            obj =>
+            {
+                if (obj is ComputeOptionType cot)
+                {
+                    Mouse.OverrideCursor = Cursors.Wait;
+                    try
+                    {
+                        ComputeCommon.SetOptions(CurrentMethod, cot);
+                        OnPropertyChanged("CurrentMethod");
+
+                        AsyncCompute.Start();
+
+                    }
+                    finally
+                    {
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                    }
+                }
+            }));
+
 
         private RelayCommand _SelectProfileCommand;
         public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(

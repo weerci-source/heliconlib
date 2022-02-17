@@ -23,20 +23,32 @@ namespace Blend
     {
         public Direct()
         {
-            Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
-            Fields.Hide(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth,
-                ComputeFields.Revers, ComputeFields.ReversFormula });
+            Fields[ComputeFields.Zero].Caption = PluggersRes.profile_name;
+            Fields[ComputeFields.First].Caption = PluggersRes.profile_name;
+            Fields[ComputeFields.Second].Caption = PluggersRes.profile_name;
+            Fields[ComputeFields.Third].Caption = PluggersRes.profile_name;
+            Fields[ComputeFields.Fourth].Caption = PluggersRes.profile_name;
+            Fields.Hide(new ComputeFields[] { ComputeFields.Revers, ComputeFields.ReversFormula });
+            Fields.UnEnabled(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth });
 
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
-
             Caption = Common.Res.ProfileWindow_DirectIdentification;
             Type = BlendCommon.Type.r_direct;
             Ord = BlendCommon.Ord.DIR_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
-                new ComputeProfile{ Caption = PluggersRes.r_child},
+                new ComputeProfile{ Caption = PluggersRes.profile_name},
+                new ComputeProfile{ Caption = PluggersRes.profile_name},
+                new ComputeProfile{ Caption = PluggersRes.profile_name},
+                new ComputeProfile{ Caption = PluggersRes.profile_name},
+                new ComputeProfile{ Caption = PluggersRes.profile_name},
             };
+
+            Profiles[1].SetValue(WpfExtensions.IsCalcProfileProperty, false);
+            Profiles[2].SetValue(WpfExtensions.IsCalcProfileProperty, false);
+            Profiles[3].SetValue(WpfExtensions.IsCalcProfileProperty, false);
+            Profiles[4].SetValue(WpfExtensions.IsCalcProfileProperty, false);
         }
 
         public override void Compute(ComputeTable ct)
@@ -99,6 +111,8 @@ namespace Blend
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
 
                 }
+
+                AddLastRow(ct);
 
             }
             catch (Exception e)

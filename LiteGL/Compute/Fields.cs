@@ -69,6 +69,15 @@ namespace LiteGL.Compute
                 _Fields[item].Enabled = false;
             }
         }
+
+        public void UnEnabled(ComputeFields[] cf)
+        {
+            foreach (var item in cf)
+            {
+                _Fields[item].Width = 0;
+                _Fields[item].Enabled = false;
+            }
+        }
     }
 
     /// <summary>

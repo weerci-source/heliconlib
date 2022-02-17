@@ -55,7 +55,7 @@ namespace LiteGL.Compute
         public static string CheckRelativeReason(List<Profile> profiles, IComputeMethod cm)
         {
             // Проверка наличия всех нужных для расчета профилей
-            if (cm.Profiles.Where(n => n.Profile == null).Count() > 0)
+            if (cm.Profiles.Where(n=>(bool)n.GetValue(WpfExtensions.IsCalcProfileProperty)).Where(n => n.Profile == null).Count() > 0)
                 return Common.Res.BlendWindow_Reason2;
 
             if (profiles.Count() == 0)

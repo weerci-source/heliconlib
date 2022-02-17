@@ -31,6 +31,7 @@ namespace Blend
             });
 
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
             Type = BlendCommon.Type.b_allaged_alleged;
             Caption = PluggersRes.b_method_two_alleged;
             Profiles = new ObservableCollection<ComputeProfile>

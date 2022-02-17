@@ -27,6 +27,7 @@ namespace Relative
             Fields[ComputeFields.First].Caption = PluggersRes.r_child;
             Fields[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
             Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth });
+            Fields[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
 
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
             ComputeCommon.SetOptions(this, ComputeOptionType.LR);

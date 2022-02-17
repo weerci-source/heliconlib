@@ -25,10 +25,12 @@ namespace Blend
 
             Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
             Fields[ComputeFields.Second].Caption = PluggersRes.blend_unknown_person;
+            Fields[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
             Fields[ComputeFields.Second].Enabled = false;
             Fields[ComputeFields.Second].Width = 0;
             Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
             Caption = PluggersRes.b_method_alleged_unknown;
             Ord = BlendCommon.Ord.AU_ORD;
             Type = BlendCommon.Type.b_alleged_unknown;

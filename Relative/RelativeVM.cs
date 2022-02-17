@@ -2,14 +2,14 @@
 using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Model;
-using vm = LiteGL.ViewModels;
+using Relative.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows.Input;
-using Relative.MVVM;
 using System.Windows.Threading;
+using vm = LiteGL.ViewModels;
 
 namespace Relative
 {
@@ -18,7 +18,7 @@ namespace Relative
         public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
 
-        public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods) : base(true)
+        public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)   
         {
             ProfileList = new LinkList<Profile>(profiles);
             foreach (IComputeMethod item in computeMethods)

@@ -74,7 +74,7 @@ namespace LiteGL.Compute
         public virtual void Report(ComputeTable ct) { }
     }
 
-    public class ComputeProfile
+    public class ComputeProfile : BaseNotify
     {
         /// <summary>
         /// Название отображаемое в интерфейсе пользователя

@@ -1,22 +1,28 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Core;
+﻿using HLibCore.MVVM;
+using HLibCore.Win;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Model;
 using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace LiteGL.Compute
+namespace Blend
 {
     /// <summary>
     /// Логика взаимодействия для BlendView.xaml
     /// </summary>
-    public partial class BlendView : BaseWindow
+    public partial class BlendView : BaseControl
     {
-        public BlendView()
+        public BlendView(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)
         {
             InitializeComponent();
+            DataContext = new BlendVM(profiles, computeMethods);
         }
+
 
         public override void InteractionExecute(InteractionMsg interactionMsg)
         {
@@ -118,13 +124,39 @@ namespace LiteGL.Compute
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
+            rbP.IsChecked = true;
         }
 
         private void RadioButton_Checked(object sender, RoutedEventArgs e)
         {
             if (sender is RadioButton rb && DataContext is BlendVM dc)
             {
+                IComputeMethod method = rb.DataContext as IComputeMethod;
+
+                ComputeOptionType cot = method.Options.Items.Where(n => n.IsEnable).ElementAt(0).Type;
+                switch (cot)
+                {
+                    case ComputeOptionType.LR:
+                        rbLR.IsChecked = true;
+                        break;
+                    case ComputeOptionType.PP:
+                        rbPP.IsChecked = true;
+                        break;
+                    default:
+                        rbP.IsChecked = true;
+                        break;
+                }
+
+                ComputeCommon.SetOptions(method, cot);
                 dc.SelectMethodCommand.Execute(rb.DataContext);
+            }
+        }
+
+        private void Options_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton rb && DataContext is BlendVM dc)
+            {
+                dc.SelectOptionCommand.Execute(ComputeCommon.GetComputeOptionTypeByName(rb.Name));
             }
         }
     }

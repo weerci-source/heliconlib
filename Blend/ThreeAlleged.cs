@@ -32,7 +32,7 @@ namespace Blend
             });
 
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
-
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
             Caption = PluggersRes.b_method_3_alleged;
 
             Type = BlendCommon.Type.b_alleged_alleged_alleged;

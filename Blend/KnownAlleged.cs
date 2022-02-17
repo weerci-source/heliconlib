@@ -21,7 +21,7 @@ namespace Blend
     [Export(typeof(IComputeMethod))]
     public class KnownAlleged : IComputeMethod
     {
-        
+
         public KnownAlleged()
         {
             Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
@@ -32,20 +32,18 @@ namespace Blend
             });
 
             Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
-            
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
             Caption = Common.Res.BlendWindow_Method2;
+            Type = BlendCommon.Type.b_known_alleged;
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{ Caption = PluggersRes.blend_persons},
+                new ComputeProfile{ Caption = PluggersRes.blend_known_person},
+                new ComputeProfile{ Caption = PluggersRes.blend_allaged_person}
+            };
 
-        Type = BlendCommon.Type.b_known_alleged;
-
-        Profiles = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{ Caption = PluggersRes.blend_persons},
-            new ComputeProfile{ Caption = PluggersRes.blend_known_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_allaged_person}
-        };
-
-        Ord = BlendCommon.Ord.KA_ORD;
-    }
+            Ord = BlendCommon.Ord.KA_ORD;
+        }
 
         public override void Compute(ComputeTable ct)
         {
