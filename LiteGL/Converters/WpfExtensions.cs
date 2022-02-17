@@ -108,11 +108,11 @@ namespace LiteGL.Converters
         );
         public static void SetIsCalcProfile(UIElement element, bool value)
         {
-            element.SetValue(IsMatchedAlleleProperty, value);
+            element.SetValue(IsCalcProfileProperty, value);
         }
         public static bool GetIsCalcProfile(UIElement element)
         {
-            return (bool)element.GetValue(IsMatchedAlleleProperty);
+            return (bool)element.GetValue(IsCalcProfileProperty);
         }
     }
 }

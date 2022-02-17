@@ -74,6 +74,9 @@ namespace Relative
                 if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
                     return;
 
+                // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
+                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this)) != string.Empty)
+                    return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
                 {

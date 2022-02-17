@@ -177,6 +177,7 @@
     <Compile Include="CommonSet\SCTests.cs" />
     <Compile Include="CommonSet\TrialTests.cs" />
     <Compile Include="Compute\RelativeTest.cs" />
+    <Compile Include="Compute\H_GenAnalysis.cs" />
     <Compile Include="Data\FbDictionaryTests.cs" />
     <Compile Include="Data\FbProfileTests.cs" />
     <Compile Include="Data\FbTests.cs" />

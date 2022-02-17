@@ -77,6 +77,10 @@ namespace Relative
                 // Проверка возможности проведения расчета
                 if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
                     return;
+                
+                // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
+                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this)) != string.Empty)
+                    return;
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)

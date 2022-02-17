@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -112,6 +113,24 @@ namespace HLibCore.Extensions
             return (int)element.GetValue(HeightParentProperty);
         }
 
+        #endregion
+
+        #region Add to Locus link to Profile
+        public static readonly DependencyProperty LinkToProfileProperty = DependencyProperty.RegisterAttached(
+            "LinkToProfile",
+            typeof(Profile),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(null)
+            );
+
+        public static void SetLinkToProfile(UIElement element, int value)
+        {
+            element.SetValue(LinkToProfileProperty, value);
+        }
+        public static Profile GetLinkToProfile(UIElement element)
+        {
+            return element.GetValue(LinkToProfileProperty) as Profile;
+        }
         #endregion
 
     }
