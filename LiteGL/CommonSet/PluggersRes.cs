@@ -235,9 +235,9 @@ namespace LiteGL.CommonSet
         public static string message_locus_unique { get; set; } = "Имя локуса должно быть уникально";
 
         /// <summary>
-        /// The number of decimal places displayed, Количество отображаемых знаков после запятой
+        /// The number of decimal places displayed:, Количество отображаемых знаков после запятой:
         /// </summary>
-        public static string calc_decimal_places { get; set; } = "Количество отображаемых знаков после запятой";
+        public static string calc_decimal_places { get; set; } = "Количество отображаемых знаков после запятой:";
 
         /// <summary>
         /// Persons, Лица
@@ -255,9 +255,9 @@ namespace LiteGL.CommonSet
         public static string locus_name { get; set; } = "Локусы";
 
         /// <summary>
-        /// Maximum number of mutations, Максимальное количество мутаций
+        /// Maximum number of mutations:, Максимальное количество мутаций:
         /// </summary>
-        public static string number_mutation { get; set; } = "Максимальное количество мутаций";
+        public static string number_mutation { get; set; } = "Максимальное количество мутаций:";
 
         /// <summary>
         /// Median, Медиана
@@ -330,9 +330,9 @@ namespace LiteGL.CommonSet
         public static string button_cancel { get; set; } = "Отменить";
 
         /// <summary>
-        /// Displaying values, Отображение значений
+        /// Displaying values:, Отображение значений:
         /// </summary>
-        public static string method_view_result { get; set; } = "Отображение значений";
+        public static string method_view_result { get; set; } = "Отображение значений:";
 
         /// <summary>
         /// Reporting, Отчетность
@@ -440,9 +440,19 @@ namespace LiteGL.CommonSet
         public static string r_verified_name { get; set; } = "Проверяемый родитель";
 
         /// <summary>
+        /// Profile, Профиль
+        /// </summary>
+        public static string profile_name { get; set; } = "Профиль";
+
+        /// <summary>
         /// The profile does not contain calculated locuses, Профиль не содержит расчетных локусов
         /// </summary>
         public static string error_no_calc_locuses { get; set; } = "Профиль не содержит расчетных локусов";
+
+        /// <summary>
+        /// Direct hypothesis P (R), Прямая гипотеза P (R)
+        /// </summary>
+        public static string r_direct_hypothesis { get; set; } = "Прямая гипотеза P (R)";
 
         /// <summary>
         /// Direct identification, Прямая идентификация
@@ -705,14 +715,19 @@ namespace LiteGL.CommonSet
         public static string error_not_method_in_version { get; set; } = "Эта версия программы не поддерживает выбранный  метод расчета";
 
         /// <summary>
-        /// Profile, Профиль
+        /// The values of mutation frequencies of loci for which data is not available are calculated as, Значения частот мутаций локусов, данные для которых недоступны, рассчитываются как
         /// </summary>
-        public static string profile_name { get; set; } = "Профиль";
+        public static string r_mutation_avg_period_1 { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются как";
 
         /// <summary>
-        /// Direct hypothesis P (R), Прямая гипотеза P (R)
+        /// from the available (entered) actual frequencies, из доступных (внесенных) фактических частот
         /// </summary>
-        public static string r_direct_hypothesis { get; set; } = "Прямая гипотеза P (R)";
+        public static string r_mutation_avg_period_2 { get; set; } = "из доступных (внесенных) фактических частот";
+
+        /// <summary>
+        /// The values of mutation frequencies of locuses for which data are not available are calculated by this method from the available (entered) actual frequencies, Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот
+        /// </summary>
+        public static string r_mutation_avg_period { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот";
 
     }
 }

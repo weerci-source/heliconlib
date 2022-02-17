@@ -56,9 +56,7 @@
     <Grid>
         <TabControl 
             x:Name="tcSettings" 
-            HorizontalAlignment="Stretch" 
-            VerticalAlignment="Stretch" 
-            Margin="1,0,-1,0" 
+            Margin="1,0,10,0" 
             TextInput="TabControl_TextInput" 
             SelectedIndex="{Binding CurrIndex, UpdateSourceTrigger=PropertyChanged}" 
             >
@@ -255,7 +253,10 @@
                         <StackPanel 
                             Orientation="Horizontal" 
                             HorizontalAlignment="Left">
-                            <TextBlock Text="{x:Static cmn:PluggersRes.method_view_result}" Margin="0 0 20 0"/>
+                            <TextBlock 
+                                Text="{x:Static cmn:PluggersRes.method_view_result}" 
+                                Margin="0 0 20 0"
+                                VerticalAlignment="Center"/>
                             <ComboBox
                                 x:Name="cbxViewResult"
                                 Width="200"
@@ -270,7 +271,10 @@
                             Orientation="Horizontal" 
                             HorizontalAlignment="Left"
                             Margin="0 5">
-                            <TextBlock Text="{x:Static cmn:PluggersRes.calc_decimal_places}" Width="292"/>
+                            <TextBlock 
+                                Text="{x:Static cmn:PluggersRes.calc_decimal_places}" 
+                                Width="292"
+                                VerticalAlignment="Center"/>
                             <TextBox
                                 x:Name="tbDecimalPlaces"
                                 Text="{Binding Source={x:Static cmn:Common.Settings}, Path=DecimalPlaceCount}"
@@ -282,7 +286,10 @@
                             Orientation="Horizontal" 
                             HorizontalAlignment="Left"
                             Margin="0 5">
-                            <TextBlock Text="{x:Static cmn:PluggersRes.number_mutation}" Width="292"/>
+                            <TextBlock 
+                                Text="{x:Static cmn:PluggersRes.number_mutation}" 
+                                Width="292"
+                                VerticalAlignment="Center"/>
                             <TextBox
                                 x:Name="tbNumberMutation"
                                 Text="{Binding Source={x:Static cmn:Common.Settings}, Path=MutationCount}"
@@ -291,19 +298,31 @@
                                 />
                         </StackPanel>
                         <StackPanel 
-                            Orientation="Horizontal" 
                             HorizontalAlignment="Left"
                             Margin="0 5">
-                            <TextBlock Text="{x:Static cmn:PluggersRes.method_calc_avg}" Width="210"/>
-                            <ComboBox
-                                x:Name="cbxCalcAvg"
-                                Width="143"
-                                ItemsSource="{Binding ViewCalcAvg}"
-                                VerticalAlignment="Center" 
-                                SelectionChanged="ViewCalcAvg_Changed"
-                                SelectedItem="{Binding CurrentCalcAvg}"  
-                                DisplayMemberPath="Item2"
-                                />
+                            <StackPanel 
+                                Orientation="Horizontal">
+                                <TextBlock 
+                                    VerticalAlignment="Center"
+                                    Text="{x:Static cmn:PluggersRes.method_calc_avg}" 
+                                    Width="210"/>
+                                <ComboBox
+                                    x:Name="cbxCalcAvg"
+                                    Width="143"
+                                    ItemsSource="{Binding ViewCalcAvg}"
+                                    VerticalAlignment="Center" 
+                                    SelectionChanged="ViewCalcAvg_Changed"
+                                    SelectedItem="{Binding CurrentCalcAvg}"  
+                                    DisplayMemberPath="Item2"
+                                    />
+                            </StackPanel>
+                            <TextBlock 
+                                Margin="50 0"
+                                Width="300"
+                                TextWrapping="Wrap"
+                                FontStyle="Italic"
+                                Foreground="Gray"
+                                Text="{x:Static cmn:PluggersRes.r_mutation_avg_period}" />
                         </StackPanel>
                     </StackPanel>
                 </Grid>
