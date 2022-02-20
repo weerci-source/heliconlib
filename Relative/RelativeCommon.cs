@@ -13,14 +13,15 @@ namespace Relative
 {
     public static class RelativeCommon
     {
-        public static string CheckParentChildLocuses(List<Profile> profiles, IComputeMethod cm)
+        public static List<string> CheckParentChildLocuses(List<Profile> profiles, IComputeMethod cm)
         {
+            List<string> res = new List<string>();
             // Если это расчет может иметь мутации - пропускаем
             if (cm.Type == Type.r_child_alleged && (ComputeCommon.SelectedOptionsType(cm) == ComputeOptionType.LR) ||
                 cm.Type == Type.r_child_known_alleged && (ComputeCommon.SelectedOptionsType(cm) == ComputeOptionType.LR) ||
                 cm.Type == Type.r_child_alleged_alleged && (ComputeCommon.SelectedOptionsType(cm) == ComputeOptionType.LR))
 
-                return string.Empty;
+                return res;
 
             IEnumerable<Locus> locProfile = profiles.SelectMany(p => new List<Locus>(
                 p.Locuses.Select(

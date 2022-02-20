@@ -71,11 +71,11 @@ namespace Relative
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
+                if ((ct.Reason = new List<string> { ComputeCommon.CheckRelativeReason(profiles, this) }).Count() != 0)
                     return;
 
                 // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
-                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this)) != string.Empty)
+                if ((ct.Reason = new List<string> { RelativeCommon.CheckParentChildLocuses(profiles, this) }).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -104,7 +104,7 @@ namespace Relative
                         !Locus.IncludeAnyAllelies(l1.Allelies, l3.Allelies) ||
                         !Locus.IncludeAnyAllelies(l2.Allelies, l3.Allelies))
                     {
-                        ct.Reason = PluggersRes.r_list_allele_error_1;
+                        ct.Reason = new List<string> { PluggersRes.r_list_allele_error_1 };
                         return;
                     }
 
@@ -176,7 +176,7 @@ namespace Relative
             }
             catch (Exception e)
             {
-                ct.Reason = e.Message;
+                ct.Reason = new List<string> { e.Message};
             }
         }
 

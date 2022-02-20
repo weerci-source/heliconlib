@@ -22,11 +22,11 @@ namespace LiteGL.Compute
             {
                 if (item.Profile == null)
                 {
-                    result.Reason = Common.Res.BlendWindow_Reason2;
+                    result.Reason = new List<string> { Common.Res.BlendWindow_Reason2 };
                     return false;
                 }
             }
-            result.Reason = string.Empty;
+            result.Reason = new List<string> { string.Empty };
             return true;
         }
 
@@ -52,14 +52,14 @@ namespace LiteGL.Compute
             return string.Empty;
         }
 
-        public static string CheckRelativeReason(List<Profile> profiles, IComputeMethod cm)
+        public static List<string> CheckRelativeReason(List<Profile> profiles, IComputeMethod cm)
         {
             // Проверка наличия всех нужных для расчета профилей
             if (cm.Profiles.Where(n=>(bool)n.GetValue(WpfExtensions.IsCalcProfileProperty)).Where(n => n.Profile == null).Count() > 0)
-                return Common.Res.BlendWindow_Reason2;
+                return new List<string> { Common.Res.BlendWindow_Reason2 };
 
             if (profiles.Count() == 0)
-                return Common.Res.BlendWindow_Reason2;
+                return  new List<string> { Common.Res.BlendWindow_Reason2 };
 
             for (int i = 0; i < profiles.Count(); i++)
             {
@@ -67,7 +67,7 @@ namespace LiteGL.Compute
                     .Where(n => n.Id != 0 && n.AllowCalc == true && n.Allelies.Count() > 0).LocusOrder();
 
                 if (profiles[i].Locuses.Count() == 0)
-                    return PluggersRes.error_no_calc_locuses;
+                    return new List<string> { PluggersRes.error_no_calc_locuses };
             }
 
             // На основании https://gitlab.com/weerci/heliconlib/-/issues/27
@@ -75,7 +75,7 @@ namespace LiteGL.Compute
             //if (profiles.SelectMany(n=>n.Locuses).SelectMany(n=>n.Allelies).Any(n=>n.Freq == 0 || n.Freq == 1))
             //    return PluggersRes.error_no_freq_for_allele;
 
-            return String.Empty;
+            return new List<string>();
         }
 
         public static string CheckBlendReason(IComputeMethod cm)

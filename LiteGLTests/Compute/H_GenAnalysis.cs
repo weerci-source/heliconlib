@@ -31,7 +31,7 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.IsFalse(ct.Reason == string.Empty);
+            Assert.IsFalse(ct.Reason.Count() == 0);
             
         }
     }

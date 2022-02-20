@@ -65,7 +65,7 @@ namespace Blend
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
+                if ((ct.Reason = new List<string> { ComputeCommon.CheckRelativeReason(profiles, this) }).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -117,7 +117,7 @@ namespace Blend
             }
             catch (Exception e)
             {
-                ct.Reason = e.Message;
+                ct.Reason = new List<string> { e.Message };
             }
         }
 

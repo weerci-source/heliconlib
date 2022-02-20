@@ -70,7 +70,7 @@ namespace LiteGLTests.Compute
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
 
             cm.Compute(ct);
-            Assert.AreEqual(string.Empty, ct.Reason);
+            Assert.AreEqual(0, ct.Reason.Count());
             Assert.AreEqual("5,307E-022", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,884E+021", ct.InvertDirect.ToString("E3"));
 

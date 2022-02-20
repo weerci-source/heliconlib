@@ -194,7 +194,7 @@ namespace Relative
             ComputeTable ct = ComputeTable.DeepCopy;
             CurrentMethod?.Compute(ct);
 
-            if (ct.Reason != String.Empty)
+            if (ct.Reason.Count() != 0)
             {
                 ComputeTable = ct;
                 OnPropertyChanged("ComputeTable");

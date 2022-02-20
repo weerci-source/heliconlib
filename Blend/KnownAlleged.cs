@@ -48,7 +48,7 @@ namespace Blend
         public override void Compute(ComputeTable ct)
         {
             // Проверка возможности проведения расчета
-            if ((ct.Reason = ComputeCommon.CheckBlendReason(this)) != string.Empty)
+            if ((ct.Reason = new List<string> { ComputeCommon.CheckBlendReason(this) }).Count() != 0)
                 return;
 
             ct.Clear();
@@ -82,7 +82,7 @@ namespace Blend
                     IEnumerable<string> a2 = l2.Allelies.Select(n => n.Name);
                     if (!a_item.OrderBy(n => n).SequenceEqual(a1.Union(a2).OrderBy(n => n)))
                     {
-                        ct.Reason = Common.Res.BlendWindow_Reason4;
+                        ct.Reason = new List<string> { Common.Res.BlendWindow_Reason4 };
                         return;
                     };
 
@@ -124,7 +124,7 @@ namespace Blend
             }
             catch (Exception e)
             {
-                ct.Reason = e.Message;
+                ct.Reason = new List<string> { e.Message };
             }
         }
 

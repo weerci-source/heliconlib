@@ -77,7 +77,7 @@ namespace Relative
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
+                if ((ct.Reason = new List<string> { ComputeCommon.CheckRelativeReason(profiles, this) }).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -118,7 +118,7 @@ namespace Relative
                     if (oneParent.Count() == 0 && secondParent.Count() == 0) // В одном локусе не может быть одновременно две мутации 
                     {
                         ct.Clear();
-                        ct.Reason = PluggersRes.error_count_in_locus_mutation;
+                        ct.Reason =  new List<string> { PluggersRes.error_count_in_locus_mutation };
                         return;
                     }
 
@@ -126,7 +126,7 @@ namespace Relative
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();
-                        ct.Reason = PluggersRes.error_count_mutation;
+                        ct.Reason = new List<string> { PluggersRes.error_count_mutation };
                         return;
                     }
 
@@ -135,7 +135,7 @@ namespace Relative
                         if (row.IsMutant)
                         {
                             ct.Clear();
-                            ct.Reason = PluggersRes.error_no_mutation_compute;
+                            ct.Reason = new List<string> { PluggersRes.error_no_mutation_compute };
                             return;
                         }
                         calc_P(row);
@@ -163,7 +163,7 @@ namespace Relative
             }
             catch (Exception e)
             {
-                ct.Reason = e.Message;
+                ct.Reason = new List<string> { e.Message};
             }
         }
 

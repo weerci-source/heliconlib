@@ -75,11 +75,11 @@ namespace Relative
                 List<Profile> profiles = Profiles.Where(n => n.Profile != null).Take(2).Select(n => new Profile(n.Profile)).ToList();
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)) != string.Empty)
+                if ((ct.Reason = new List<string> { ComputeCommon.CheckRelativeReason(profiles, this) }).Count() != 0)
                     return;
                 
                 // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
-                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this)) != string.Empty)
+                if ((ct.Reason = new List<string> { RelativeCommon.CheckParentChildLocuses(profiles, this) }).Count() != 0)
                     return;
 
                 // Правка частот локусов, если выбран расчет по Pmin
@@ -122,7 +122,7 @@ namespace Relative
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();
-                        ct.Reason = PluggersRes.error_count_mutation;
+                        ct.Reason = new List<string> { PluggersRes.error_count_mutation };
                         return;
                     }
 
@@ -147,7 +147,7 @@ namespace Relative
             }
             catch (Exception e)
             {
-                ct.Reason = e.Message;
+                ct.Reason = new List<string> { e.Message };
             }
         }
 

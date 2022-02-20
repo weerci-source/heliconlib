@@ -24,17 +24,17 @@ namespace LiteGL.Compute
 
         #region Properties
 
-        private string _Reason = string.Empty;
+        private List<string> _Reason = new List<string>();
         /// <summary>
         /// A message string containing information about the reasons for not performing the calculation
         /// </summary>
-        public string Reason
+        public List<string> Reason
         {
             get => _Reason;
             set
             {
-                _Reason = value ?? string.Empty;
-                if (value != string.Empty)
+                _Reason =  value;
+                if (value.Count() != 0)
                     Clear();
 
                 OnPropertyChanged("Reason");
