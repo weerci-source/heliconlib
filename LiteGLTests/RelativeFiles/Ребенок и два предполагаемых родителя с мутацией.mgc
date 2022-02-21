@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <ProfileStore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Name>C:\temp\helicon\LiteGLTests\RelativeFiles\Двое детей и один предполагаемый родитель.mgc</Name>
+  <Name>C:\temp\helicon\LiteGLTests\RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.mgc</Name>
   <Profiles>
     <Profile>
-      <Id>b3e8227d-90ee-47a4-8e3d-29a6336ac12d</Id>
-      <Name>Child_1</Name>
+      <Id>c2900569-72e4-460f-ad8a-d633eea7a8d1</Id>
+      <Name>mama</Name>
       <TypeId>0</TypeId>
       <Locuses>
         <Locus>
@@ -16,16 +16,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>9</Id>
-              <Name>8</Name>
-              <Freq>0.0012</Freq>
+              <Id>15</Id>
+              <Name>10</Name>
+              <Freq>0.2824</Freq>
               <LocusId>1</LocusId>
-              <Ord>8</Ord>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>16</Id>
+              <Name>12</Name>
+              <Freq>0.3062</Freq>
+              <LocusId>1</LocusId>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -39,16 +47,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>24</Id>
-              <Name>11</Name>
-              <Freq>0.0008</Freq>
+              <Id>30</Id>
+              <Name>16</Name>
+              <Freq>0.268</Freq>
               <LocusId>2</LocusId>
-              <Ord>11</Ord>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>29</Id>
+              <Name>17</Name>
+              <Freq>0.2148</Freq>
+              <LocusId>2</LocusId>
+              <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -69,678 +85,17 @@
               <Ord>7</Ord>
               <Unknown>0</Unknown>
             </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>4</Id>
-          <Unknown>false</Unknown>
-          <Name>D7S820</Name>
-          <Ord>13</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
             <Allele>
-              <Id>60</Id>
-              <Name>7</Name>
-              <Freq>0.012</Freq>
-              <LocusId>4</LocusId>
-              <Ord>7</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>5</Id>
-          <Unknown>false</Unknown>
-          <Name>D8S1179</Name>
-          <Ord>17</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>73</Id>
-              <Name>8</Name>
-              <Freq>0.0082</Freq>
-              <LocusId>5</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>6</Id>
-          <Unknown>false</Unknown>
-          <Name>D13S317</Name>
-          <Ord>21</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>88</Id>
-              <Name>9</Name>
-              <Freq>0.0928</Freq>
-              <LocusId>6</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>90</Id>
-              <Name>8</Name>
-              <Freq>0.1489</Freq>
-              <LocusId>6</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>7</Id>
-          <Unknown>false</Unknown>
-          <Name>D16S539</Name>
-          <Ord>22</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>99</Id>
-              <Name>8</Name>
-              <Freq>0.0118</Freq>
-              <LocusId>7</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>102</Id>
-              <Name>9</Name>
-              <Freq>0.119</Freq>
-              <LocusId>7</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>8</Id>
-          <Unknown>false</Unknown>
-          <Name>D18S51</Name>
-          <Ord>23</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>135</Id>
-              <Name>10</Name>
-              <Freq>0.0081</Freq>
-              <LocusId>8</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>674</Id>
-              <Name>9</Name>
-              <Freq>0.0003</Freq>
-              <LocusId>8</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>9</Id>
-          <Unknown>false</Unknown>
-          <Name>D21S11</Name>
-          <Ord>25</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>168</Id>
-              <Name>25</Name>
-              <Freq>0.0007</Freq>
-              <LocusId>9</LocusId>
-              <Ord>25</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>171</Id>
-              <Name>26</Name>
-              <Freq>0.0026</Freq>
-              <LocusId>9</LocusId>
-              <Ord>26</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>10</Id>
-          <Unknown>false</Unknown>
-          <Name>FGA</Name>
-          <Ord>31</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>220</Id>
-              <Name>18</Name>
-              <Freq>0.0152</Freq>
-              <LocusId>10</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>222</Id>
-              <Name>19</Name>
-              <Freq>0.0726</Freq>
-              <LocusId>10</LocusId>
-              <Ord>19</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>11</Id>
-          <Unknown>false</Unknown>
-          <Name>TH01</Name>
-          <Ord>37</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>242</Id>
-              <Name>6</Name>
-              <Freq>0.2295</Freq>
-              <LocusId>11</LocusId>
-              <Ord>6</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>675</Id>
-              <Name>5</Name>
-              <Freq>0.0005</Freq>
-              <LocusId>11</LocusId>
-              <Ord>5</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>12</Id>
-          <Unknown>false</Unknown>
-          <Name>TPOX</Name>
-          <Ord>38</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>248</Id>
-              <Name>7</Name>
-              <Freq>0.0013</Freq>
-              <LocusId>12</LocusId>
-              <Ord>7</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>253</Id>
-              <Name>8</Name>
-              <Freq>0.5551</Freq>
-              <LocusId>12</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>13</Id>
-          <Unknown>false</Unknown>
-          <Name>vWA</Name>
-          <Ord>39</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>261</Id>
-              <Name>13</Name>
-              <Freq>0.0022</Freq>
-              <LocusId>13</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>264</Id>
-              <Name>14</Name>
-              <Freq>0.0956</Freq>
-              <LocusId>13</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>15</Id>
-          <Unknown>false</Unknown>
-          <Name>D2S1338</Name>
-          <Ord>4</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>279</Id>
-              <Name>16</Name>
-              <Freq>0.0318</Freq>
-              <LocusId>15</LocusId>
-              <Ord>16</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>677</Id>
-              <Name>15</Name>
-              <Freq>0.0013</Freq>
-              <LocusId>15</LocusId>
-              <Ord>15</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>16</Id>
-          <Unknown>false</Unknown>
-          <Name>D19S433</Name>
-          <Ord>24</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>299</Id>
+              <Id>43</Id>
               <Name>11</Name>
-              <Freq>0.0049</Freq>
-              <LocusId>16</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>307</Id>
-              <Name>12</Name>
-              <Freq>0.0847</Freq>
-              <LocusId>16</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>24</Id>
-          <Unknown>false</Unknown>
-          <Name>SE33</Name>
-          <Ord>36</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0004</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>475</Id>
-              <Name>16</Name>
-              <Freq>0.046</Freq>
-              <LocusId>24</LocusId>
-              <Ord>16</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>478</Id>
-              <Name>28.2</Name>
-              <Freq>0.082</Freq>
-              <LocusId>24</LocusId>
-              <Ord>28.2</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>25</Id>
-          <Unknown>false</Unknown>
-          <Name>D10S1248</Name>
-          <Ord>18</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>496</Id>
-              <Name>14</Name>
-              <Freq>0.3307</Freq>
-              <LocusId>25</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>26</Id>
-          <Unknown>false</Unknown>
-          <Name>D12S391</Name>
-          <Ord>20</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>519</Id>
-              <Name>17</Name>
-              <Freq>0.1003</Freq>
-              <LocusId>26</LocusId>
-              <Ord>17</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>27</Id>
-          <Unknown>false</Unknown>
-          <Name>D1S1656</Name>
-          <Ord>2</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>543</Id>
-              <Name>12</Name>
-              <Freq>0.1192</Freq>
-              <LocusId>27</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>532</Id>
-              <Name>19.3</Name>
-              <Freq>0.0134</Freq>
-              <LocusId>27</LocusId>
-              <Ord>19.3</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>28</Id>
-          <Unknown>false</Unknown>
-          <Name>D22S1045</Name>
-          <Ord>27</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>557</Id>
-              <Name>11</Name>
-              <Freq>0.1724</Freq>
-              <LocusId>28</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>559</Id>
-              <Name>15</Name>
-              <Freq>0.3291</Freq>
-              <LocusId>28</LocusId>
-              <Ord>15</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>30</Id>
-          <Unknown>false</Unknown>
-          <Name>D2S441</Name>
-          <Ord>3</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>586</Id>
-              <Name>10</Name>
-              <Freq>0.2266</Freq>
-              <LocusId>30</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>587</Id>
-              <Name>14</Name>
-              <Freq>0.256</Freq>
-              <LocusId>30</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>0</Id>
-          <Unknown>true</Unknown>
-          <Name>AMEL</Name>
-          <Ord>100000000</Ord>
-          <AllowCalc>false</AllowCalc>
-          <MinFreq>0</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>0</Id>
-              <Name>X</Name>
-              <Freq>0</Freq>
-              <LocusId>0</LocusId>
-              <Ord>0</Ord>
-              <Unknown>1</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>0</Id>
-          <Unknown>true</Unknown>
-          <Name>DYS391</Name>
-          <Ord>100000000</Ord>
-          <AllowCalc>false</AllowCalc>
-          <MinFreq>0</MinFreq>
-          <Allelies />
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>0</Id>
-          <Unknown>true</Unknown>
-          <Name>Yindel</Name>
-          <Ord>100000000</Ord>
-          <AllowCalc>false</AllowCalc>
-          <MinFreq>0</MinFreq>
-          <Allelies />
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-      </Locuses>
-    </Profile>
-    <Profile>
-      <Id>27c28ab3-e1d4-49a0-a950-9102a9e6b18e</Id>
-      <Name>Child_2</Name>
-      <TypeId>0</TypeId>
-      <Locuses>
-        <Locus>
-          <Id>1</Id>
-          <Unknown>false</Unknown>
-          <Name>CSF1PO</Name>
-          <Ord>1</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>9</Id>
-              <Name>8</Name>
-              <Freq>0.0012</Freq>
-              <LocusId>1</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>12</Id>
-              <Name>9</Name>
-              <Freq>0.0438</Freq>
-              <LocusId>1</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>2</Id>
-          <Unknown>false</Unknown>
-          <Name>D3S1358</Name>
-          <Ord>6</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>24</Id>
-              <Name>11</Name>
-              <Freq>0.0008</Freq>
-              <LocusId>2</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>25</Id>
-              <Name>13</Name>
-              <Freq>0.0014</Freq>
-              <LocusId>2</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>3</Id>
-          <Unknown>false</Unknown>
-          <Name>D5S818</Name>
-          <Ord>9</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0003</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>36</Id>
-              <Name>8</Name>
-              <Freq>0.0014</Freq>
+              <Freq>0.3294</Freq>
               <LocusId>3</LocusId>
-              <Ord>8</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -754,11 +109,11 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>62</Id>
-              <Name>9</Name>
-              <Freq>0.1261</Freq>
+              <Id>63</Id>
+              <Name>12</Name>
+              <Freq>0.1549</Freq>
               <LocusId>4</LocusId>
-              <Ord>9</Ord>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
@@ -770,8 +125,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -785,24 +140,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>74</Id>
-              <Name>9</Name>
-              <Freq>0.0083</Freq>
+              <Id>79</Id>
+              <Name>12</Name>
+              <Freq>0.1596</Freq>
               <LocusId>5</LocusId>
-              <Ord>9</Ord>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>76</Id>
-              <Name>10</Name>
-              <Freq>0.0702</Freq>
+              <Id>80</Id>
+              <Name>14</Name>
+              <Freq>0.2182</Freq>
               <LocusId>5</LocusId>
-              <Ord>10</Ord>
+              <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -816,24 +171,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>87</Id>
-              <Name>10</Name>
-              <Freq>0.0777</Freq>
+              <Id>90</Id>
+              <Name>8</Name>
+              <Freq>0.1489</Freq>
               <LocusId>6</LocusId>
-              <Ord>10</Ord>
+              <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>88</Id>
-              <Name>9</Name>
-              <Freq>0.0928</Freq>
+              <Id>92</Id>
+              <Name>11</Name>
+              <Freq>0.3376</Freq>
               <LocusId>6</LocusId>
-              <Ord>9</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -847,24 +202,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>99</Id>
-              <Name>8</Name>
-              <Freq>0.0118</Freq>
+              <Id>102</Id>
+              <Name>9</Name>
+              <Freq>0.119</Freq>
               <LocusId>7</LocusId>
-              <Ord>8</Ord>
+              <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>101</Id>
-              <Name>10</Name>
-              <Freq>0.0709</Freq>
+              <Id>103</Id>
+              <Name>13</Name>
+              <Freq>0.1823</Freq>
               <LocusId>7</LocusId>
-              <Ord>10</Ord>
+              <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -878,24 +233,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>138</Id>
-              <Name>11</Name>
-              <Freq>0.0148</Freq>
+              <Id>143</Id>
+              <Name>13</Name>
+              <Freq>0.1142</Freq>
               <LocusId>8</LocusId>
-              <Ord>11</Ord>
+              <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>674</Id>
-              <Name>9</Name>
-              <Freq>0.0003</Freq>
+              <Id>146</Id>
+              <Name>16</Name>
+              <Freq>0.1576</Freq>
               <LocusId>8</LocusId>
-              <Ord>9</Ord>
+              <Ord>16</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -909,24 +264,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>168</Id>
-              <Name>25</Name>
-              <Freq>0.0007</Freq>
+              <Id>179</Id>
+              <Name>32.2</Name>
+              <Freq>0.1043</Freq>
               <LocusId>9</LocusId>
-              <Ord>25</Ord>
+              <Ord>32.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>174</Id>
-              <Name>27</Name>
-              <Freq>0.0212</Freq>
+              <Id>175</Id>
+              <Name>33.2</Name>
+              <Freq>0.0392</Freq>
               <LocusId>9</LocusId>
-              <Ord>27</Ord>
+              <Ord>33.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -948,8 +303,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -971,8 +326,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -986,6 +341,14 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
+              <Id>253</Id>
+              <Name>8</Name>
+              <Freq>0.5551</Freq>
+              <LocusId>12</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
               <Id>250</Id>
               <Name>10</Name>
               <Freq>0.0553</Freq>
@@ -993,17 +356,9 @@
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
-            <Allele>
-              <Id>251</Id>
-              <Name>9</Name>
-              <Freq>0.088</Freq>
-              <LocusId>12</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1017,24 +372,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>265</Id>
-              <Name>15</Name>
-              <Freq>0.1058</Freq>
+              <Id>264</Id>
+              <Name>14</Name>
+              <Freq>0.0956</Freq>
               <LocusId>13</LocusId>
-              <Ord>15</Ord>
+              <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>266</Id>
-              <Name>16</Name>
-              <Freq>0.1882</Freq>
+              <Id>263</Id>
+              <Name>19</Name>
+              <Freq>0.082</Freq>
               <LocusId>13</LocusId>
-              <Ord>16</Ord>
+              <Ord>19</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1048,14 +403,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>281</Id>
-              <Name>18</Name>
-              <Freq>0.0897</Freq>
-              <LocusId>15</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>287</Id>
               <Name>17</Name>
               <Freq>0.1815</Freq>
@@ -1063,9 +410,17 @@
               <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>285</Id>
+              <Name>19</Name>
+              <Freq>0.1369</Freq>
+              <LocusId>15</LocusId>
+              <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1079,24 +434,70 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>297</Id>
-              <Name>12.2</Name>
-              <Freq>0.0023</Freq>
+              <Id>307</Id>
+              <Name>12</Name>
+              <Freq>0.0847</Freq>
               <LocusId>16</LocusId>
-              <Ord>12.2</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>309</Id>
-              <Name>13</Name>
-              <Freq>0.2307</Freq>
-              <LocusId>16</LocusId>
-              <Ord>13</Ord>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>22</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta E</Name>
+          <Ord>35</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>378</Id>
+              <Name>8</Name>
+              <Freq>0.0122</Freq>
+              <LocusId>22</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>388</Id>
+              <Name>11</Name>
+              <Freq>0.0875</Freq>
+              <LocusId>22</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>23</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta D</Name>
+          <Ord>34</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>401</Id>
+              <Name>14</Name>
+              <Freq>0.0639</Freq>
+              <LocusId>23</LocusId>
+              <Ord>14</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1110,16 +511,24 @@
           <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>464</Id>
-              <Name>21</Name>
-              <Freq>0.0297</Freq>
+              <Id>475</Id>
+              <Name>16</Name>
+              <Freq>0.046</Freq>
               <LocusId>24</LocusId>
-              <Ord>21</Ord>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>765</Id>
+              <Name>19.2</Name>
+              <Freq>0.0022</Freq>
+              <LocusId>24</LocusId>
+              <Ord>19.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1133,24 +542,16 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>496</Id>
-              <Name>14</Name>
-              <Freq>0.3307</Freq>
+              <Id>494</Id>
+              <Name>15</Name>
+              <Freq>0.231</Freq>
               <LocusId>25</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>493</Id>
-              <Name>16</Name>
-              <Freq>0.1394</Freq>
-              <LocusId>25</LocusId>
-              <Ord>16</Ord>
+              <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1164,24 +565,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>516</Id>
-              <Name>15</Name>
-              <Freq>0.03</Freq>
+              <Id>523</Id>
+              <Name>18</Name>
+              <Freq>0.1996</Freq>
               <LocusId>26</LocusId>
-              <Ord>15</Ord>
+              <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>518</Id>
-              <Name>20</Name>
-              <Freq>0.1266</Freq>
+              <Id>522</Id>
+              <Name>21</Name>
+              <Freq>0.1094</Freq>
               <LocusId>26</LocusId>
-              <Ord>20</Ord>
+              <Ord>21</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1195,24 +596,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>538</Id>
-              <Name>13</Name>
-              <Freq>0.0698</Freq>
+              <Id>543</Id>
+              <Name>12</Name>
+              <Freq>0.1192</Freq>
               <LocusId>27</LocusId>
-              <Ord>13</Ord>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>534</Id>
-              <Name>17</Name>
-              <Freq>0.0604</Freq>
+              <Id>541</Id>
+              <Name>17.3</Name>
+              <Freq>0.1399</Freq>
               <LocusId>27</LocusId>
-              <Ord>17</Ord>
+              <Ord>17.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1226,24 +627,16 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>725</Id>
-              <Name>12</Name>
-              <Freq>0.0285</Freq>
+              <Id>559</Id>
+              <Name>15</Name>
+              <Freq>0.3291</Freq>
               <LocusId>28</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>555</Id>
-              <Name>14</Name>
-              <Freq>0.0459</Freq>
-              <LocusId>28</LocusId>
-              <Ord>14</Ord>
+              <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1257,11 +650,772 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>586</Id>
-              <Name>10</Name>
-              <Freq>0.2266</Freq>
+              <Id>588</Id>
+              <Name>11</Name>
+              <Freq>0.3561</Freq>
               <LocusId>30</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>585</Id>
+              <Name>11.3</Name>
+              <Freq>0.0552</Freq>
+              <LocusId>30</LocusId>
+              <Ord>11.3</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>AM</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>0</Id>
+              <Name>X</Name>
+              <Freq>0</Freq>
+              <LocusId>0</LocusId>
+              <Ord>0</Ord>
+              <Unknown>1</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS391</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies />
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS570</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies />
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS576</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies />
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+      </Locuses>
+    </Profile>
+    <Profile>
+      <Id>96f7d5bb-4633-49ae-b82a-331aa6473981</Id>
+      <Name>papa</Name>
+      <TypeId>0</TypeId>
+      <Locuses>
+        <Locus>
+          <Id>1</Id>
+          <Unknown>false</Unknown>
+          <Name>CSF1PO</Name>
+          <Ord>1</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>9</Id>
+              <Name>8</Name>
+              <Freq>0.0012</Freq>
+              <LocusId>1</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>2</Id>
+          <Unknown>false</Unknown>
+          <Name>D3S1358</Name>
+          <Ord>6</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>31</Id>
+              <Name>15</Name>
+              <Freq>0.2721</Freq>
+              <LocusId>2</LocusId>
+              <Ord>15</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>30</Id>
+              <Name>16</Name>
+              <Freq>0.268</Freq>
+              <LocusId>2</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>3</Id>
+          <Unknown>false</Unknown>
+          <Name>D5S818</Name>
+          <Ord>9</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>43</Id>
+              <Name>11</Name>
+              <Freq>0.3294</Freq>
+              <LocusId>3</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>44</Id>
+              <Name>12</Name>
+              <Freq>0.3528</Freq>
+              <LocusId>3</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>4</Id>
+          <Unknown>false</Unknown>
+          <Name>D7S820</Name>
+          <Ord>13</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>62</Id>
+              <Name>9</Name>
+              <Freq>0.1261</Freq>
+              <LocusId>4</LocusId>
+              <Ord>9</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>66</Id>
+              <Name>10</Name>
+              <Freq>0.2763</Freq>
+              <LocusId>4</LocusId>
               <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>5</Id>
+          <Unknown>false</Unknown>
+          <Name>D8S1179</Name>
+          <Ord>17</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>79</Id>
+              <Name>12</Name>
+              <Freq>0.1596</Freq>
+              <LocusId>5</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>81</Id>
+              <Name>13</Name>
+              <Freq>0.3284</Freq>
+              <LocusId>5</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>6</Id>
+          <Unknown>false</Unknown>
+          <Name>D13S317</Name>
+          <Ord>21</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>91</Id>
+              <Name>12</Name>
+              <Freq>0.2224</Freq>
+              <LocusId>6</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>89</Id>
+              <Name>13</Name>
+              <Freq>0.0839</Freq>
+              <LocusId>6</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>7</Id>
+          <Unknown>false</Unknown>
+          <Name>D16S539</Name>
+          <Ord>22</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>104</Id>
+              <Name>11</Name>
+              <Freq>0.2732</Freq>
+              <LocusId>7</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>8</Id>
+          <Unknown>false</Unknown>
+          <Name>D18S51</Name>
+          <Ord>23</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>135</Id>
+              <Name>10</Name>
+              <Freq>0.0081</Freq>
+              <LocusId>8</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>147</Id>
+              <Name>14</Name>
+              <Freq>0.1647</Freq>
+              <LocusId>8</LocusId>
+              <Ord>14</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>9</Id>
+          <Unknown>false</Unknown>
+          <Name>D21S11</Name>
+          <Ord>25</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>181</Id>
+              <Name>29</Name>
+              <Freq>0.2048</Freq>
+              <LocusId>9</LocusId>
+              <Ord>29</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>175</Id>
+              <Name>33.2</Name>
+              <Freq>0.0392</Freq>
+              <LocusId>9</LocusId>
+              <Ord>33.2</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>10</Id>
+          <Unknown>false</Unknown>
+          <Name>FGA</Name>
+          <Ord>31</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>223</Id>
+              <Name>25</Name>
+              <Freq>0.0823</Freq>
+              <LocusId>10</LocusId>
+              <Ord>25</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>11</Id>
+          <Unknown>false</Unknown>
+          <Name>TH01</Name>
+          <Ord>37</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>242</Id>
+              <Name>6</Name>
+              <Freq>0.2295</Freq>
+              <LocusId>11</LocusId>
+              <Ord>6</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>240</Id>
+              <Name>7</Name>
+              <Freq>0.1626</Freq>
+              <LocusId>11</LocusId>
+              <Ord>7</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>12</Id>
+          <Unknown>false</Unknown>
+          <Name>TPOX</Name>
+          <Ord>38</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>253</Id>
+              <Name>8</Name>
+              <Freq>0.5551</Freq>
+              <LocusId>12</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>252</Id>
+              <Name>11</Name>
+              <Freq>0.2666</Freq>
+              <LocusId>12</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>13</Id>
+          <Unknown>false</Unknown>
+          <Name>vWA</Name>
+          <Ord>39</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>266</Id>
+              <Name>16</Name>
+              <Freq>0.1882</Freq>
+              <LocusId>13</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>268</Id>
+              <Name>17</Name>
+              <Freq>0.2905</Freq>
+              <LocusId>13</LocusId>
+              <Ord>17</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>15</Id>
+          <Unknown>false</Unknown>
+          <Name>D2S1338</Name>
+          <Ord>4</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>285</Id>
+              <Name>19</Name>
+              <Freq>0.1369</Freq>
+              <LocusId>15</LocusId>
+              <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>282</Id>
+              <Name>23</Name>
+              <Freq>0.1003</Freq>
+              <LocusId>15</LocusId>
+              <Ord>23</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>16</Id>
+          <Unknown>false</Unknown>
+          <Name>D19S433</Name>
+          <Ord>24</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>307</Id>
+              <Name>12</Name>
+              <Freq>0.0847</Freq>
+              <LocusId>16</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>308</Id>
+              <Name>15</Name>
+              <Freq>0.1562</Freq>
+              <LocusId>16</LocusId>
+              <Ord>15</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>22</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta E</Name>
+          <Ord>35</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>380</Id>
+              <Name>19</Name>
+              <Freq>0.0202</Freq>
+              <LocusId>22</LocusId>
+              <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>377</Id>
+              <Name>20</Name>
+              <Freq>0.0098</Freq>
+              <LocusId>22</LocusId>
+              <Ord>20</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>23</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta D</Name>
+          <Ord>34</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>406</Id>
+              <Name>9</Name>
+              <Freq>0.2588</Freq>
+              <LocusId>23</LocusId>
+              <Ord>9</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>405</Id>
+              <Name>10</Name>
+              <Freq>0.1406</Freq>
+              <LocusId>23</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>24</Id>
+          <Unknown>false</Unknown>
+          <Name>SE33</Name>
+          <Ord>36</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>481</Id>
+              <Name>18</Name>
+              <Freq>0.062</Freq>
+              <LocusId>24</LocusId>
+              <Ord>18</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>479</Id>
+              <Name>29.2</Name>
+              <Freq>0.0693</Freq>
+              <LocusId>24</LocusId>
+              <Ord>29.2</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>25</Id>
+          <Unknown>false</Unknown>
+          <Name>D10S1248</Name>
+          <Ord>18</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>495</Id>
+              <Name>13</Name>
+              <Freq>0.2347</Freq>
+              <LocusId>25</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>494</Id>
+              <Name>15</Name>
+              <Freq>0.231</Freq>
+              <LocusId>25</LocusId>
+              <Ord>15</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>26</Id>
+          <Unknown>false</Unknown>
+          <Name>D12S391</Name>
+          <Ord>20</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>519</Id>
+              <Name>17</Name>
+              <Freq>0.1003</Freq>
+              <LocusId>26</LocusId>
+              <Ord>17</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>523</Id>
+              <Name>18</Name>
+              <Freq>0.1996</Freq>
+              <LocusId>26</LocusId>
+              <Ord>18</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>27</Id>
+          <Unknown>false</Unknown>
+          <Name>D1S1656</Name>
+          <Ord>2</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>535</Id>
+              <Name>11</Name>
+              <Freq>0.1033</Freq>
+              <LocusId>27</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>543</Id>
+              <Name>12</Name>
+              <Freq>0.1192</Freq>
+              <LocusId>27</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>28</Id>
+          <Unknown>false</Unknown>
+          <Name>D22S1045</Name>
+          <Ord>27</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>557</Id>
+              <Name>11</Name>
+              <Freq>0.1724</Freq>
+              <LocusId>28</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>558</Id>
+              <Name>16</Name>
+              <Freq>0.3105</Freq>
+              <LocusId>28</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>30</Id>
+          <Unknown>false</Unknown>
+          <Name>D2S441</Name>
+          <Ord>3</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>588</Id>
+              <Name>11</Name>
+              <Freq>0.3561</Freq>
+              <LocusId>30</LocusId>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
@@ -1273,8 +1427,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1304,8 +1458,8 @@
               <Unknown>1</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1327,8 +1481,8 @@
               <Unknown>1</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1336,22 +1490,45 @@
         <Locus>
           <Id>0</Id>
           <Unknown>true</Unknown>
-          <Name>Yindel</Name>
+          <Name>DYS570</Name>
           <Ord>100000000</Ord>
           <AllowCalc>false</AllowCalc>
           <MinFreq>0</MinFreq>
           <Allelies>
             <Allele>
               <Id>0</Id>
-              <Name>2</Name>
+              <Name>19</Name>
               <Freq>0</Freq>
               <LocusId>0</LocusId>
-              <Ord>2</Ord>
+              <Ord>19</Ord>
               <Unknown>1</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS576</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>0</Id>
+              <Name>17</Name>
+              <Freq>0</Freq>
+              <LocusId>0</LocusId>
+              <Ord>17</Ord>
+              <Unknown>1</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1359,8 +1536,8 @@
       </Locuses>
     </Profile>
     <Profile>
-      <Id>67c2562c-858d-4ee2-97bc-9e5af04c54a2</Id>
-      <Name>Parent</Name>
+      <Id>442dc245-4112-41ff-9411-2308966312e6</Id>
+      <Name>rebenok</Name>
       <TypeId>0</TypeId>
       <Locuses>
         <Locus>
@@ -1372,24 +1549,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>9</Id>
-              <Name>8</Name>
-              <Freq>0.0012</Freq>
+              <Id>14</Id>
+              <Name>11</Name>
+              <Freq>0.2882</Freq>
               <LocusId>1</LocusId>
-              <Ord>8</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>12</Id>
-              <Name>9</Name>
-              <Freq>0.0438</Freq>
+              <Id>16</Id>
+              <Name>12</Name>
+              <Freq>0.3062</Freq>
               <LocusId>1</LocusId>
-              <Ord>9</Ord>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1403,14 +1580,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>24</Id>
-              <Name>11</Name>
-              <Freq>0.0008</Freq>
-              <LocusId>2</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>31</Id>
               <Name>15</Name>
               <Freq>0.2721</Freq>
@@ -1418,9 +1587,17 @@
               <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>30</Id>
+              <Name>16</Name>
+              <Freq>0.268</Freq>
+              <LocusId>2</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1434,14 +1611,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>36</Id>
-              <Name>8</Name>
-              <Freq>0.0014</Freq>
-              <LocusId>3</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>38</Id>
               <Name>7</Name>
               <Freq>0.0088</Freq>
@@ -1449,9 +1618,17 @@
               <Ord>7</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>43</Id>
+              <Name>11</Name>
+              <Freq>0.3294</Freq>
+              <LocusId>3</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1465,24 +1642,16 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>60</Id>
-              <Name>7</Name>
-              <Freq>0.012</Freq>
+              <Id>62</Id>
+              <Name>9</Name>
+              <Freq>0.1261</Freq>
               <LocusId>4</LocusId>
-              <Ord>7</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>64</Id>
-              <Name>8</Name>
-              <Freq>0.1701</Freq>
-              <LocusId>4</LocusId>
-              <Ord>8</Ord>
+              <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1496,24 +1665,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>73</Id>
-              <Name>8</Name>
-              <Freq>0.0082</Freq>
+              <Id>79</Id>
+              <Name>12</Name>
+              <Freq>0.1596</Freq>
               <LocusId>5</LocusId>
-              <Ord>8</Ord>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>76</Id>
-              <Name>10</Name>
-              <Freq>0.0702</Freq>
+              <Id>80</Id>
+              <Name>14</Name>
+              <Freq>0.2182</Freq>
               <LocusId>5</LocusId>
-              <Ord>10</Ord>
+              <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1527,14 +1696,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>88</Id>
-              <Name>9</Name>
-              <Freq>0.0928</Freq>
-              <LocusId>6</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>90</Id>
               <Name>8</Name>
               <Freq>0.1489</Freq>
@@ -1542,9 +1703,17 @@
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>91</Id>
+              <Name>12</Name>
+              <Freq>0.2224</Freq>
+              <LocusId>6</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1558,24 +1727,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>99</Id>
-              <Name>8</Name>
-              <Freq>0.0118</Freq>
+              <Id>102</Id>
+              <Name>9</Name>
+              <Freq>0.119</Freq>
               <LocusId>7</LocusId>
-              <Ord>8</Ord>
+              <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>101</Id>
-              <Name>10</Name>
-              <Freq>0.0709</Freq>
+              <Id>104</Id>
+              <Name>11</Name>
+              <Freq>0.2732</Freq>
               <LocusId>7</LocusId>
-              <Ord>10</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1589,24 +1758,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>142</Id>
-              <Name>12</Name>
-              <Freq>0.0906</Freq>
+              <Id>135</Id>
+              <Name>10</Name>
+              <Freq>0.0081</Freq>
               <LocusId>8</LocusId>
-              <Ord>12</Ord>
+              <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>674</Id>
-              <Name>9</Name>
-              <Freq>0.0003</Freq>
+              <Id>143</Id>
+              <Name>13</Name>
+              <Freq>0.1142</Freq>
               <LocusId>8</LocusId>
-              <Ord>9</Ord>
+              <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1620,24 +1789,16 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>171</Id>
-              <Name>26</Name>
-              <Freq>0.0026</Freq>
+              <Id>175</Id>
+              <Name>33.2</Name>
+              <Freq>0.0392</Freq>
               <LocusId>9</LocusId>
-              <Ord>26</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>174</Id>
-              <Name>27</Name>
-              <Freq>0.0212</Freq>
-              <LocusId>9</LocusId>
-              <Ord>27</Ord>
+              <Ord>33.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1651,14 +1812,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>220</Id>
-              <Name>18</Name>
-              <Freq>0.0152</Freq>
-              <LocusId>10</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>224</Id>
               <Name>20</Name>
               <Freq>0.121</Freq>
@@ -1666,9 +1819,17 @@
               <Ord>20</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>223</Id>
+              <Name>25</Name>
+              <Freq>0.0823</Freq>
+              <LocusId>10</LocusId>
+              <Ord>25</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1682,14 +1843,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>240</Id>
-              <Name>7</Name>
-              <Freq>0.1626</Freq>
-              <LocusId>11</LocusId>
-              <Ord>7</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>242</Id>
               <Name>6</Name>
               <Freq>0.2295</Freq>
@@ -1697,9 +1850,17 @@
               <Ord>6</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>240</Id>
+              <Name>7</Name>
+              <Freq>0.1626</Freq>
+              <LocusId>11</LocusId>
+              <Ord>7</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1713,24 +1874,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>248</Id>
-              <Name>7</Name>
-              <Freq>0.0013</Freq>
+              <Id>250</Id>
+              <Name>10</Name>
+              <Freq>0.0553</Freq>
               <LocusId>12</LocusId>
-              <Ord>7</Ord>
+              <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>251</Id>
-              <Name>9</Name>
-              <Freq>0.088</Freq>
+              <Id>252</Id>
+              <Name>11</Name>
+              <Freq>0.2666</Freq>
               <LocusId>12</LocusId>
-              <Ord>9</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1744,14 +1905,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>261</Id>
-              <Name>13</Name>
-              <Freq>0.0022</Freq>
-              <LocusId>13</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>266</Id>
               <Name>16</Name>
               <Freq>0.1882</Freq>
@@ -1759,9 +1912,17 @@
               <Ord>16</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>263</Id>
+              <Name>19</Name>
+              <Freq>0.082</Freq>
+              <LocusId>13</LocusId>
+              <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1775,14 +1936,6 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>279</Id>
-              <Name>16</Name>
-              <Freq>0.0318</Freq>
-              <LocusId>15</LocusId>
-              <Ord>16</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>287</Id>
               <Name>17</Name>
               <Freq>0.1815</Freq>
@@ -1790,9 +1943,17 @@
               <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>282</Id>
+              <Name>23</Name>
+              <Freq>0.1003</Freq>
+              <LocusId>15</LocusId>
+              <Ord>23</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1814,16 +1975,78 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>309</Id>
-              <Name>13</Name>
-              <Freq>0.2307</Freq>
+              <Id>308</Id>
+              <Name>15</Name>
+              <Freq>0.1562</Freq>
               <LocusId>16</LocusId>
-              <Ord>13</Ord>
+              <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>22</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta E</Name>
+          <Ord>35</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>388</Id>
+              <Name>11</Name>
+              <Freq>0.0875</Freq>
+              <LocusId>22</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>377</Id>
+              <Name>20</Name>
+              <Freq>0.0098</Freq>
+              <LocusId>22</LocusId>
+              <Ord>20</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>23</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta D</Name>
+          <Ord>34</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>405</Id>
+              <Name>10</Name>
+              <Freq>0.1406</Freq>
+              <LocusId>23</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>401</Id>
+              <Name>14</Name>
+              <Freq>0.0639</Freq>
+              <LocusId>23</LocusId>
+              <Ord>14</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1837,14 +2060,6 @@
           <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>464</Id>
-              <Name>21</Name>
-              <Freq>0.0297</Freq>
-              <LocusId>24</LocusId>
-              <Ord>21</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>475</Id>
               <Name>16</Name>
               <Freq>0.046</Freq>
@@ -1852,9 +2067,17 @@
               <Ord>16</Ord>
               <Unknown>0</Unknown>
             </Allele>
+            <Allele>
+              <Id>481</Id>
+              <Name>18</Name>
+              <Freq>0.062</Freq>
+              <LocusId>24</LocusId>
+              <Ord>18</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1868,24 +2091,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>496</Id>
-              <Name>14</Name>
-              <Freq>0.3307</Freq>
+              <Id>495</Id>
+              <Name>13</Name>
+              <Freq>0.2347</Freq>
               <LocusId>25</LocusId>
-              <Ord>14</Ord>
+              <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>493</Id>
-              <Name>16</Name>
-              <Freq>0.1394</Freq>
+              <Id>494</Id>
+              <Name>15</Name>
+              <Freq>0.231</Freq>
               <LocusId>25</LocusId>
-              <Ord>16</Ord>
+              <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1899,24 +2122,16 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>518</Id>
-              <Name>20</Name>
-              <Freq>0.1266</Freq>
+              <Id>523</Id>
+              <Name>18</Name>
+              <Freq>0.1996</Freq>
               <LocusId>26</LocusId>
-              <Ord>20</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>519</Id>
-              <Name>17</Name>
-              <Freq>0.1003</Freq>
-              <LocusId>26</LocusId>
-              <Ord>17</Ord>
+              <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1930,24 +2145,24 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>532</Id>
-              <Name>19.3</Name>
-              <Freq>0.0134</Freq>
+              <Id>535</Id>
+              <Name>11</Name>
+              <Freq>0.1033</Freq>
               <LocusId>27</LocusId>
-              <Ord>19.3</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>538</Id>
-              <Name>13</Name>
-              <Freq>0.0698</Freq>
+              <Id>541</Id>
+              <Name>17.3</Name>
+              <Freq>0.1399</Freq>
               <LocusId>27</LocusId>
-              <Ord>13</Ord>
+              <Ord>17.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1969,16 +2184,16 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>725</Id>
-              <Name>12</Name>
-              <Freq>0.0285</Freq>
+              <Id>559</Id>
+              <Name>15</Name>
+              <Freq>0.3291</Freq>
               <LocusId>28</LocusId>
-              <Ord>12</Ord>
+              <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>
@@ -1992,24 +2207,81 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>586</Id>
-              <Name>10</Name>
-              <Freq>0.2266</Freq>
+              <Id>588</Id>
+              <Name>11</Name>
+              <Freq>0.3561</Freq>
               <LocusId>30</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>587</Id>
-              <Name>14</Name>
-              <Freq>0.256</Freq>
-              <LocusId>30</LocusId>
-              <Ord>14</Ord>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Run>Gribalev_39NV_GE-270_2016-02-06-18-21-42</Run>
-          <Panel>GlobalFiler_Panel_v1</Panel>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>AMEL</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>0</Id>
+              <Name>X</Name>
+              <Freq>0</Freq>
+              <LocusId>0</LocusId>
+              <Ord>0</Ord>
+              <Unknown>1</Unknown>
+            </Allele>
+          </Allelies>
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS391</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies />
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS570</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies />
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>0</Id>
+          <Unknown>true</Unknown>
+          <Name>DYS576</Name>
+          <Ord>100000000</Ord>
+          <AllowCalc>false</AllowCalc>
+          <MinFreq>0</MinFreq>
+          <Allelies />
+          <Run>Gribalev_E_GE-295_2017-03-06-23-41-55</Run>
+          <Panel>PowerPlex_Fusion_6C_Panels_IDX_v1.2</Panel>
           <Population>
             <Id>1</Id>
           </Population>

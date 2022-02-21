@@ -26,15 +26,18 @@ namespace LiteGL.ViewModels.Tests
         [TestMethod()]
         public void DirectTest()
         {
-            IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile("RelativeFiles\\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
-            IComputeMethod cm = new  Direct();
-            cm.Profiles[0].Profile = profiles.FirstOrDefault(n => n.Name == "rebenok");
+            IComputeMethod cm = new Direct();
+            Project project = Project.Get;
+            project.LoadFromFile("RelativeFiles\\1-2-3_детей_и_1_предполагаемый_родитель_LR.mgc");
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
 
             cm.Compute(ct);
-
-            Assert.AreEqual("8,328E-037", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,201E+036", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("5,322E-067", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,879E+066", ct.InvertDirect.ToString("E3"));
         }
 
         /// <summary>

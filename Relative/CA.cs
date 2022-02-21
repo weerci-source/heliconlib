@@ -116,9 +116,11 @@ namespace Relative
                     Debug.WriteLine("Частоты родителя: " + row.First.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
-                    IEnumerable<Allele> mut = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    IEnumerable<Allele> mut = RelativeCommon.HasMutation(
+                        row.Zero, 
+                        new List<IList<Allele>> { row.First });
 
-                    row.IsMutant = mut.Count() == 0;
+                    row.IsMutant = mut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();

@@ -20,9 +20,9 @@ namespace Relative
     /// Метод расчета - ребенок, известный и один предполагаемый родитель
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class ChildKnownAlleged : IComputeMethod
+    public class CKA : IComputeMethod
     {
-        public ChildKnownAlleged()
+        public CKA()
         {
             _P = new Fields();
             _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
@@ -120,15 +120,11 @@ namespace Relative
                     Debug.WriteLine("Известный родитель: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Предполагаемый родитель: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
-                    // Проверка наличия мутаций с известным родителем
-                    IEnumerable<Allele> isMut = RelativeCommon.HasMutation(row.Zero, new List<IList<Allele>> { row.First, row.Second });
+                    // Проверка мутаций. Разница аллелей между ребенком и двумя родителями не должна быть больше нуля 
+                    IEnumerable<Allele> isMut = RelativeCommon.HasMutation(
+                        row.Zero,
+                        new List<IList<Allele>> { row.First, row.Second });
 
-                    if (isMut.Count() == 2) // В одном локусе не может быть одновременно две мутации 
-                    {
-                        ct.Clear();
-                        ct.Reason = new List<string> { PluggersRes.error_count_in_locus_mutation };
-                        return;
-                    }
 
                     row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
@@ -267,12 +263,13 @@ namespace Relative
         {
             int c_count = row.Zero.Count();
 
-            row.DirectFormula = row.IsMutant ? $@"{{\fs21\i {ComputeOut.p_mut()}}}" : "{\\fs21\\i 1}";
-            row.DirectResult = row.IsMutant ? row.Locus.Mutant : 1;
+            row.DirectFormula = "{\\fs21\\i 1}";
+            row.DirectResult = 1;
 
             // Ребенок гомозиготен => 1
             if (c_count == 1)
             {
+                //pa(2 – pa)
                 row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
                 row.ReversResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
 
@@ -281,21 +278,25 @@ namespace Relative
             }
             else
             {
-                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
-                if (a.Count() == 1)
+                double pa = row.Zero.ElementAt(0).Freq;
+                double pb = row.Zero.ElementAt(1).Freq;
+                // Если локусы ребенка и известного родителя совпадают
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
                 {
-                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
-                    row.ReversFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
-                    row.ReversResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
+                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                    row.ReversResult = (pa + pb) * (2 - (pa + pb));
+                    // Частоты аллелей 
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero.ElementAt(0), row.Zero.ElementAt(1) }, lc.OutFormat.Rtf);
+
                 }
                 else
                 {
-                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                    row.ReversResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
+                    Allele diffAllele = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero }, new List<IList<Allele>> { row.First }).FirstOrDefault();
+                    row.ReversFormula = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
+                    row.ReversResult = diffAllele.Freq * (2 - diffAllele.Freq);
+                    // Частоты аллелей 
+                    row.Freq = ComputeOut.Freq(new List<Allele> { diffAllele }, lc.OutFormat.Rtf);
                 }
-
-                // Частоты аллелей ребенка
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
 
@@ -314,7 +315,7 @@ namespace Relative
 
                 // Частоты аллелей 
                 row.Freq = ComputeOut.Freq(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }, lc.OutFormat.Rtf);
-                    
+
             }
             else // Ребенок гетерозиготен
             {
@@ -325,12 +326,22 @@ namespace Relative
                 {
                     row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                     row.ReversResult = (pa + pb) * (2 - (pa + pb));
+                    // Частоты аллелей 
+                    row.Freq = ComputeOut.Freq(new List<Allele> {
+                        new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant },
+                        row.Zero.ElementAt(0), row.Zero.ElementAt(1)}, lc.OutFormat.Rtf);
+
                 }
                 else
                 {
                     Allele diffAllele = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero }, new List<IList<Allele>> { row.First }).FirstOrDefault();
                     row.ReversFormula = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
                     row.ReversResult = diffAllele.Freq * (2 - diffAllele.Freq);
+                    // Частоты аллелей 
+                    row.Freq = ComputeOut.Freq(new List<Allele> {
+                        new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant },
+                        diffAllele}, lc.OutFormat.Rtf);
+
                 }
 
             }

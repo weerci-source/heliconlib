@@ -214,22 +214,16 @@
     <None Include="RelativeFiles\ForError\Родитель с неизвестными аллелями.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="RelativeFiles\Двое детей и один предполагаемый родитель.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="RelativeFiles\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.txt.mgc">
+    <None Include="RelativeFiles\Ошибка_анализа_профилей_при_мутации.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="RelativeFiles\Ребенок с мутацией и предполагаемый родитель.mgc">
+    <None Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="RelativeFiles\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Трое детей и один предполагаемый родтель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

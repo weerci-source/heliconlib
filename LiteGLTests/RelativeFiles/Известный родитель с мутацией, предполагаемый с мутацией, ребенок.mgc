@@ -3,9 +3,9 @@
   <Name>C:\temp\helicon\LiteGLTests\RelativeFiles\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc</Name>
   <Profiles>
     <Profile>
-      <Id>d5def124-43bd-415e-8c50-3fee4e82624a</Id>
-      <Name>Предполагаемый</Name>
-      <TypeId>3</TypeId>
+      <Id>1d4ba726-3641-4985-abd4-b0e8e8925818</Id>
+      <Name>Известный</Name>
+      <TypeId>0</TypeId>
       <Locuses>
         <Locus>
           <Id>1</Id>
@@ -13,18 +13,27 @@
           <Name>CSF1PO</Name>
           <Ord>1</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>5</Id>
-              <Name>10</Name>
-              <Freq>0.2791</Freq>
+              <Id>14</Id>
+              <Name>11</Name>
+              <Freq>0.2882</Freq>
               <LocusId>1</LocusId>
-              <Ord>10</Ord>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>16</Id>
+              <Name>12</Name>
+              <Freq>0.3062</Freq>
+              <LocusId>1</LocusId>
+              <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0016</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -33,28 +42,21 @@
           <Id>12</Id>
           <Unknown>false</Unknown>
           <Name>TPOX</Name>
-          <Ord>2</Ord>
+          <Ord>38</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>227</Id>
-              <Name>8</Name>
-              <Freq>0.5388</Freq>
+              <Id>250</Id>
+              <Name>10</Name>
+              <Freq>0.0553</Freq>
               <LocusId>12</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>230</Id>
-              <Name>11</Name>
-              <Freq>0.2719</Freq>
-              <LocusId>12</LocusId>
-              <Ord>11</Ord>
+              <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0001</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -63,20 +65,29 @@
           <Id>11</Id>
           <Unknown>false</Unknown>
           <Name>TH01</Name>
-          <Ord>3</Ord>
+          <Ord>37</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>214</Id>
-              <Name>7</Name>
-              <Freq>0.1533</Freq>
+              <Id>242</Id>
+              <Name>6</Name>
+              <Freq>0.2295</Freq>
               <LocusId>11</LocusId>
-              <Ord>7</Ord>
+              <Ord>6</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>243</Id>
+              <Name>9.3</Name>
+              <Freq>0.2845</Freq>
+              <LocusId>11</LocusId>
+              <Ord>9.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0001</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -85,14 +96,896 @@
           <Id>13</Id>
           <Unknown>false</Unknown>
           <Name>vWA</Name>
+          <Ord>39</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>264</Id>
+              <Name>14</Name>
+              <Freq>0.0956</Freq>
+              <LocusId>13</LocusId>
+              <Ord>14</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>266</Id>
+              <Name>16</Name>
+              <Freq>0.1882</Freq>
+              <LocusId>13</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>4</Id>
+          <Unknown>false</Unknown>
+          <Name>D7S820</Name>
+          <Ord>13</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>62</Id>
+              <Name>9</Name>
+              <Freq>0.1261</Freq>
+              <LocusId>4</LocusId>
+              <Ord>9</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>66</Id>
+              <Name>10</Name>
+              <Freq>0.2763</Freq>
+              <LocusId>4</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>7</Id>
+          <Unknown>false</Unknown>
+          <Name>D16S539</Name>
+          <Ord>22</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>101</Id>
+              <Name>10</Name>
+              <Freq>0.0709</Freq>
+              <LocusId>7</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>105</Id>
+              <Name>12</Name>
+              <Freq>0.3105</Freq>
+              <LocusId>7</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>6</Id>
+          <Unknown>false</Unknown>
+          <Name>D13S317</Name>
+          <Ord>21</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>90</Id>
+              <Name>8</Name>
+              <Freq>0.1489</Freq>
+              <LocusId>6</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>89</Id>
+              <Name>13</Name>
+              <Freq>0.0839</Freq>
+              <LocusId>6</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>2</Id>
+          <Unknown>false</Unknown>
+          <Name>D3S1358</Name>
+          <Ord>6</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>31</Id>
+              <Name>15</Name>
+              <Freq>0.2721</Freq>
+              <LocusId>2</LocusId>
+              <Ord>15</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>28</Id>
+              <Name>18</Name>
+              <Freq>0.1244</Freq>
+              <LocusId>2</LocusId>
+              <Ord>18</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>15</Id>
+          <Unknown>false</Unknown>
+          <Name>D2S1338</Name>
           <Ord>4</Ord>
           <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>279</Id>
+              <Name>16</Name>
+              <Freq>0.0318</Freq>
+              <LocusId>15</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>285</Id>
+              <Name>19</Name>
+              <Freq>0.1369</Freq>
+              <LocusId>15</LocusId>
+              <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>5</Id>
+          <Unknown>false</Unknown>
+          <Name>D8S1179</Name>
+          <Ord>17</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>81</Id>
+              <Name>13</Name>
+              <Freq>0.3284</Freq>
+              <LocusId>5</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>78</Id>
+              <Name>15</Name>
+              <Freq>0.1019</Freq>
+              <LocusId>5</LocusId>
+              <Ord>15</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>9</Id>
+          <Unknown>false</Unknown>
+          <Name>D21S11</Name>
+          <Ord>25</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>180</Id>
+              <Name>28</Name>
+              <Freq>0.1557</Freq>
+              <LocusId>9</LocusId>
+              <Ord>28</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>179</Id>
+              <Name>32.2</Name>
+              <Freq>0.1043</Freq>
+              <LocusId>9</LocusId>
+              <Ord>32.2</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>8</Id>
+          <Unknown>false</Unknown>
+          <Name>D18S51</Name>
+          <Ord>23</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>147</Id>
+              <Name>14</Name>
+              <Freq>0.1647</Freq>
+              <LocusId>8</LocusId>
+              <Ord>14</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>146</Id>
+              <Name>16</Name>
+              <Freq>0.1576</Freq>
+              <LocusId>8</LocusId>
+              <Ord>16</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>16</Id>
+          <Unknown>false</Unknown>
+          <Name>D19S433</Name>
+          <Ord>24</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>307</Id>
+              <Name>12</Name>
+              <Freq>0.0847</Freq>
+              <LocusId>16</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>309</Id>
+              <Name>13</Name>
+              <Freq>0.2307</Freq>
+              <LocusId>16</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>3</Id>
+          <Unknown>false</Unknown>
+          <Name>D5S818</Name>
+          <Ord>9</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>44</Id>
+              <Name>12</Name>
+              <Freq>0.3528</Freq>
+              <LocusId>3</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>42</Id>
+              <Name>13</Name>
+              <Freq>0.1477</Freq>
+              <LocusId>3</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>10</Id>
+          <Unknown>false</Unknown>
+          <Name>FGA</Name>
+          <Ord>31</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>222</Id>
+              <Name>19</Name>
+              <Freq>0.0726</Freq>
+              <LocusId>10</LocusId>
+              <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>227</Id>
+              <Name>21</Name>
+              <Freq>0.1675</Freq>
+              <LocusId>10</LocusId>
+              <Ord>21</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>22</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta E</Name>
+          <Ord>35</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>386</Id>
+              <Name>5</Name>
+              <Freq>0.0601</Freq>
+              <LocusId>22</LocusId>
+              <Ord>5</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>391</Id>
+              <Name>12</Name>
+              <Freq>0.1499</Freq>
+              <LocusId>22</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>23</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta D</Name>
+          <Ord>34</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>405</Id>
+              <Name>10</Name>
+              <Freq>0.1406</Freq>
+              <LocusId>23</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>404</Id>
+              <Name>13</Name>
+              <Freq>0.1706</Freq>
+              <LocusId>23</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>29</Id>
+          <Unknown>false</Unknown>
+          <Name>Penta C</Name>
+          <Ord>33</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0012</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>573</Id>
+              <Name>11</Name>
+              <Freq>0.3766</Freq>
+              <LocusId>29</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>572</Id>
+              <Name>12</Name>
+              <Freq>0.2271</Freq>
+              <LocusId>29</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>25</Id>
+          <Unknown>false</Unknown>
+          <Name>D10S1248</Name>
+          <Ord>18</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>496</Id>
+              <Name>14</Name>
+              <Freq>0.3307</Freq>
+              <LocusId>25</LocusId>
+              <Ord>14</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>492</Id>
+              <Name>17</Name>
+              <Freq>0.0354</Freq>
+              <LocusId>25</LocusId>
+              <Ord>17</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>27</Id>
+          <Unknown>false</Unknown>
+          <Name>D1S1656</Name>
+          <Ord>2</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>538</Id>
+              <Name>13</Name>
+              <Freq>0.0698</Freq>
+              <LocusId>27</LocusId>
+              <Ord>13</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>539</Id>
+              <Name>15.3</Name>
+              <Freq>0.0362</Freq>
+              <LocusId>27</LocusId>
+              <Ord>15.3</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>28</Id>
+          <Unknown>false</Unknown>
+          <Name>D22S1045</Name>
+          <Ord>27</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>557</Id>
+              <Name>11</Name>
+              <Freq>0.1724</Freq>
+              <LocusId>28</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>559</Id>
+              <Name>15</Name>
+              <Freq>0.3291</Freq>
+              <LocusId>28</LocusId>
+              <Ord>15</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>30</Id>
+          <Unknown>false</Unknown>
+          <Name>D2S441</Name>
+          <Ord>3</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>586</Id>
+              <Name>10</Name>
+              <Freq>0.2266</Freq>
+              <LocusId>30</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>588</Id>
+              <Name>11</Name>
+              <Freq>0.3561</Freq>
+              <LocusId>30</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>26</Id>
+          <Unknown>false</Unknown>
+          <Name>D12S391</Name>
+          <Ord>20</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>523</Id>
+              <Name>18</Name>
+              <Freq>0.1996</Freq>
+              <LocusId>26</LocusId>
+              <Ord>18</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>522</Id>
+              <Name>21</Name>
+              <Freq>0.1094</Freq>
+              <LocusId>26</LocusId>
+              <Ord>21</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>24</Id>
+          <Unknown>false</Unknown>
+          <Name>SE33</Name>
+          <Ord>36</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0004</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>758</Id>
+              <Name>14.2</Name>
+              <Freq>0.002</Freq>
+              <LocusId>24</LocusId>
+              <Ord>14.2</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>479</Id>
+              <Name>29.2</Name>
+              <Freq>0.0693</Freq>
+              <LocusId>24</LocusId>
+              <Ord>29.2</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>20</Id>
+          <Unknown>false</Unknown>
+          <Name>LPL</Name>
+          <Ord>32</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0012</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>346</Id>
+              <Name>9</Name>
+              <Freq>0.0518</Freq>
+              <LocusId>20</LocusId>
+              <Ord>9</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>347</Id>
+              <Name>12</Name>
+              <Freq>0.224</Freq>
+              <LocusId>20</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>18</Id>
+          <Unknown>false</Unknown>
+          <Name>F13B</Name>
+          <Ord>29</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0012</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>331</Id>
+              <Name>8</Name>
+              <Freq>0.2224</Freq>
+              <LocusId>18</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>333</Id>
+              <Name>10</Name>
+              <Freq>0.4241</Freq>
+              <LocusId>18</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>19</Id>
+          <Unknown>false</Unknown>
+          <Name>FESFPS</Name>
+          <Ord>30</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0012</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>341</Id>
+              <Name>11</Name>
+              <Freq>0.4748</Freq>
+              <LocusId>19</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>339</Id>
+              <Name>12</Name>
+              <Freq>0.196</Freq>
+              <LocusId>19</LocusId>
+              <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>17</Id>
+          <Unknown>false</Unknown>
+          <Name>F13A01</Name>
+          <Ord>28</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0012</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>324</Id>
+              <Name>6</Name>
+              <Freq>0.2913</Freq>
+              <LocusId>17</LocusId>
+              <Ord>6</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>323</Id>
+              <Name>7</Name>
+              <Freq>0.3283</Freq>
+              <LocusId>17</LocusId>
+              <Ord>7</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>14</Id>
+          <Unknown>false</Unknown>
+          <Name>Amelogenin</Name>
+          <Ord>14</Ord>
+          <AllowCalc>false</AllowCalc>
           <MinFreq>0.0007</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>269</Id>
+              <Name>X</Name>
+              <Freq>0</Freq>
+              <LocusId>14</LocusId>
+              <Ord>0</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+      </Locuses>
+    </Profile>
+    <Profile>
+      <Id>e8f89f6d-3561-43cc-a31d-1f387943b414</Id>
+      <Name>Предполагаемый</Name>
+      <TypeId>0</TypeId>
+      <Locuses>
+        <Locus>
+          <Id>1</Id>
+          <Unknown>false</Unknown>
+          <Name>CSF1PO</Name>
+          <Ord>1</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>15</Id>
+              <Name>10</Name>
+              <Freq>0.2824</Freq>
+              <LocusId>1</LocusId>
+              <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>12</Id>
+          <Unknown>false</Unknown>
+          <Name>TPOX</Name>
+          <Ord>38</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>253</Id>
+              <Name>8</Name>
+              <Freq>0.5551</Freq>
+              <LocusId>12</LocusId>
+              <Ord>8</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>252</Id>
+              <Name>11</Name>
+              <Freq>0.2666</Freq>
+              <LocusId>12</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>11</Id>
+          <Unknown>false</Unknown>
+          <Name>TH01</Name>
+          <Ord>37</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
+          <Allelies>
+            <Allele>
+              <Id>240</Id>
+              <Name>7</Name>
+              <Freq>0.1626</Freq>
+              <LocusId>11</LocusId>
+              <Ord>7</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+          </Allelies>
+          <Run />
+          <Panel />
+          <Population>
+            <Id>1</Id>
+          </Population>
+        </Locus>
+        <Locus>
+          <Id>13</Id>
+          <Unknown>false</Unknown>
+          <Name>vWA</Name>
+          <Ord>39</Ord>
+          <AllowCalc>true</AllowCalc>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
               <Id>263</Id>
               <Name>19</Name>
-              <Freq>0.0862</Freq>
+              <Freq>0.082</Freq>
               <LocusId>13</LocusId>
               <Ord>19</Ord>
               <Unknown>0</Unknown>
@@ -100,13 +993,14 @@
             <Allele>
               <Id>267</Id>
               <Name>18</Name>
-              <Freq>0.2232</Freq>
+              <Freq>0.2211</Freq>
               <LocusId>13</LocusId>
               <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0016</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -115,28 +1009,29 @@
           <Id>4</Id>
           <Unknown>false</Unknown>
           <Name>D7S820</Name>
-          <Ord>5</Ord>
+          <Ord>13</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>48</Id>
+              <Id>66</Id>
               <Name>10</Name>
-              <Freq>0.2724</Freq>
+              <Freq>0.2763</Freq>
               <LocusId>4</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>49</Id>
+              <Id>65</Id>
               <Name>11</Name>
-              <Freq>0.2246</Freq>
+              <Freq>0.2223</Freq>
               <LocusId>4</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.001</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -145,28 +1040,29 @@
           <Id>7</Id>
           <Unknown>false</Unknown>
           <Name>D16S539</Name>
-          <Ord>6</Ord>
+          <Ord>22</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>84</Id>
+              <Id>102</Id>
               <Name>9</Name>
-              <Freq>0.1223</Freq>
+              <Freq>0.119</Freq>
               <LocusId>7</LocusId>
               <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>86</Id>
+              <Id>104</Id>
               <Name>11</Name>
-              <Freq>0.271</Freq>
+              <Freq>0.2732</Freq>
               <LocusId>7</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0011</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -175,28 +1071,29 @@
           <Id>6</Id>
           <Unknown>false</Unknown>
           <Name>D13S317</Name>
-          <Ord>7</Ord>
+          <Ord>21</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>73</Id>
+              <Id>87</Id>
               <Name>10</Name>
-              <Freq>0.0719</Freq>
+              <Freq>0.0777</Freq>
               <LocusId>6</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>76</Id>
+              <Id>89</Id>
               <Name>13</Name>
-              <Freq>0.0859</Freq>
+              <Freq>0.0839</Freq>
               <LocusId>6</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0015</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -205,28 +1102,29 @@
           <Id>2</Id>
           <Unknown>false</Unknown>
           <Name>D3S1358</Name>
-          <Ord>8</Ord>
+          <Ord>6</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>21</Id>
+              <Id>29</Id>
               <Name>17</Name>
-              <Freq>0.2182</Freq>
+              <Freq>0.2148</Freq>
               <LocusId>2</LocusId>
               <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>23</Id>
+              <Id>28</Id>
               <Name>18</Name>
-              <Freq>0.1204</Freq>
+              <Freq>0.1244</Freq>
               <LocusId>2</LocusId>
               <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0013</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -235,28 +1133,29 @@
           <Id>15</Id>
           <Unknown>false</Unknown>
           <Name>D2S1338</Name>
-          <Ord>9</Ord>
+          <Ord>4</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0008</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>255</Id>
+              <Id>281</Id>
               <Name>18</Name>
-              <Freq>0.0881</Freq>
+              <Freq>0.0897</Freq>
               <LocusId>15</LocusId>
               <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>260</Id>
+              <Id>282</Id>
               <Name>23</Name>
-              <Freq>0.1001</Freq>
+              <Freq>0.1003</Freq>
               <LocusId>15</LocusId>
               <Ord>23</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0009</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -265,28 +1164,29 @@
           <Id>5</Id>
           <Unknown>false</Unknown>
           <Name>D8S1179</Name>
-          <Ord>10</Ord>
+          <Ord>17</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>62</Id>
+              <Id>81</Id>
               <Name>13</Name>
-              <Freq>0.3223</Freq>
+              <Freq>0.3284</Freq>
               <LocusId>5</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>64</Id>
+              <Id>78</Id>
               <Name>15</Name>
-              <Freq>0.0999</Freq>
+              <Freq>0.1019</Freq>
               <LocusId>5</LocusId>
               <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0013</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -295,28 +1195,29 @@
           <Id>9</Id>
           <Unknown>false</Unknown>
           <Name>D21S11</Name>
-          <Ord>11</Ord>
+          <Ord>25</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>145</Id>
+              <Id>182</Id>
               <Name>30</Name>
-              <Freq>0.2479</Freq>
+              <Freq>0.2362</Freq>
               <LocusId>9</LocusId>
               <Ord>30</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>152</Id>
+              <Id>175</Id>
               <Name>33.2</Name>
-              <Freq>0.0409</Freq>
+              <Freq>0.0392</Freq>
               <LocusId>9</LocusId>
               <Ord>33.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0021</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -325,20 +1226,20 @@
           <Id>8</Id>
           <Unknown>false</Unknown>
           <Name>D18S51</Name>
-          <Ord>12</Ord>
+          <Ord>23</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>101</Id>
+              <Id>142</Id>
               <Name>12</Name>
-              <Freq>0.0884</Freq>
+              <Freq>0.0906</Freq>
               <LocusId>8</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>111</Id>
+              <Id>144</Id>
               <Name>17</Name>
               <Freq>0.1251</Freq>
               <LocusId>8</LocusId>
@@ -346,7 +1247,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0025</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -355,12 +1257,12 @@
           <Id>16</Id>
           <Unknown>false</Unknown>
           <Name>D19S433</Name>
-          <Ord>13</Ord>
+          <Ord>24</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0008</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>273</Id>
+              <Id>307</Id>
               <Name>12</Name>
               <Freq>0.0847</Freq>
               <LocusId>16</LocusId>
@@ -368,15 +1270,16 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>275</Id>
+              <Id>309</Id>
               <Name>13</Name>
-              <Freq>0.2319</Freq>
+              <Freq>0.2307</Freq>
               <LocusId>16</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0011</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -385,28 +1288,29 @@
           <Id>3</Id>
           <Unknown>false</Unknown>
           <Name>D5S818</Name>
-          <Ord>14</Ord>
+          <Ord>9</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>33</Id>
+              <Id>43</Id>
               <Name>11</Name>
-              <Freq>0.3297</Freq>
+              <Freq>0.3294</Freq>
               <LocusId>3</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>35</Id>
+              <Id>42</Id>
               <Name>13</Name>
-              <Freq>0.1564</Freq>
+              <Freq>0.1477</Freq>
               <LocusId>3</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0012</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -415,20 +1319,21 @@
           <Id>10</Id>
           <Unknown>false</Unknown>
           <Name>FGA</Name>
-          <Ord>15</Ord>
+          <Ord>31</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>172</Id>
+              <Id>227</Id>
               <Name>21</Name>
-              <Freq>0.1712</Freq>
+              <Freq>0.1675</Freq>
               <LocusId>10</LocusId>
               <Ord>21</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.003</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -437,28 +1342,29 @@
           <Id>22</Id>
           <Unknown>false</Unknown>
           <Name>Penta E</Name>
-          <Ord>16</Ord>
+          <Ord>35</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0093</MinFreq>
+          <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>342</Id>
+              <Id>378</Id>
               <Name>8</Name>
-              <Freq>0.0131</Freq>
+              <Freq>0.0122</Freq>
               <LocusId>22</LocusId>
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>347</Id>
+              <Id>387</Id>
               <Name>13</Name>
-              <Freq>0.0933</Freq>
+              <Freq>0.0947</Freq>
               <LocusId>22</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0016</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -467,28 +1373,29 @@
           <Id>23</Id>
           <Unknown>false</Unknown>
           <Name>Penta D</Name>
-          <Ord>17</Ord>
+          <Ord>34</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0093</MinFreq>
+          <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>368</Id>
+              <Id>402</Id>
               <Name>12</Name>
-              <Freq>0.1567</Freq>
+              <Freq>0.1611</Freq>
               <LocusId>23</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>370</Id>
+              <Id>401</Id>
               <Name>14</Name>
-              <Freq>0.0616</Freq>
+              <Freq>0.0639</Freq>
               <LocusId>23</LocusId>
               <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0013</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -497,28 +1404,29 @@
           <Id>29</Id>
           <Unknown>false</Unknown>
           <Name>Penta C</Name>
-          <Ord>18</Ord>
+          <Ord>33</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0083</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>526</Id>
+              <Id>573</Id>
               <Name>11</Name>
-              <Freq>0.43</Freq>
+              <Freq>0.3766</Freq>
               <LocusId>29</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>527</Id>
+              <Id>572</Id>
               <Name>12</Name>
-              <Freq>0.187</Freq>
+              <Freq>0.2271</Freq>
               <LocusId>29</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -527,20 +1435,21 @@
           <Id>25</Id>
           <Unknown>false</Unknown>
           <Name>D10S1248</Name>
-          <Ord>19</Ord>
+          <Ord>18</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>450</Id>
+              <Id>495</Id>
               <Name>13</Name>
-              <Freq>0.2905</Freq>
+              <Freq>0.2347</Freq>
               <LocusId>25</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -549,28 +1458,29 @@
           <Id>27</Id>
           <Unknown>false</Unknown>
           <Name>D1S1656</Name>
-          <Ord>20</Ord>
+          <Ord>2</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>492</Id>
+              <Id>540</Id>
               <Name>16</Name>
-              <Freq>0.0997</Freq>
+              <Freq>0.1274</Freq>
               <LocusId>27</LocusId>
               <Ord>16</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>501</Id>
+              <Id>532</Id>
               <Name>19.3</Name>
-              <Freq>0.0173</Freq>
+              <Freq>0.0134</Freq>
               <LocusId>27</LocusId>
               <Ord>19.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -579,28 +1489,29 @@
           <Id>28</Id>
           <Unknown>false</Unknown>
           <Name>D22S1045</Name>
-          <Ord>21</Ord>
+          <Ord>27</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>509</Id>
+              <Id>557</Id>
               <Name>11</Name>
-              <Freq>0.1358</Freq>
+              <Freq>0.1724</Freq>
               <LocusId>28</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>514</Id>
+              <Id>558</Id>
               <Name>16</Name>
-              <Freq>0.3627</Freq>
+              <Freq>0.3105</Freq>
               <LocusId>28</LocusId>
               <Ord>16</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -609,20 +1520,21 @@
           <Id>30</Id>
           <Unknown>false</Unknown>
           <Name>D2S441</Name>
-          <Ord>22</Ord>
+          <Ord>3</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>540</Id>
+              <Id>587</Id>
               <Name>14</Name>
-              <Freq>0.2832</Freq>
+              <Freq>0.256</Freq>
               <LocusId>30</LocusId>
               <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -631,28 +1543,29 @@
           <Id>26</Id>
           <Unknown>false</Unknown>
           <Name>D12S391</Name>
-          <Ord>23</Ord>
+          <Ord>20</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>464</Id>
+              <Id>519</Id>
               <Name>17</Name>
-              <Freq>0.1055</Freq>
+              <Freq>0.1003</Freq>
               <LocusId>26</LocusId>
               <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>466</Id>
+              <Id>512</Id>
               <Name>17.3</Name>
-              <Freq>0.0202</Freq>
+              <Freq>0.0117</Freq>
               <LocusId>26</LocusId>
               <Ord>17.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -661,28 +1574,29 @@
           <Id>24</Id>
           <Unknown>false</Unknown>
           <Name>SE33</Name>
-          <Ord>24</Ord>
+          <Ord>36</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>406</Id>
+              <Id>473</Id>
               <Name>20</Name>
-              <Freq>0.0491</Freq>
+              <Freq>0.0577</Freq>
               <LocusId>24</LocusId>
               <Ord>20</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>417</Id>
+              <Id>470</Id>
               <Name>25.2</Name>
-              <Freq>0.039</Freq>
+              <Freq>0.0383</Freq>
               <LocusId>24</LocusId>
               <Ord>25.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0064</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -691,28 +1605,29 @@
           <Id>20</Id>
           <Unknown>false</Unknown>
           <Name>LPL</Name>
-          <Ord>34</Ord>
+          <Ord>32</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.004</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>319</Id>
+              <Id>346</Id>
               <Name>9</Name>
-              <Freq>0.061</Freq>
+              <Freq>0.0518</Freq>
               <LocusId>20</LocusId>
               <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>322</Id>
+              <Id>348</Id>
               <Name>11</Name>
-              <Freq>0.236</Freq>
+              <Freq>0.2431</Freq>
               <LocusId>20</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0005</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -721,28 +1636,29 @@
           <Id>18</Id>
           <Unknown>false</Unknown>
           <Name>F13B</Name>
-          <Ord>35</Ord>
+          <Ord>29</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.005</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>303</Id>
+              <Id>331</Id>
               <Name>8</Name>
-              <Freq>0.227</Freq>
+              <Freq>0.2224</Freq>
               <LocusId>18</LocusId>
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>305</Id>
+              <Id>333</Id>
               <Name>10</Name>
-              <Freq>0.432</Freq>
+              <Freq>0.4241</Freq>
               <LocusId>18</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0003</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -751,20 +1667,21 @@
           <Id>19</Id>
           <Unknown>false</Unknown>
           <Name>FESFPS</Name>
-          <Ord>36</Ord>
+          <Ord>30</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.005</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>315</Id>
+              <Id>339</Id>
               <Name>12</Name>
-              <Freq>0.192</Freq>
+              <Freq>0.196</Freq>
               <LocusId>19</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0005</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -773,28 +1690,29 @@
           <Id>17</Id>
           <Unknown>false</Unknown>
           <Name>F13A01</Name>
-          <Ord>38</Ord>
+          <Ord>28</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.008</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>288</Id>
+              <Id>320</Id>
               <Name>4</Name>
-              <Freq>0.048</Freq>
+              <Freq>0.0393</Freq>
               <LocusId>17</LocusId>
               <Ord>4</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>291</Id>
+              <Id>323</Id>
               <Name>7</Name>
-              <Freq>0.323</Freq>
+              <Freq>0.3283</Freq>
               <LocusId>17</LocusId>
               <Ord>7</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0005</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -803,12 +1721,12 @@
           <Id>14</Id>
           <Unknown>false</Unknown>
           <Name>Amelogenin</Name>
-          <Ord>37</Ord>
+          <Ord>14</Ord>
           <AllowCalc>false</AllowCalc>
           <MinFreq>0.0007</MinFreq>
           <Allelies>
             <Allele>
-              <Id>249</Id>
+              <Id>269</Id>
               <Name>X</Name>
               <Freq>0</Freq>
               <LocusId>14</LocusId>
@@ -816,7 +1734,7 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>250</Id>
+              <Id>270</Id>
               <Name>Y</Name>
               <Freq>1</Freq>
               <LocusId>14</LocusId>
@@ -824,7 +1742,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -832,9 +1751,9 @@
       </Locuses>
     </Profile>
     <Profile>
-      <Id>ced7955e-a32e-48bf-981b-6bc84c5d7b23</Id>
+      <Id>e7974c49-6bd4-4c9d-86a9-f69bba0ca9bf</Id>
       <Name>Ребенок</Name>
-      <TypeId>3</TypeId>
+      <TypeId>0</TypeId>
       <Locuses>
         <Locus>
           <Id>1</Id>
@@ -842,18 +1761,19 @@
           <Name>CSF1PO</Name>
           <Ord>1</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
               <Id>15</Id>
               <Name>10</Name>
-              <Freq>0.2791</Freq>
+              <Freq>0.2824</Freq>
               <LocusId>1</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0016</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -862,28 +1782,29 @@
           <Id>12</Id>
           <Unknown>false</Unknown>
           <Name>TPOX</Name>
-          <Ord>2</Ord>
+          <Ord>38</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>227</Id>
+              <Id>253</Id>
               <Name>8</Name>
-              <Freq>0.5388</Freq>
+              <Freq>0.5551</Freq>
               <LocusId>12</LocusId>
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>230</Id>
+              <Id>252</Id>
               <Name>11</Name>
-              <Freq>0.2719</Freq>
+              <Freq>0.2666</Freq>
               <LocusId>12</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0001</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -892,20 +1813,21 @@
           <Id>11</Id>
           <Unknown>false</Unknown>
           <Name>TH01</Name>
-          <Ord>3</Ord>
+          <Ord>37</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
               <Id>242</Id>
               <Name>6</Name>
-              <Freq>0.2454</Freq>
+              <Freq>0.2295</Freq>
               <LocusId>11</LocusId>
               <Ord>6</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0001</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -914,14 +1836,14 @@
           <Id>13</Id>
           <Unknown>false</Unknown>
           <Name>vWA</Name>
-          <Ord>4</Ord>
+          <Ord>39</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
               <Id>266</Id>
               <Name>16</Name>
-              <Freq>0.1917</Freq>
+              <Freq>0.1882</Freq>
               <LocusId>13</LocusId>
               <Ord>16</Ord>
               <Unknown>0</Unknown>
@@ -929,13 +1851,14 @@
             <Allele>
               <Id>268</Id>
               <Name>17</Name>
-              <Freq>0.2844</Freq>
+              <Freq>0.2905</Freq>
               <LocusId>13</LocusId>
               <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0016</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -944,28 +1867,29 @@
           <Id>4</Id>
           <Unknown>false</Unknown>
           <Name>D7S820</Name>
-          <Ord>5</Ord>
+          <Ord>13</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>48</Id>
+              <Id>66</Id>
               <Name>10</Name>
-              <Freq>0.2724</Freq>
+              <Freq>0.2763</Freq>
               <LocusId>4</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>49</Id>
+              <Id>65</Id>
               <Name>11</Name>
-              <Freq>0.2246</Freq>
+              <Freq>0.2223</Freq>
               <LocusId>4</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.001</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -974,28 +1898,29 @@
           <Id>7</Id>
           <Unknown>false</Unknown>
           <Name>D16S539</Name>
-          <Ord>6</Ord>
+          <Ord>22</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>84</Id>
+              <Id>102</Id>
               <Name>9</Name>
-              <Freq>0.1223</Freq>
+              <Freq>0.119</Freq>
               <LocusId>7</LocusId>
               <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>87</Id>
+              <Id>105</Id>
               <Name>12</Name>
-              <Freq>0.3153</Freq>
+              <Freq>0.3105</Freq>
               <LocusId>7</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0011</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1004,20 +1929,21 @@
           <Id>6</Id>
           <Unknown>false</Unknown>
           <Name>D13S317</Name>
-          <Ord>7</Ord>
+          <Ord>21</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>76</Id>
+              <Id>89</Id>
               <Name>13</Name>
-              <Freq>0.0859</Freq>
+              <Freq>0.0839</Freq>
               <LocusId>6</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0015</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1026,28 +1952,29 @@
           <Id>2</Id>
           <Unknown>false</Unknown>
           <Name>D3S1358</Name>
-          <Ord>8</Ord>
+          <Ord>6</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>17</Id>
+              <Id>31</Id>
               <Name>15</Name>
-              <Freq>0.2677</Freq>
+              <Freq>0.2721</Freq>
               <LocusId>2</LocusId>
               <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>23</Id>
+              <Id>28</Id>
               <Name>18</Name>
-              <Freq>0.1204</Freq>
+              <Freq>0.1244</Freq>
               <LocusId>2</LocusId>
               <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0013</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1056,28 +1983,29 @@
           <Id>15</Id>
           <Unknown>false</Unknown>
           <Name>D2S1338</Name>
-          <Ord>9</Ord>
+          <Ord>4</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0008</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>255</Id>
+              <Id>281</Id>
               <Name>18</Name>
-              <Freq>0.0881</Freq>
+              <Freq>0.0897</Freq>
               <LocusId>15</LocusId>
               <Ord>18</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>256</Id>
+              <Id>285</Id>
               <Name>19</Name>
-              <Freq>0.1425</Freq>
+              <Freq>0.1369</Freq>
               <LocusId>15</LocusId>
               <Ord>19</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0009</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1086,20 +2014,21 @@
           <Id>5</Id>
           <Unknown>false</Unknown>
           <Name>D8S1179</Name>
-          <Ord>10</Ord>
+          <Ord>17</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>62</Id>
+              <Id>81</Id>
               <Name>13</Name>
-              <Freq>0.3223</Freq>
+              <Freq>0.3284</Freq>
               <LocusId>5</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0013</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1108,28 +2037,29 @@
           <Id>9</Id>
           <Unknown>false</Unknown>
           <Name>D21S11</Name>
-          <Ord>11</Ord>
+          <Ord>25</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>145</Id>
+              <Id>182</Id>
               <Name>30</Name>
-              <Freq>0.2479</Freq>
+              <Freq>0.2362</Freq>
               <LocusId>9</LocusId>
               <Ord>30</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>150</Id>
+              <Id>179</Id>
               <Name>32.2</Name>
-              <Freq>0.099</Freq>
+              <Freq>0.1043</Freq>
               <LocusId>9</LocusId>
               <Ord>32.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0021</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1138,20 +2068,20 @@
           <Id>8</Id>
           <Unknown>false</Unknown>
           <Name>D18S51</Name>
-          <Ord>12</Ord>
+          <Ord>23</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>107</Id>
+              <Id>145</Id>
               <Name>15</Name>
-              <Freq>0.16</Freq>
+              <Freq>0.1643</Freq>
               <LocusId>8</LocusId>
               <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>111</Id>
+              <Id>144</Id>
               <Name>17</Name>
               <Freq>0.1251</Freq>
               <LocusId>8</LocusId>
@@ -1159,7 +2089,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0025</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1168,12 +2099,12 @@
           <Id>16</Id>
           <Unknown>false</Unknown>
           <Name>D19S433</Name>
-          <Ord>13</Ord>
+          <Ord>24</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0008</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>273</Id>
+              <Id>307</Id>
               <Name>12</Name>
               <Freq>0.0847</Freq>
               <LocusId>16</LocusId>
@@ -1181,15 +2112,16 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>275</Id>
+              <Id>309</Id>
               <Name>13</Name>
-              <Freq>0.2319</Freq>
+              <Freq>0.2307</Freq>
               <LocusId>16</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0011</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1198,28 +2130,29 @@
           <Id>3</Id>
           <Unknown>false</Unknown>
           <Name>D5S818</Name>
-          <Ord>14</Ord>
+          <Ord>9</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>33</Id>
+              <Id>43</Id>
               <Name>11</Name>
-              <Freq>0.3297</Freq>
+              <Freq>0.3294</Freq>
               <LocusId>3</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>34</Id>
+              <Id>44</Id>
               <Name>12</Name>
-              <Freq>0.3475</Freq>
+              <Freq>0.3528</Freq>
               <LocusId>3</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0012</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1228,20 +2161,21 @@
           <Id>10</Id>
           <Unknown>false</Unknown>
           <Name>FGA</Name>
-          <Ord>15</Ord>
+          <Ord>31</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>172</Id>
+              <Id>227</Id>
               <Name>21</Name>
-              <Freq>0.1712</Freq>
+              <Freq>0.1675</Freq>
               <LocusId>10</LocusId>
               <Ord>21</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.003</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1250,28 +2184,29 @@
           <Id>22</Id>
           <Unknown>false</Unknown>
           <Name>Penta E</Name>
-          <Ord>16</Ord>
+          <Ord>35</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0093</MinFreq>
+          <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>339</Id>
+              <Id>386</Id>
               <Name>5</Name>
-              <Freq>0.0784</Freq>
+              <Freq>0.0601</Freq>
               <LocusId>22</LocusId>
               <Ord>5</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>342</Id>
+              <Id>378</Id>
               <Name>8</Name>
-              <Freq>0.0131</Freq>
+              <Freq>0.0122</Freq>
               <LocusId>22</LocusId>
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0016</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1280,28 +2215,29 @@
           <Id>23</Id>
           <Unknown>false</Unknown>
           <Name>Penta D</Name>
-          <Ord>17</Ord>
+          <Ord>34</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0093</MinFreq>
+          <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>366</Id>
+              <Id>405</Id>
               <Name>10</Name>
-              <Freq>0.1698</Freq>
+              <Freq>0.1406</Freq>
               <LocusId>23</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>370</Id>
+              <Id>401</Id>
               <Name>14</Name>
-              <Freq>0.0616</Freq>
+              <Freq>0.0639</Freq>
               <LocusId>23</LocusId>
               <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0013</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1310,28 +2246,29 @@
           <Id>29</Id>
           <Unknown>false</Unknown>
           <Name>Penta C</Name>
-          <Ord>18</Ord>
+          <Ord>33</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0083</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>526</Id>
+              <Id>573</Id>
               <Name>11</Name>
-              <Freq>0.43</Freq>
+              <Freq>0.3766</Freq>
               <LocusId>29</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>527</Id>
+              <Id>572</Id>
               <Name>12</Name>
-              <Freq>0.187</Freq>
+              <Freq>0.2271</Freq>
               <LocusId>29</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1340,28 +2277,29 @@
           <Id>25</Id>
           <Unknown>false</Unknown>
           <Name>D10S1248</Name>
-          <Ord>19</Ord>
+          <Ord>18</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>450</Id>
+              <Id>495</Id>
               <Name>13</Name>
-              <Freq>0.2905</Freq>
+              <Freq>0.2347</Freq>
               <LocusId>25</LocusId>
               <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>451</Id>
+              <Id>496</Id>
               <Name>14</Name>
-              <Freq>0.2977</Freq>
+              <Freq>0.3307</Freq>
               <LocusId>25</LocusId>
               <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1370,28 +2308,29 @@
           <Id>27</Id>
           <Unknown>false</Unknown>
           <Name>D1S1656</Name>
-          <Ord>20</Ord>
+          <Ord>2</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>491</Id>
+              <Id>539</Id>
               <Name>15.3</Name>
-              <Freq>0.0853</Freq>
+              <Freq>0.0362</Freq>
               <LocusId>27</LocusId>
               <Ord>15.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>501</Id>
+              <Id>532</Id>
               <Name>19.3</Name>
-              <Freq>0.0173</Freq>
+              <Freq>0.0134</Freq>
               <LocusId>27</LocusId>
               <Ord>19.3</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1400,28 +2339,29 @@
           <Id>28</Id>
           <Unknown>false</Unknown>
           <Name>D22S1045</Name>
-          <Ord>21</Ord>
+          <Ord>27</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>513</Id>
+              <Id>559</Id>
               <Name>15</Name>
-              <Freq>0.3656</Freq>
+              <Freq>0.3291</Freq>
               <LocusId>28</LocusId>
               <Ord>15</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>514</Id>
+              <Id>558</Id>
               <Name>16</Name>
-              <Freq>0.3627</Freq>
+              <Freq>0.3105</Freq>
               <LocusId>28</LocusId>
               <Ord>16</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1430,28 +2370,29 @@
           <Id>30</Id>
           <Unknown>false</Unknown>
           <Name>D2S441</Name>
-          <Ord>22</Ord>
+          <Ord>3</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>534</Id>
+              <Id>588</Id>
               <Name>11</Name>
-              <Freq>0.3382</Freq>
+              <Freq>0.3561</Freq>
               <LocusId>30</LocusId>
               <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>540</Id>
+              <Id>587</Id>
               <Name>14</Name>
-              <Freq>0.2832</Freq>
+              <Freq>0.256</Freq>
               <LocusId>30</LocusId>
               <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1460,28 +2401,29 @@
           <Id>26</Id>
           <Unknown>false</Unknown>
           <Name>D12S391</Name>
-          <Ord>23</Ord>
+          <Ord>20</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>464</Id>
+              <Id>519</Id>
               <Name>17</Name>
-              <Freq>0.1055</Freq>
+              <Freq>0.1003</Freq>
               <LocusId>26</LocusId>
               <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>474</Id>
+              <Id>522</Id>
               <Name>21</Name>
-              <Freq>0.1373</Freq>
+              <Freq>0.1094</Freq>
               <LocusId>26</LocusId>
               <Ord>21</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1490,28 +2432,29 @@
           <Id>24</Id>
           <Unknown>false</Unknown>
           <Name>SE33</Name>
-          <Ord>24</Ord>
+          <Ord>36</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
+          <MinFreq>0.0004</MinFreq>
           <Allelies>
             <Allele>
-              <Id>395</Id>
+              <Id>758</Id>
               <Name>14.2</Name>
-              <Freq>0</Freq>
+              <Freq>0.002</Freq>
               <LocusId>24</LocusId>
               <Ord>14.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>417</Id>
+              <Id>470</Id>
               <Name>25.2</Name>
-              <Freq>0.039</Freq>
+              <Freq>0.0383</Freq>
               <LocusId>24</LocusId>
               <Ord>25.2</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0064</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1520,20 +2463,21 @@
           <Id>20</Id>
           <Unknown>false</Unknown>
           <Name>LPL</Name>
-          <Ord>34</Ord>
+          <Ord>32</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.004</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>319</Id>
+              <Id>346</Id>
               <Name>9</Name>
-              <Freq>0.061</Freq>
+              <Freq>0.0518</Freq>
               <LocusId>20</LocusId>
               <Ord>9</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0005</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1542,28 +2486,29 @@
           <Id>18</Id>
           <Unknown>false</Unknown>
           <Name>F13B</Name>
-          <Ord>35</Ord>
+          <Ord>29</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.005</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>303</Id>
+              <Id>331</Id>
               <Name>8</Name>
-              <Freq>0.227</Freq>
+              <Freq>0.2224</Freq>
               <LocusId>18</LocusId>
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>305</Id>
+              <Id>333</Id>
               <Name>10</Name>
-              <Freq>0.432</Freq>
+              <Freq>0.4241</Freq>
               <LocusId>18</LocusId>
               <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0003</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1572,20 +2517,21 @@
           <Id>19</Id>
           <Unknown>false</Unknown>
           <Name>FESFPS</Name>
-          <Ord>36</Ord>
+          <Ord>30</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.005</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>315</Id>
+              <Id>339</Id>
               <Name>12</Name>
-              <Freq>0.192</Freq>
+              <Freq>0.196</Freq>
               <LocusId>19</LocusId>
               <Ord>12</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0005</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1594,28 +2540,29 @@
           <Id>17</Id>
           <Unknown>false</Unknown>
           <Name>F13A01</Name>
-          <Ord>38</Ord>
+          <Ord>28</Ord>
           <AllowCalc>true</AllowCalc>
-          <MinFreq>0.008</MinFreq>
+          <MinFreq>0.0012</MinFreq>
           <Allelies>
             <Allele>
-              <Id>288</Id>
+              <Id>320</Id>
               <Name>4</Name>
-              <Freq>0.048</Freq>
+              <Freq>0.0393</Freq>
               <LocusId>17</LocusId>
               <Ord>4</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>290</Id>
+              <Id>324</Id>
               <Name>6</Name>
-              <Freq>0.333</Freq>
+              <Freq>0.2913</Freq>
               <LocusId>17</LocusId>
               <Ord>6</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>0.0005</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>
@@ -1624,12 +2571,12 @@
           <Id>14</Id>
           <Unknown>false</Unknown>
           <Name>Amelogenin</Name>
-          <Ord>37</Ord>
+          <Ord>14</Ord>
           <AllowCalc>false</AllowCalc>
           <MinFreq>0.0007</MinFreq>
           <Allelies>
             <Allele>
-              <Id>249</Id>
+              <Id>269</Id>
               <Name>X</Name>
               <Freq>0</Freq>
               <LocusId>14</LocusId>
@@ -1637,7 +2584,7 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>250</Id>
+              <Id>270</Id>
               <Name>Y</Name>
               <Freq>1</Freq>
               <LocusId>14</LocusId>
@@ -1645,868 +2592,8 @@
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-      </Locuses>
-    </Profile>
-    <Profile>
-      <Id>a11c2add-e9c0-43fd-ae41-9922f4e5f15f</Id>
-      <Name>Известный</Name>
-      <TypeId>3</TypeId>
-      <Locuses>
-        <Locus>
-          <Id>1</Id>
-          <Unknown>false</Unknown>
-          <Name>CSF1PO</Name>
-          <Ord>1</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>7</Id>
-              <Name>11</Name>
-              <Freq>0.27</Freq>
-              <LocusId>1</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>8</Id>
-              <Name>12</Name>
-              <Freq>0.3167</Freq>
-              <LocusId>1</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0016</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>12</Id>
-          <Unknown>false</Unknown>
-          <Name>TPOX</Name>
-          <Ord>2</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>250</Id>
-              <Name>10</Name>
-              <Freq>0.0601</Freq>
-              <LocusId>12</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0001</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>11</Id>
-          <Unknown>false</Unknown>
-          <Name>TH01</Name>
-          <Ord>3</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>212</Id>
-              <Name>6</Name>
-              <Freq>0.2454</Freq>
-              <LocusId>11</LocusId>
-              <Ord>6</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>219</Id>
-              <Name>9.3</Name>
-              <Freq>0.28</Freq>
-              <LocusId>11</LocusId>
-              <Ord>9.3</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0001</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>13</Id>
-          <Unknown>false</Unknown>
-          <Name>vWA</Name>
-          <Ord>4</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>238</Id>
-              <Name>14</Name>
-              <Freq>0.0914</Freq>
-              <LocusId>13</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>241</Id>
-              <Name>16</Name>
-              <Freq>0.1917</Freq>
-              <LocusId>13</LocusId>
-              <Ord>16</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0016</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>4</Id>
-          <Unknown>false</Unknown>
-          <Name>D7S820</Name>
-          <Ord>5</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>46</Id>
-              <Name>9</Name>
-              <Freq>0.1327</Freq>
-              <LocusId>4</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>48</Id>
-              <Name>10</Name>
-              <Freq>0.2724</Freq>
-              <LocusId>4</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.001</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>7</Id>
-          <Unknown>false</Unknown>
-          <Name>D16S539</Name>
-          <Ord>6</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>85</Id>
-              <Name>10</Name>
-              <Freq>0.0598</Freq>
-              <LocusId>7</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>87</Id>
-              <Name>12</Name>
-              <Freq>0.3153</Freq>
-              <LocusId>7</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0011</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>6</Id>
-          <Unknown>false</Unknown>
-          <Name>D13S317</Name>
-          <Ord>7</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>71</Id>
-              <Name>8</Name>
-              <Freq>0.1464</Freq>
-              <LocusId>6</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>76</Id>
-              <Name>13</Name>
-              <Freq>0.0859</Freq>
-              <LocusId>6</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0015</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>2</Id>
-          <Unknown>false</Unknown>
-          <Name>D3S1358</Name>
-          <Ord>8</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>17</Id>
-              <Name>15</Name>
-              <Freq>0.2677</Freq>
-              <LocusId>2</LocusId>
-              <Ord>15</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>23</Id>
-              <Name>18</Name>
-              <Freq>0.1204</Freq>
-              <LocusId>2</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0013</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>15</Id>
-          <Unknown>false</Unknown>
-          <Name>D2S1338</Name>
-          <Ord>9</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0008</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>253</Id>
-              <Name>16</Name>
-              <Freq>0.0348</Freq>
-              <LocusId>15</LocusId>
-              <Ord>16</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>256</Id>
-              <Name>19</Name>
-              <Freq>0.1425</Freq>
-              <LocusId>15</LocusId>
-              <Ord>19</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0009</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>5</Id>
-          <Unknown>false</Unknown>
-          <Name>D8S1179</Name>
-          <Ord>10</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>62</Id>
-              <Name>13</Name>
-              <Freq>0.3223</Freq>
-              <LocusId>5</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>64</Id>
-              <Name>15</Name>
-              <Freq>0.0999</Freq>
-              <LocusId>5</LocusId>
-              <Ord>15</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0013</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>9</Id>
-          <Unknown>false</Unknown>
-          <Name>D21S11</Name>
-          <Ord>11</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>141</Id>
-              <Name>28</Name>
-              <Freq>0.1444</Freq>
-              <LocusId>9</LocusId>
-              <Ord>28</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>150</Id>
-              <Name>32.2</Name>
-              <Freq>0.099</Freq>
-              <LocusId>9</LocusId>
-              <Ord>32.2</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0021</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>8</Id>
-          <Unknown>false</Unknown>
-          <Name>D18S51</Name>
-          <Ord>12</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>105</Id>
-              <Name>14</Name>
-              <Freq>0.1667</Freq>
-              <LocusId>8</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>109</Id>
-              <Name>16</Name>
-              <Freq>0.1606</Freq>
-              <LocusId>8</LocusId>
-              <Ord>16</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0025</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>16</Id>
-          <Unknown>false</Unknown>
-          <Name>D19S433</Name>
-          <Ord>13</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0008</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>273</Id>
-              <Name>12</Name>
-              <Freq>0.0847</Freq>
-              <LocusId>16</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>275</Id>
-              <Name>13</Name>
-              <Freq>0.2319</Freq>
-              <LocusId>16</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0011</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>3</Id>
-          <Unknown>false</Unknown>
-          <Name>D5S818</Name>
-          <Ord>14</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>34</Id>
-              <Name>12</Name>
-              <Freq>0.3475</Freq>
-              <LocusId>3</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>35</Id>
-              <Name>13</Name>
-              <Freq>0.1564</Freq>
-              <LocusId>3</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0012</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>10</Id>
-          <Unknown>false</Unknown>
-          <Name>FGA</Name>
-          <Ord>15</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>168</Id>
-              <Name>19</Name>
-              <Freq>0.0772</Freq>
-              <LocusId>10</LocusId>
-              <Ord>19</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>172</Id>
-              <Name>21</Name>
-              <Freq>0.1712</Freq>
-              <LocusId>10</LocusId>
-              <Ord>21</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.003</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>22</Id>
-          <Unknown>false</Unknown>
-          <Name>Penta E</Name>
-          <Ord>16</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0093</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>339</Id>
-              <Name>5</Name>
-              <Freq>0.0784</Freq>
-              <LocusId>22</LocusId>
-              <Ord>5</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>346</Id>
-              <Name>12</Name>
-              <Freq>0.1418</Freq>
-              <LocusId>22</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0016</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>23</Id>
-          <Unknown>false</Unknown>
-          <Name>Penta D</Name>
-          <Ord>17</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0093</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>366</Id>
-              <Name>10</Name>
-              <Freq>0.1698</Freq>
-              <LocusId>23</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>369</Id>
-              <Name>13</Name>
-              <Freq>0.1679</Freq>
-              <LocusId>23</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0013</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>29</Id>
-          <Unknown>false</Unknown>
-          <Name>Penta C</Name>
-          <Ord>18</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0083</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>526</Id>
-              <Name>11</Name>
-              <Freq>0.43</Freq>
-              <LocusId>29</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>527</Id>
-              <Name>12</Name>
-              <Freq>0.187</Freq>
-              <LocusId>29</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>25</Id>
-          <Unknown>false</Unknown>
-          <Name>D10S1248</Name>
-          <Ord>19</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>451</Id>
-              <Name>14</Name>
-              <Freq>0.2977</Freq>
-              <LocusId>25</LocusId>
-              <Ord>14</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>454</Id>
-              <Name>17</Name>
-              <Freq>0.0376</Freq>
-              <LocusId>25</LocusId>
-              <Ord>17</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>27</Id>
-          <Unknown>false</Unknown>
-          <Name>D1S1656</Name>
-          <Ord>20</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>487</Id>
-              <Name>13</Name>
-              <Freq>0.0665</Freq>
-              <LocusId>27</LocusId>
-              <Ord>13</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>491</Id>
-              <Name>15.3</Name>
-              <Freq>0.0853</Freq>
-              <LocusId>27</LocusId>
-              <Ord>15.3</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>28</Id>
-          <Unknown>false</Unknown>
-          <Name>D22S1045</Name>
-          <Ord>21</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>509</Id>
-              <Name>11</Name>
-              <Freq>0.1358</Freq>
-              <LocusId>28</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>513</Id>
-              <Name>15</Name>
-              <Freq>0.3656</Freq>
-              <LocusId>28</LocusId>
-              <Ord>15</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>30</Id>
-          <Unknown>false</Unknown>
-          <Name>D2S441</Name>
-          <Ord>22</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>442</Id>
-              <Name>10</Name>
-              <Freq>0.198</Freq>
-              <LocusId>30</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>534</Id>
-              <Name>11</Name>
-              <Freq>0.3382</Freq>
-              <LocusId>30</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>26</Id>
-          <Unknown>false</Unknown>
-          <Name>D12S391</Name>
-          <Ord>23</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>467</Id>
-              <Name>18</Name>
-              <Freq>0.1618</Freq>
-              <LocusId>26</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>474</Id>
-              <Name>21</Name>
-              <Freq>0.1373</Freq>
-              <LocusId>26</LocusId>
-              <Ord>21</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>24</Id>
-          <Unknown>false</Unknown>
-          <Name>SE33</Name>
-          <Ord>24</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.0072</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>395</Id>
-              <Name>14.2</Name>
-              <Freq>0</Freq>
-              <LocusId>24</LocusId>
-              <Ord>14.2</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>425</Id>
-              <Name>29.2</Name>
-              <Freq>0.078</Freq>
-              <LocusId>24</LocusId>
-              <Ord>29.2</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0064</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>20</Id>
-          <Unknown>false</Unknown>
-          <Name>LPL</Name>
-          <Ord>34</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.004</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>319</Id>
-              <Name>9</Name>
-              <Freq>0.061</Freq>
-              <LocusId>20</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>321</Id>
-              <Name>12</Name>
-              <Freq>0.235</Freq>
-              <LocusId>20</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0005</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>18</Id>
-          <Unknown>false</Unknown>
-          <Name>F13B</Name>
-          <Ord>35</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.005</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>303</Id>
-              <Name>8</Name>
-              <Freq>0.227</Freq>
-              <LocusId>18</LocusId>
-              <Ord>8</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>305</Id>
-              <Name>10</Name>
-              <Freq>0.432</Freq>
-              <LocusId>18</LocusId>
-              <Ord>10</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0003</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>19</Id>
-          <Unknown>false</Unknown>
-          <Name>FESFPS</Name>
-          <Ord>36</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.005</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>314</Id>
-              <Name>11</Name>
-              <Freq>0.473</Freq>
-              <LocusId>19</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>315</Id>
-              <Name>12</Name>
-              <Freq>0.192</Freq>
-              <LocusId>19</LocusId>
-              <Ord>12</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0005</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>17</Id>
-          <Unknown>false</Unknown>
-          <Name>F13A01</Name>
-          <Ord>38</Ord>
-          <AllowCalc>true</AllowCalc>
-          <MinFreq>0.008</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>290</Id>
-              <Name>6</Name>
-              <Freq>0.333</Freq>
-              <LocusId>17</LocusId>
-              <Ord>6</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>291</Id>
-              <Name>7</Name>
-              <Freq>0.323</Freq>
-              <LocusId>17</LocusId>
-              <Ord>7</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>0.0005</Mutant>
-          <Population>
-            <Id>1</Id>
-          </Population>
-        </Locus>
-        <Locus>
-          <Id>14</Id>
-          <Unknown>false</Unknown>
-          <Name>Amelogenin</Name>
-          <Ord>37</Ord>
-          <AllowCalc>false</AllowCalc>
-          <MinFreq>0.0007</MinFreq>
-          <Allelies>
-            <Allele>
-              <Id>249</Id>
-              <Name>X</Name>
-              <Freq>0</Freq>
-              <LocusId>14</LocusId>
-              <Ord>0</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-          </Allelies>
-          <Mutant>1</Mutant>
+          <Run />
+          <Panel />
           <Population>
             <Id>1</Id>
           </Population>

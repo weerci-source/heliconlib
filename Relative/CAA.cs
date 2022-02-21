@@ -20,9 +20,9 @@ namespace Relative
     /// <summary>
     /// Метод расчета - ребенок и два предполагаемых родителя
     /// </summary>
-    public class ChildTwoAllegedParents : IComputeMethod
+    public class CAA : IComputeMethod
     {
-        public ChildTwoAllegedParents()
+        public CAA()
         {
             _P = new Fields();
             _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
@@ -111,18 +111,9 @@ namespace Relative
                     Debug.WriteLine("Родитель_2: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций с первым предполагаемым родителем
-                    IEnumerable<Allele> oneParent =  row.Zero.Intersect(row.First, new AlleleIdNameComparer());
-                    // Проверка наличия мутации со вторым предполагаемым родителем
-                    IEnumerable<Allele> secondParent = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
-
-                    if (oneParent.Count() == 0 && secondParent.Count() == 0) // В одном локусе не может быть одновременно две мутации 
-                    {
-                        ct.Clear();
-                        ct.Reason = new List<string> { PluggersRes.error_count_in_locus_mutation };
-                        return;
-                    }
-
-                    row.IsMutant = oneParent.Count() == 0 || secondParent.Count() == 0;
+                    IEnumerable<Allele> isMut = RelativeCommon.HasMutation(row.Zero, new List<IList<Allele>> { row.First, row.Second });
+ 
+                    row.IsMutant =isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();

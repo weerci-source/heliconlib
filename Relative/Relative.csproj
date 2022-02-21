@@ -72,8 +72,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CA.cs" />
-    <Compile Include="ChildKnownAlleged.cs" />
-    <Compile Include="ChildTwoAllegedParents.cs" />
+    <Compile Include="CKA.cs" />
+    <Compile Include="CAA.cs" />
     <Compile Include="MVVM\MutationConfirmView.xaml.cs">
       <DependentUpon>MutationConfirmView.xaml</DependentUpon>
     </Compile>

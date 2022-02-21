@@ -23,6 +23,17 @@ namespace Relative
         /// <returns></returns>
         public static List<Allele> HasMutation(IList<Allele> child, List<IList<Allele>> parents)
         {
+            // Для одного ребенка и одного родителя локусы должны пересекаться, чтобы не иметь мутации
+            if (parents.Count() == 1) 
+                return parents[0].Intersect(child, new AlleleIdNameComparer()).Count() > 0 ? new List<Allele>() : child.ToList();
+
+            foreach (var item in parents)
+            {
+                var v = child.Intersect(item, new AlleleIdNameComparer());
+                if (v.Count() == 0)
+                    return child.ToList();
+            }
+
             return Locus.MinusAllelies(new List<IList<Allele>> { child }, parents);
         }
 
