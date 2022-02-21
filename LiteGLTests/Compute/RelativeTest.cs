@@ -216,17 +216,18 @@ namespace LiteGLTests.Compute
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
 
-            Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
+            Assert.AreEqual("4,000E-006", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,045E-016", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,956E+010", ct.LR.ToString("E3"));
 
             Common.Settings.CalcAvg = 1;
             ct.Clear();
             cm.Compute(ct);
 
-            Assert.AreEqual("6,400E-017", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,343E-025", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("4,767E+008", ct.LR.ToString("E3"));
+
+            Assert.AreEqual("4,000E-006", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,045E-016", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,956E+010", ct.LR.ToString("E3"));
 
             CommonSettings.Get.MutationCount = 2;
 
