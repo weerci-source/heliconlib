@@ -166,22 +166,22 @@ namespace Relative
             switch (v)
             {
                 case 1:
-                    return (type == RelativeCommon.Type.r_child_alleged ||
-                        type == RelativeCommon.Type.r_child_alleged_alleged ||
-                        type == RelativeCommon.Type.r_child_known_alleged ||
-                        type == RelativeCommon.Type.r_child_child_alleged ||
-                        type == RelativeCommon.Type.r_child_child_alleged_alleged ||
-                        type == RelativeCommon.Type.r_child_child_known_alleged ||
-                        type == RelativeCommon.Type.r_child_child_child_alleged ||
-                        type == RelativeCommon.Type.r_child_child_child_alleged_alleged ||
-                        type == RelativeCommon.Type.r_child_child_child_known_alleged);
+                    return (type == RelativeCommon.TypeOfCompute.r_child_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_alleged_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_known_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_child_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_child_alleged_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_child_known_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_child_child_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_child_child_alleged_alleged ||
+                        type == RelativeCommon.TypeOfCompute.r_child_child_child_known_alleged);
                 case 2:
-                    return (type == RelativeCommon.Type.r_child_grand_verifed ||
-                        type == RelativeCommon.Type.r_child_known_grand_verified ||
-                        type == RelativeCommon.Type.r_checked_person_allaged_progenitor ||
-                        type == RelativeCommon.Type.r_checked_person_allaged_grandf_grandm ||
-                        type == RelativeCommon.Type.r_checked_person_allaged_parent_allaged_granparent ||
-                        type == RelativeCommon.Type.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf);
+                    return (type == RelativeCommon.TypeOfCompute.r_child_grand_verifed ||
+                        type == RelativeCommon.TypeOfCompute.r_child_known_grand_verified ||
+                        type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_progenitor ||
+                        type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_grandf_grandm ||
+                        type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_parent_allaged_granparent ||
+                        type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf);
                 default:
                     return true;
             }

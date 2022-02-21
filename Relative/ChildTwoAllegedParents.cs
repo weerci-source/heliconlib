@@ -40,7 +40,7 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_alleged_alleged;
-            Type = RelativeCommon.Type.r_child_alleged_alleged;
+            Type = RelativeCommon.TypeOfCompute.r_child_alleged_alleged;
             Ord = RelativeCommon.Ord.CAA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>

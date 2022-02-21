@@ -19,15 +19,15 @@ namespace Relative
     /// Метод расчета: ребенок и один предполагаемый родитель
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class ChildAlleged : IComputeMethod
+    public class CA : IComputeMethod
     {
 
-        public ChildAlleged ShallowCopy => (ChildAlleged)this.MemberwiseClone();
+        public CA ShallowCopy => (CA)this.MemberwiseClone();
 
         /// <summary>
         /// Метод расчета: ребенок и один предполагаемый родитель
         /// </summary>
-        public ChildAlleged()
+        public CA()
         {
             _P = new Fields();
             _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
@@ -43,7 +43,7 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = Common.Res.CognationPresenter_MethodOneParent;
-            Type = RelativeCommon.Type.r_child_alleged;
+            Type = RelativeCommon.TypeOfCompute.r_child_alleged;
             Ord = RelativeCommon.Ord.CA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>

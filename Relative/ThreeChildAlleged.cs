@@ -36,7 +36,7 @@ namespace Relative
             ComputeCommon.SetOptions(this, ComputeOptionType.LR);
 
             Caption = PluggersRes.r_child_child_child_alleged;
-            Type = RelativeCommon.Type.r_child_child_child_alleged;
+            Type = RelativeCommon.TypeOfCompute.r_child_child_child_alleged;
             Ord = RelativeCommon.Ord.CCCA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
@@ -130,7 +130,7 @@ namespace Relative
                             Zero = item.Allelies.AlleleOrder(),
                             First = l3.Allelies.AlleleOrder()
                         };
-                        ChildAlleged.CA_R(row);
+                        CA.CA_R(row);
                         
                         row.First = l1.Allelies.AlleleOrder();
                         row.Second = l2.Allelies.AlleleOrder();

@@ -33,9 +33,9 @@ namespace LiteGL.Compute
             get => _Reason;
             set
             {
-                _Reason =  value;
                 if (value.Count() != 0)
                     Clear();
+                _Reason = value;
 
                 OnPropertyChanged("Reason");
             }
@@ -105,6 +105,7 @@ namespace LiteGL.Compute
         public void Clear()
         {
             Items.Clear();
+            Reason.Clear();
             Diff = 0;
         }
 

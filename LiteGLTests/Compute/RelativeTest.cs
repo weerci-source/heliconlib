@@ -30,7 +30,7 @@ namespace LiteGLTests.Compute
         {
             // Файл с тремя мутациями не должен обрабатываться
             ComputeTable ct = new ComputeTable();
-            IComputeMethod cm = new ChildAlleged();
+            IComputeMethod cm = new CA();
 
             Project project = Project.Get;
             project.Clear();
@@ -38,11 +38,10 @@ namespace LiteGLTests.Compute
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
-            ct.Clear();
 
             cm.Compute(ct);
 
-            Assert.AreEqual(PluggersRes.error_count_mutation, ct.Reason.Last());
+            Assert.AreEqual(PluggersRes.error_locus_analitics_7, ct.Reason.Last());
 
         }
 
@@ -60,7 +59,7 @@ namespace LiteGLTests.Compute
             #region Вероятность случайного совпадения
 
             ComputeTable ct = new ComputeTable();
-            IComputeMethod cm = new ChildAlleged();
+            IComputeMethod cm = new CA();
             Project project = Project.Get;
             
             project.Clear();

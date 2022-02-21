@@ -200,9 +200,24 @@ namespace LiteGL.CommonSet
         public static string exception_freq_out_range { get; set; } = "Значение вероятности не может быть меньше 0 и больше 1";
 
         /// <summary>
+        /// The values of mutation frequencies of loci for which data is not available are calculated as, Значения частот мутаций локусов, данные для которых недоступны, рассчитываются как
+        /// </summary>
+        public static string r_mutation_avg_period_1 { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются как";
+
+        /// <summary>
+        /// The values of mutation frequencies of locuses for which data are not available are calculated by this method from the available (entered) actual frequencies, Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот
+        /// </summary>
+        public static string r_mutation_avg_period { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот";
+
+        /// <summary>
         /// From base, Из базы
         /// </summary>
         public static string calc_from_base { get; set; } = "Из базы";
+
+        /// <summary>
+        /// from the available (entered) actual frequencies, из доступных (внесенных) фактических частот
+        /// </summary>
+        public static string r_mutation_avg_period_2 { get; set; } = "из доступных (внесенных) фактических частот";
 
         /// <summary>
         /// Known, Известное
@@ -240,6 +255,11 @@ namespace LiteGL.CommonSet
         public static string calc_decimal_places { get; set; } = "Количество отображаемых знаков после запятой:";
 
         /// <summary>
+        /// The number of different alleles at the {0} locus is more than four., Количество различных аллелей в локусе {0} более четырех.
+        /// </summary>
+        public static string error_locus_analitics_1 { get; set; } = "Количество различных аллелей в локусе {0} более четырех.";
+
+        /// <summary>
         /// Persons, Лица
         /// </summary>
         public static string blend_persons { get; set; } = "Лица";
@@ -248,6 +268,16 @@ namespace LiteGL.CommonSet
         /// Faces, Лица
         /// </summary>
         public static string r_faces { get; set; } = "Лица";
+
+        /// <summary>
+        /// The locus {0} contains a homozygous profile {1}. The number of different alleles, in the presence of a homozygous profile, cannot be more than three., Локус {0} содержит гомозиготный профиль {1}. Количество различных аллелей, при наличии гомозиготного профиля не может быть больше трех.
+        /// </summary>
+        public static string error_locus_analitics_2 { get; set; } = "Локус {0} содержит гомозиготный профиль {1}. Количество различных аллелей, при наличии гомозиготного профиля не может быть больше трех.";
+
+        /// <summary>
+        /// The locus {0} contains two homozygous profiles: {1} and {2}. The number of different alleles in this case cannot be more than two., Локус {0} содержит два гомзиготных профиля: {1} и {2}. Количество различных аллелей в этом случае не может быть больше двух.
+        /// </summary>
+        public static string error_locus_analitics_3 { get; set; } = "Локус {0} содержит два гомзиготных профиля: {1} и {2}. Количество различных аллелей в этом случае не может быть больше двух.";
 
         /// <summary>
         /// Locuses, Локусы
@@ -525,6 +555,11 @@ namespace LiteGL.CommonSet
         public static string calc_parents { get; set; } = "Родители";
 
         /// <summary>
+        /// The parent at locus {0} must be heterozygous., Родитель в локусе {0} должен быть гетерозиготен.
+        /// </summary>
+        public static string error_locus_analitics_4 { get; set; } = "Родитель в локусе {0} должен быть гетерозиготен.";
+
+        /// <summary>
         /// Reset the manually entered mutation frequency, Сбросить, введенную вручную частоту мутации
         /// </summary>
         public static string locus_clear_mutation { get; set; } = "Сбросить, введенную вручную частоту мутации";
@@ -715,41 +750,6 @@ namespace LiteGL.CommonSet
         public static string error_not_method_in_version { get; set; } = "Эта версия программы не поддерживает выбранный  метод расчета";
 
         /// <summary>
-        /// The values of mutation frequencies of loci for which data is not available are calculated as, Значения частот мутаций локусов, данные для которых недоступны, рассчитываются как
-        /// </summary>
-        public static string r_mutation_avg_period_1 { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются как";
-
-        /// <summary>
-        /// from the available (entered) actual frequencies, из доступных (внесенных) фактических частот
-        /// </summary>
-        public static string r_mutation_avg_period_2 { get; set; } = "из доступных (внесенных) фактических частот";
-
-        /// <summary>
-        /// The values of mutation frequencies of locuses for which data are not available are calculated by this method from the available (entered) actual frequencies, Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот
-        /// </summary>
-        public static string r_mutation_avg_period { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот";
-
-        /// <summary>
-        /// The number of different alleles at the {0} locus is more than four., Количество различных аллелей в локусе {0} более четырех.
-        /// </summary>
-        public static string error_locus_analitics_1 { get; set; } = "Количество различных аллелей в локусе {0} более четырех.";
-
-        /// <summary>
-        /// The locus {0} contains a homozygous profile {1}. The number of different alleles, in the presence of a homozygous profile, cannot be more than three., Локус {0} содержит гомозиготный профиль {1}. Количество различных аллелей, при наличии гомозиготного профиля не может быть больше трех.
-        /// </summary>
-        public static string error_locus_analitics_2 { get; set; } = "Локус {0} содержит гомозиготный профиль {1}. Количество различных аллелей, при наличии гомозиготного профиля не может быть больше трех.";
-
-        /// <summary>
-        /// The locus {0} contains two homozygous profiles: {1} and {2}. The number of different alleles in this case cannot be more than two., Локус {0} содержит два гомзиготных профиля: {1} и {2}. Количество различных аллелей в этом случае не может быть больше двух.
-        /// </summary>
-        public static string error_locus_analitics_3 { get; set; } = "Локус {0} содержит два гомзиготных профиля: {1} и {2}. Количество различных аллелей в этом случае не может быть больше двух.";
-
-        /// <summary>
-        /// The parent at locus {0} must be heterozygous., Родитель в локусе {0} должен быть гетерозиготен.
-        /// </summary>
-        public static string error_locus_analitics_4 { get; set; } = "Родитель в локусе {0} должен быть гетерозиготен.";
-
-        /// <summary>
         /// The parents at locus {0} must be heterozygous., Родители в локусе {0} должны быть гетерозиготеными.
         /// </summary>
         public static string error_locus_analitics_5 { get; set; } = "Родители в локусе {0} должны быть гетерозиготеными.";
@@ -758,6 +758,16 @@ namespace LiteGL.CommonSet
         /// The alleles of the child at the locus {0} cannot completely coincide with the alleles of the parent., Аллели ребенка в локусе {0} не могут полностью совпадать с аллелями родителя.
         /// </summary>
         public static string error_locus_analitics_6 { get; set; } = "Аллели ребенка в локусе {0} не могут полностью совпадать с аллелями родителя.";
+
+        /// <summary>
+        /// The genotypes of the parents must contain alleles of each of the children, Генотипы родителей должны содержать аллели каждого из детей
+        /// </summary>
+        public static string error_locus_analitics_7 { get; set; } = "Генотипы родителей должны содержать аллели каждого из детей";
+
+        /// <summary>
+        /// The genotype of the child {0} does not contain alleles from the genotype of the parent {1}., Генотип ребенка {0} не содержит аллелей из генотипа родителя {1}.
+        /// </summary>
+        public static string error_locus_analitics_8 { get; set; } = "Генотип ребенка {0} не содержит аллелей из генотипа родителя {1}.";
 
     }
 }

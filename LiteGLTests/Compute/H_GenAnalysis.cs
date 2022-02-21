@@ -18,6 +18,8 @@ namespace LiteGLTests.Compute
         public void CheckMutationTest()
         {
             ComputeTable ct = new ComputeTable();
+
+
             IComputeMethod cm = new ThreeChildAlleged();
             Project project = Project.Get;
 
@@ -32,7 +34,8 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.IsFalse(ct.Reason.Count() == 0);
-            
+
+
         }
     }
 }
