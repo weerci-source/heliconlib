@@ -297,12 +297,14 @@
             Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertListStringToVisible}}" 
             Panel.ZIndex="100" 
             MinHeight="27" 
-            Background="Transparent"  
+            Background="#FFEBEBEB"  
             VerticalAlignment="Top" 
             Margin="9,30,9,0">
             <ListView 
                 ItemsSource="{Binding ComputeTable.Reason}" 
                 HorizontalAlignment="Center" 
+                BorderThickness="0"
+                Background="Transparent"
                 />
         </StackPanel>
         <ListView 

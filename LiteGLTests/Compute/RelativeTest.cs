@@ -41,7 +41,7 @@ namespace LiteGLTests.Compute
 
             cm.Compute(ct);
 
-            Assert.AreEqual(PluggersRes.error_locus_analitics_7, ct.Reason.Last());
+            Assert.IsTrue(ct.Reason.Count() > 0);
 
         }
 
@@ -51,7 +51,7 @@ namespace LiteGLTests.Compute
         ///     1. Вероятность случайного совпадения
         ///     2. Отношение вероятностей
         ///     3. Отношение вероятностей с учетом мутационных данных
-        ///     4. Вероятность случайного совпадения с учетом мутаций
+        ///     4. Вероятность случайного совпадения с учетом мутаций ??? Не используется
         /// </summary>
         [TestMethod()]
         public void CA_Test()
@@ -96,16 +96,19 @@ namespace LiteGLTests.Compute
             project.LoadFromFile("RelativeFiles\\Ребенок с мутацией и предполагаемый родитель.mgc");
             ct.Clear();
 
-            // Вероятность случайного совпадения с учетом мутаций
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
-            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
-            cm.Compute(ct);
-            Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("1,353E-023", ct.Direct.ToString("E3"));
-            Assert.AreEqual("7,389E+022", ct.InvertDirect.ToString("E3"));
+            //// Вероятность случайного совпадения с учетом мутаций (не используется)
+            //cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            //cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+            //ComputeCommon.SetOptions(cm, ComputeOptionType.P);
+            //cm.Compute(ct);
+            //Assert.AreEqual(0, ct.Reason.Count());
+            //Assert.AreEqual("1,353E-023", ct.Direct.ToString("E3"));
+            //Assert.AreEqual("7,389E+022", ct.InvertDirect.ToString("E3"));
 
             // Отношение гипотез с учетом мутаций
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
             Assert.AreEqual("3,477E-028", ct.Direct.ToString("E3"));

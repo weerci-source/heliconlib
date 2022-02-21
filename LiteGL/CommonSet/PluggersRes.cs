@@ -765,9 +765,9 @@ namespace LiteGL.CommonSet
         public static string error_locus_analitics_7 { get; set; } = "Генотипы родителей должны содержать аллели каждого из детей";
 
         /// <summary>
-        /// The genotype of the child {0} does not contain alleles from the genotype of the parent {1}., Генотип ребенка {0} не содержит аллелей из генотипа родителя {1}.
+        /// The genotype of the child {0} does not contain alleles from the genotype of the parent {1} in locus {2}., Генотип ребенка {0} не содержит аллелей из генотипа родителя {1} в локусе {2}.
         /// </summary>
-        public static string error_locus_analitics_8 { get; set; } = "Генотип ребенка {0} не содержит аллелей из генотипа родителя {1}.";
+        public static string error_locus_analitics_8 { get; set; } = "Генотип ребенка {0} не содержит аллелей из генотипа родителя {1} в локусе {2}.";
 
     }
 }
