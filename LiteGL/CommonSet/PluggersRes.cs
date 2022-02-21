@@ -729,5 +729,35 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_mutation_avg_period { get; set; } = "Значения частот мутаций локусов, данные для которых недоступны, рассчитываются этим методом из доступных (внесенных) фактических частот";
 
+        /// <summary>
+        /// The number of different alleles at the {0} locus is more than four., Количество различных аллелей в локусе {0} более четырех.
+        /// </summary>
+        public static string error_locus_analitics_1 { get; set; } = "Количество различных аллелей в локусе {0} более четырех.";
+
+        /// <summary>
+        /// The locus {0} contains a homozygous profile {1}. The number of different alleles, in the presence of a homozygous profile, cannot be more than three., Локус {0} содержит гомозиготный профиль {1}. Количество различных аллелей, при наличии гомозиготного профиля не может быть больше трех.
+        /// </summary>
+        public static string error_locus_analitics_2 { get; set; } = "Локус {0} содержит гомозиготный профиль {1}. Количество различных аллелей, при наличии гомозиготного профиля не может быть больше трех.";
+
+        /// <summary>
+        /// The locus {0} contains two homozygous profiles: {1} and {2}. The number of different alleles in this case cannot be more than two., Локус {0} содержит два гомзиготных профиля: {1} и {2}. Количество различных аллелей в этом случае не может быть больше двух.
+        /// </summary>
+        public static string error_locus_analitics_3 { get; set; } = "Локус {0} содержит два гомзиготных профиля: {1} и {2}. Количество различных аллелей в этом случае не может быть больше двух.";
+
+        /// <summary>
+        /// The parent at locus {0} must be heterozygous., Родитель в локусе {0} должен быть гетерозиготен.
+        /// </summary>
+        public static string error_locus_analitics_4 { get; set; } = "Родитель в локусе {0} должен быть гетерозиготен.";
+
+        /// <summary>
+        /// The parents at locus {0} must be heterozygous., Родители в локусе {0} должны быть гетерозиготеными.
+        /// </summary>
+        public static string error_locus_analitics_5 { get; set; } = "Родители в локусе {0} должны быть гетерозиготеными.";
+
+        /// <summary>
+        /// The alleles of the child at the locus {0} cannot completely coincide with the alleles of the parent., Аллели ребенка в локусе {0} не могут полностью совпадать с аллелями родителя.
+        /// </summary>
+        public static string error_locus_analitics_6 { get; set; } = "Аллели ребенка в локусе {0} не могут полностью совпадать с аллелями родителя.";
+
     }
 }

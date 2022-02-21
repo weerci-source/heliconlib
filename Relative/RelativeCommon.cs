@@ -1,4 +1,5 @@
 ﻿using HLibCore.Extensions;
+using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Model;
 using System;
@@ -41,7 +42,7 @@ namespace Relative
                 // Количество различных аллелей в одном локусе для всех профилей не должно быть более 4
                 if (cntAllele > 4)
                 {
-                    res.Add($"Количество различных аллелей в локусе {p.Key.Name} более четырех.");
+                    res.Add(string.Format(PluggersRes.error_locus_analitics_1, p.Key.Name));
                     Debug.WriteLine(res.Last());
                     continue;
                 };
@@ -50,8 +51,7 @@ namespace Relative
                 // Если в профилях есть хотя бы один гомозиготный локус - общее количество различных аллелей от разных профилей не может быть более 3
                 if (GM.Count() == 1 && cntAllele > 3)
                 {
-                    res.Add($"Локус {p.Key.Name} содержит гомозиготный профиль {_getProfile(GM.ElementAt(0))}. " +
-                        $"Количество различных аллелей, при наличии гомозиготного локуса {p.Key.Name} не может быть больше трех.");
+                    res.Add(string.Format(PluggersRes.error_locus_analitics_2, p.Key.Name, _getProfile(GM.ElementAt(0))));
                     Debug.WriteLine(res.Last());
                     continue;
                 }
@@ -59,8 +59,7 @@ namespace Relative
                 // Если в профилях есть хотя бы более одного гомозиготный локуса и они не совпадают - общее количество различных аллелей от разных профилей не может быть более 2
                 if (GM.Count() == 2 && Locus.CommonAllelies(GM.ElementAt(0).Allelies, GM.ElementAt(1).Allelies).Count() == 0 && cntAllele > 2)
                 {
-                    res.Add($"Локус {p.Key.Name} содержит два гомзиготных профиля: {_getProfile(GM.ElementAt(0))} " +
-                        $" и {_getProfile(GM.ElementAt(1))}. Количество различных аллелей в локусе {p.Key.Name} не может быть больше двух.");
+                    res.Add(string.Format(PluggersRes.error_locus_analitics_3, p.Key.Name, _getProfile(GM.ElementAt(0)), _getProfile(GM.ElementAt(1))));
                     Debug.WriteLine(res.Last());
                     continue;
                 }
@@ -75,11 +74,11 @@ namespace Relative
                             {
                                 parent.Add(p.ElementAt(2));
                                 if (Locus.IsGM(parent[0].Allelies))
-                                    res.Add($"Родитель в локусе {p.Select(n => n.Name)} должен быть гетерозиготен.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
 
                                 var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
                                 if (v.Item1.Count > 0)
-                                    res.Add($"Аллели ребенка в локусе {p.Select(n => n.Name)} не могут полностью совпадать с аллелями родителя.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
                                 Debug.WriteLine(res.Last());
                             }
                             break;
@@ -87,11 +86,11 @@ namespace Relative
                             {
                                 parent.Add(p.ElementAt(3));
                                 if (Locus.IsGM(parent[0].Allelies))
-                                    res.Add($"Родитель в локусе {p.Select(n => n.Name)} должен быть гетерозиготен.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
 
                                 var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
                                 if (v.Item1.Count > 0)
-                                    res.Add($"Аллели ребенка в локусе {p.Select(n => n.Name)} не могут полностью совпадать с аллелями родителя.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
                                 Debug.WriteLine(res.Last());
                             }
                             break;
@@ -101,12 +100,12 @@ namespace Relative
                                 parent.Add(p.ElementAt(3));
                                 parent.Add(p.ElementAt(4));
                                 if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
-                                    res.Add($"Родители в локусе {p.Select(n => n.Name)} должены быть гетерозиготены.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
 
                                 var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
                                 var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
                                 if (v.Item1.Count > 0 || v1.Item1.Count > 0)
-                                    res.Add($"Аллели ребенка в локусе {p.Select(n => n.Name)} не могут полностью совпадать с аллелями родителя.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
                                 Debug.WriteLine(res.Last());
                             }
                             break;
@@ -116,12 +115,12 @@ namespace Relative
                                 parent.Add(p.ElementAt(2));
                                 parent.Add(p.ElementAt(3));
                                 if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
-                                    res.Add($"Родители в локусе {p.Select(n => n.Name)} должены быть гетерозиготены.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
 
                                 var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
                                 var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
                                 if (v.Item1.Count > 0 || v1.Item1.Count > 0)
-                                    res.Add($"Аллели ребенка в локусе {p.Select(n => n.Name)} не могут полностью совпадать с аллелями родителя.");
+                                    res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
                                 Debug.WriteLine(res.Last());
                             }
                             break;
