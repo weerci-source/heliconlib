@@ -71,11 +71,11 @@ namespace Relative
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = new List<string> { ComputeCommon.CheckRelativeReason(profiles, this) }).Count() != 0)
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this) ).Count() != 0)
                     return;
 
                 // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
-                if ((ct.Reason = new List<string> { RelativeCommon.CheckParentChildLocuses(profiles, this) }).Count() != 0)
+                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this) ).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)

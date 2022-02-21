@@ -78,13 +78,15 @@ namespace LiteGL.Compute
             return new List<string>();
         }
 
-        public static string CheckBlendReason(IComputeMethod cm)
+        public static List<string> CheckBlendReason(IComputeMethod cm)
         {
+            List<string> res = new List<string>();
+
             // Проверка наличия всех нужных для расчета профилей
             if (cm.Profiles.Where(n => n.IsUnknown == false).Where(n => n.Profile == null).Count() > 0)
-                return Common.Res.BlendWindow_Reason2;
+                res.Add(Common.Res.BlendWindow_Reason2);
 
-            return String.Empty;
+            return res;
         }
 
         /// <summary>

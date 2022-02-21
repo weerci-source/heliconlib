@@ -45,12 +45,12 @@ namespace Blend
         };
             Ord = BlendCommon.Ord.AAU_ORD;
         }
-       
+
         public override void Compute(ComputeTable ct)
         {
 
             // Проверка возможности проведения расчета
-            if ((ct.Reason = new List<string> { ComputeCommon.CheckBlendReason(this) }).Count() != 0)
+            if ((ct.Reason = ComputeCommon.CheckBlendReason(this)).Count() != 0)
                 return;
 
             ct.Clear();
@@ -104,7 +104,7 @@ namespace Blend
                     cr.DirectResult = res.Result;
 
                     res = UniBlend.Calc(cr.Zero, cr.Zero, 3);
-                    cr.ReversFormula = res.Formula; 
+                    cr.ReversFormula = res.Formula;
                     cr.ReversResult = res.Result;
 
                     ct.Add(cr);

@@ -15,7 +15,7 @@ using lc = LiteGL.Compute;
 
 namespace Relative
 {
-    
+
     [Export(typeof(IComputeMethod))]
     /// <summary>
     /// Метод расчета - ребенок и два предполагаемых родителя
@@ -77,7 +77,7 @@ namespace Relative
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = new List<string> { ComputeCommon.CheckRelativeReason(profiles, this) }).Count() != 0)
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -111,14 +111,14 @@ namespace Relative
                     Debug.WriteLine("Родитель_2: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций с первым предполагаемым родителем
-                    IEnumerable <Allele> oneParent = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    IEnumerable<Allele> oneParent = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
                     // Проверка наличия мутации со вторым предполагаемым родителем
                     IEnumerable<Allele> secondParent = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
 
                     if (oneParent.Count() == 0 && secondParent.Count() == 0) // В одном локусе не может быть одновременно две мутации 
                     {
                         ct.Clear();
-                        ct.Reason =  new List<string> { PluggersRes.error_count_in_locus_mutation };
+                        ct.Reason = new List<string> { PluggersRes.error_count_in_locus_mutation };
                         return;
                     }
 
@@ -147,7 +147,7 @@ namespace Relative
                     Debug.WriteLine($"Reverse result: {row.ReversResult:0.0000}");
                     Debug.WriteLine($"Reverse result: {ct.Diff}");
                     Debug.WriteLine("");
-                    
+
                     ct.Add(row);
 
                     if (ct.Diff > 2)
@@ -163,7 +163,7 @@ namespace Relative
             }
             catch (Exception e)
             {
-                ct.Reason = new List<string> { e.Message};
+                ct.Reason = new List<string> { e.Message };
             }
         }
 

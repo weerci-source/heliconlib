@@ -52,7 +52,7 @@ namespace Blend
         {
 
             // Проверка возможности проведения расчета
-            if ((ct.Reason = new List<string> { ComputeCommon.CheckBlendReason(this) }).Count() != 0)
+            if ((ct.Reason = ComputeCommon.CheckBlendReason(this) ).Count() != 0)
                 return;
 
             ct.Clear();
