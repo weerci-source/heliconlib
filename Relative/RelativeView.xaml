@@ -294,17 +294,16 @@
         <StackPanel 
             Grid.Row="1" 
             Grid.ColumnSpan="3"
-            Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertEmptyStringToVisible}}" 
+            Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertListStringToVisible}}" 
             Panel.ZIndex="100" 
             MinHeight="27" 
-            Background="#FFEBEBEB"  
+            Background="Transparent"  
             VerticalAlignment="Top" 
             Margin="9,30,9,0">
-            <TextBlock 
-                Text="{Binding ComputeTable.Reason}" 
-                TextWrapping="Wrap"
+            <ListView 
+                ItemsSource="{Binding ComputeTable.Reason}" 
                 HorizontalAlignment="Center" 
-                Margin="6"/>
+                />
         </StackPanel>
         <ListView 
             x:Name="lvLocuses" 

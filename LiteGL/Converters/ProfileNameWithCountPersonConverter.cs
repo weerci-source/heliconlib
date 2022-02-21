@@ -37,7 +37,7 @@ namespace LiteGL.Converters
         /// <summary>
         /// Converts string to Visiable, if string is empty or null, then return Collapsed, otherwise Visiable
         /// </summary>
-        public static ConvertEmptyStringToVisible ConvertEmptyStringToVisible { get; } = new ConvertEmptyStringToVisible();
+        public static ConvertListStringToVisible ConvertListStringToVisible { get; } = new ConvertListStringToVisible();
 
         public static ConvertOutFormatToValue ConvertOutFormatToValue { get; } = new ConvertOutFormatToValue();
 
@@ -79,11 +79,15 @@ namespace LiteGL.Converters
             throw new NotImplementedException();
         }
     }
-    public class ConvertEmptyStringToVisible : IValueConverter
+    public class ConvertListStringToVisible : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            return (string)value == string.Empty ? Visibility.Collapsed : Visibility.Visible;
+            if (value is List<string> ls)
+            {
+                return ls.Count() > 0 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            return Visibility.Collapsed;
         }
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
