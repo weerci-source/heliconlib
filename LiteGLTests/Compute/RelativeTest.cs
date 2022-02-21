@@ -238,7 +238,7 @@ namespace LiteGLTests.Compute
             project.LoadFromFile("RelativeFiles\\1-2-3_детей_и_1_предполагаемый_родитель_LR.mgc");
 
             ComputeTable ct = new ComputeTable();
-            IComputeMethod cm = new TwoChildrenAlleged();
+            IComputeMethod cm = new CCA();
 
             // Для второго этапа метод расчета "Вероятность случайного совпадения" должен быть не доступен
             Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
@@ -267,7 +267,7 @@ namespace LiteGLTests.Compute
             project.LoadFromFile("RelativeFiles\\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc");
 
             ComputeTable ct = new ComputeTable();
-            IComputeMethod cm = new ThreeChildAlleged();
+            IComputeMethod cm = new CCCA();
 
             // Для второго этапа метод расчета "Вероятность случайного совпадения" должен быть не доступен
             Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);

@@ -20,7 +20,7 @@ namespace LiteGLTests.Compute
             ComputeTable ct = new ComputeTable();
 
 
-            IComputeMethod cm = new ThreeChildAlleged();
+            IComputeMethod cm = new CCCA();
             Project project = Project.Get;
 
             project.Clear();

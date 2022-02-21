@@ -21,9 +21,9 @@ namespace Relative
     /// Трое детей и один предполагаемый родитель
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class ThreeChildAlleged : IComputeMethod
+    public class CCCA : IComputeMethod
     {
-        public ThreeChildAlleged()
+        public CCCA()
         {
             Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
             Fields[ComputeFields.First].Caption = PluggersRes.r_child;
@@ -151,7 +151,7 @@ namespace Relative
                                 First = v.Item2[0].Allelies.AlleleOrder(),
                                 Second = l3.Allelies.AlleleOrder()
                             };
-                            TwoChildrenAlleged.CCA_R(row);
+                            CCA.CCA_R(row);
 
                             row.Zero = item.Allelies.AlleleOrder();
                             row.First = l1.Allelies.AlleleOrder();

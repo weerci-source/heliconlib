@@ -19,9 +19,9 @@ namespace Relative
     /// Метод расчета - двое детей и один предполагаемый родитель
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class TwoChildrenAlleged : IComputeMethod
+    public class CCA : IComputeMethod
     {
-        public TwoChildrenAlleged()
+        public CCA()
         {
             Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
             Fields[ComputeFields.First].Caption = PluggersRes.r_child;

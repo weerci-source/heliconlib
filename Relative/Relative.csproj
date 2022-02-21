@@ -85,8 +85,8 @@
       <DependentUpon>RelativeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="RelativeVM.cs" />
-    <Compile Include="ThreeChildAlleged.cs" />
-    <Compile Include="TwoChildrenAlleged.cs" />
+    <Compile Include="CCCA.cs" />
+    <Compile Include="CCA.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
