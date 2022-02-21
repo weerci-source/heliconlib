@@ -74,7 +74,7 @@ namespace Relative
                2   |   ab          |   an(n!=b)    |   bn          |       1           |   pb(2 – pb)
                3   |   ab          |   ab          |   an(bn)      |       1           |   (pa + pb) * (2 – (pa + pb))
            */
-            
+
             ct.Clear();
 
             try
@@ -85,9 +85,9 @@ namespace Relative
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
-                
+
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this) ).Count() != 0)
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -121,18 +121,16 @@ namespace Relative
                     Debug.WriteLine("Предполагаемый родитель: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций с известным родителем
-                    IEnumerable<Allele> mutKnown = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
-                    // Проверка наличия мутации с предполагаемым родителем
-                    IEnumerable<Allele> mutUnknown = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
-                    
-                    if (mutKnown.Count() == 0 && mutUnknown.Count() == 0) // В одном локусе не может быть одновременно две мутации 
+                    IEnumerable<Allele> isMut = RelativeCommon.HasMutation(row.Zero, new List<IList<Allele>> { row.First, row.Second });
+
+                    if (isMut.Count() == 2) // В одном локусе не может быть одновременно две мутации 
                     {
                         ct.Clear();
                         ct.Reason = new List<string> { PluggersRes.error_count_in_locus_mutation };
                         return;
                     }
 
-                    row.IsMutant = mutKnown.Count() == 0 || mutUnknown.Count() == 0;
+                    row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();
@@ -152,8 +150,8 @@ namespace Relative
                     }
                     else
                     {
-                        if (mutKnown.Count() == 0) // Мутация в известном родителе
-                            calc_R_K(row);
+                        if (row.IsMutant) // Мутация в известном родителе
+                            calc_R_Mutant(row);
                         else
                             calc_R(row);
                     }
@@ -301,7 +299,7 @@ namespace Relative
             }
         }
 
-        private void calc_R_K(ComputeRow row)
+        private void calc_R_Mutant(ComputeRow row)
         {
             int c_count = row.Zero.Count();
 
@@ -311,38 +309,30 @@ namespace Relative
             // Ребенок гомозиготен => 1
             if (c_count == 1)
             {
-                row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf) + $" * {ComputeOut.p_mut()}";
-                row.ReversResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq) * row.Locus.Mutant;
+                row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                row.ReversResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
 
-                // Частоты аллелей ребенка 
-                row.Freq = row.IsMutant ?
-                    ComputeOut.Freq(row.Zero.Take(1)
-                        .Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } })
-                        .ToArray(), lc.OutFormat.Rtf) :
-                    ComputeOut.Freq(row.Zero.Take(1).ToArray(), lc.OutFormat.Rtf);
+                // Частоты аллелей 
+                row.Freq = ComputeOut.Freq(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }, lc.OutFormat.Rtf);
+                    
             }
-            else
+            else // Ребенок гетерозиготен
             {
-                IEnumerable<Allele> a = row.Zero.Except(row.First, new AlleleIdNameComparer());
-                if (a.Count() == 1)
+                double pa = row.Zero.ElementAt(0).Freq;
+                double pb = row.Zero.ElementAt(1).Freq;
+                // Если локусы ребенка и известного родителя совпадают
+                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
                 {
-                    //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
-                    row.ReversFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf) + $" * {ComputeOut.p_mut()}";
-                    row.ReversResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq))) * row.Locus.Mutant;
+                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                    row.ReversResult = (pa + pb) * (2 - (pa + pb));
                 }
                 else
                 {
-                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf) + $" * {ComputeOut.p_mut()}";
-                    row.ReversResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq))
-                        * row.Locus.Mutant;
+                    Allele diffAllele = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero }, new List<IList<Allele>> { row.First }).FirstOrDefault();
+                    row.ReversFormula = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
+                    row.ReversResult = diffAllele.Freq * (2 - diffAllele.Freq);
                 }
 
-                // Частоты аллелей ребенка
-                row.Freq = row.IsMutant ?
-                    ComputeOut.Freq(row.Zero
-                        .Concat(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } })
-                        .ToArray(), lc.OutFormat.Rtf) :
-                    ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
             }
         }
     }

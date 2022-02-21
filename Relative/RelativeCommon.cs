@@ -14,6 +14,24 @@ namespace Relative
 {
     public static class RelativeCommon
     {
+
+        /// <summary>
+        /// Определяет мутированные аллели
+        /// </summary>
+        /// <param name="child">Локус ребенка</param>
+        /// <param name="parents">Локусы родителей</param>
+        /// <returns></returns>
+        public static List<Allele> HasMutation(IList<Allele> child, List<IList<Allele>> parents)
+        {
+            return Locus.MinusAllelies(new List<IList<Allele>> { child }, parents);
+        }
+
+        /// <summary>
+        /// Анализирует генотипы на возможность существования родства между переданными профилями
+        /// </summary>
+        /// <param name="profiles">Профили, между которыми анализируется родство</param>
+        /// <param name="cm">Метод расчета</param>
+        /// <returns>Список проблемных локусов, если родство возможно - список пуст.</returns>
         public static List<string> CheckParentChildLocuses(List<Profile> profiles, IComputeMethod cm)
         {
             List<string> res = new List<string>();
@@ -56,7 +74,7 @@ namespace Relative
                     continue;
                 }
 
-                // Если в профилях есть хотя бы более одного гомозиготный локуса и они не совпадают - общее количество различных аллелей от разных профилей не может быть более 2
+                // Если в профилях есть хотя бы более одного гомозиготного локуса и они не совпадают - общее количество различных аллелей от разных профилей не может быть более 2
                 if (GM.Count() == 2 && Locus.CommonAllelies(GM.ElementAt(0).Allelies, GM.ElementAt(1).Allelies).Count() == 0 && cntAllele > 2)
                 {
                     res.Add(string.Format(PluggersRes.error_locus_analitics_3, p.Key.Name, _getProfile(GM.ElementAt(0)), _getProfile(GM.ElementAt(1))));
@@ -79,41 +97,6 @@ namespace Relative
             return res;
         }
 
-        private static bool _childConsistOfParents(IComputeMethod cm, List<Locus> parent, IGrouping<Locus, Locus> p, List<string> list)
-        {
-            switch (cm.Type)
-            {
-                case TypeOfCompute.r_child_alleged:
-                    return ConsistOfParent(
-                        new List<Locus> { p.ElementAt(1) },  // Parents
-                        new List<Locus> { p.ElementAt(0) }, list); // Children
-                case TypeOfCompute.r_child_alleged_alleged:
-                    return ConsistOfParent(
-                        new List<Locus> { p.ElementAt(1), p.ElementAt(2) }, // Parents 
-                        new List<Locus> { p.ElementAt(0) }, list); // Children
-                case TypeOfCompute.r_child_child_alleged:
-                    return ConsistOfParent(
-                        new List<Locus> { p.ElementAt(2) }, // Parents
-                        new List<Locus> { p.ElementAt(0), p.ElementAt(1) }, list); // Children
-                case TypeOfCompute.r_child_child_alleged_alleged:
-                case TypeOfCompute.r_child_child_known_alleged:
-                    return ConsistOfParent(
-                        new List<Locus> { p.ElementAt(2), p.ElementAt(3) }, // Parents
-                        new List<Locus> { p.ElementAt(0), p.ElementAt(1) }, list); // Children
-                case TypeOfCompute.r_child_child_child_alleged:
-                    return ConsistOfParent(
-                        new List<Locus> { p.ElementAt(3), }, // Parents
-                        new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) }, list); // Children
-                case TypeOfCompute.r_child_child_child_alleged_alleged:
-                case TypeOfCompute.r_child_child_child_known_alleged:
-                    return ConsistOfParent(
-                        new List<Locus> { p.ElementAt(3), p.ElementAt(4) }, // Parents
-                        new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) }, list); // Children
-                default:
-                    return false;
-            }
-        }
-
         public static bool ConsistOfParent(IList<Locus> parents, IList<Locus> children, List<string> list)
         {
             if (parents == null || children == null)
@@ -133,72 +116,6 @@ namespace Relative
 
 
             return true;
-        }
-
-        private static void _ifForAlleles(IComputeMethod cm, List<string> res, IGrouping<Locus, Locus> p, int cntAllele, List<Locus> parent)
-        {
-            if (cntAllele == 4)
-            {
-                switch (cm.Type)
-                {
-                    case TypeOfCompute.r_child_child_alleged:
-                        {
-                            parent.Add(p.ElementAt(2));
-                            if (Locus.IsGM(parent[0].Allelies))
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
-
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
-                            if (v.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
-                            Debug.WriteLine(res.LastOrDefault());
-                        }
-                        break;
-                    case TypeOfCompute.r_child_child_child_alleged:
-                        {
-                            parent.Add(p.ElementAt(3));
-                            if (Locus.IsGM(parent[0].Allelies))
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
-
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
-                            if (v.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
-                            Debug.WriteLine(res.LastOrDefault());
-                        }
-                        break;
-                    case TypeOfCompute.r_child_child_child_known_alleged:
-                    case TypeOfCompute.r_child_child_child_alleged_alleged:
-                        {
-                            parent.Add(p.ElementAt(3));
-                            parent.Add(p.ElementAt(4));
-                            if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
-
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
-                            var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
-                            if (v.Item1.Count > 0 || v1.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
-                            Debug.WriteLine(res.LastOrDefault());
-                        }
-                        break;
-                    case TypeOfCompute.r_child_child_alleged_alleged:
-                    case TypeOfCompute.r_child_child_known_alleged:
-                        {
-                            parent.Add(p.ElementAt(2));
-                            parent.Add(p.ElementAt(3));
-                            if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
-
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
-                            var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
-                            if (v.Item1.Count > 0 || v1.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
-                            Debug.WriteLine(res.LastOrDefault());
-                        }
-                        break;
-                    default:
-                        break;
-                }
-            }
         }
 
         private static string _getProfile(Locus locus)
@@ -319,5 +236,110 @@ namespace Relative
 
         }
 
+
+        #region Helper
+
+        private static bool _childConsistOfParents(IComputeMethod cm, List<Locus> parent, IGrouping<Locus, Locus> p, List<string> list)
+        {
+            switch (cm.Type)
+            {
+                case TypeOfCompute.r_child_alleged:
+                    return ConsistOfParent(
+                        new List<Locus> { p.ElementAt(1) },  // Parents
+                        new List<Locus> { p.ElementAt(0) }, list); // Children
+                case TypeOfCompute.r_child_alleged_alleged:
+                    return ConsistOfParent(
+                        new List<Locus> { p.ElementAt(1), p.ElementAt(2) }, // Parents 
+                        new List<Locus> { p.ElementAt(0) }, list); // Children
+                case TypeOfCompute.r_child_child_alleged:
+                    return ConsistOfParent(
+                        new List<Locus> { p.ElementAt(2) }, // Parents
+                        new List<Locus> { p.ElementAt(0), p.ElementAt(1) }, list); // Children
+                case TypeOfCompute.r_child_child_alleged_alleged:
+                case TypeOfCompute.r_child_child_known_alleged:
+                    return ConsistOfParent(
+                        new List<Locus> { p.ElementAt(2), p.ElementAt(3) }, // Parents
+                        new List<Locus> { p.ElementAt(0), p.ElementAt(1) }, list); // Children
+                case TypeOfCompute.r_child_child_child_alleged:
+                    return ConsistOfParent(
+                        new List<Locus> { p.ElementAt(3), }, // Parents
+                        new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) }, list); // Children
+                case TypeOfCompute.r_child_child_child_alleged_alleged:
+                case TypeOfCompute.r_child_child_child_known_alleged:
+                    return ConsistOfParent(
+                        new List<Locus> { p.ElementAt(3), p.ElementAt(4) }, // Parents
+                        new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) }, list); // Children
+                default:
+                    return false;
+            }
+        }
+
+        private static void _ifForAlleles(IComputeMethod cm, List<string> res, IGrouping<Locus, Locus> p, int cntAllele, List<Locus> parent)
+        {
+            if (cntAllele == 4)
+            {
+                switch (cm.Type)
+                {
+                    case TypeOfCompute.r_child_child_alleged:
+                        {
+                            parent.Add(p.ElementAt(2));
+                            if (Locus.IsGM(parent[0].Allelies))
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
+
+                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
+                            if (v.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                            Debug.WriteLine(res.LastOrDefault());
+                        }
+                        break;
+                    case TypeOfCompute.r_child_child_child_alleged:
+                        {
+                            parent.Add(p.ElementAt(3));
+                            if (Locus.IsGM(parent[0].Allelies))
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
+
+                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
+                            if (v.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                            Debug.WriteLine(res.LastOrDefault());
+                        }
+                        break;
+                    case TypeOfCompute.r_child_child_child_known_alleged:
+                    case TypeOfCompute.r_child_child_child_alleged_alleged:
+                        {
+                            parent.Add(p.ElementAt(3));
+                            parent.Add(p.ElementAt(4));
+                            if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
+
+                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
+                            var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
+                            if (v.Item1.Count > 0 || v1.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                            Debug.WriteLine(res.LastOrDefault());
+                        }
+                        break;
+                    case TypeOfCompute.r_child_child_alleged_alleged:
+                    case TypeOfCompute.r_child_child_known_alleged:
+                        {
+                            parent.Add(p.ElementAt(2));
+                            parent.Add(p.ElementAt(3));
+                            if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
+
+                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
+                            var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
+                            if (v.Item1.Count > 0 || v1.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                            Debug.WriteLine(res.LastOrDefault());
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+
+        #endregion
     }
 }

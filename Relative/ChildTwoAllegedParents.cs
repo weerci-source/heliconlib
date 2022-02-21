@@ -111,7 +111,7 @@ namespace Relative
                     Debug.WriteLine("Родитель_2: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций с первым предполагаемым родителем
-                    IEnumerable<Allele> oneParent = row.Zero.Intersect(row.First, new AlleleIdNameComparer());
+                    IEnumerable<Allele> oneParent =  row.Zero.Intersect(row.First, new AlleleIdNameComparer());
                     // Проверка наличия мутации со вторым предполагаемым родителем
                     IEnumerable<Allele> secondParent = row.Zero.Intersect(row.Second, new AlleleIdNameComparer());
 
