@@ -119,6 +119,9 @@ namespace Relative
                         };
 
                         CA.CA_R(row);
+
+                        row.First = l1.Allelies.AlleleOrder();
+                        row.Second = l2.Allelies.AlleleOrder();
                     }
                     else
                     {
