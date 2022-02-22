@@ -45,7 +45,7 @@ namespace HelLocus
 
         private static double getMediana(List<Tuple<int, double>> la)
         {
-            IOrderedEnumerable<double> value = la.Select(n => n.Item2).Where(n=>n < 1).OrderBy(n => n);
+            IOrderedEnumerable<double> value = la.Select(n => n.Item2).Where(n => n < 1).OrderBy(n => n);
             int cnt = value.Count();
 
             if (cnt == 1)
@@ -70,6 +70,22 @@ namespace HelLocus
         /// <returns>Значение вероятности мутации локуса</returns>
         public static double Locus(int locusId, bool calc = false)
         {
+            if (_Dic.Count == 0)
+                return 1;
+
+            if (!_Dic.TryGetValue(locusId, out Tuple<double, double, double, bool> res))
+            {
+                switch (Common.Settings.CalcAvg)
+                {
+                    case 1:
+                        return _Dic[locusId].Item1;
+                    case 2:
+                        return _Dic[locusId].Item2;
+                    default:
+                        return _Dic[locusId].Item1;
+                }
+            }
+
             if (calc)
             {
                 switch (Common.Settings.CalcAvg)
@@ -97,6 +113,36 @@ namespace HelLocus
             }
             else
                 return _Dic[locusId].Item3;
+        }
+
+        /// <summary>
+        /// Возвращает описание метода расчета мутации, в зависимости от настроек Common.Settings.CalcAvg
+        /// </summary>
+        /// Item1 - среднее значение
+        /// Item2 - медиана
+        /// Item3 - значение из базы данных
+        /// Item4 - calc - ture - если значение вычисляется, fasle - если значение взято из базы данных
+        /// <returns>Описание метода расчета локуса</returns>
+        public static string MutantAnnotation(int locusId)
+        {
+            if (_Dic.TryGetValue(locusId, out Tuple<double, double, double, bool> res))
+            {
+                if (!res.Item4)
+                    return PluggersRes.calc_avg_annotation_real;
+                else
+                    switch (Common.Settings.CalcAvg)
+                    {
+                        case 1:
+                            return PluggersRes.calc_avg_annotation_avg;
+                        case 2:
+                            return PluggersRes.calc_avg_annotation_median;
+                        default:
+                            return PluggersRes.calc_avg_annotation_real;
+                    }
+            }
+            else
+                return string.Empty;
+
         }
 
         /// <summary>

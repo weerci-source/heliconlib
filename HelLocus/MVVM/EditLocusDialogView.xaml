@@ -10,9 +10,9 @@
                  mc:Ignorable="d"
                  ext:WpfExtensions.WithParent="290"
                  Help="locus_id.html"
-                 ext:WpfExtensions.HeightParent="215"
+                 ext:WpfExtensions.HeightParent="225"
                  Background="White"
-                 d:DesignHeight="175" d:DesignWidth="290">
+                 d:DesignHeight="185" d:DesignWidth="290">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -55,41 +55,36 @@
                 Grid.Column="1" 
                 Text="{Binding MinFreq, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True }" 
                 Template="{StaticResource TextBoxWithError}"/>
-            <TextBlock 
+            <TextBlock
+                Width="140"
                 Grid.Row="2" 
                 Grid.ColumnSpan="2" 
+                VerticalAlignment="Center"
+                HorizontalAlignment="Left"
                 Text="{x:Static cs:PluggersRes.locus_dlg_mutant}" 
                 Style="{StaticResource TextBlock14}"/>
             <StackPanel        
-                Margin="0 0 6 0"
                 Grid.Row="2" 
                 Grid.Column="1"
-                Orientation="Horizontal"
-                HorizontalAlignment="Right">
+                Orientation="Vertical"
+                HorizontalAlignment="Right" 
+                Grid.RowSpan="2">
                 <TextBox 
                     Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, StringFormat={}{0:#.###}}" 
-                    MinWidth="70" 
-                    Margin="0 0 -6 0"
-                    TextAlignment="Right"
-                    Template="{StaticResource TextBoxWithError}"/>
-                <Button 
-                    Width="26"
-                    Height="26"
-                    HorizontalAlignment="Right"
-                    Margin="4 0 -6 0"
-                    Command="{Binding MutationClearCommand}"
-                    Visibility="{Binding LocusId, Converter={StaticResource mutationClearVisible}}"
-                    IsEnabled="{Binding LocusId, Converter={StaticResource mutationConvert}}"
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image 
-                        Stretch="Fill"
-                        Source="/LiteGL;Component/img/Delete.png" 
-                        ToolTip="{x:Static cs:PluggersRes.locus_clear_mutation}"/>
-                </Button>
+                    Width="100"
+                    Margin="0 6 0 0"
+                    Template="{StaticResource TextBoxWithError}" RenderTransformOrigin="0.497,0.222"/>
+                <TextBlock
+                    Panel.ZIndex="100"
+                    Grid.Row="3"
+                    Grid.Column="1"
+                    Text="{Binding MutantAnnotation}"
+                    FontSize="12"
+                    HorizontalAlignment="Center"
+                    />
             </StackPanel>
-
             <CheckBox 
-                Grid.Row="3" 
+                Grid.Row="4" 
                 Grid.ColumnSpan="2" 
                 x:Name="cbAllowCalculate"
                 VerticalAlignment="Center" 
