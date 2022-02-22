@@ -317,12 +317,31 @@
                                     />
                             </StackPanel>
                             <TextBlock 
-                                Margin="50 0"
-                                Width="300"
+                                Width="338"
                                 TextWrapping="Wrap"
                                 FontStyle="Italic"
                                 Foreground="Gray"
                                 Text="{x:Static cmn:PluggersRes.r_mutation_avg_period}" />
+                        </StackPanel>
+                        <StackPanel 
+                            HorizontalAlignment="Left"
+                            Margin="0 5">
+                            <StackPanel 
+                                Orientation="Horizontal">
+                                <TextBlock 
+                                    VerticalAlignment="Center"
+                                    Text="{x:Static cmn:PluggersRes.calc_used_population}" 
+                                    Width="210"/>
+                                <ComboBox
+                                    x:Name="cbxPopulation"
+                                    Width="143"
+                                    ItemsSource="{Binding ViewPopulations}"
+                                    VerticalAlignment="Center" 
+                                    SelectionChanged="ViewPopulation_Changed"
+                                    SelectedItem="{Binding CurrentPopulation}"  
+                                    DisplayMemberPath="Name"
+                                    />
+                            </StackPanel>
                         </StackPanel>
                     </StackPanel>
                 </Grid>

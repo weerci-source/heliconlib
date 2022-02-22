@@ -16,6 +16,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using cs = LiteGL.CommonSet;
 using mvvm = HLibCore.MVVM;
+using System.Collections.ObjectModel;
 
 namespace Settings
 {
@@ -35,6 +36,9 @@ namespace Settings
 
             ViewCalcAvg = Fb.Dictionary.LoadCalcAvg();
             CurrentCalcAvg = ViewCalcAvg.FirstOrDefault(n => n.Item1 == Common.Settings.CalcAvg);
+
+            ViewPopulations = Population.Load();
+            CurrentPopulation = ViewPopulations.FirstOrDefault();
 
 #if NACCESS
             AdminVisible = Visibility.Visible;
@@ -548,14 +552,20 @@ namespace Settings
                 }
             }));
 
+        private List<Tuple<int, string>> _ViewCalcAvg;
         /// <summary>
         /// Список методов вычисления среднего значения, поддерживаемый системой
         /// </summary>
-        private List<Tuple<int, string>> _ViewCalcAvg;
         public List<Tuple<int, string>> ViewCalcAvg { get => _ViewCalcAvg; set { _ViewCalcAvg = value; OnPropertyChanged("ViewCalcAvg"); } }
 
         private Tuple<int, string> _CurrentCalcAvg;
         public Tuple<int, string> CurrentCalcAvg { get => _CurrentCalcAvg; set { _CurrentCalcAvg = value; OnPropertyChanged("CurrentCalcAvg"); } }
+
+        private ObservableCollection<Population> _ViewPopulations;
+        public ObservableCollection<Population> ViewPopulations { get => _ViewPopulations; set { _ViewPopulations = value; OnPropertyChanged("ViewPopulations"); } }
+
+        private Population _CurrentPopulation;
+        public Population CurrentPopulation { get => _CurrentPopulation; set { _CurrentPopulation = value; OnPropertyChanged("CurrentPopulation"); } }
 
         private mvvm.RelayCommand _SetCalcAvg;
         public mvvm.RelayCommand SetCalcAvg => _SetCalcAvg ?? (_SetCalcAvg = new mvvm.RelayCommand(
@@ -568,6 +578,18 @@ namespace Settings
                     Common.Settings.Save();
                 }
             }));
+
+        private mvvm.RelayCommand _SetPopulation;
+        public mvvm.RelayCommand SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.RelayCommand(
+           obj =>
+           {
+               if (obj is Population p)
+               {
+                   //CurrentPopulation = p;
+                   //Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
+                   //Common.Settings.Save();
+               }
+           }));
 
         private mvvm.RelayCommand _SetMutationCount;
         public mvvm.RelayCommand SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.RelayCommand(

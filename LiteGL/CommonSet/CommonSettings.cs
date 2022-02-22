@@ -626,6 +626,7 @@ namespace LiteGL.CommonSet
         /// </summary>
         public int CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }
 
+
         private TimeSpan _UserMessageElapsed = new TimeSpan(0, 0, 5);
         /// <summary>
         /// Определяет время отображения сообщения о возникшей ошибке

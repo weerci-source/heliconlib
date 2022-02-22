@@ -69,5 +69,13 @@ namespace Settings
                 sm.SetCalcAvg.Execute(e.AddedItems[0]);
             }
         }
+
+        private void ViewPopulation_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is SettingsVM sm)
+            {
+                sm.SetPopulation.Execute(e.AddedItems[0]);
+            }
+        }
     }
 }
