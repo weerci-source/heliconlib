@@ -113,7 +113,7 @@ namespace Relative
                     // Проверка наличия мутаций с первым предполагаемым родителем
                     IEnumerable<Allele> isMut = RelativeCommon.HasMutation(row.Zero, new List<IList<Allele>> { row.First, row.Second });
  
-                    row.IsMutant =isMut.Count() > 0;
+                    row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
                         ct.Clear();

@@ -4,11 +4,8 @@ using LiteGL.Compute;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Relative
 {
@@ -24,7 +21,7 @@ namespace Relative
         public static List<Allele> HasMutation(IList<Allele> child, List<IList<Allele>> parents)
         {
             // Для одного ребенка и одного родителя локусы должны пересекаться, чтобы не иметь мутации
-            if (parents.Count() == 1) 
+            if (parents.Count() == 1)
                 return parents[0].Intersect(child, new AlleleIdNameComparer()).Count() > 0 ? new List<Allele>() : child.ToList();
 
             foreach (var item in parents)
@@ -34,6 +31,7 @@ namespace Relative
                     return child.ToList();
             }
 
+            // Если у ребенка есть аллели, которых нет у обоих родителей - это мутированные аллели
             return Locus.MinusAllelies(new List<IList<Allele>> { child }, parents);
         }
 
