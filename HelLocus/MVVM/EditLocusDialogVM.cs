@@ -1,6 +1,7 @@
 ﻿using HLibCore.MVVM;
 using HLibCore.Observer;
 using HLibCore.Ordinary;
+using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
 using System;
@@ -17,20 +18,21 @@ namespace HelLocus.MVVM
 
         public EditLocusDialogVM()
         {
-            Init();
+            _Hash = getHash();
+            ViewPopulations = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulations.CustomSort = new SortPopulationView();
+            _Mutant = Mutations.Locus(0).ToString("0.0000");
+            MutantAnnotation = Mutations.MutantAnnotation(0);
         }
         public EditLocusDialogVM(Locus locus)
         {
             LocusId = locus.Id;
+            // Привязываем к приватным полям чтобы избежать проверки
             _LocusName = locus.Name;
             _MinFreq = locus.MinFreq.ToString();
             _Mutant = locus.Mutant.ToString("0.0000");
             _AllowCalculate = locus.AllowCalc;
-            Init();
-        }
-
-        private void Init()
-        {
+            MutantAnnotation = Mutations.MutantAnnotation(locus.Id);
             _Hash = getHash();
             ViewPopulations = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
             ViewPopulations.CustomSort = new SortPopulationView();
@@ -109,10 +111,17 @@ namespace HelLocus.MVVM
                     return;
 
                 _Mutant = value;
+                MutantAnnotation = PluggersRes.calc_avg_annotation_real;
                 IsEnabled = CheckValid();
                 OnPropertyChanged("Mutant");
             }
         }
+
+        /// <summary>
+        /// Пояснение для формы о типе вычисляемой мутации: фактическая, средняя, медиана и др.
+        /// </summary>
+        private string _MutantAnnotation;
+        public string MutantAnnotation { get => _MutantAnnotation; set { _MutantAnnotation = value; OnPropertyChanged("MutantAnnotation"); } }
 
         public bool IsCleared;
         #endregion
@@ -183,8 +192,10 @@ namespace HelLocus.MVVM
                         }
                         break;
                     case "Mutant":
-                        if (!LgValid.CheckEmptyString(propertyName, s, Valid))
                         {
+                            if (s == string.Empty)
+                                return string.Empty;
+
                             string s1 = s.Replace('.', ',');
                             if (LgValid.CheckDouble(propertyName, s1, Valid))
                                 LgValid.CheckDoubleInterval(propertyName, Convert.ToDouble(s1), 0, 1, Valid);
@@ -192,7 +203,7 @@ namespace HelLocus.MVVM
                         break;
                 }
 
-                IsEnabled = IsEnabled = CheckValid();
+                IsEnabled = CheckValid();
 
                 return Valid.Error(propertyName);
             }

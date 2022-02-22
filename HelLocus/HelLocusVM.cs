@@ -129,7 +129,10 @@ namespace HelLocus
 #else
                             LocusHandler.Item.Add(locus);
 
-                            Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
+                            if(editLocusForm.Mutant != string.Empty)
+                                Fb.Locus.UpdateMutation(locus, Convert.ToDouble(editLocusForm.Mutant.Replace('.', ',')));
+                            else
+                                Fb.Locus.MutationClear(locus.Id);
 
                             SysMessage.Get.Start(new SysMessageInfo
                             {
@@ -198,7 +201,7 @@ namespace HelLocus
 
                                 LocusHandler.Item.Edit(copyLocus);
 
-                                if (editLocusForm.IsCleared)
+                                if (editLocusForm.Mutant == string.Empty)
                                 {
                                     Fb.Locus.MutationClear(locus.Id);
                                     SysMessage.Get.Start(new SysMessageInfo
