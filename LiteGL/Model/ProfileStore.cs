@@ -41,18 +41,48 @@ namespace LiteGL.Model
                     ProfileStore result = (ProfileStore)formatter.Deserialize(fs);
                     IList<LocusAlleleSyn> la = Fb.Locus.LoadLocusAlleleSyn;
 
-                    // Locus mutation update from db value
+                    // Locus id, minFreq update from db value
                     result.Profiles.SelectMany(n => n.Locuses).ToList()
-                        .ForEach( l => {
-                            l.MinFreq = la.Where(ln => ln.LocusId == l.Id).Select(n => n.MinFreq).FirstOrDefault();
-                            //l.Mutant = la.Where(ln => ln.LocusId == l.Id).Select(n => n.Mutant).FirstOrDefault();
+                        .ForEach( l => 
+                        {
+                            var locusAlleles = la.Where(ln => ln.LocusName == l.Name);
+                            if (locusAlleles.Count() > 0)
+                            {
+                                l.Id = locusAlleles.FirstOrDefault().LocusId;
+                                l.Ord = locusAlleles.FirstOrDefault().LocusOrd;
+                                l.AllowCalc = locusAlleles.FirstOrDefault().IsCalc;
+                                l.MinFreq = locusAlleles.FirstOrDefault().MinFreq;
+                                l.Run = locusAlleles.FirstOrDefault().Run;
+                                l.Panel = locusAlleles.FirstOrDefault().Panel;
+                                foreach (Allele a in l.Allelies)
+                                {
+                                    var aa = locusAlleles.FirstOrDefault(n => n.AlleleName == a.Name);
+                                    if (aa != null)
+                                    {
+                                        a.Id = aa.AlleleId;
+                                        a.Freq = aa.Freq;
+                                    }
+                                    else
+                                        a.Id = 0;
+                                }
+                            }
+                            else
+                            {
+                                l.Id = 0;
+                                foreach (var item in l.Allelies)
+                                {
+                                    item.Id = 0;
+                                    item.Unknown = 1;
+                                }
+                                    
+                            }
                         });
 
-                    // Freq for alleles from file updated by db value
-                    result.Profiles.SelectMany(n => n.Locuses).SelectMany(n => n.Allelies).ToList()
-                        .ForEach(n => n.Freq = la.Where(
-                            ln => ln.LocusId == n.LocusId && ln.AlleleName == n.Name
-                            ).Select(l => l.Freq).FirstOrDefault());
+                    //// Freq for alleles from file updated by db value
+                    //result.Profiles.SelectMany(n => n.Locuses).SelectMany(n => n.Allelies).ToList()
+                    //    .ForEach(n => n.Freq = la.Where(
+                    //        ln => ln.LocusName == n.Locus && ln.AlleleName == n.Name
+                    //        ).Select(l => l.Freq).FirstOrDefault());
 
                     return result;
                 }
