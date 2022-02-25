@@ -1,5 +1,4 @@
 ﻿using LiteGL.CommonSet;
-using LiteGL.Compute;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
@@ -122,7 +121,7 @@ namespace LiteGL.Data
             {
                 cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = '{ct}'";
                 string res = cmd.ExecuteScalar()?.ToString();
-                
+
                 if (string.IsNullOrEmpty(res))
                 {
                     cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = 'empty'";

@@ -789,5 +789,40 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string calc_used_population { get; set; } = "Используемый профиль  частот:";
 
+        /// <summary>
+        /// A child with a mutation and one alleged parent, Ребенок с мутацией и один предполагаемый родитель
+        /// </summary>
+        public static string report_ca_mutation { get; set; } = "Ребенок с мутацией и один предполагаемый родитель";
+
+        /// <summary>
+        /// A child and one alleged parent (LR), Ребенок и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string report_ca_lr { get; set; } = "Ребенок и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// A child with a mutation and two alleged parents, Ребенок с мутацией и два предполагаемых родителя
+        /// </summary>
+        public static string report_caa_mut { get; set; } = "Ребенок с мутацией и два предполагаемых родителя";
+
+        /// <summary>
+        /// A child with a mutation by a known parent, one known and one alleged parent, Ребенок с мутацией по известному родителю,  один известный и один предполагаемый родитель
+        /// </summary>
+        public static string report_cka_mut { get; set; } = "Ребенок с мутацией по известному родителю,  один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// A child with a mutation by a alleged parent, one known and one presumed parent, Ребенок с мутацией по предполагаемому родителю, один известный и один предполагаемый родитель
+        /// </summary>
+        public static string report_cka_mut1 { get; set; } = "Ребенок с мутацией по предполагаемому родителю, один известный и один предполагаемый родитель";
+
+        /// <summary>
+        /// Three children and one alleged parent (LR), Трое детей и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string report_ccca_lr { get; set; } = "Трое детей и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// Two children and one alleged parent (LR), Двое детей и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string report_cca_lr { get; set; } = "Двое детей и один предполагаемый родитель (LR)";
+
     }
 }
