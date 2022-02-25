@@ -207,12 +207,13 @@ namespace Relative
             // Общее число расчетных локусов
             int totalCount = ct.Items.Count() - 2;
             // Кол-во расчетных локусов без мутаций
-            int countMut = totalCount - areMutant.Count();
+            int countNotMut = totalCount - areMutant.Count();
             // Название локусов с мутацией
             string mutantLocusName = areMutant.Select(n => n.Locus.Name).Aggregate("", (n, next) => n + ", " + next);
             mutantLocusName = mutantLocusName.Remove(mutantLocusName.Length -1);
 
             if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            { 
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
@@ -221,15 +222,24 @@ namespace Relative
                     .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
                     .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile.Name)
                     );
-            else
-                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this))?
+                return;
+            }
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.LR)
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.report_caa_mut)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
+                    .Replace(ReportToWord.D_MUTANT, mutantLocusName)
+                    .Replace(ReportToWord.D_COUNT_LOCUS_TOTAL, totalCount.ToString())
+                    .Replace(ReportToWord.D_NOT_MUTANT_COUNT, countNotMut.ToString())
+                    );
+            }
+                
         }
 
         /// <summary>
