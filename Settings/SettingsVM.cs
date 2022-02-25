@@ -907,6 +907,38 @@ namespace Settings
                 {
                     switch (name)
                     {
+                        #region Report for 1.3.x vercion
+
+                        case "btnLoad_CA_LR":
+                            fileName = GetFileName(PluggersRes.report_ca_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_ca_lr, fileName);
+                            break;
+                        case "btnLoad_CA_MUT":
+                            fileName = GetFileName(PluggersRes.report_ca_mutation, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_ca_mutation, fileName);
+                            break;
+                        case "btnLoad_CAA_MUT":
+                            fileName = GetFileName(PluggersRes.report_caa_mut, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_caa_mut, fileName);
+                            break;
+                        case "btnLoad_CKA_MUT":
+                            fileName = GetFileName(PluggersRes.report_cka_mut, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_cka_mut, fileName);
+                            break;
+                        case "btnLoad_CKA_MUT1":
+                            fileName = GetFileName(PluggersRes.report_cka_mut1, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_cka_mut1, fileName);
+                            break;
+                        case "btnLoad_CCA_LR":
+                            fileName = GetFileName(PluggersRes.report_cca_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_cca_lr, fileName);
+                            break;
+                        case "btnLoad_CCCA_LR":
+                            fileName = GetFileName(PluggersRes.report_ccca_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.report_ccca_lr, fileName);
+                            break;
+
+                        #endregion
                         case "btnLoadDirW":
                             fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
                             SaveWordToDb(cs.Settings.ToWord(NC.direct), fileName);
@@ -1049,6 +1081,31 @@ namespace Settings
                     if (obj is string name)
                         switch (name)
                         {
+                            #region Report fo 1.3.x version
+
+                            case "btnShow_CA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_lr);
+                                break;
+                            case "btnShow_CA_MUT":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_mutation);
+                                break;
+                            case "btnShow_CAA_MUT":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_caa_mut);
+                                break;
+                            case "btnShow_CKA_MUT":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_cka_mut);
+                                break;
+                            case "btnShow_CKA_MUT1":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_cka_mut1);
+                                break;
+                            case "btnShow_CCA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_cca_lr);
+                                break;
+                            case "btnShow_CCCA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_ccca_lr);
+                                break;
+
+                            #endregion
                             case "btnShowDirW":
                                 new ReportTemplates().ShowWordReport(NC.direct);
                                 break;

@@ -524,6 +524,15 @@ namespace MegaC.Reports
             SaveWordTemplateToFile(Settings.ToWord(nc));
             _ReportToWord.OpenFromFile(Common.Settings.TEMP_PATH);
         }
+        /// <summary>
+        /// Отображается отчет сохраненный в базе данных
+        /// </summary>
+        /// <param name="nc"></param>
+        public void ShowWordReportEx(string name)
+        {
+            SaveWordTemplateToFile(name);
+            _ReportToWord.OpenFromFile(Common.Settings.TEMP_PATH);
+        }
 
         #region Получение тела отчета
 
