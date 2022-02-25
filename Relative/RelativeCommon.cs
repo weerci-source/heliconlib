@@ -13,26 +13,43 @@ namespace Relative
     {
 
         /// <summary>
-        /// Определяет мутированные аллели
+        /// Определяет есть ли мутированные аллели у ребенка и родителей
         /// </summary>
         /// <param name="child">Локус ребенка</param>
         /// <param name="parents">Локусы родителей</param>
-        /// <returns></returns>
-        public static List<Allele> HasMutation(IList<Allele> child, List<IList<Allele>> parents)
+        /// <returns>Если находятся мутированные аллели, то возвращается локус ребенка и профили ребенка и родителя отмечаются как мутированные (через dependency property)</returns>
+        public static List<Allele> HasMutCAs(Profile child, List<Profile> parents, Locus locus)
         {
+            var ca = child.Locuses.FirstOrDefault(n=>n.Id == locus.Id).Allelies;
             // Для одного ребенка и одного родителя локусы должны пересекаться, чтобы не иметь мутации
             if (parents.Count() == 1)
-                return parents[0].Intersect(child, new AlleleIdNameComparer()).Count() > 0 ? new List<Allele>() : child.ToList();
+            { 
+                var pa = parents[0].Locuses.FirstOrDefault(n=>n.Id==locus.Id).Allelies;
+                var cpa = pa.Intersect(ca, new AlleleIdNameComparer());
+                if (cpa.Count() > 0)
+                    return new List<Allele>();
+                else
+                {
+                    child.SetValue(WpfExtensions.IsMutationProperty, true);
+                    parents[0].SetValue(WpfExtensions.IsMutationProperty, true);
+                    return ca.ToList();
+                }
+            }
 
-            foreach (var item in parents)
+            foreach (Profile item in parents)
             {
-                var v = child.Intersect(item, new AlleleIdNameComparer());
+                var pa = item.Locuses.FirstOrDefault(n => n.Id == locus.Id).Allelies;
+                var v = ca.Intersect(pa, new AlleleIdNameComparer());
                 if (v.Count() == 0)
-                    return child.ToList();
+                {
+                    child.SetValue(WpfExtensions.IsMutationProperty, true);
+                    item.SetValue(WpfExtensions.IsMutationProperty, true);
+                    return ca.ToList();
+                }
             }
 
             // Если у ребенка есть аллели, которых нет у обоих родителей - это мутированные аллели
-            return Locus.MinusAllelies(new List<IList<Allele>> { child }, parents);
+            return Locus.MinusAllelies(new List<IList<Allele>> { ca }, new List<IList<Allele>>(parents.SelectMany(n => n.Locuses).Select(n => n.Allelies)));
         }
 
         /// <summary>

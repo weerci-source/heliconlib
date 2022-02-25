@@ -116,9 +116,7 @@ namespace Relative
                     Debug.WriteLine("Частоты родителя: " + row.First.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
-                    IEnumerable<Allele> mut = RelativeCommon.HasMutation(
-                        row.Zero, 
-                        new List<IList<Allele>> { row.First });
+                    IEnumerable<Allele> mut = RelativeCommon.HasMutCAs(profiles[0], new List<Profile> { profiles[1] }, item);
 
                     row.IsMutant = mut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
@@ -196,23 +194,30 @@ namespace Relative
         public override void Report(ComputeTable ct)
         {
             if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            {
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
-            else
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name));
+                return;
+            };
+
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.LR)
             {
-                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this))?
-                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.report_ca_lr)?
+                                   .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                                   .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                                   .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                                   .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                return;
             }
+            
         }
+        
         /// <summary>
         /// Ребенок и один предполагаемый родитель, прямой метод расчета
         /// </summary>

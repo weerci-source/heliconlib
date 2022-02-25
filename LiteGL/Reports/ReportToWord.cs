@@ -61,25 +61,37 @@ namespace LiteGL.Reports
         /// </summary>
         public const string D_1RES = @"\u9570\'a6"; //2562
         /// <summary>
-        /// Место в документе, куда будет вставлятся обратная гипотеза
-        /// </summary>
-        public const string D_INVERS = @"\u9577\'a6"; //2569
-        /// <summary>
         /// Место в документе, куда будет вставлятся первое предполагаемое лицо
         /// </summary>
         public const string D_P1 = @"\u9571\'a6"; //2563
+        /// <summary>
+        /// Первый профиль
+        /// </summary>
+        public const string D_PROFILE_1 = D_P1;
         /// <summary>
         /// Место в документе, куда будет вставлятся второе предполагаемое лицо
         /// </summary>
         public const string D_P2 = @"\u9572\'54"; //2564
         /// <summary>
+        /// Второй профиль
+        /// </summary>
+        public const string D_PROFILE_2 = D_P2;
+        /// <summary>
         /// Место в документе, куда будет вставлятся известное лицо
         /// </summary>
         public const string D_KNOWN = @"\u9573\'54"; //2565
         /// <summary>
+        /// Третий профиль
+        /// </summary>
+        public const string D_PROFILE_3 = D_KNOWN;
+        /// <summary>
         /// Место в документе, куда будет вставлятся смесь
         /// </summary>
         public const string D_SMES = @"\u9574\'54"; //2566
+        /// <summary>
+        /// Нулевой профиль
+        /// </summary>
+        public const string D_PROFILE_0 = D_SMES;
         /// <summary>
         /// Место в документе, куда будет вставлятся отношение вероятностей
         /// </summary>
@@ -88,6 +100,26 @@ namespace LiteGL.Reports
         /// Место в документе, куда будет вставляться третье предполагаемое лицо
         /// </summary>
         public const string D_P3 = @"\u9576\'a6"; //2568
+        /// <summary>
+        /// Четвертый профиль
+        /// </summary>
+        public const string D_PROFILE_4 = D_P3;
+        /// <summary>
+        /// Место в документе, куда будет вставлятся обратная гипотеза
+        /// </summary>
+        public const string D_INVERS = @"\u9577\'a6"; //2569
+        /// <summary>
+        /// Место в документе, куда будут вставляться мутированные локусы
+        /// </summary>
+        public const string D_MUTANT = @"\u9584\'3f"; // 2520
+        /// <summary>
+        /// Место в документе, куда будет вставляться общее количество локусов
+        /// </summary>
+        public const string D_COUNT_LOCUS_TOTAL = @"\u9505\'3f"; //2521
+        /// <summary>
+        /// Место в документе, куда будет вставляться количество не мутированных локусов
+        /// </summary>
+        public const string D_NOT_MUTANT_COUNT = @"\u9506\'3f"; //2522
 
 
         #region Fields

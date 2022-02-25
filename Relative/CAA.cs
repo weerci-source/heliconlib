@@ -111,8 +111,8 @@ namespace Relative
                     Debug.WriteLine("Родитель_2: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций с первым предполагаемым родителем
-                    IEnumerable<Allele> isMut = RelativeCommon.HasMutation(row.Zero, new List<IList<Allele>> { row.First, row.Second });
- 
+                    IEnumerable<Allele> isMut = RelativeCommon.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
+                    
                     row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
@@ -201,13 +201,27 @@ namespace Relative
 
         public override void Report(ComputeTable ct)
         {
+
+            var areMutant = ct.Items.Where(n => !n.IsMutant);
+            
+            // Общее число расчетных локусов
+            int totalCount = ct.Items.Count() - 2;
+            // Кол-во расчетных локусов без мутаций
+            int countMut = totalCount - areMutant.Count();
+            // Название локусов с мутацией
+            string mutantLocusName = areMutant.Select(n => n.Locus.Name).Aggregate("", (n, next) => n + ", " + next);
+            mutantLocusName = mutantLocusName.Remove(mutantLocusName.Length -1);
+
             if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile.Name)
-                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name)
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
             else
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this))?

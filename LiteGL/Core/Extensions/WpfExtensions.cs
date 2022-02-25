@@ -44,6 +44,7 @@ namespace HLibCore.Extensions
             typeof(WpfExtensions),
             new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender)
         );
+
         public static void SetIsCloseButton(UIElement element, bool value)
         {
             element.SetValue(IsCloseButtonProperty, value);
@@ -51,6 +52,24 @@ namespace HLibCore.Extensions
         public static bool GetIsCloseButton(UIElement element)
         {
             return (bool)element.GetValue(IsCloseButtonProperty);
+        }
+        #endregion
+
+        #region Is mutation property 
+        public static readonly DependencyProperty IsMutationProperty = DependencyProperty.RegisterAttached(
+            "IsMutation",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.AffectsRender)
+        );
+
+        public static void SetIsMutation(UIElement element, bool value)
+        {
+            element.SetValue(IsMutationProperty, value);
+        }
+        public static bool GetIsMutation(UIElement element)
+        {
+            return (bool)element.GetValue(IsMutationProperty);
         }
         #endregion
 

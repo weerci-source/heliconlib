@@ -121,10 +121,7 @@ namespace Relative
                     Debug.WriteLine("Предполагаемый родитель: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка мутаций. Разница аллелей между ребенком и двумя родителями не должна быть больше нуля 
-                    IEnumerable<Allele> isMut = RelativeCommon.HasMutation(
-                        row.Zero,
-                        new List<IList<Allele>> { row.First, row.Second });
-
+                    IEnumerable<Allele> isMut = RelativeCommon.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
 
                     row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
