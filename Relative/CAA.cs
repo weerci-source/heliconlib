@@ -220,9 +220,7 @@ namespace Relative
                     .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
                     .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
                     .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
+                    );
             else
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + ComputeCommon.SelectedOptionsType(this))?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
