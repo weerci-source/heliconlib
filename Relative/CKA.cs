@@ -35,6 +35,7 @@ namespace Relative
             _LR[ComputeFields.First].Caption = PluggersRes.r_known_parent_name;
             _LR[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
             _LR[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
+            _LR[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
             _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, });
 
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
