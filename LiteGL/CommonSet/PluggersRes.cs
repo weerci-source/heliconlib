@@ -110,9 +110,9 @@ namespace LiteGL.CommonSet
         public static string locus_up { get; set; } = "Вверх";
 
         /// <summary>
-        /// Probability of mutation, Вероятность мутации
+        /// Mutation frequency:, Частота мутации:
         /// </summary>
-        public static string locus_dlg_mutant { get; set; } = "Вероятность мутации";
+        public static string locus_dlg_mutant { get; set; } = "Частота мутации:";
 
         /// <summary>
         /// Move down, Вниз
@@ -240,9 +240,9 @@ namespace LiteGL.CommonSet
         public static string message_allele_unique { get; set; } = "Имя аллели должно быть уникально";
 
         /// <summary>
-        /// Name of locus, Имя локуса
+        /// Name of locus:, Имя локуса:
         /// </summary>
-        public static string locus_dlg_name { get; set; } = "Имя локуса";
+        public static string locus_dlg_name { get; set; } = "Имя локуса:";
 
         /// <summary>
         /// The locus name must be unique, Имя локуса должно быть уникально
@@ -300,9 +300,9 @@ namespace LiteGL.CommonSet
         public static string calc_calculation_method { get; set; } = "Метод расчета";
 
         /// <summary>
-        /// Method of calculating the average in mutations:, Метод расчета среднего в мутациях:
+        /// Method for calculating mutation frequencies:, Метод расчета частот мутаций:
         /// </summary>
-        public static string method_calc_avg { get; set; } = "Метод расчета среднего в мутациях:";
+        public static string method_calc_avg { get; set; } = "Метод расчета частот мутаций:";
 
         /// <summary>
         /// Methods of calculation, Методы расчета
@@ -310,9 +310,9 @@ namespace LiteGL.CommonSet
         public static string blend_methods_name { get; set; } = "Методы расчета";
 
         /// <summary>
-        /// Min. frequency, Мин. частота
+        /// Min. Frequency:, Мин. Частота:
         /// </summary>
-        public static string locus_dlg_min_freq { get; set; } = "Мин. частота";
+        public static string locus_dlg_min_freq { get; set; } = "Мин. Частота:";
 
         /// <summary>
         /// Mutations, Мутации

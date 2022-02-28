@@ -42,6 +42,8 @@
                 Text="{x:Static cs:PluggersRes.locus_dlg_name}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBox  
+                Width="140"
+                HorizontalAlignment="Right"
                 Grid.Column="1"
                 x:Name="textBoxLocusName" 
                 Text="{Binding LocusName, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}" 
@@ -51,6 +53,8 @@
                 Text="{x:Static cs:PluggersRes.locus_dlg_min_freq}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBox 
+                Width="140"
+                HorizontalAlignment="Right"
                 Grid.Row="1" 
                 Grid.Column="1" 
                 Text="{Binding MinFreq, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True }" 
@@ -71,7 +75,8 @@
                 Grid.RowSpan="2">
                 <TextBox 
                     Text="{Binding Mutant, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True, StringFormat={}{0:#.###}}" 
-                    Width="100"
+                    Width="140"
+                
                     Margin="0 6 0 0"
                     Template="{StaticResource TextBoxWithError}" RenderTransformOrigin="0.497,0.222"/>
                 <TextBlock
