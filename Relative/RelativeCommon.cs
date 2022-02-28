@@ -77,10 +77,14 @@ namespace Relative
                         return nL;
                     })
                 ));
-            var locuses = locProfile.GroupBy(n => n, new LocusIdNameComparer());
+            IEnumerable<IGrouping<Locus, Locus>> locuses = locProfile.GroupBy(n => n, new LocusIdNameComparer());
+            int maxInGroup = locuses.Max(n => n.Count());
 
             foreach (IGrouping<Locus, Locus> p in locuses)
             {
+                if (p.Count() < maxInGroup)
+                    continue;
+                
                 int cntAllele = p.SelectMany(n => n.Allelies).Distinct(new AlleleIdNameComparer()).Count();
 
                 // Количество различных аллелей в одном локусе для всех профилей не должно быть более 4
