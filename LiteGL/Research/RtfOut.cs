@@ -167,6 +167,7 @@ namespace LiteGL.Research
 
         #endregion
 
+
         /// <summary>
         /// Переданное число возвращает в формате точки с запятой и со степенью
         /// </summary>

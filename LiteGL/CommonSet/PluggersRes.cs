@@ -755,9 +755,9 @@ namespace LiteGL.CommonSet
         public static string error_locus_analitics_5 { get; set; } = "Родители в локусе {0} должны быть гетерозиготеными.";
 
         /// <summary>
-        /// The alleles of the child at the locus {0} cannot completely coincide with the alleles of the parent., Аллели ребенка в локусе {0} не могут полностью совпадать с аллелями родителя.
+        /// The locus {0} contains four different alleles. In this case, the alleles of the child {1} cannot coincide with the alleles of the parent {2}., Локус {0} содержит четыре разных аллеля. В этом случае аллели ребенка {1} не могут совпадать с аллелями родителя {2}.
         /// </summary>
-        public static string error_locus_analitics_6 { get; set; } = "Аллели ребенка в локусе {0} не могут полностью совпадать с аллелями родителя.";
+        public static string error_locus_analitics_6 { get; set; } = "Локус {0} содержит четыре разных аллеля. В этом случае аллели ребенка {1} не могут совпадать с аллелями родителя {2}.";
 
         /// <summary>
         /// The genotypes of the parents must contain alleles of each of the children, Генотипы родителей должны содержать аллели каждого из детей

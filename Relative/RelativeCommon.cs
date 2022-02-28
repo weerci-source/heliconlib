@@ -110,7 +110,7 @@ namespace Relative
 
                 List<Locus> parent = new List<Locus>();
                 // Генотипы родителей должны совпадать с генотипами ребенка
-                if (_childConsistOfParents(cm, parent, p, res))
+                if (!_childConsistOfParents(cm, parent, p, res))
                 {
                     Debug.WriteLine(res.LastOrDefault());
                     continue;
@@ -123,6 +123,13 @@ namespace Relative
             return res;
         }
 
+        /// <summary>
+        /// Определяет, содержится ли генотипы детей в генотипах родителей
+        /// </summary>
+        /// <param name="parents">Родители детей</param>
+        /// <param name="children">Дети родителей</param>
+        /// <param name="list">Список, в который добавляется информация о генотипах детей, не содежащихся в генотипе родителей</param>
+        /// <returns>True - если генотипы детей содержаться в генотипе родителя, False - не содержаться</returns>
         public static bool ConsistOfParent(IList<Locus> parents, IList<Locus> children, List<string> list)
         {
             if (parents == null || children == null)
@@ -312,9 +319,12 @@ namespace Relative
                             if (Locus.IsGM(parent[0].Allelies))
                                 res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
 
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
+                            var v = Locus.GetEqualDiffLocus(parent[0], new List<Locus> { p.ElementAt(0), p.ElementAt(1) });
                             if (v.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6,
+                                    p.Key.Name,
+                                    v.Item1.Select(n=>((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n,next) => $"'{n}' '{next}'"),
+                                    ((Profile)parent[0].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
                             Debug.WriteLine(res.LastOrDefault());
                         }
                         break;
@@ -324,9 +334,12 @@ namespace Relative
                             if (Locus.IsGM(parent[0].Allelies))
                                 res.Add(string.Format(PluggersRes.error_locus_analitics_4, p.Key.Name));
 
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
+                            var v = Locus.GetEqualDiffLocus(parent[0], new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) });
                             if (v.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6,
+                                    p.Key.Name,
+                                    v.Item1.Select(n => ((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"'{n}' '{next}'"),
+                                    ((Profile)parent[0].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
                             Debug.WriteLine(res.LastOrDefault());
                         }
                         break;
@@ -338,10 +351,19 @@ namespace Relative
                             if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
                                 res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
 
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
-                            var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies, p.ElementAt(2).Allelies });
-                            if (v.Item1.Count > 0 || v1.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                            var v = Locus.GetEqualDiffLocus(parent[0], new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) });
+                            var v1 = Locus.GetEqualDiffLocus(parent[1], new List<Locus> { p.ElementAt(0), p.ElementAt(1), p.ElementAt(2) });
+                            if (v.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6,
+                                    p.Key.Name,
+                                    v.Item1.Select(n => ((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"'{n}' '{next}'"),
+                                    ((Profile)parent[0].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
+
+                            if (v1.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6,
+                                    p.Key.Name,
+                                    v1.Item1.Select(n => ((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"'{n}' '{next}'"),
+                                    ((Profile)parent[1].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
                             Debug.WriteLine(res.LastOrDefault());
                         }
                         break;
@@ -353,10 +375,18 @@ namespace Relative
                             if (Locus.IsGM(parent[0].Allelies) || Locus.IsGM(parent[1].Allelies))
                                 res.Add(string.Format(PluggersRes.error_locus_analitics_5, p.Key.Name));
 
-                            var v = Locus.GetEqualDiffLocusEx(parent[0].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
-                            var v1 = Locus.GetEqualDiffLocusEx(parent[1].Allelies, new List<IList<Allele>> { p.ElementAt(0).Allelies, p.ElementAt(1).Allelies });
-                            if (v.Item1.Count > 0 || v1.Item1.Count > 0)
-                                res.Add(string.Format(PluggersRes.error_locus_analitics_6, p.Key.Name));
+                            var v = Locus.GetEqualDiffLocus(parent[0], new List<Locus> { p.ElementAt(0), p.ElementAt(1) });
+                            var v1 = Locus.GetEqualDiffLocus(parent[1], new List<Locus> { p.ElementAt(0), p.ElementAt(1) });
+                            if (v.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6,
+                                    p.Key.Name,
+                                    v.Item1.Select(n => ((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"{n} {next}"),
+                                    ((Profile)parent[0].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
+                            if (v1.Item1.Count > 0)
+                                res.Add(string.Format(PluggersRes.error_locus_analitics_6,
+                                    p.Key.Name,
+                                    v1.Item1.Select(n => ((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"{n} {next}"),
+                                    ((Profile)parent[1].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
                             Debug.WriteLine(res.LastOrDefault());
                         }
                         break;

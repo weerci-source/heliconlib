@@ -231,8 +231,7 @@ namespace Relative
                 case 1:
                     {
                         Allele a = gm.ElementAt(0).ElementAt(0); // Гомозиготный аллель
-                        Allele b = Locus.GetUniqueAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third }
-                            .Where(n => n.Count() > 1).SelectMany(n => n));
+                        Allele b = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second}, new List<IList<Allele>> { row.Third}).FirstOrDefault();
 
                         row.DirectFormula = ComputeOut.P_GT(a, b, out double res);
                         row.DirectResult = res;
