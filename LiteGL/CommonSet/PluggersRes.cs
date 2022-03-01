@@ -110,11 +110,6 @@ namespace LiteGL.CommonSet
         public static string locus_up { get; set; } = "Вверх";
 
         /// <summary>
-        /// Mutation frequency:, Частота мутации:
-        /// </summary>
-        public static string locus_dlg_mutant { get; set; } = "Частота мутации:";
-
-        /// <summary>
         /// Move down, Вниз
         /// </summary>
         public static string locus_down { get; set; } = "Вниз";
@@ -240,14 +235,14 @@ namespace LiteGL.CommonSet
         public static string message_allele_unique { get; set; } = "Имя аллели должно быть уникально";
 
         /// <summary>
-        /// Name of locus:, Имя локуса:
-        /// </summary>
-        public static string locus_dlg_name { get; set; } = "Имя локуса:";
-
-        /// <summary>
         /// The locus name must be unique, Имя локуса должно быть уникально
         /// </summary>
         public static string message_locus_unique { get; set; } = "Имя локуса должно быть уникально";
+
+        /// <summary>
+        /// Name of locus:, Имя локуса:
+        /// </summary>
+        public static string locus_dlg_name { get; set; } = "Имя локуса:";
 
         /// <summary>
         /// The number of decimal places displayed:, Количество отображаемых знаков после запятой:
@@ -725,6 +720,11 @@ namespace LiteGL.CommonSet
         public static string exception_min_freq { get; set; } = "Частота встречаемости не может быть больше 1";
 
         /// <summary>
+        /// Mutation frequency:, Частота мутации:
+        /// </summary>
+        public static string locus_dlg_mutant { get; set; } = "Частота мутации:";
+
+        /// <summary>
         /// The number of mutations in locuses exceeds the specified limit, Число мутаций в локусах превышает заданный предел
         /// </summary>
         public static string error_count_mutation { get; set; } = "Число мутаций в локусах превышает заданный предел";
@@ -823,6 +823,41 @@ namespace LiteGL.CommonSet
         /// Two children and one alleged parent (LR), Двое детей и один предполагаемый родитель (LR)
         /// </summary>
         public static string report_cca_lr { get; set; } = "Двое детей и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// Report templates, Шаблоны отчетов
+        /// </summary>
+        public static string settings_temp_tempname { get; set; } = "Шаблоны отчетов";
+
+        /// <summary>
+        /// Direct identification, Прямая идентификация
+        /// </summary>
+        public static string settings_temp_direct { get; set; } = "Прямая идентификация";
+
+        /// <summary>
+        /// Kinship, Родство
+        /// </summary>
+        public static string settings_temp_relative { get; set; } = "Родство";
+
+        /// <summary>
+        /// Blends, Смеси
+        /// </summary>
+        public static string settings_temp_blends { get; set; } = "Смеси";
+
+        /// <summary>
+        /// Information cards, Информационные карты
+        /// </summary>
+        public static string settings_temp_cards { get; set; } = "Информационные карты";
+
+        /// <summary>
+        /// 2 persons, 2х Лиц
+        /// </summary>
+        public static string settings_temp_blends2x { get; set; } = "2х Лиц";
+
+        /// <summary>
+        /// 3 persons, 3х Лиц
+        /// </summary>
+        public static string settings_temp_blends3x { get; set; } = "3х Лиц";
 
     }
 }

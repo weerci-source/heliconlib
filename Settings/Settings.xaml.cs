@@ -77,5 +77,6 @@ namespace Settings
                 sm.SetPopulation.Execute(e.AddedItems[0]);
             }
         }
+
     }
 }
