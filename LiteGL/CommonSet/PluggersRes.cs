@@ -1069,5 +1069,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string settings_temp_blend_aau_p { get; set; } = "Смесь 3-х лиц (2 предполагаемых + 1 неизвестное) (P)";
 
+        /// <summary>
+        /// IKL, ИКЛ
+        /// </summary>
+        public static string settings_temp_card_ikl { get; set; } = "ИКЛ";
+
+        /// <summary>
+        /// IK-2, ИК-2
+        /// </summary>
+        public static string settings_temp_card_ik2 { get; set; } = "ИК-2";
+
+        /// <summary>
+        /// 2DNA, 2ДНК
+        /// </summary>
+        public static string settings_temp_card_dna { get; set; } = "2ДНК";
+
     }
 }
