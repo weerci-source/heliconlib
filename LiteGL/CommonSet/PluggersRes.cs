@@ -859,5 +859,75 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string settings_temp_blends3x { get; set; } = "3х Лиц";
 
+        /// <summary>
+        /// 1 alleged, 1 Предполагаемый
+        /// </summary>
+        public static string settings_temp_relative_сa { get; set; } = "1 Предполагаемый";
+
+        /// <summary>
+        /// 2 alleged, 2 Предполагаемых
+        /// </summary>
+        public static string settings_temp_relative_caa { get; set; } = "2 Предполагаемых";
+
+        /// <summary>
+        /// Known and alleged, Известный и предполагаемый
+        /// </summary>
+        public static string settings_temp_relative_cka { get; set; } = "Известный и предполагаемый";
+
+        /// <summary>
+        /// Direct Identification (P), Прямая идентификация (P)
+        /// </summary>
+        public static string settings_temp_relative_d_p { get; set; } = "Прямая идентификация (P)";
+
+        /// <summary>
+        /// Direct Identification (LR), Прямая идентификация (LR)
+        /// </summary>
+        public static string settings_temp_relative_d_lr { get; set; } = "Прямая идентификация (LR)";
+
+        /// <summary>
+        /// Direct Identification (PP), Прямая идентификация (PP)
+        /// </summary>
+        public static string settings_temp_relative_d_pp { get; set; } = "Прямая идентификация (PP)";
+
+        /// <summary>
+        /// Child and one alleged parent (P), Ребенок и один предполагаемый родитель (P)
+        /// </summary>
+        public static string settings_temp_relative_ca_p { get; set; } = "Ребенок и один предполагаемый родитель (P)";
+
+        /// <summary>
+        /// Child and one alleged parent (LR), Ребенок и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string settings_temp_relative_ca_lr { get; set; } = "Ребенок и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// Child and one alleged parent (PP), Ребенок и один предполагаемый родитель (PP)
+        /// </summary>
+        public static string settings_temp_relative_ca_pp { get; set; } = "Ребенок и один предполагаемый родитель (PP)";
+
+        /// <summary>
+        /// A child with a mutation and one alleged parent (LR), Ребенок с мутацией и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string settings_temp_relative_ca_mut_lr { get; set; } = "Ребенок с мутацией и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// Two children and one alleged parent (P), Двое детей и один предполагаемый родитель (P)
+        /// </summary>
+        public static string settings_temp_relative_cca_p { get; set; } = "Двое детей и один предполагаемый родитель (P)";
+
+        /// <summary>
+        /// Two children and one alleged parent (LR), Двое детей и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string settings_temp_relative_cca_lr { get; set; } = "Двое детей и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// Three children and one alleged parent (P), Трое детей и один предполагаемый родитель (P)
+        /// </summary>
+        public static string settings_temp_relative_ccca_p { get; set; } = "Трое детей и один предполагаемый родитель (P)";
+
+        /// <summary>
+        /// Three children and one alleged parent (LR), Трое детей и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string settings_temp_relative_ccca_lr { get; set; } = "Трое детей и один предполагаемый родитель (LR)";
+
     }
 }

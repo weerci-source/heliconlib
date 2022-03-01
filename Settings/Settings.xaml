@@ -13,7 +13,8 @@
     Help="settings_interface_id.html"
     xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
     ext:WpfExtensions.WithParent="540"
-    ext:WpfExtensions.HeightParent="320"
+    xmlns:conv ="clr-namespace:Settings.Converters"
+    ext:WpfExtensions.HeightParent="360"
     mc:Ignorable="d" 
     Background="White"
     xmlns:cmn="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
@@ -58,6 +59,13 @@
             <Setter Property="Width" Value="120"/>
             <Setter Property="Margin" Value="5,0"/>
         </Style>
+        <Storyboard x:Key="OpenMenu">
+            <ThicknessAnimation Storyboard.TargetProperty="Margin" From="-233,0,0,0" To="0,0,0,0" DecelerationRatio="0.9" Duration="0:0:0.5"/>
+        </Storyboard>
+        <Storyboard x:Key="CloseMenu">
+            <ThicknessAnimation Storyboard.TargetProperty="Margin" From="0,0,0,0" To="-233,0,0,0" DecelerationRatio="0.9" Duration="0:0:0.5"/>
+        </Storyboard>
+        <conv:TemplateVisible x:Key="templateVisible"/>
     </UserControl.Resources>
     <Grid>
         <TabControl 
@@ -357,104 +365,155 @@
             </TabItem>
             <TabItem Name="pwReport" Header="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_TemplateReport}">
                 <TabItem.Content>
-                    <Grid Margin="2,0,6,0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="150"/>
-                            <ColumnDefinition Width="2"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="18"/>
-                            <RowDefinition Height="*"/>
-                        </Grid.RowDefinitions>
-                        <Border Grid.RowSpan="2" Style="{StaticResource BorderForWindow}" Margin="1,3,3,2">
-                            <StackPanel>
-                                <TextBlock 
+                    <Grid Margin="2,0,0,0">
+                        <StackPanel
+                            x:Name="spTree"
+                            Panel.ZIndex="2" 
+                            Height="288" Width="240"
+                            Margin="0 0 0 0 "
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Left" VerticalAlignment="Top"
+                            Tag="1"
+                            Background="White">
+                            <Button 
+                                Panel.ZIndex="3" 
+                                x:Name="btnShowClose" 
+                                VerticalAlignment="Top"
+                                Margin="0 6 -480 0"
+                                Width="20" Height="20" 
+                                ToolTip="Open Menu">
+                                <Image Source="/LiteGL;Component/img/SyncArrow_32.png" />
+                            </Button>
+                            <Border Style="{StaticResource BorderForWindow}" 
+                                    Margin="1,3, 0,2"
+                                    Padding="0 2 8 0">
+                                <StackPanel
+                                    Orientation="Vertical">
+                                    <TextBlock 
                                     Margin="5 0"
                                     Text="{x:Static cmn:PluggersRes.settings_temp_tempname}"/>
-                                <TreeView
+                                    <TreeView
                                         x:Name="tvTemplates"
+                                        SelectedItemChanged="tvTemplates_SelectedItemChanged"
                                         Grid.Row="1"
+                                        Width="230"
                                         BorderThickness="0">
-                                    <TreeView.Template>
-                                        <ControlTemplate TargetType="TreeView">
-                                            <Border BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}"
-                                                SnapsToDevicePixels="true">
-                                                <ItemsPresenter/>
-                                            </Border>
-                                        </ControlTemplate>
-                                        <ControlTemplate TargetType="TreeViewItem">
-                                            <Border BorderBrush="{TemplateBinding BorderBrush}"
-                                                BorderThickness="{TemplateBinding BorderThickness}"
-                                                SnapsToDevicePixels="true">
-                                                <ItemsPresenter/>
-                                            </Border>
-                                        </ControlTemplate>
-                                    </TreeView.Template>
-                                    <TreeViewItem Header="{x:Static cmn:PluggersRes.settings_temp_direct}"/>
-                                    <TreeViewItem Header="{x:Static cmn:PluggersRes.settings_temp_relative}">
-                                        <TreeViewItem Header="{x:Static cmn:PluggersRes.calc_parents}"/>
-                                        <TreeViewItem Header="{x:Static cmn:PluggersRes.calc_progenitors}"/>
-                                        <TreeViewItem Header="{x:Static cmn:PluggersRes.calc_siblings}"/>
-                                    </TreeViewItem>
-                                    <TreeViewItem Header="{x:Static cmn:PluggersRes.settings_temp_blends}">
-                                        <TreeViewItem Header="{x:Static cmn:PluggersRes.settings_temp_blends2x}"/>
-                                        <TreeViewItem Header="{x:Static cmn:PluggersRes.settings_temp_blends3x}"/>
-                                    </TreeViewItem>
-                                    <TreeViewItem Header="{x:Static cmn:PluggersRes.settings_temp_cards}"/>
-                                </TreeView>
-                            </StackPanel>
-                        </Border>
-                        <Border Grid.Column="2" Grid.RowSpan="2" Style="{StaticResource BorderForWindow}" Margin="1,3,-4,2">
-                            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
-                                <ScrollViewer.Resources>
-                                    <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
-                                </ScrollViewer.Resources>
-                                <Grid Margin="2,0,6,0">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="25"/>
-                                        <RowDefinition Height="25"/>
-                                        <RowDefinition Height="290"/>
-                                        <RowDefinition Height="200"/>
-                                        <RowDefinition Height="100"/>
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="153"/>
-                                        <ColumnDefinition />
-                                    </Grid.ColumnDefinitions>
+                                        <TreeView.Template>
+                                            <ControlTemplate TargetType="TreeView">
+                                                <Border BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    SnapsToDevicePixels="true">
+                                                    <ItemsPresenter/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </TreeView.Template>
+                                        <TreeViewItem 
+                                            x:Name="tviDirect"
+                                            Header="{x:Static cmn:PluggersRes.settings_temp_direct}"/>
+                                        <TreeViewItem 
+                                            IsExpanded="True"
+                                            Header="{x:Static cmn:PluggersRes.settings_temp_relative}">
+                                            <TreeViewItem 
+                                                IsExpanded="True"
+                                                Header="{x:Static cmn:PluggersRes.calc_parents}">
+                                                <TreeViewItem 
+                                                    x:Name="tviCA"
+                                                    Header="{x:Static cmn:PluggersRes.settings_temp_relative_сa}"/>
+                                                <TreeViewItem 
+                                                    x:Name="tviCAA"
+                                                    Header="{x:Static cmn:PluggersRes.settings_temp_relative_caa}"/>
+                                                <TreeViewItem 
+                                                    x:Name="tviCKA"
+                                                    Header="{x:Static cmn:PluggersRes.settings_temp_relative_cka}"/>
+                                            </TreeViewItem>
+                                            <TreeViewItem 
+                                                x:Name="tviProgenitors"
+                                                Header="{x:Static cmn:PluggersRes.calc_progenitors}"/>
+                                            <TreeViewItem 
+                                                x:Name="tviSiblings"
+                                                Header="{x:Static cmn:PluggersRes.calc_siblings}"/>
+                                        </TreeViewItem>
+                                        <TreeViewItem 
+                                            IsExpanded="True"
+                                            Header="{x:Static cmn:PluggersRes.settings_temp_blends}">
+                                            <TreeViewItem 
+                                                x:Name="tviBlend2"
+                                                Header="{x:Static cmn:PluggersRes.settings_temp_blends2x}"/>
+                                            <TreeViewItem 
+                                                x:Name="tviBlend3"
+                                                Header="{x:Static cmn:PluggersRes.settings_temp_blends3x}"/>
+                                        </TreeViewItem>
+                                        <TreeViewItem 
+                                            x:Name="tviCards"
+                                            Header="{x:Static cmn:PluggersRes.settings_temp_cards}"/>
+                                    </TreeView>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <Grid Margin="20,4,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="25"/>
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock 
+                                    Margin="10 0"
+                                    FontWeight="SemiBold"
+                                    VerticalAlignment="Center"
+                                    Text="{Binding ElementName=tvTemplates, Path=SelectedItem.Header}"/>
+                            <StackPanel
+                                Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviDirect}"
+                                Grid.Row="1"
+                                Margin="10 0 0 0">
+                                <DockPanel 
+                                        Height="25">
                                     <TextBlock 
-                                        Width="170"
-                                        Text="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}" 
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="4,5,0,4" 
-                                        Grid.ColumnSpan="2" />
+                                            Width="170"
+                                            Text="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                        <Button x:Name="btnLoadDirW" Margin="1,3" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            CommandParameter="{Binding ElementName=btnLoadDirW, Path=Name}" >
+                                        <Button 
+                                            x:Name="btnLoadDirW" 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadDirW" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShowDirW" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}" 
-                                            CommandParameter="{Binding ElementName=btnShowDirW, Path=Name}" >
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowDirW"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                         <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                        <Button x:Name="btnLoadDirE" Margin="1,3" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            CommandParameter="{Binding ElementName=btnLoadDirE, Path=Name}" >
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadDirE" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
-                                        <Button x:Name="btnShowDirE" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShowDirE, Path=Name}" >
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowDirE" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                     </StackPanel>
+                                </DockPanel>
+                                <DockPanel
+                                        Name="dpGeneTable"
+                                        Height="25">
                                     <TextBlock 
                                         Width="170"
                                         Text="{Binding Source={x:Static cmn:Common.Res}, Path=GeneTable_Title}" 
                                         Grid.Row="1" Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="4,5,0,4" />
+                                        HorizontalAlignment="Left" VerticalAlignment="Center"/>
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="1" Grid.Column="2" Margin="0,0,6,0" >
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
                                         <Button x:Name="btnLoadGeneW" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
@@ -475,348 +534,473 @@
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                     </StackPanel>
-                                    <GroupBox FontSize="12" Foreground="Black" Grid.Row="2" Grid.ColumnSpan="3" >
-                                        <GroupBox.Header>
-                                            <TextBlock 
-                                        Text="{Binding Source={x:Static cmn:Common.Res}, Path=CognationWindow_Title}" 
-                                        FontWeight="SemiBold"/>
-                                        </GroupBox.Header>
-                                        <Grid >
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="32"/>
-                                                <RowDefinition Height="32"/>
-                                                <RowDefinition Height="25"/>
-                                                <RowDefinition Height="25"/>
-                                            </Grid.RowDefinitions>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="320"/>
-                                                <ColumnDefinition />
-                                            </Grid.ColumnDefinitions>
-                                            <TextBlock 
-                                        TextWrapping="Wrap" 
-                                        Text="{Binding Source={x:Static cmn:Common.Res}, Path=CognationPresenter_MethodOneParent}" 
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="1" Height="25"  >
-                                                <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                                <Button x:Name="btnLoad_CH_1S_PR_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CH_1S_PR_W, Path=Name}" Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button x:Name="btnShow_CH_1S_PR_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CH_1S_PR_W, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="1" 
-                                        Text="{x:Static cmn:PluggersRes.report_ca_lr}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="1" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel
+                                Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCA}"
+                                Grid.Row="1"
+                                Margin="10 0 0 0">
+                                <DockPanel 
+                                        Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_p}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CA_LR"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CA_LR, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CA_LR"  
+                                            CommandParameter="btnLoadCAP" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CA_LR, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="2" 
-                                        Text="{x:Static cmn:PluggersRes.report_ca_mutation}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="2" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                            CommandParameter="btnShowCAP" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                        Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_lr}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CA_MUT"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CA_MUT, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CA_MUT"  
+                                            CommandParameter="btnLoadCAP_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CA_MUT, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="3" 
-                                        TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=CognationPresenter_MethodTwoTwoProspective}" 
-                                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="3" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" HorizontalAlignment="Right" Height="25"  >
-                                                <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                                <Button x:Name="btnLoad_2S_PR_W"  Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_2S_PR_W, Path=Name}" Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button x:Name="btnShow_2S_PR_W"  Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_2S_PR_W, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="4" 
-                                        Text="{x:Static cmn:PluggersRes.report_caa_mut}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="4" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                            CommandParameter="btnShowCAP_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25"
+                                    IsEnabled="False">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_pp}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CAA_MUT"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CAA_MUT, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CAA_MUT"  
+                                            CommandParameter="btnLoadCAP_PP"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CAA_MUT, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock  
-                                        Grid.Row="5" 
-                                        TextWrapping="Wrap" Text="{Binding Source={x:Static cmn:Common.Res}, Path=CognationPresenter_MethodOneKnownPresumed}"
-                                        HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0" />
-                                            <StackPanel 
-                                        Grid.Row="5" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" HorizontalAlignment="Right" Height="25"  >
-                                                <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
-                                                <Button x:Name="btnLoad_1KN_1S_PR_W" Command="{Binding LoadReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_1KN_1S_PR_W, Path=Name}" Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button x:Name="btnShow_1KN_1S_PR_W" Margin="1,3" Command="{Binding ShowReportCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_1KN_1S_PR_W, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="6" 
-                                        Width="360"
-                                        TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.report_cka_mut}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="6" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                            CommandParameter="btnShowCAP_PP"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_mut_lr}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CKA_MUT"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CKA_MUT, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CKA_MUT"  
+                                            CommandParameter="btnLoadCA_MUT_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CKA_MUT, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="7" 
-                                        TextWrapping="Wrap"
-                                        Width="370"
-                                        Text="{x:Static cmn:PluggersRes.report_cka_mut1}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="7" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                            CommandParameter="btnShowCA_MUT_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25"
+                                    IsEnabled="False">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cca_p}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CKA_MUT1"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CKA_MUT1, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CKA_MUT1"  
+                                            CommandParameter="btnLoadCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CKA_MUT1, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="8" 
-                                        TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.report_cca_lr}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="8" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                            CommandParameter="btnShowCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cca_lr}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CCA_LR"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CCA_LR, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CCA_LR"  
+                                            CommandParameter="btnLoadCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CCA_LR, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-
-                                            <TextBlock 
-                                        Grid.Row="9" 
-                                        TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.report_ccca_lr}" 
-                                        Grid.ColumnSpan="2"
-                                        HorizontalAlignment="Left" 
-                                        VerticalAlignment="Center" 
-                                        Margin="10,0" />
-                                            <StackPanel
-                                        Grid.Row="9" 
-                                        Grid.Column="1" 
-                                        Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Height="25"  >
-                                                <TextBlock 
-                                            Text="Word" 
+                                            CommandParameter="btnShowCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25"
+                                    IsEnabled="False">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccca_p}" 
+                                            HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
-                                            Margin="3,0" />
-                                                <Button 
-                                            x:Name="btnLoad_CCCA_LR"  
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="{Binding ElementName=btnLoad_CCCA_LR, Path=Name}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
-                                            Margin="1,3" >
-                                                    <Image Source="/LiteGL;component/img/add_40x.png" />
-                                                </Button>
-                                                <Button 
-                                            x:Name="btnShow_CCCA_LR"  
+                                            CommandParameter="btnLoadCCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
                                             Margin="1,3" 
                                             Command="{Binding ShowReportCommand}" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}"
-                                            CommandParameter="{Binding ElementName=btnShow_CCCA_LR, Path=Name}" >
-                                                    <Image Source="/LiteGL;component/img/View_32x.png" />
-                                                </Button>
-                                            </StackPanel>
-                                        </Grid>
-                                    </GroupBox>
-                                </Grid>
-                            </ScrollViewer>
-                        </Border>
-
-                        <GridSplitter 
-                            Width="2"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Stretch"
-                            Grid.Column="1" Grid.Row="1" 
-                            Background="Transparent"/>
-
+                                            CommandParameter="btnShowCCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccca_lr}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                            </StackPanel>
+                            <StackPanel
+                                Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCAA}"
+                                Grid.Row="1"
+                                Margin="10 0 0 0">
+                                <DockPanel 
+                                        Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_caa_p}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCAAP" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCAAP" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                        Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_caa_lr}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCAA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCAA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25"
+                                    IsEnabled="False">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_pp}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCAP_PP"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCAP_PP"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_mut_lr}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCA_MUT_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCA_MUT_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25"
+                                    IsEnabled="False">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cca_p}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cca_lr}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25"
+                                    IsEnabled="False">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccca_p}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCCCA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Height="25">
+                                    <TextBlock 
+                                            Width="400"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccca_lr}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadCCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Margin="1,3" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowCCCA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                            </StackPanel>
+                        </Grid>
                     </Grid>
                 </TabItem.Content>
             </TabItem>
