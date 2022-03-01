@@ -949,5 +949,90 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string settings_temp_relative_cccka_p { get; set; } = "Трое детей, один известный и один предполагаемый родитель (P)";
 
+        /// <summary>
+        /// The child, the grandparent and the verifiable parent of the child (P), Ребенок, бабушка (дедушка) и проверяемый родитель ребенка (P)
+        /// </summary>
+        public static string settings_temp_relative_cpa_p { get; set; } = "Ребенок, бабушка (дедушка) и проверяемый родитель ребенка (P)";
+
+        /// <summary>
+        /// A child, one known parent, a grandparent and a verifiable parent of a child (P), Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка (P)
+        /// </summary>
+        public static string settings_temp_relative_ckpa_p { get; set; } = "Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка (P)";
+
+        /// <summary>
+        /// The person being checked and the alleged grandparent (LR), Проверяемое лицо и предполагаемая бабушка (дедушка) (LR)
+        /// </summary>
+        public static string settings_temp_relative_cp_lr { get; set; } = "Проверяемое лицо и предполагаемая бабушка (дедушка) (LR)";
+
+        /// <summary>
+        /// The person being checked, the alleged grandparents (LR), Проверяемое лицо, предполагаемые бабушка и дедушка (LR)
+        /// </summary>
+        public static string settings_temp_relative_cpp_lr { get; set; } = "Проверяемое лицо, предполагаемые бабушка и дедушка (LR)";
+
+        /// <summary>
+        /// The person being checked, the alleged parent and the alleged grandparent (LR), Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка) (LR)
+        /// </summary>
+        public static string settings_temp_relative_cap_lr { get; set; } = "Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка) (LR)";
+
+        /// <summary>
+        /// The person being checked, the alleged parent and the alleged grandparents (LR), Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка (LR)
+        /// </summary>
+        public static string settings_temp_relative_capp_lr { get; set; } = "Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка (LR)";
+
+        /// <summary>
+        /// The person being checked and one alleged brother (sister) (LR), Проверяемое лицо и один предполагаемый брат (сестра) (LR)
+        /// </summary>
+        public static string settings_temp_relative_cs_lr { get; set; } = "Проверяемое лицо и один предполагаемый брат (сестра) (LR)";
+
+        /// <summary>
+        /// The person being checked and two alleged brothers (sisters) (LR), Проверяемое лицо и два предполагаемых брата (сестры) (LR)
+        /// </summary>
+        public static string settings_temp_relative_css_lr { get; set; } = "Проверяемое лицо и два предполагаемых брата (сестры) (LR)";
+
+        /// <summary>
+        /// The person being checked, the alleged parent and one alleged brother (sister) (LR), Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра) (LR)
+        /// </summary>
+        public static string settings_temp_relative_cas_lr { get; set; } = "Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра) (LR)";
+
+        /// <summary>
+        /// A blend of 2 persons (2 alleged persons) (P), Смесь 2-х лиц (2 предполагаемых лица) (P)
+        /// </summary>
+        public static string settings_temp_blend_aa_p { get; set; } = "Смесь 2-х лиц (2 предполагаемых лица) (P)";
+
+        /// <summary>
+        /// A child and two aleged ​parents (P), Ребенок и два предполагаемых родителя (P)
+        /// </summary>
+        public static string settings_temp_relative_caa_p { get; set; } = "Ребенок и два предполагаемых родителя (P)";
+
+        /// <summary>
+        /// A child and two aleged ​parents (LR), Ребенок и два предполагаемых родителя (LR)
+        /// </summary>
+        public static string settings_temp_relative_caa_lr { get; set; } = "Ребенок и два предполагаемых родителя (LR)";
+
+        /// <summary>
+        /// A child and two aleged ​parents (PP), Ребенок и два предполагаемых родителя (PP)
+        /// </summary>
+        public static string settings_temp_relative_caa_pp { get; set; } = "Ребенок и два предполагаемых родителя (PP)";
+
+        /// <summary>
+        /// A child with a mutation and two alleged parents (LR), Ребенок с мутацией и два предполагаемых родителя (LR)
+        /// </summary>
+        public static string settings_temp_relative_caa_mut_lr { get; set; } = "Ребенок с мутацией и два предполагаемых родителя (LR)";
+
+        /// <summary>
+        /// Two children and two aleged parents (P), Двое детей и два предполагаемых родителя (P)
+        /// </summary>
+        public static string settings_temp_relative_ccaa_p { get; set; } = "Двое детей и два предполагаемых родителя (P)";
+
+        /// <summary>
+        /// Three children and two prospective parents (P), Трое детей и два предполагаемых родителя (P)
+        /// </summary>
+        public static string settings_temp_relative_cccaa_p { get; set; } = "Трое детей и два предполагаемых родителя (P)";
+
+        /// <summary>
+        /// Child, one known and one alleged parent (P), Ребенок, один известный и один предполагаемый родитель (P)
+        /// </summary>
+        public static string settings_temp_relative_cka_p { get; set; } = "Ребенок, один известный и один предполагаемый родитель (P)";
+
     }
 }
