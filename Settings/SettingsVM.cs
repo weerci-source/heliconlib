@@ -895,6 +895,13 @@ namespace Settings
 
         #region Report
 
+        private string _SelectedTemplate = "";
+        /// <summary>
+        /// Текущий набор шаблонов отчета выбранный в treeview
+        /// </summary>
+        public string SelectedTemplate { get => _SelectedTemplate; set { _SelectedTemplate = value; OnPropertyChanged("SelectedTemplate"); } }
+
+
         /// <summary>
         /// Вызывает диалог выбора файла для загрузки шаблона отчета
         /// </summary>

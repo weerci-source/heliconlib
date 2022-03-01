@@ -1,20 +1,12 @@
 ﻿using HLibCore.Win;
 using LiteGL.CommonSet;
-using System;
-using System.Collections.Generic;
+using Settings.Converters;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Windows.Media.Animation;
 
 namespace Settings
 {
@@ -27,6 +19,24 @@ namespace Settings
         {
             InitializeComponent();
             DataContext = new SettingsVM();
+            btnShowClose.Click += BtnShowClose_Click;
+        }
+
+        private void BtnShowClose_Click(object sender, RoutedEventArgs e)
+        {
+            if (spTree.Tag.ToString() == "1")
+            {
+                Storyboard sb = Resources["CloseMenu"] as Storyboard;
+                sb.Begin(spTree);
+                spTree.Tag = "0";
+            }
+            else
+            {
+                Storyboard sb = Resources["OpenMenu"] as Storyboard;
+                sb.Begin(spTree);
+                spTree.Tag = "1";
+            }
+
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -75,6 +85,32 @@ namespace Settings
             if (DataContext is SettingsVM sm)
             {
                 sm.SetPopulation.Execute(e.AddedItems[0]);
+            }
+        }
+
+        private void tvTemplates_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        {
+            if (DataContext is SettingsVM svm && e.NewValue is TreeViewItem tvi)
+            {
+                switch (tvi.Name)
+                {
+                    case "tviDirect":
+                    case "tviCA":
+                    case "tviCAA":
+                    case "tviCKA":
+                    case "tviProgenitors":
+                    case "tviSiblings":
+                    case "tviBlend2":
+                    case "tviBlend3":
+                    case "tviCards":
+                        Storyboard sb = Resources["CloseMenu"] as Storyboard;
+                        sb.Begin(spTree);
+                        spTree.Tag = "0";
+                        svm.SelectedTemplate = tvi.Name;
+                        break;
+                    default:
+                        break;
+                }
             }
         }
     }
