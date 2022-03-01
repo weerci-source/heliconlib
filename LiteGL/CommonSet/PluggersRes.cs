@@ -1034,5 +1034,40 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string settings_temp_relative_cka_p { get; set; } = "Ребенок, один известный и один предполагаемый родитель (P)";
 
+        /// <summary>
+        /// A blend of 3 persons (3 alleged persons) (P), Смесь 3-х лиц (3 предполагаемых лица) (P)
+        /// </summary>
+        public static string settings_temp_blend_aaa_p { get; set; } = "Смесь 3-х лиц (3 предполагаемых лица) (P)";
+
+        /// <summary>
+        /// A blend of 3 persons (3 alleged persons) (LR), Смесь 3-х лиц (3 предполагаемых лица) (LR)
+        /// </summary>
+        public static string settings_temp_blend_aaa_lr { get; set; } = "Смесь 3-х лиц (3 предполагаемых лица) (LR)";
+
+        /// <summary>
+        /// A mixture of 3 persons (1 known + 2 assumed) (P), Смесь 3-х лиц (1 известное + 2 предполагаемых) (P)
+        /// </summary>
+        public static string settings_temp_blend_kaa_p { get; set; } = "Смесь 3-х лиц (1 известное + 2 предполагаемых) (P)";
+
+        /// <summary>
+        /// A mixture of 3 persons (1 known + 2 assumed) (LR), Смесь 3-х лиц (1 известное + 2 предполагаемых) (LR)
+        /// </summary>
+        public static string settings_temp_blend_kaa_lr { get; set; } = "Смесь 3-х лиц (1 известное + 2 предполагаемых) (LR)";
+
+        /// <summary>
+        /// A blend of 3 persons (1 known + 1 assumed + 1 unknown) (P), Смесь 3-х лиц (1 известное + 1 предполагаемое + 1 неизвестное) (P)
+        /// </summary>
+        public static string settings_temp_blend_kau_p { get; set; } = "Смесь 3-х лиц (1 известное + 1 предполагаемое + 1 неизвестное) (P)";
+
+        /// <summary>
+        /// A blend of 3 persons (1 presumed + 2 unknown) (P), Смесь 3-х лиц (1 предполагаемое + 2 неизвестных) (P)
+        /// </summary>
+        public static string settings_temp_blend_auu_p { get; set; } = "Смесь 3-х лиц (1 предполагаемое + 2 неизвестных) (P)";
+
+        /// <summary>
+        /// A blend of 3 persons (2 assumed + 1 unknown) (P), Смесь 3-х лиц (2 предполагаемых + 1 неизвестное) (P)
+        /// </summary>
+        public static string settings_temp_blend_aau_p { get; set; } = "Смесь 3-х лиц (2 предполагаемых + 1 неизвестное) (P)";
+
     }
 }
