@@ -929,5 +929,25 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string settings_temp_relative_ccca_lr { get; set; } = "Трое детей и один предполагаемый родитель (LR)";
 
+        /// <summary>
+        /// Child with mutation (by aleged parent), one known and one aleged parent (LR), Ребенок с мутацией (по предполагаемому родителю), один известный и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string settings_temp_relative_cka_mut_a_lr { get; set; } = "Ребенок с мутацией (по предполагаемому родителю), один известный и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// A child with a mutation (by known parent), one known and one aleged parent (LR), Ребенок с мутацией (по известному родителю), один известный и один предполагаемый родитель (LR)
+        /// </summary>
+        public static string settings_temp_relative_cka_mut_k_lr { get; set; } = "Ребенок с мутацией (по известному родителю), один известный и один предполагаемый родитель (LR)";
+
+        /// <summary>
+        /// Two children, one known and one alerted parent (P), Двое детей, один известный и один предполагаемый родитель (P)
+        /// </summary>
+        public static string settings_temp_relative_ccka_p { get; set; } = "Двое детей, один известный и один предполагаемый родитель (P)";
+
+        /// <summary>
+        /// Three children, one known and one alerted parent (P), Трое детей, один известный и один предполагаемый родитель (P)
+        /// </summary>
+        public static string settings_temp_relative_cccka_p { get; set; } = "Трое детей, один известный и один предполагаемый родитель (P)";
+
     }
 }
