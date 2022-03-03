@@ -916,7 +916,11 @@ namespace Settings
                     {
                         #region Report for 1.3.x vercion
 
-                        case "btnLoad_CA_LR":
+                        case "btnLoadCA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_ca_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_ca_p, fileName);
+                            break;
+                        case "btnLoadCA_LR":
                             fileName = GetFileName(PluggersRes.report_ca_lr, Common.Settings.FILE_WORD);
                             SaveWordToDb(PluggersRes.report_ca_lr, fileName);
                             break;
@@ -946,6 +950,7 @@ namespace Settings
                             break;
 
                         #endregion
+                        
                         case "btnLoadDirW":
                             fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
                             SaveWordToDb(cs.Settings.ToWord(NC.direct), fileName);
@@ -1090,7 +1095,10 @@ namespace Settings
                         {
                             #region Report fo 1.3.x version
 
-                            case "btnShow_CA_LR":
+                            case "btnShowCA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_p);
+                                break;
+                            case "btnShowCA_LR":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_lr);
                                 break;
                             case "btnShow_CA_MUT":
