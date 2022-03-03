@@ -915,7 +915,10 @@ namespace Settings
                     switch (name)
                     {
                         #region Report for 1.3.x vercion
-
+                        case "btnLoadCA_MUT_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_ca_mut_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_ca_mut_lr, fileName);
+                            break;
                         case "btnLoadCA_P":
                             fileName = GetFileName(PluggersRes.settings_temp_relative_ca_p, Common.Settings.FILE_WORD);
                             SaveWordToDb(PluggersRes.settings_temp_relative_ca_p, fileName);
@@ -1094,7 +1097,9 @@ namespace Settings
                         switch (name)
                         {
                             #region Report fo 1.3.x version
-
+                            case "btnShowCA_MUT_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_mut_lr);
+                                break;
                             case "btnShowCA_P":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_p);
                                 break;

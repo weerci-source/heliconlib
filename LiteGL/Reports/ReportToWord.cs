@@ -111,15 +111,15 @@ namespace LiteGL.Reports
         /// <summary>
         /// Место в документе, куда будут вставляться мутированные локусы
         /// </summary>
-        public const string D_MUTANT = @"\u9584\'3f"; // 2520
+        public const string D_MUTANT = @"\u9554\'2d"; // 2552
         /// <summary>
         /// Место в документе, куда будет вставляться общее количество локусов
         /// </summary>
-        public const string D_COUNT_LOCUS_TOTAL = @"\u9505\'3f"; //2521
+        public const string D_COUNT_LOCUS_TOTAL = @"\u9555\'e3"; //2553
         /// <summary>
         /// Место в документе, куда будет вставляться количество не мутированных локусов
         /// </summary>
-        public const string D_NOT_MUTANT_COUNT = @"\u9506\'3f"; //2522
+        public const string D_NOT_MUTANT_COUNT = @"\u9556\'e3"; //2554
 
 
         #region Fields

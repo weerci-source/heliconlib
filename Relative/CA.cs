@@ -205,6 +205,25 @@ namespace Relative
                 return;
             };
 
+            if (ct.Mutants.Count() > 0)
+            {
+                string mutantLocuses = ct.Mutants.Select(n => n.Locus.Name).Aggregate((n, next) => $"{n} {next}");
+                int totalLocuses = ct.Items.Count() - 2;
+                int notMutantLocuses = totalLocuses - ct.Mutants.Count();
+
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_ca_mut_lr)?
+                                   .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                                   .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                                   .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                                   .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_MUTANT, mutantLocuses)
+                                   .Replace(ReportToWord.D_COUNT_LOCUS_TOTAL, $"{totalLocuses}")
+                                   .Replace(ReportToWord.D_NOT_MUTANT_COUNT, $"{notMutantLocuses}")
+                                   .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                return;
+            }
+
             if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.LR)
             {
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.report_ca_lr)?
