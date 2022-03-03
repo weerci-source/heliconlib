@@ -68,7 +68,7 @@ namespace Relative
                     CorrectData.Pmin(profiles.ToList());
 
                 // Проверка возможности проведения расчета
-                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this) ).Count() != 0)
+                if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -143,7 +143,7 @@ namespace Relative
             }
             catch (Exception e)
             {
-                ct.Reason = new List<string> { e.Message};
+                ct.Reason = new List<string> { e.Message };
             }
         }
 
@@ -190,7 +190,7 @@ namespace Relative
                         row.ReversFormula = $"{row.DirectFormula} * {row.DirectFormula}";
                         row.ReversResult = res * res;
 
-                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0]}, lc.OutFormat.Rtf);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0] }, lc.OutFormat.Rtf);
                     }
                     break;
                 case GenotypeCompareResult.GT_NOT_EQUAL:
@@ -311,15 +311,33 @@ namespace Relative
 
         public override void Report(ComputeTable ct)
         {
-            new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
-                .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+
+                return;
+            }
+
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.LR)
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_cca_lr)?
+                                   .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                                   .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                                   .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                                   .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile?.Name)
+                                   .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                return;
+            }
         }
-      
+
     }
 }
