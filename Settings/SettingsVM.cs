@@ -915,6 +915,23 @@ namespace Settings
                     switch (name)
                     {
                         #region Report for 1.3.x vercion
+
+                        case "btnLoadCAA_MUT_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_caa_mut_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_caa_mut_lr, fileName);
+                            break;
+                        case "btnLoadCAA_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_caa_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_caa_lr, fileName);
+                            break;
+                        case "btnLoadCAA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_caa_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_caa_p, fileName);
+                            break;
+                        case "btnLoadCCCA_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_ccca_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_ccca_lr, fileName);
+                            break;
                         case "btnLoadCCA_LR":
                             fileName = GetFileName(PluggersRes.settings_temp_relative_cca_lr, Common.Settings.FILE_WORD);
                             SaveWordToDb(PluggersRes.settings_temp_relative_cca_lr, fileName);
@@ -1102,6 +1119,18 @@ namespace Settings
                         {
                             #region Report fo 1.3.x version
 
+                            case "btnShowCAA_MUT_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_mut_lr);
+                                break;
+                            case "btnShowCAA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_lr);
+                                break;
+                            case "btnShowCAA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_p);
+                                break;
+                            case "btnShowCCCA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccca_lr);
+                                break;
                             case "btnShowCCA_LR":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cca_lr);
                                 break;

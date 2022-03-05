@@ -205,7 +205,7 @@ namespace Relative
 
         public override void Report(ComputeTable ct)
         {
-            new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
+            new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_ccca_lr)?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                 .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))

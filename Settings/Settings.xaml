@@ -779,14 +779,14 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadCAAP" 
+                                            CommandParameter="btnLoadCAA_P" 
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowCAAP" 
+                                            CommandParameter="btnShowCAA_P" 
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
