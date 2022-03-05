@@ -75,6 +75,7 @@
         </Style>
         <Style x:Key="CaptionTemplate" TargetType="TextBlock">
             <Setter Property="Width" Value="350"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
@@ -899,6 +900,7 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
+                                    IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_cccaa_p}" 
@@ -1326,10 +1328,9 @@
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
                                 <DockPanel 
-                                    IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cs_lr}" 
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aa_p}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1339,14 +1340,14 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadCS_LR" 
+                                            CommandParameter="btnLoadAA_P" 
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowCS_LR" 
+                                            CommandParameter="btnShowAA_P" 
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -1356,7 +1357,7 @@
                                     IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_css_lr}" 
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aa_lr}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1366,25 +1367,24 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadCSS_LR"
+                                            CommandParameter="btnLoadAA_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowCSS_LR"
+                                            CommandParameter="btnShowAA_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
-                                    Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    Style="{StaticResource RowReport}">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_cas_lr}" 
+                                        Text="{x:Static cmn:PluggersRes.settings_temp_blend_ka_p}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1394,14 +1394,69 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadCAS_LR"
+                                            CommandParameter="btnLoadKA_P"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowCAS_LR"
+                                            CommandParameter="btnShowKA_P"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    IsEnabled="False"
+                                    Style="{StaticResource RowReport}">
+                                    <TextBlock 
+                                        TextWrapping="Wrap"
+                                        Text="{x:Static cmn:PluggersRes.settings_temp_blend_ka_lr}" 
+                                        Style="{StaticResource CaptionTemplate}"
+                                        Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadKA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowKA_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Style="{StaticResource RowReport}">
+                                    <TextBlock 
+                                        TextWrapping="Wrap"
+                                        Text="{x:Static cmn:PluggersRes.settings_temp_blend_au_lr}" 
+                                        Style="{StaticResource CaptionTemplate}"
+                                        Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock 
+                                            Text="Word" 
+                                            VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadAU_LR"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowAU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -1439,7 +1494,8 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
-                                        Style="{StaticResource RowReport}">
+                                    IsEnabled="False"
+                                    Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Style="{StaticResource CaptionTemplate}"
                                             Text="{x:Static cmn:PluggersRes.settings_temp_blend_aaa_lr}" 
@@ -1491,6 +1547,7 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
+                                    IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_blend_kaa_lr}" 
@@ -1519,7 +1576,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_kau_p}" 
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_kau_lr}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1529,14 +1586,14 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadKAU_P"
+                                            CommandParameter="btnLoadKAU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowKAU_P"
+                                            CommandParameter="btnShowKAU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -1545,7 +1602,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_auu_p}" 
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_auu_lr}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1555,14 +1612,14 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadAUU_P"
+                                            CommandParameter="btnLoadAUU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowAUU_P"
+                                            CommandParameter="btnShowAUU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -1571,7 +1628,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aau_p}" 
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aau_lr}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1581,14 +1638,14 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadAAU_P"
+                                            CommandParameter="btnLoadAAU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowAAU_P"
+                                            CommandParameter="btnShowAAU_LR"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>

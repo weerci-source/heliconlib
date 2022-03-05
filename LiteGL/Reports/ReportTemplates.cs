@@ -248,6 +248,16 @@ namespace MegaC.Reports
             _ReportToExcel.OpenFromFile(Common.Settings.TEMP_PATH);
         }
 
+        /// <summary>
+        /// В Excel выводится шаблон из базы данных
+        /// </summary>
+        /// <param name="nameReport">Имя шаблона</param>
+        public void ShowExcelReportEx(string name)
+        {
+            SaveExcelTemplateToFile(name);
+            _ReportToExcel.OpenFromFile(Common.Settings.TEMP_PATH);
+        }
+
         #endregion
 
         #region Word reports

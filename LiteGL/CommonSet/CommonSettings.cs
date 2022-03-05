@@ -698,7 +698,7 @@ namespace LiteGL.CommonSet
         #endregion
 
         public string FILE_WORD = "Word files (*.doc, *.docx, *.rtf)|*.doc;*.docx;*.rtf|All files (*.*)|*.*";
-        public string FILE_EXCEL = "Excel files(*.xlt, *.xls, *.xlsx)|*.xlt;*.xls;*.xlsx|All files(*.*)|*.*";
+        public string FILE_EXCEL = "Excel files(*.xlt, *.xls, *.xlsx, *.xlsm)|*.xlt;*.xls;*.xlsx;*.xlsm|All files(*.*)|*.*";
         public string TEMP_PATH => $@"{Path.GetTempPath()}C8450CDD19B746B2BF3ABB20DCBB08D1.lg";
 
 

@@ -19,10 +19,10 @@ namespace Blend
     /// Смесь 2-х лиц (1 известное + 1 предполагаемое) 
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class KnownAlleged : IComputeMethod
+    public class KA : IComputeMethod
     {
 
-        public KnownAlleged()
+        public KA()
         {
             Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
             Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
@@ -130,16 +130,27 @@ namespace Blend
 
         public override void Report(ComputeTable ct)
         {
-            string text = Fb.Dictionary.LoadReportTemplate(Type);
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            { 
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_ka_p)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                    .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+            }
+            else
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_ka_lr)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                    .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
 
-            new ReportToWord().Upload(text
-                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
-                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
-                .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile?.Name)
-                .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
-                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-            );
+            }
         }
     }
 }

@@ -16,15 +16,17 @@ using LiteGL.Data;
 namespace Blend
 {
     /// <summary>
-    /// Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
+    /// Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class TwoAllegedUnknown : IComputeMethod
+    public class AUU : IComputeMethod
     {
-        public TwoAllegedUnknown()
+        public AUU()
         {
             Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
-            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            Fields[ComputeFields.Second].Caption = PluggersRes.blend_unknown_person;
+            Fields[ComputeFields.Second].Enabled = false;
+            Fields[ComputeFields.Second].Width = 0;
             Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
             Fields[ComputeFields.Third].Enabled = false;
             Fields[ComputeFields.Third].Width = 0;
@@ -33,24 +35,24 @@ namespace Blend
             Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
 
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
+            Caption = PluggersRes.b_method_alleged_2_unknown;
+            Type = BlendCommon.Type.b_alleged_unknown_unknown;
+            Ord = BlendCommon.Ord.AUU_ORD;
             ComputeCommon.SetOptions(this, ComputeOptionType.LR);
-            Caption = PluggersRes.b_method_2_alleged_unknown;
-            Type = BlendCommon.Type.b_alleged_alleged_unknown;
-            Profiles = new ObservableCollection<ComputeProfile>
-        {
-            new ComputeProfile{ Caption = PluggersRes.blend_persons},
-            new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-            new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true}
-        };
-            Ord = BlendCommon.Ord.AAU_ORD;
-        }
 
+            Profiles = new ObservableCollection<ComputeProfile>
+            {
+                new ComputeProfile{ Caption = PluggersRes.blend_persons},
+                new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
+                new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
+                new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true},
+            };
+        }
         public override void Compute(ComputeTable ct)
         {
 
             // Проверка возможности проведения расчета
-            if ((ct.Reason = ComputeCommon.CheckBlendReason(this)).Count() != 0)
+            if ((ct.Reason = ComputeCommon.CheckBlendReason(this) ).Count() != 0)
                 return;
 
             ct.Clear();
@@ -72,34 +74,31 @@ namespace Blend
                         continue;
 
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
 
-                    // Расчет ведется только по общим локусам
-                    if (l1 == null || l2 == null)
+                    // Расчет ведется только по общим локсам
+                    if (l1 == null)
                         continue;
 
                     // Генотип предполагаемых лиц должен входить в генотип смеси
                     IEnumerable<string> a_item = item.Allelies.Select(n => n.Name);
                     IEnumerable<string> a1 = l1.Allelies.Select(n => n.Name);
-                    IEnumerable<string> a2 = l2.Allelies.Select(n => n.Name);
-                    if (a1.Except(a_item).Count() > 0 || a2.Except(a_item).Count() > 0)
+                    if (a1.Except(a_item).Count() > 0)
                     {
                         ct.Reason = new List<string> { Common.Res.BlendWindow_Reason5 };
                         return;
                     }
 
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
 
                     ComputeRow cr = new ComputeRow
                     {
                         Locus = item,
                         Zero = item.Allelies.AlleleOrder(),
                         First = l1.Allelies.AlleleOrder(),
-                        Second = l2.Allelies.AlleleOrder(),
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
                     };
 
-                    ResultFormula res = UniCalc.c_known_alleged_unknown(cr);
+                    ResultFormula res = UniCalc.c_known_alleged_alleged(cr);
                     cr.DirectFormula = res.Formula;
                     cr.DirectResult = res.Result;
 
@@ -135,17 +134,13 @@ namespace Blend
                 ct.Reason = new List<string> { e.Message };
             }
         }
-
         public override void Report(ComputeTable ct)
         {
-            string text = Fb.Dictionary.LoadReportTemplate(Type);
-
-            new ReportToWord().Upload(text
+            new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_auu_p)?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                 .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
                 .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
                 .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
                 .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
             );

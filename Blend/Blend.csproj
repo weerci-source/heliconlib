@@ -74,8 +74,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AllagedUnknown.cs" />
-    <Compile Include="Alleged2Unknown.cs" />
+    <Compile Include="AU.cs" />
+    <Compile Include="AUU.cs" />
     <Compile Include="BlendCommon.cs" />
     <Compile Include="BlendMenu.cs" />
     <Compile Include="BlendView.xaml.cs">
@@ -83,9 +83,9 @@
     </Compile>
     <Compile Include="BlendVM.cs" />
     <Compile Include="Direct.cs" />
-    <Compile Include="Known2Alleged.cs" />
-    <Compile Include="KnownAlleged.cs" />
-    <Compile Include="KnownAllegedUnknown.cs" />
+    <Compile Include="KAA.cs" />
+    <Compile Include="KA.cs" />
+    <Compile Include="KAU.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -99,9 +99,9 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="ThreeAlleged.cs" />
-    <Compile Include="TwoAllegedPersons.cs" />
-    <Compile Include="TwoAllegedUnknown.cs" />
+    <Compile Include="AAA.cs" />
+    <Compile Include="AA.cs" />
+    <Compile Include="AAU.cs" />
     <Compile Include="UniBlend.cs" />
     <Compile Include="UniCalc.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">

@@ -1084,5 +1084,45 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string settings_temp_card_dna { get; set; } = "2ДНК";
 
+        /// <summary>
+        /// A blend of 2 persons (2 alleged persons) (LR), Смесь 2-х лиц (2 предполагаемых лица) (LR)
+        /// </summary>
+        public static string settings_temp_blend_aa_lr { get; set; } = "Смесь 2-х лиц (2 предполагаемых лица) (LR)";
+
+        /// <summary>
+        /// A blend of two persons (one known and one alleged persons) (P), Смесь 2-х лиц (одно известное и одно предполагаемое лицо) (P)
+        /// </summary>
+        public static string settings_temp_blend_ka_p { get; set; } = "Смесь 2-х лиц (одно известное и одно предполагаемое лицо) (P)";
+
+        /// <summary>
+        /// A blend of two persons (one known and one alleged persons) (LR), Смесь 2-х лиц (одно известное и одно предполагаемое лицо) (LR)
+        /// </summary>
+        public static string settings_temp_blend_ka_lr { get; set; } = "Смесь 2-х лиц (одно известное и одно предполагаемое лицо) (LR)";
+
+        /// <summary>
+        /// A blend of two persons (one known and one alleged persons) (P), Смесь 2-х лиц (1 предполагаемое + 1 неизвестное) (P)
+        /// </summary>
+        public static string settings_temp_blend_au_p { get; set; } = "Смесь 2-х лиц (1 предполагаемое + 1 неизвестное) (P)";
+
+        /// <summary>
+        /// A blend of two persons (one known and one alleged persons) (LR), Смесь 2-х лиц (1 предполагаемое + 1 неизвестное) (LR)
+        /// </summary>
+        public static string settings_temp_blend_au_lr { get; set; } = "Смесь 2-х лиц (1 предполагаемое + 1 неизвестное) (LR)";
+
+        /// <summary>
+        /// A blend of 3 persons (1 known + 1 assumed + 1 unknown) (LR), Смесь 3-х лиц (1 известное + 1 предполагаемое + 1 неизвестное) (LR)
+        /// </summary>
+        public static string settings_temp_blend_kau_lr { get; set; } = "Смесь 3-х лиц (1 известное + 1 предполагаемое + 1 неизвестное) (LR)";
+
+        /// <summary>
+        /// A blend of 3 persons (1 presumed + 2 unknown) (LR), Смесь 3-х лиц (1 предполагаемое + 2 неизвестных) (LR)
+        /// </summary>
+        public static string settings_temp_blend_auu_lr { get; set; } = "Смесь 3-х лиц (1 предполагаемое + 2 неизвестных) (LR)";
+
+        /// <summary>
+        /// A blend of 3 persons (2 assumed + 1 unknown) (LR), Смесь 3-х лиц (2 предполагаемых + 1 неизвестное) (LR)
+        /// </summary>
+        public static string settings_temp_blend_aau_lr { get; set; } = "Смесь 3-х лиц (2 предполагаемых + 1 неизвестное) (LR)";
+
     }
 }

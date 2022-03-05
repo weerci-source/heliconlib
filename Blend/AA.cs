@@ -10,42 +10,36 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
-using System.Windows;
 using lc = LiteGL.Compute;
 
 namespace Blend
 {
     /// <summary>
-    /// Смесь 3-х лиц: 1 известное + 1 предполагаемое + 1 неизвестное
+    /// Смесь 2-х лиц (2 предполагаемых лица) (P) — [2]
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class KnownAllegedUnknown : IComputeMethod
+    public class AA : IComputeMethod
     {
-
-        public KnownAllegedUnknown()
+        public AA()
         {
-            Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
+            Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
             Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            Fields[ComputeFields.Third].Caption = PluggersRes.blend_unknown_person;
-            Fields[ComputeFields.Third].Enabled = false;
-            Fields[ComputeFields.Third].Width = 0;
-            Fields[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.P });
+            Fields.Hide(new ComputeFields[] {
+                ComputeFields.Third, ComputeFields.Fourth,
+                ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula
+            });
 
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
-            Caption = PluggersRes.b_method_known_alleged_unknown;
-            Type = BlendCommon.Type.b_known_alleged_unknown;
-            Ord = BlendCommon.Ord.KAU_ORD;
-            ComputeCommon.SetOptions(this, ComputeOptionType.LR);
-
+            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
+            Type = BlendCommon.Type.b_allaged_alleged;
+            Caption = PluggersRes.b_method_two_alleged;
             Profiles = new ObservableCollection<ComputeProfile>
             {
-                new ComputeProfile{ Caption = PluggersRes.blend_persons},
-                new ComputeProfile{ Caption = PluggersRes.blend_known_person},
-                new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
-                new ComputeProfile{ Caption = PluggersRes.blend_unknown_person, IsUnknown = true}
+                new ComputeProfile{Caption = PluggersRes.blend_name},
+                new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
+                new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
             };
-
+            Ord = BlendCommon.Ord.AA_ORD;
         }
 
         public override void Compute(ComputeTable ct)
@@ -59,7 +53,7 @@ namespace Blend
             try
             {
                 // Копирование профилей
-                IEnumerable<Profile> profiles = Profiles.Where(n => n.Profile != null).Select(n => new Profile(n.Profile));
+                IEnumerable<Profile> profiles = Profiles.Select(n => new Profile(n.Profile));
 
                 // Правка частот локусов, если выбран расчет по Pmin
                 if (Common.Settings.Pmin)
@@ -79,13 +73,13 @@ namespace Blend
                     if (l1 == null || l2 == null)
                         continue;
 
-                    // Генотип предполагаемых лиц должен входить в генотип смеси
+                    // Генотипы лиц должны составлять генотип смеси
                     IEnumerable<string> a_item = item.Allelies.Select(n => n.Name);
                     IEnumerable<string> a1 = l1.Allelies.Select(n => n.Name);
                     IEnumerable<string> a2 = l2.Allelies.Select(n => n.Name);
-                    if (a1.Except(a_item).Count() > 0 || a2.Except(a_item).Count() > 0)
+                    if (!a_item.OrderBy(n => n).SequenceEqual(a1.Union(a2).OrderBy(n => n)))
                     {
-                        ct.Reason = new List<string> { Common.Res.BlendWindow_Reason5 };
+                        ct.Reason = new List<string> { Common.Res.BlendWindow_Reason4 };
                         return;
                     }
 
@@ -93,22 +87,15 @@ namespace Blend
 
                     ComputeRow cr = new ComputeRow
                     {
-
                         Locus = item,
                         Zero = item.Allelies.AlleleOrder(),
                         First = l1.Allelies.AlleleOrder(),
                         Second = l2.Allelies.AlleleOrder(),
-                        Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf)
-
+                        Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf),
                     };
-
-                    ResultFormula res = UniCalc.c_known_alleged_unknown(cr);
+                    ResultFormula res = UniBlend.Calc(item.Allelies, item.Allelies, 2);
                     cr.DirectFormula = res.Formula;
                     cr.DirectResult = res.Result;
-
-                    res = UniCalc.c_known_alleged_alleged(cr);
-                    cr.ReversFormula = res.Formula;
-                    cr.ReversResult = res.Result;
 
                     ct.Add(cr);
 
@@ -120,37 +107,48 @@ namespace Blend
                 {
                     Locus = new Locus { Name = Common.Res.CompareWindow_Total },
                     DirectResult = ct.Direct,
-                    ReversResult = ct.Reverse,
                     IsTotal = true,
                     obj1 = "Last",
                 });
                 ct.Add(new ComputeRow
                 {
                     Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                    DirectResult = 0,
-                    ReversResult = ct.LR,
+                    DirectResult = ct.InvertDirect,
                     IsTotal = true,
                     obj1 = "Last",
                 });
+
+
             }
             catch (Exception e)
             {
                 ct.Reason = new List<string> { e.Message };
             }
         }
+
         public override void Report(ComputeTable ct)
         {
-            string text = Fb.Dictionary.LoadReportTemplate(Type);
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_aa_p)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+            }
+            else
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_aa_lr)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+            }
 
-            new ReportToWord().Upload(text
-                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
-                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile?.Name)
-                .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
-                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
-            );
         }
     }
 }

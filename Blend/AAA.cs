@@ -19,9 +19,9 @@ namespace Blend
     /// Смесь 3-х лиц: 3 предполагаемых лица
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class ThreeAlleged : IComputeMethod
+    public class AAA : IComputeMethod
     {
-        public ThreeAlleged()
+        public AAA()
         {
             Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
             Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
@@ -137,17 +137,28 @@ namespace Blend
 
         public override void Report(ComputeTable ct)
         {
-            string text = Fb.Dictionary.LoadReportTemplate(Type);
-
-            new ReportToWord().Upload(text
-                .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
-                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
-                .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                .Replace(ReportToWord.D_P3, this.Profiles[3]?.Profile?.Name)
-                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-            );
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_aaa_p)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P3, this.Profiles[3]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+            }
+            else
+            {
+                new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_aaa_lr)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
+                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_P3, this.Profiles[3]?.Profile?.Name)
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+            }
         }
     }
 }

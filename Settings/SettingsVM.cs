@@ -916,6 +916,58 @@ namespace Settings
                     {
                         #region Report for 1.3.x vercion
 
+                        case "btnLoadDNA":
+                            fileName = GetFileName(PluggersRes.settings_temp_card_dna, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(PluggersRes.settings_temp_card_dna, fileName);
+                            break;
+                        case "btnLoadIK2":
+                            fileName = GetFileName(PluggersRes.settings_temp_card_ik2, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(PluggersRes.settings_temp_card_ik2, fileName);
+                            break;
+                        case "btnLoadIKL":
+                            fileName = GetFileName(PluggersRes.settings_temp_card_ikl, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(PluggersRes.settings_temp_card_ikl, fileName);
+                            break;
+                        case "btnLoadAAU_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_aau_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_aau_lr, fileName);
+                            break;
+                        case "btnLoadAUU_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_auu_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_auu_lr, fileName);
+                            break;
+                        case "btnLoadKAU_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_kau_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_kau_lr, fileName);
+                            break;
+                        case "btnLoadKAA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_kaa_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_kaa_p, fileName);
+                            break;
+                        case "btnLoadAAA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_aaa_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_aaa_p, fileName);
+                            break;
+                        case "btnLoadAU_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_au_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_au_lr, fileName);
+                            break;
+                        case "btnLoadKA_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_ka_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_ka_lr, fileName);
+                            break;
+                        case "btnLoadKA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_ka_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_ka_p, fileName);
+                            break;
+                        case "btnLoadAA_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_aa_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_aa_lr, fileName);
+                            break;
+                        case "btnLoadAA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_blend_aa_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_blend_aa_p, fileName);
+                            break;
                         case "btnLoadCAA_MUT_LR":
                             fileName = GetFileName(PluggersRes.settings_temp_relative_caa_mut_lr, Common.Settings.FILE_WORD);
                             SaveWordToDb(PluggersRes.settings_temp_relative_caa_mut_lr, fileName);
@@ -1119,6 +1171,45 @@ namespace Settings
                         {
                             #region Report fo 1.3.x version
 
+                            case "btnShowDNA":
+                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_dna);
+                                break;
+                            case "btnShowIK2":
+                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_ik2);
+                                break;
+                            case "btnShowIKL":
+                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_ikl);
+                                break;
+                            case "btnShowAAU_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aau_lr);
+                                break;
+                            case "btnShowAUU_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_auu_lr);
+                                break;
+                            case "btnShowKAU_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kau_lr);
+                                break;
+                            case "btnShowKAA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kaa_p);
+                                break;
+                            case "btnShowAAA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aaa_p);
+                                break;
+                            case "btnShowAU_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_au_lr);
+                                break;
+                            case "btnShowKA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_ka_lr);
+                                break;
+                            case "btnShowKA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_ka_p);
+                                break;
+                            case "btnShowAA_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_lr);
+                                break;
+                            case "btnShowAA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_p);
+                                break;
                             case "btnShowCAA_MUT_LR":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_mut_lr);
                                 break;

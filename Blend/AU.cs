@@ -18,9 +18,9 @@ namespace Blend
     /// Смесь 2-х лиц (1 предполагаемое + 1 неизвестное)
     /// </summary>
     [Export(typeof(IComputeMethod))]
-    public class AllagedUnknown : IComputeMethod
+    public class AU : IComputeMethod
     {
-        public AllagedUnknown()
+        public AU()
         {
 
             Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
@@ -135,9 +135,7 @@ namespace Blend
 
         public override void Report(ComputeTable ct)
         {
-            string text = Fb.Dictionary.LoadReportTemplate(Type);
-
-            new ReportToWord().Upload(text
+            new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_au_lr)?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                 .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
