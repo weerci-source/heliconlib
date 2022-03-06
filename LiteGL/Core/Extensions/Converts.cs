@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.Research;
+using System;
 using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
@@ -10,7 +11,25 @@ namespace HLibCore.Extensions
         public static ConvertMessageType ConvertMessageType { get; } = new ConvertMessageType();
 
         public static ConvertProfileTypeColor ConvertProfileTypeColor { get; } = new ConvertProfileTypeColor();
+
+        public static ConvertDoubleToString ConvertDoubleToString { get; } = new ConvertDoubleToString();
     }
+    public class ConvertDoubleToString : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is double v)
+                return RtfExcelOut.DoubletoString(v);
+            
+            return string.Empty;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
     public class ConvertMessageType : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

@@ -362,6 +362,22 @@ namespace LiteGL.CommonSet
         {
             100, 110, 105, 105, 105, 150, 210, 210, 110, 110
         };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="value"></param>
+        /// <param name="precision"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentOutOfRangeException"></exception>
+        public string TruncateWithPrecision(double value, int precision)
+        {
+            if (precision < 0) throw new ArgumentOutOfRangeException(nameof(precision));
+
+            string prepared = string.Format($"{{0:f{precision + 1}}}", value);
+            return prepared.Substring(0, prepared.Length - (precision == 0 ? 2 : 1));
+        }
+
     }
 
     public class FixList

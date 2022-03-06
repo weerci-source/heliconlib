@@ -1,6 +1,7 @@
 ﻿using HLibCore.MVVM;
 using HLibCore.Win;
 using LiteGL.CommonSet;
+using LiteGL.Research;
 using System;
 using System.ComponentModel.Composition;
 using System.Windows.Controls;
@@ -71,6 +72,20 @@ namespace Settings
         }
         public int Ord => 30;
 
-        public PlugCallback PlugCallback => throw new NotImplementedException();
+        public PlugCallback PlugCallback { get; } = new SettingsPlugCallback();
+    }
+
+    public class SettingsPlugCallback : PlugCallback
+    {
+
+        public override string GetString(object obj)
+        {
+            if (obj is Tuple<string, double> s && s.Item1 == "double_view")
+            {
+                return RtfExcelOut.DoubletoString(s.Item2);
+            }
+
+            return string.Empty;
+        }
     }
 }

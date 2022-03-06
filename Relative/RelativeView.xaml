@@ -4,6 +4,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
                  xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
+                 xmlns:conv="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
                  xmlns:ext="clr-namespace:HLibCore.Extensions;assembly=LiteGL"
                  xmlns:dialog="clr-namespace:HLibCore.MVVM;assembly=LiteGL"
                  xmlns:Win="clr-namespace:HLibCore.Win;assembly=LiteGL"
@@ -359,14 +360,14 @@
                                                                         <Setter Property="TextBlock.Text" Value=""/>
                                                                     </DataTrigger>
                                                                 </Style.Triggers>
-                                                                <Setter Property="TextBlock.Text" Value="{Binding DirectResult, StringFormat={}{0:E3}}"/>
+                                                                <Setter Property="TextBlock.Text" Value="{Binding DirectResult, Converter={x:Static conv:Converters.ConvertDoubleToString}}"/>
                                                             </Style>
                                                         </TextBlock.Style>
                                                     </TextBlock>
                                                 </Border>
                                                 <Border Background= "LightGray" Grid.Column="10" Margin="0,3,0,0">
                                                     <TextBlock 
-                                                        Text="{Binding ReversResult, StringFormat={}{0:E3}}" 
+                                                        Text="{Binding ReversResult, Converter={x:Static conv:Converters.ConvertDoubleToString}}" 
                                                         VerticalAlignment="Center" Margin="1,0"/>
                                                 </Border>
                                             </Grid>
@@ -464,14 +465,14 @@
                                         <DockPanel>
                                             <TextBlock 
                                                 VerticalAlignment="Center"
-                                                Text="{Binding DirectResult, StringFormat={}{0:E3}}"/>
+                                                Text="{Binding DirectResult, Converter={x:Static conv:Converters.ConvertDoubleToString}}"/>
                                         </DockPanel>
                                     </Border>
                                     <Border Grid.Column="10" Style="{StaticResource brListViewItemValue}">
                                         <DockPanel VerticalAlignment="Center">
                                             <TextBlock 
                                                 VerticalAlignment="Center"
-                                                Text="{Binding ReversResult, StringFormat={}{0:E3}}"/>
+                                                Text="{Binding ReversResult, Converter={x:Static conv:Converters.ConvertDoubleToString}}"/>
                                         </DockPanel>
                                     </Border>
                                 </Grid>

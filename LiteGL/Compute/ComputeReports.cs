@@ -85,8 +85,8 @@ namespace LiteGL.Compute
 \pard\intbl\qc {item.Freq}\cell
 \pard\intbl\sb100\sa100\qc {item.DirectFormula}\cell
 \pard\intbl\sb100\sa100\qc {item.ReversFormula}\cell
-\pard\intbl\sb100\sa100\qc {item.DirectResult:E3}\cell
-\pard\intbl\sb100\sa100\qc {item.ReversResult:E3}
+\pard\intbl\sb100\sa100\qc {RtfExcelOut.DoubletoString(item.DirectResult)}\cell
+\pard\intbl\sb100\sa100\qc {RtfExcelOut.DoubletoString(item.ReversResult)}
 \cell\row
 ");
                 }
@@ -97,7 +97,7 @@ namespace LiteGL.Compute
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx10000
 \pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
 \pard\intbl\qc {computeTable.Direct:E3}\cell
-\qc {computeTable.Reverse:E3}\b0\cell\row
+\qc {RtfExcelOut.DoubletoString(computeTable.Reverse)}\b0\cell\row
 ");
             }
             else
@@ -124,7 +124,7 @@ namespace LiteGL.Compute
 \pard\intbl\fs23\b\qc {item.Locus.Name}\b0\cell 
 \pard\intbl\qc {item.Freq}\cell
 \pard\intbl\sb100\sa100\qc {item.DirectFormula}\cell
-\pard\intbl\qc\cf1 {item.DirectResult:E3}\cell\row
+\pard\intbl\qc\cf1 {RtfExcelOut.DoubletoString(item.DirectResult)}\cell\row
 ");
                 }
 
@@ -132,7 +132,7 @@ namespace LiteGL.Compute
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6873
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8358
 \pard\intbl\ql\lang1049\fs23\b\f0 {Common.Res.CompareWindow_Total}\cell
-\qc {computeTable.Direct:E3}\b0\cell\row
+\qc {RtfExcelOut.DoubletoString(computeTable.Direct)}\b0\cell\row
 ");
             }
             return sb.ToString();

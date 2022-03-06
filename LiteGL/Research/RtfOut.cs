@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.CommonSet;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -191,6 +192,23 @@ namespace LiteGL.Research
 
         }
 
+        public static string DoubletoString(double d)
+        {
+            /*
+                   3   Numeric
+                   4   Exponential
+                   int Common.Settings.DecimalPlaceCount;
+                   Tuple<int, string> CurrentViewResult
+               */
+            if (Common.Settings.ViewResult == 3) // Numeric
+                return Common.Routing.TruncateWithPrecision(d, Common.Settings.DecimalPlaceCount);
+
+            if (Common.Settings.ViewResult == 4)
+                return d.ToString($"E{Common.Settings.DecimalPlaceCount}");
+
+            return string.Empty;
+        }
+       
         #region Helper
 
         private static string pn(string name)
