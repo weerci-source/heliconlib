@@ -179,9 +179,10 @@ namespace LiteGL.Compute
             IsGM = Locus.IsGM(First) && Locus.IsGM(Second);
             IsGT = !Locus.IsGM(First) && !Locus.IsGM(Second);
             IsGMT = !IsGM && !IsGT;
-
+            All = Locus.AllAllelies(new List<IEnumerable<Allele>> { l1, l2 });
             Diff = Locus.DiffAllelies(First, Second);
             Common = Locus.CommonAllelies(First, Second);
+            
             CompareResult = getResult();
             GmGt = IsGMT && First.Count == 1 ? new Tuple<IList<Allele>, IList<Allele>>(First, Second) : new Tuple<IList<Allele>, IList<Allele>>(Second, First);
         }
@@ -220,6 +221,11 @@ namespace LiteGL.Compute
         /// Возвращает список совпадающих аллелей локусов в порядке сортировки
         /// </summary>
         public List<Allele> Common { get; private set; }
+
+        /// <summary>
+        /// Возвращает список всех аллелей, без повторений, в порядке сортировки
+        /// </summary>
+        public List<Allele> All { get; private set; }
 
         /// <summary>
         /// Результат пересечения двух локусов

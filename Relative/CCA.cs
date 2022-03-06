@@ -119,15 +119,22 @@ namespace Relative
                             First = l2.Allelies.AlleleOrder()
                         };
 
-                        CA.CA_R(row);
+                        if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                            CA.CA_D(row);
+                        else
+                            CA.CA_R(row);
 
                         row.First = l1.Allelies.AlleleOrder();
                         row.Second = l2.Allelies.AlleleOrder();
+
+                        continue;
                     }
+
+                    if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                        CCA_D(row);
                     else
-                    {
+
                         CCA_R(row);
-                    }
 
                     Debug.WriteLine($"Direct formula: {row.DirectFormula}");
                     Debug.WriteLine($"Direct result: {row.DirectResult}");
@@ -305,6 +312,65 @@ namespace Relative
 
                         row.Freq = ComputeOut.Freq(new List<Allele> { cc.Common[0], cc.Diff[0], cc.Diff[1] }, lc.OutFormat.Rtf);
                     }
+                    break;
+            }
+        }
+
+        public static void CCA_D(ComputeRow row)
+        {
+            GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
+            switch (cc.CompareResult)
+            {
+                case GenotypeCompareResult.GM_NOT_EQUAL:
+                    {
+                        row.DirectFormula = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res);
+                        row.DirectResult = res;
+
+                        row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.Second[0] }, lc.OutFormat.Rtf);
+                        break;
+                    }
+                case GenotypeCompareResult.GM_GT_INTERSECT:
+                    {
+                        row.DirectFormula = ComputeOut.P_GA(cc.Common[0], out double res);
+                        row.DirectResult = res;
+
+                        row.Freq = ComputeOut.Freq(new List<Allele> { cc.Common[0] }, lc.OutFormat.Rtf);
+                        break;
+                    }
+                case GenotypeCompareResult.GM_GT_NOT_EQUAL:
+                    {
+                        string s1 = ComputeOut.P_GT(cc.GmGt.Item1[0], cc.GmGt.Item2[0], out double res);
+                        string s2 = ComputeOut.P_GT(cc.GmGt.Item1[0], cc.GmGt.Item2[1], out double res1);
+                        row.DirectFormula = $"{s1} + {s2}";
+                        row.DirectResult = res + res1;
+
+                        row.Freq = ComputeOut.Freq(cc.Diff, lc.OutFormat.Rtf);
+                        break;
+                    }
+                case GenotypeCompareResult.GT_NOT_EQUAL:
+                    {
+                        string f = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res);
+                        string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res1);
+                        string f2 = ComputeOut.P_GT(cc.First[1], cc.Second[0], out double res2);
+                        string f3 = ComputeOut.P_GT(cc.First[1], cc.Second[1], out double res3);
+                        row.DirectFormula = $"{f} + {f1} + {f2} + {f3}";
+                        row.DirectResult = res + res1 +res2 + res3;
+
+                        row.Freq = ComputeOut.Freq(cc.Diff, lc.OutFormat.Rtf);
+                    }
+                    break;
+                case GenotypeCompareResult.GT_INTERSECT:
+                    {
+                        string f = ComputeOut.P_GA(cc.Common[0], out double res);
+                        string f1 = ComputeOut.P_GT(cc.Diff[0], cc.Diff[1], out double res1);
+                        row.DirectFormula = $"{f} + {f1}";
+                        row.DirectResult = res + res1;
+
+                        row.Freq = ComputeOut.Freq(cc.All, lc.OutFormat.Rtf);
+                    }
+                    break;
+
+                default:
                     break;
             }
         }
