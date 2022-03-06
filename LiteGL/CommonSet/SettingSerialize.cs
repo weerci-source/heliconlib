@@ -71,7 +71,7 @@ namespace LiteGL.CommonSet
         public int MutationCount { get; set; } = 2;
         public int ViewResult { get; set; } = 3;
         public int CalcAvg { get; set; } = 1;
-        public int DecimalPlaceCount { get; set; } = 3;
+        public int DecimalPlaceCount { get; set; } = 4;
         #endregion
 
         #region Serialize

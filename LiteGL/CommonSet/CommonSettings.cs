@@ -120,7 +120,7 @@ namespace LiteGL.CommonSet
                 Pmin = true;
                 MutationCount = MUTATION_COUNT;
                 DecimalPlaceCount = 3;
-                ViewResult = 3;
+                ViewResult = 4;
                 CalcAvg = 1;
             }
         }
