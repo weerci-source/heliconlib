@@ -216,7 +216,6 @@ namespace Relative
                 .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
         }
 
-
         /// <summary>
         /// Расчет для трех детей и одного предполагаемого родителя
         /// </summary>
