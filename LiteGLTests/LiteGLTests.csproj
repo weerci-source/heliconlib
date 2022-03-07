@@ -229,7 +229,9 @@
     <None Include="RelativeFiles\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="RelativeFiles\Трое детей один известный и один предполагаемый родитель.mgc" />
+    <None Include="RelativeFiles\Трое детей один известный и один предполагаемый родитель.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Blend\Blend.csproj">

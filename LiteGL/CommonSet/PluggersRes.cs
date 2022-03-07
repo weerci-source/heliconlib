@@ -350,9 +350,9 @@ namespace LiteGL.CommonSet
         public static string error_locus_analitics_6 { get; set; } = "Локус {0} содержит четыре разных аллеля. В этом случае аллели ребенка {1} не могут совпадать с аллелями родителя {2}.";
 
         /// <summary>
-        /// The genotypes of the parents must contain alleles of each of the children {1}, Генотипы родителей должны содержать аллели каждого из детей {1}
+        /// The genotypes of the parents must contain alleles of each of the children {0}, Генотипы родителей должны содержать аллели каждого из детей {0}
         /// </summary>
-        public static string error_locus_analitics_7 { get; set; } = "Генотипы родителей должны содержать аллели каждого из детей {1}";
+        public static string error_locus_analitics_7 { get; set; } = "Генотипы родителей должны содержать аллели каждого из детей {0}";
 
         /// <summary>
         /// The genotype of the child {0} does not contain alleles from the genotype of the parent {1} in locus {2}., Генотип ребенка {0} не содержит аллелей из генотипа родителя {1} в локусе {2}.
