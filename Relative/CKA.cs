@@ -246,14 +246,17 @@ namespace Relative
                     //Если совпадение с известным родителем по одному аллелю, то вычисляем по аллелю второго родителя
                     row.DirectFormula = ComputeOut.OKOP(a.ElementAt(0), null, lc.OutFormat.Rtf);
                     row.DirectResult = (a.ElementAt(0).Freq * (2 - (a.ElementAt(0).Freq)));
+                    row.Freq = ComputeOut.Freq(new List<Allele> { a.ElementAt(0) }, lc.OutFormat.Rtf);
                 }
                 else
                 {
                     row.DirectFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                     row.DirectResult = (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq) * (2 - (row.Zero.ElementAt(0).Freq + row.Zero.ElementAt(1).Freq));
+
+                    row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
                 }
 
-                row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
+                
             }
         }
 
