@@ -29,7 +29,6 @@ namespace Relative
             Fields[ComputeFields.Third].Caption = PluggersRes.r_alleged_parent_name;
             Fields[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
             Fields[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Fourth });
             Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
 
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);

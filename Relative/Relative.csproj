@@ -72,6 +72,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CA.cs" />
+    <Compile Include="CCCKA.cs" />
     <Compile Include="CCKA.cs" />
     <Compile Include="CKA.cs" />
     <Compile Include="CAA.cs" />

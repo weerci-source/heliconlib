@@ -155,6 +155,12 @@ namespace Relative
             return true;
         }
 
+        /// <summary>
+        /// Находит совпавшие аллели для переданной группы детей, в сравнении с их родителями.
+        /// Если найдены совпавшие аллели - свойство IsMatchedAlleleProperty устанавливается в true
+        /// </summary>
+        /// <param name="children"></param>
+        /// <param name="parents"></param>
         public static void SetIsMatchedRelative(IEnumerable<Allele> children, IEnumerable<Allele> parents)
         {
             foreach (Allele item in children)
@@ -204,6 +210,10 @@ namespace Relative
             /// Двое детей, один известный и один предполагаемый родитель
             /// </summary>
             public const int CCKA_ORD = 106;
+            /// <summary>
+            /// Трое детей, один известный и один предполагаемый родитель (P) [1] стр. 35
+            /// </summary>
+            public const int CCCKA_ORD = 107;
         }
 
         public static class TypeOfCompute
