@@ -20,11 +20,11 @@ namespace Relative
         /// <returns>Если находятся мутированные аллели, то возвращается локус ребенка и профили ребенка и родителя отмечаются как мутированные (через dependency property)</returns>
         public static List<Allele> HasMutCAs(Profile child, List<Profile> parents, Locus locus)
         {
-            var ca = child.Locuses.FirstOrDefault(n=>n.Id == locus.Id).Allelies;
+            var ca = child.Locuses.FirstOrDefault(n => n.Id == locus.Id).Allelies;
             // Для одного ребенка и одного родителя локусы должны пересекаться, чтобы не иметь мутации
             if (parents.Count() == 1)
-            { 
-                var pa = parents[0].Locuses.FirstOrDefault(n=>n.Id==locus.Id).Allelies;
+            {
+                var pa = parents[0].Locuses.FirstOrDefault(n => n.Id == locus.Id).Allelies;
                 var cpa = pa.Intersect(ca, new AlleleIdNameComparer());
                 if (cpa.Count() > 0)
                     return new List<Allele>();
@@ -84,7 +84,7 @@ namespace Relative
             {
                 if (p.Count() < maxInGroup)
                     continue;
-                
+
                 int cntAllele = p.SelectMany(n => n.Allelies).Distinct(new AlleleIdNameComparer()).Count();
 
                 // Количество различных аллелей в одном локусе для всех профилей не должно быть более 4
@@ -155,7 +155,17 @@ namespace Relative
             return true;
         }
 
-            
+        public static void SetIsMatchedRelative(IEnumerable<Allele> children, IEnumerable<Allele> parents)
+        {
+            foreach (Allele item in children)
+            {
+                List<Allele> pa = parents.Where(n => n.Id == item.Id).ToList();
+                pa.ForEach(p => {p.SetValue(LiteGL.Converters.WpfExtensions.IsMatchedAlleleProperty, true);});
+                if (pa.Count() > 0)
+                    item.SetValue(LiteGL.Converters.WpfExtensions.IsMatchedAlleleProperty, true);
+            }
+        }
+
         private static string _getProfile(Locus locus)
         {
             if (locus.GetValue(WpfExtensions.LinkToProfileProperty) is Profile p)
@@ -331,7 +341,7 @@ namespace Relative
                             if (v.Item1.Count > 0)
                                 res.Add(string.Format(PluggersRes.error_locus_analitics_6,
                                     p.Key.Name,
-                                    v.Item1.Select(n=>((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n,next) => $"'{n}' '{next}'"),
+                                    v.Item1.Select(n => ((Profile)n.GetValue(WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"'{n}' '{next}'"),
                                     ((Profile)parent[0].GetValue(WpfExtensions.LinkToProfileProperty)).Name));
                             Debug.WriteLine(res.LastOrDefault());
                         }
