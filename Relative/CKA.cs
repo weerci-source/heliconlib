@@ -140,7 +140,7 @@ namespace Relative
                             ct.Reason = new List<string> { PluggersRes.error_no_mutation_compute };
                             return;
                         }
-                        calc_P(row);
+                        CKA_P(row);
                     }
                     else
                     {
@@ -225,7 +225,7 @@ namespace Relative
                     .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
         }
 
-        private void calc_P(ComputeRow row)
+        public static void CKA_P(ComputeRow row)
         {
             int c_count = row.Zero.Count();
 

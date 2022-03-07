@@ -130,9 +130,9 @@ namespace Relative
         /// <summary>
         /// Определяет, содержится ли генотипы детей в генотипах родителей
         /// </summary>
-        /// <param name="parents">Родители детей</param>
-        /// <param name="children">Дети родителей</param>
-        /// <param name="list">Список, в который добавляется информация о генотипах детей, не содежащихся в генотипе родителей</param>
+        /// <param name="parents">Родители</param>
+        /// <param name="children">Дети</param>
+        /// <param name="list">Список детей не содежащихся в генотипе родителей</param>
         /// <returns>True - если генотипы детей содержаться в генотипе родителя, False - не содержаться</returns>
         public static bool ConsistOfParent(IList<Locus> parents, IList<Locus> children, List<string> list)
         {
@@ -155,6 +155,7 @@ namespace Relative
             return true;
         }
 
+            
         private static string _getProfile(Locus locus)
         {
             if (locus.GetValue(WpfExtensions.LinkToProfileProperty) is Profile p)
@@ -189,6 +190,10 @@ namespace Relative
             /// Трое детей и один предполагаемый родитель
             /// </summary>
             public const int CCCA_ORD = 105;
+            /// <summary>
+            /// Двое детей, один известный и один предполагаемый родитель
+            /// </summary>
+            public const int CCKA_ORD = 106;
         }
 
         public static class TypeOfCompute
@@ -272,7 +277,6 @@ namespace Relative
             #endregion
 
         }
-
 
         #region Helper
 

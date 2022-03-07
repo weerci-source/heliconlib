@@ -72,6 +72,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CA.cs" />
+    <Compile Include="CCKA.cs" />
     <Compile Include="CKA.cs" />
     <Compile Include="CAA.cs" />
     <Compile Include="MVVM\MutationConfirmView.xaml.cs">
