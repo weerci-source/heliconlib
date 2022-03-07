@@ -214,6 +214,7 @@
     <None Include="RelativeFiles\ForError\Родитель с неизвестными аллелями.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Двое детей, один известный и один предпалогаемый родитель.mgc" />
     <None Include="RelativeFiles\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -226,6 +227,7 @@
     <None Include="RelativeFiles\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Трое детей один известный и один предполагаемый родитель.mgc" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Blend\Blend.csproj">

@@ -25,11 +25,14 @@ namespace Relative
         {
             Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
             Fields[ComputeFields.First].Caption = PluggersRes.r_child;
-            Fields[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            Fields[ComputeFields.Second].Caption = PluggersRes.r_known_parent_name;
+            Fields[ComputeFields.Third].Caption = PluggersRes.r_alleged_parent_name;
             Fields[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
             Fields[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth });
-            Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
+            Fields.Hide(new ComputeFields[] { ComputeFields.Fourth });
+            Fields.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = PluggersRes.r_child_child_known_alleged;
             Type = RelativeCommon.TypeOfCompute.r_child_child_known_alleged;
@@ -79,7 +82,7 @@ namespace Relative
 
                     // Генотип известного и предполагаемых родитей должны содрежать аллели каждого из детей
                     List<string> child = new List<string>();
-                    if (RelativeCommon.ConsistOfParent(new List<Locus> { l2, l3 }, new List<Locus> { item, l1 }, child))
+                    if (!RelativeCommon.ConsistOfParent(new List<Locus> { l2, l3 }, new List<Locus> { item, l1 }, child))
                     {
                         ct.Reason = new List<string> { string.Format(PluggersRes.error_locus_analitics_7, child.Aggregate((n, next) => $"{n} {next}")) };
                         return;
@@ -93,7 +96,8 @@ namespace Relative
                         Locus = item,
                         Zero = item.Allelies.AlleleOrder(),
                         First = l1.Allelies.AlleleOrder(),
-                        Second = l2.Allelies.AlleleOrder()
+                        Second = l2.Allelies.AlleleOrder(),
+                        Third = l3.Allelies.AlleleOrder(),
                     };
 
                     Debug.WriteLine(item.Name);
@@ -126,12 +130,23 @@ namespace Relative
                     }
                     else
                         CCKA_P(row);
+
+                    WrieToConsol(row);
+                    ct.Add(row);
                 }
             }
             catch (Exception e)
             {
                 ct.Reason = new List<string> { e.Message };
             }
+        }
+
+        private void WrieToConsol(ComputeRow row)
+        {
+            Debug.WriteLine($"Direct formula: {row.DirectFormula}");
+            Debug.WriteLine($"Direct result: {row.DirectResult}");
+            Debug.WriteLine($"Freuqency: {row.Freq}");
+            Debug.WriteLine("");
         }
 
         public static void CCKA_P(ComputeRow row)
@@ -161,11 +176,11 @@ namespace Relative
                 case GenotypeCompareResult.GM_GT_INTERSECT:
                     {
                         // Если генотип гетерозиготного ребенка совпадает с генотипом известного родителя
-                        if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { cc.Second, row.Second }))
+                        if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { cc.GmGt.Item2, row.Second }))
                         {
-                            row.DirectFormula = ComputeOut.P_GA(cc.First[0], out double res);
+                            row.DirectFormula = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
                             row.DirectResult = res;
-                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0] }, lc.OutFormat.Rtf);
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item1[0] }, lc.OutFormat.Rtf);
                         }
                         else
                         {
@@ -177,7 +192,7 @@ namespace Relative
                     }
                 case GenotypeCompareResult.GT_NOT_EQUAL:
                     {
-                        List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First }, new List<IList<Allele>> { row.Second, row.Third });
+                        List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First }, new List<IList<Allele>> { row.Second });
 
                         row.DirectFormula = ComputeOut.P_GT(a[0], a[1], out double res);
                         row.DirectResult = res;
