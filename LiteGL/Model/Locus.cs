@@ -206,6 +206,26 @@ namespace LiteGL.Model
         }
 
         /// <summary>
+        /// Переданный набор локусов делит на гомозиготные и гетерозиготные, первые сохраняет в Item1, вторые в Item2
+        /// </summary>
+        /// <param name="list">Список локусов</param>
+        /// <returns>Item1 - список гомозиготных локусов, Item2 - список гетерозиготных локусов</returns>
+        public static Tuple<List<IList<Allele>>, List<IList<Allele>>> HaveGM(List<IList<Allele>> list)
+        {
+            Tuple<List<IList<Allele>>, List<IList<Allele>>> res = Tuple.Create(new List<IList<Allele>>(), new List<IList<Allele>>());
+
+            foreach (IList<Allele> item in list)
+            {
+                if (IsGM(item))
+                    res.Item1.Add(item);
+                else
+                    res.Item2.Add(item);
+            }
+
+            return res;
+        }
+
+        /// <summary>
         /// Определяет, является ли локус гомозиготным
         /// </summary>
         /// <param name="l">Локус, для которого определяется гомозиготность</param>

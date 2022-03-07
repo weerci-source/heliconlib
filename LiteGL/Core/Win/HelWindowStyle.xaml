@@ -161,9 +161,9 @@
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../../img/wnd_help.ico" 
-                                                    Height="18"
-                                                    Width="18"
+                                                    Source="../../img/Help_32x.png" 
+                                                    Height="16"
+                                                    Width="16"
                                                     Stretch="Fill"/>
                                             </Button>
                                             <Button 
@@ -358,9 +358,9 @@
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../../img/wnd_help.ico" 
-                                                    Height="18"
-                                                    Width="18"
+                                                    Source="../../img/Help_32x.png" 
+                                                    Height="16"
+                                                    Width="16"
                                                     Stretch="Fill"/>
                                             </Button>
                                             <Button 
@@ -494,9 +494,9 @@
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
                                                 <Image 
-                                                    Source="../../img/wnd_help.ico" 
-                                                    Height="18"
-                                                    Width="18"
+                                                    Source="../../img/Help_32x.png" 
+                                                    Height="16"
+                                                    Width="16"
                                                     Stretch="Fill"
                                                     />
                                             </Button>

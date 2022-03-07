@@ -263,26 +263,5 @@ namespace Relative
 
         }
 
-        public override void Report(ComputeTable ct)
-        {
-            base.Report(ct);
-
-            new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
-                   .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-                   .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                   .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                   .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                   .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                   .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                   .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
-            //new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_ccka_p)?
-            //    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-            //    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-            //    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-            //    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
-            //    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
-            //    .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile.Name)
-            //    .Replace(ReportToWord.D_PROFILE_3, this.Profiles[3]?.Profile.Name));
-        }
     }
 }

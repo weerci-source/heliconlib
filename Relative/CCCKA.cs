@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
+using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.Reports;
 using LiteGL.Research;
@@ -10,8 +11,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using lc = LiteGL.Compute;
 
 namespace Relative
 {
@@ -122,7 +122,8 @@ namespace Relative
                         генетических признаков проводят так же, как и для случаев, когда устанавливается родство между одним ребенком, одним известным
                         родителем и одним предполагаемым родителем или двумя детьми, одним известным родителем и одним предполагаемым родителем.
                     */
-                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }))
+                    Tuple<List<Locus>, List<Locus>> locuses = Locus.GetEqualDiffAllele(item, l1, l2);
+                    if (locuses.Item1.Count == 3)
                     {
                         row = new ComputeRow
                         {
@@ -138,8 +139,31 @@ namespace Relative
                         row.Second = l2.Allelies.AlleleOrder();
                         row.Third = l3.Allelies.AlleleOrder();
                         row.Fourth = l4.Allelies.AlleleOrder();
-                    } else if
-                        CCKA_P(row);
+
+                    }
+                    else if (locuses.Item1.Count == 2)
+                    {
+                        row = new ComputeRow
+                        {
+                            Locus = item,
+                            Zero = locuses.Item1[0].Allelies.AlleleOrder(),
+                            First = locuses.Item2[0].Allelies.AlleleOrder(),
+                            Second = l3.Allelies.AlleleOrder(),
+                            Third = l4.Allelies.AlleleOrder(),
+                        };
+
+                        CCKA.CCKA_P(row);
+
+                        row.Zero = item.Allelies.AlleleOrder();
+                        row.First = l1.Allelies.AlleleOrder();
+                        row.Second = l2.Allelies.AlleleOrder();
+                        row.Third = l3.Allelies.AlleleOrder();
+                        row.Fourth = l4.Allelies.AlleleOrder();
+
+                    }
+                    else
+                        CCCKA_P(row);
+
 
                     WrieToConsol(row);
                     ct.Add(row);
@@ -150,6 +174,37 @@ namespace Relative
                 ct.Reason = new List<string> { e.Message };
             }
 
+        }
+
+        public static void CCCKA_P(ComputeRow row)
+        {
+            Tuple<List<IList<Allele>>, List<IList<Allele>>> list = Locus.HaveGM(new List<IList<Allele>> { row.Zero, row.First, row.Second });
+            if (list.Item1.Count > 0) // Список содержит гомозиготные локусы
+            {
+                row.DirectFormula = ComputeOut.P_GT(row.Fourth[0], row.Fourth[1], out double res);
+                row.DirectResult = res;
+                row.Freq = ComputeOut.Freq(new List<Allele> { row.Fourth[0], row.Fourth[1] }, lc.OutFormat.Rtf);
+            }
+            else // Все локусы гетерозиготные
+            {
+                List<Allele> allAlleles = Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second });
+                if (allAlleles.Count == 4)
+                {
+                    row.DirectFormula = ComputeOut.P_GT(row.Fourth[0], row.Fourth[1], out double res);
+                    row.DirectResult = res;
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Fourth[0], row.Fourth[1] }, lc.OutFormat.Rtf);
+                }
+                else
+                {
+                    Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> l = Locus.GetEqualDiffLocusEx(row.Third, new List<IList<Allele>> { row.Zero, row.First, row.Second });
+
+                    string f1 = ComputeOut.P_GT(l.Item2[0].ElementAt(0), l.Item2[0].ElementAt(1), out double res);
+                    string f2 = ComputeOut.P_GT(l.Item2[1].ElementAt(0), l.Item2[1].ElementAt(1), out double res1);
+                    row.DirectFormula = $"{f1} + {f2}";
+                    row.DirectResult = res + res1;
+                    row.Freq = ComputeOut.Freq(new List<Allele> { l.Item2[0].ElementAt(0), l.Item2[0].ElementAt(1), l.Item2[1].ElementAt(0), l.Item2[1].ElementAt(1) }, lc.OutFormat.Rtf);
+                }
+            }
         }
 
         private void WrieToConsol(ComputeRow row)
@@ -179,28 +234,6 @@ namespace Relative
                 obj1 = "Last",
             });
 
-        }
-
-        public override void Report(ComputeTable ct)
-        {
-            base.Report(ct);
-
-            new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
-                   .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-                   .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                   .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                   .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                   .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                   .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                   .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
-            //new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_cccka_p)?
-            //    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-            //    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-            //    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-            //    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
-            //    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
-            //    .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile.Name)
-            //    .Replace(ReportToWord.D_PROFILE_3, this.Profiles[3]?.Profile.Name));
         }
 
     }
