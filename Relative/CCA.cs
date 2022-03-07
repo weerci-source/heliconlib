@@ -23,15 +23,25 @@ namespace Relative
     {
         public CCA()
         {
-            Fields[ComputeFields.Zero].Caption = PluggersRes.r_child;
-            Fields[ComputeFields.First].Caption = PluggersRes.r_child;
-            Fields[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth });
-            Fields[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
-            Fields[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
+            _P = new Fields();
+            _P[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _P[ComputeFields.First].Caption = PluggersRes.r_child;
+            _P[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _P[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
+            _P[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth });
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
 
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
-            ComputeCommon.SetOptions(this, ComputeOptionType.LR);
+            _LR = new Fields();
+            _LR[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _LR[ComputeFields.First].Caption = PluggersRes.r_child;
+            _LR[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _LR[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
+            _LR[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
+            _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth });
+
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_child_alleged;
             Type = RelativeCommon.TypeOfCompute.r_child_child_alleged;
@@ -43,6 +53,18 @@ namespace Relative
                 new ComputeProfile{ Caption = PluggersRes.r_child},
                 new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
             };
+        }
+
+        private readonly Fields _P;
+        private readonly Fields _LR;
+
+        public override Fields Fields
+        {
+            get
+            {
+                Fields res = ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P ? _P : _LR;
+                return res;
+            }
         }
 
         /// <summary>
@@ -127,24 +149,17 @@ namespace Relative
                         row.First = l1.Allelies.AlleleOrder();
                         row.Second = l2.Allelies.AlleleOrder();
 
-                        continue;
+                    }
+                    else
+                    {
+                        if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                            CCA_D(row);
+                        else
+                            CCA_R(row);
                     }
 
-                    if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
-                        CCA_D(row);
-                    else
-
-                        CCA_R(row);
-
-                    Debug.WriteLine($"Direct formula: {row.DirectFormula}");
-                    Debug.WriteLine($"Direct result: {row.DirectResult}");
-                    Debug.WriteLine($"Reverse formula: {row.ReversFormula}");
-                    Debug.WriteLine($"Reverse result: {row.ReversResult}");
-                    Debug.WriteLine($"Freuqency: {row.Freq}");
-                    Debug.WriteLine("");
-
+                    WrieToConsol(row);
                     ct.Add(row);
-
                 }
 
             }
@@ -158,22 +173,42 @@ namespace Relative
         {
             base.AddLastRow(ct);
 
-            ct.Add(new ComputeRow
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
             {
-                Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                DirectResult = ct.Direct,
-                ReversResult = ct.Reverse,
-                IsTotal = true,
-                obj1 = "Last",
-            });
-            ct.Add(new ComputeRow
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                    DirectResult = ct.InvertDirect,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+            }
+            else
             {
-                Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                DirectResult = 0,
-                ReversResult = ct.LR,
-                IsTotal = true,
-                obj1 = "Last",
-            });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                    DirectResult = ct.Direct,
+                    ReversResult = ct.Reverse,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+                ct.Add(new ComputeRow
+                {
+                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                    DirectResult = 0,
+                    ReversResult = ct.LR,
+                    IsTotal = true,
+                    obj1 = "Last",
+                });
+            };
         }
 
         /// <summary>
@@ -354,7 +389,7 @@ namespace Relative
                         string f2 = ComputeOut.P_GT(cc.First[1], cc.Second[0], out double res2);
                         string f3 = ComputeOut.P_GT(cc.First[1], cc.Second[1], out double res3);
                         row.DirectFormula = $"{f} + {f1} + {f2} + {f3}";
-                        row.DirectResult = res + res1 +res2 + res3;
+                        row.DirectResult = res + res1 + res2 + res3;
 
                         row.Freq = ComputeOut.Freq(cc.Diff, lc.OutFormat.Rtf);
                     }
@@ -405,5 +440,16 @@ namespace Relative
             }
         }
 
+        private static void WrieToConsol(ComputeRow row)
+        {
+            Debug.WriteLine($"Direct formula: {row.DirectFormula}");
+            Debug.WriteLine($"Direct result: {row.DirectResult}");
+            Debug.WriteLine($"Reverse formula: {row.ReversFormula}");
+            Debug.WriteLine($"Reverse result: {row.ReversResult}");
+            Debug.WriteLine($"Freuqency: {row.Freq}");
+            Debug.WriteLine("");
+        }
+
     }
+
 }

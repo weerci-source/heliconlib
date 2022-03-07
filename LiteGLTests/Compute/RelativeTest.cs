@@ -240,19 +240,34 @@ namespace LiteGLTests.Compute
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CCA();
 
-            // Для второго этапа метод расчета "Вероятность случайного совпадения" должен быть не доступен
-            Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
+            // Для третьего этапа метод расчета PP должен быть не доступен
             Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
 
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
             cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
 
+            #region Расчет вероятности LR
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             cm.Compute(ct);
 
             Assert.AreEqual("1,794E-044", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,294E-078", ct.Reverse.ToString("E3"));
             Assert.AreEqual("1,386E+034", ct.LR.ToString("E3"));
+            #endregion
+            
+            #region Расчет вероятности случайного совпадения
+            
+            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
+            ct.Clear();
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,408E-029", ct.Direct.ToString("E3"));
+            Assert.AreEqual("7,104E+028", ct.InvertDirect.ToString("E3"));
+
+            #endregion
+
 
         }
 
