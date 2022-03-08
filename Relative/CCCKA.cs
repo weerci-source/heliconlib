@@ -47,7 +47,6 @@ namespace Relative
                 new ComputeProfile{ Caption = PluggersRes.r_alleged_parent_name},
             };
         }
-
         public override void Compute(ComputeTable ct)
         {
             base.Compute(ct);
@@ -163,7 +162,6 @@ namespace Relative
                     }
                     else
                         CCCKA_P(row);
-
 
                     WrieToConsol(row);
                     ct.Add(row);

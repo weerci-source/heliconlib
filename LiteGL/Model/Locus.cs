@@ -342,6 +342,25 @@ namespace LiteGL.Model
         }
 
         /// <summary>
+        /// Находит локусы, в которые входит указанная аллель.
+        /// </summary>
+        /// <param name="a">Аллель, чье вхождение в локусы нужно определить</param>
+        /// <param name="l">Набор локусов, для которых определяется вхождение аллели</param>
+        /// <returns>Item1 - список локусов содержащих аллель, Item2 - список локусов, в которые аллель не входит</returns>
+        public static Tuple<List<IList<Allele>>, List<IList<Allele>>> GetIncludedAllele(Allele a, List<IList<Allele>> ls)
+        {
+            Tuple<List<IList<Allele>>, List<IList<Allele>>> res = Tuple.Create(new List<IList<Allele>>(), new List<IList<Allele>>());
+            foreach (var item in ls)
+            {
+                if (item.Contains(a, new AlleleIdNameComparer()))
+                    res.Item1.Add(item);
+                else
+                    res.Item2.Add(item);
+            }
+            return res;
+        }
+
+        /// <summary>
         /// Возвращает разницу между множествами в порядке сортировки
         /// </summary>
         /// <param name="a1"></param>
@@ -363,7 +382,6 @@ namespace LiteGL.Model
         {
             return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
-
       
         /// <summary>
         /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord, без дубликатов
@@ -422,6 +440,16 @@ namespace LiteGL.Model
         public static Allele GetUniqueAllele(IEnumerable<Allele> alleles)
         {
             return alleles.GroupBy(n=>n, new AlleleIdNameComparer()).Single(n=>n.Count() == 1).Key;
+        }
+
+        /// <summary>
+        /// Группирует переданные аллели и возвращает аллели с количеством их вхождений в группу
+        /// </summary>
+        /// <param name="alleles">Список аллелей</param>
+        /// <returns>Список из кортежей: Item1 - аллель, Item2 - количество ее вхождений в набор. Кортеж сортируется по количеству вхождений</returns>
+        public static List<Tuple<Allele, int>> GroupAllele(IEnumerable<Allele> alleles)
+        {
+            return alleles.GroupBy(n => n, new AlleleIdNameComparer()).Select(n => Tuple.Create(n.Key, n.Count())).OrderByDescending(n=>n.Item2).ToList();
         }
 
         #endregion
