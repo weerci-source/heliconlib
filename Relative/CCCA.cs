@@ -259,12 +259,36 @@ namespace Relative
             {
                 // Группируем аллели по количеству их вхождений в локусы
                 var als = Locus.GroupAllele(row.Zero.Concat(row.First).Concat(row.Second));
-                if (als[0].Item2 == 3) // Аллель входит во все локусы детей
+                /*
+                    Группировка дает следующие возможные варианты:
+                        1. 3 аллеля образуют двойные группы 2a 2b 2c
+                        2. 3 аллеля образуют тройную группу и две одинарных 3a b d
+                        3. 4 аллеля образуют две двойных и две одинарных группы 2a 2b c d
+
+                    Ниже рассматриваются каждый из вариантов
+                 */
+
+                if (als[0].Item2 == 3) // Аллель входит во все локусы детей, случай 2
                 {
                     row.DirectFormula = ComputeOut.P_GA(als[0].Item1, out double res);
                     row.DirectResult = res;
 
                     row.Freq = ComputeOut.Freq(new List<Allele> { als[0].Item1 }, lc.OutFormat.Rtf);
+                    return;
+                }
+
+                if (als.Count == 3) //группа 3a b d отсеилась на предыдущем шаге 
+                {
+                    string f1 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res);
+                    string f2 = ComputeOut.P_GT(row.First[0], row.First[1], out double res1);
+                    string f3 = ComputeOut.P_GT(row.Second[0], row.Second[1], out double res2);
+
+                    row.DirectFormula = $"{f1} + {f2} + {f3}";
+                    row.DirectResult = res + res1 + res2;
+
+                    var commonAllele = new List<Allele> { row.Zero[0], row.Zero[1], row.First[0], row.First[1], row.Second[0], row.Second[1] };
+                   
+                    row.Freq = ComputeOut.Freq(commonAllele.Distinct(new AlleleIdNameComparer()).ToList(), lc.OutFormat.Rtf);
                     return;
                 }
 

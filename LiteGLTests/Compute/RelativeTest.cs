@@ -5,6 +5,7 @@ using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -361,52 +362,79 @@ namespace LiteGLTests.Compute
         {
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile("RelativeFiles\\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc");
+            project.LoadFromFile("RelativeFiles\\Трое детей один известный и один предполагаемый родитель.mgc");
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CCCA();
 
             // Для второго этапа метод расчета "Вероятность случайного совпадения" должен быть не доступен
-            Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
             Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
-            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_3");
+            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
+
+            #region Расчет LR
+            
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
 
             cm.Compute(ct);
 
-            CheckCCCAResult(ct);
+            CheckCCCA_LR_Result(ct);
 
-            #region Перемешиваем детей (от перемены мест результаты не должны меняться
+            /// Перемешиваем детей (от перемены мест результаты не должны меняться
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
-
-            cm.Compute(ct);
-
-            CheckCCCAResult(ct);
-
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_3");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
 
             cm.Compute(ct);
 
-            CheckCCCAResult(ct);
+            CheckCCCA_LR_Result(ct);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_3");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+
+            cm.Compute(ct);
+
+            CheckCCCA_LR_Result(ct);
+
+            #endregion
+
+            #region Calculate P
+            ComputeCommon.SetOptions(cm, ComputeOptionType.P);
+
+            cm.Compute(ct);
+
+            CheckCCCA_P_Result(ct);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_3");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
+
+            cm.Compute(ct);
+
+            CheckCCCA_P_Result(ct);
 
             #endregion
 
         }
 
-        private static void CheckCCCAResult(ComputeTable ct)
+        private void CheckCCCA_P_Result(ComputeTable ct)
         {
-            //Assert.AreEqual(0, ct.Reason.Count());
-            //Assert.AreEqual("1,012E-052", ct.Direct.ToString("E3"));
-            //Assert.AreEqual("1,216E-093", ct.Reverse.ToString("E3"));
-            //Assert.AreEqual("8,329E+040", ct.LR.ToString("E3"));
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("8,006E-029", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,249E+028", ct.InvertDirect.ToString("E3"));
+        }
+
+        private static void CheckCCCA_LR_Result(ComputeTable ct)
+        {
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,984E-038", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,385E-070", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,433E+032", ct.LR.ToString("E3"));
         }
     }
 
