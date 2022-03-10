@@ -218,6 +218,10 @@ namespace Relative
             /// Двое детей и два предполагаемых родителя
             /// </summary>
             public const int CCAA_ORD = 108;
+            /// <summary>
+            /// Трое детей и два предполагаемых родителя (P) — [1] стр. 44
+            /// </summary>
+            public const int CCCAA_ORD = 109;
         }
 
         public static class TypeOfCompute

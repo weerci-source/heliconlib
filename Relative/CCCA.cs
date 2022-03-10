@@ -1,7 +1,9 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
+using LiteGL.Data;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -10,10 +12,6 @@ using System.ComponentModel.Composition;
 using System.Diagnostics;
 using System.Linq;
 using lc = LiteGL.Compute;
-using System.Text;
-using System.Threading.Tasks;
-using LiteGL.Reports;
-using LiteGL.Data;
 
 namespace Relative
 {
@@ -287,7 +285,7 @@ namespace Relative
                     row.DirectResult = res + res1 + res2;
 
                     var commonAllele = new List<Allele> { row.Zero[0], row.Zero[1], row.First[0], row.First[1], row.Second[0], row.Second[1] };
-                   
+
                     row.Freq = ComputeOut.Freq(commonAllele.Distinct(new AlleleIdNameComparer()).ToList(), lc.OutFormat.Rtf);
                     return;
                 }
