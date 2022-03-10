@@ -422,6 +422,51 @@ namespace LiteGLTests.Compute
 
         }
 
+        /// <summary>
+        /// Двое детей и два предполагаемых родителя
+        /// </summary>
+        [TestMethod()]
+        public void CCAA_Test()
+        {
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Трое детей один известный и один предполагаемый родитель.mgc");
+
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new CCAA();
+
+            // Для второго этапа метод расчета "Вероятность случайного совпадения" должен быть не доступен
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Известный родитель");
+            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("5,541E-064", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,805E+063", ct.InvertDirect.ToString("E3"));
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("5,541E-064", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,805E+063", ct.InvertDirect.ToString("E3"));
+
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
+            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Известный родитель");
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("5,541E-064", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,805E+063", ct.InvertDirect.ToString("E3"));
+
+        }
+
         private void CheckCCCA_P_Result(ComputeTable ct)
         {
             Assert.AreEqual(0, ct.Reason.Count());

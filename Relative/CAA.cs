@@ -130,10 +130,10 @@ namespace Relative
                             ct.Reason = new List<string> { PluggersRes.error_no_mutation_compute };
                             return;
                         }
-                        calc_P(row);
+                        CAA_P(row);
                     }
                     else
-                        calc_R(row);
+                        CAA_R(row);
 
                     Debug.WriteLine($"Direct result: {row.DirectResult:0.0000}");
                     Debug.WriteLine($"Reverse result: {row.ReversResult:0.0000}");
@@ -255,7 +255,7 @@ namespace Relative
         /// Расчет ведется только по аллелями ребенка
         /// </summary>
         /// <param name="row"></param>
-        private void calc_P(ComputeRow row)
+        public static void CAA_P(ComputeRow row)
         {
             /*  
                 N   |   Ребенок(C)  |   Родитель 1  |   Родитель 2  |   Формула 
@@ -284,7 +284,7 @@ namespace Relative
         /// Отношение вероятностей для метода расчета - ребенок и два предполагаемых родителя
         /// </summary>
         /// <param name="row"></param>
-        private void calc_R(ComputeRow row)
+        public static  void CAA_R(ComputeRow row)
         {
             /*
              * Методичка, стр. 79
