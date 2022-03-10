@@ -222,6 +222,10 @@ namespace Relative
             /// Трое детей и два предполагаемых родителя (P) — [1] стр. 44
             /// </summary>
             public const int CCCAA_ORD = 109;
+            /// <summary>
+            /// Ребенок, бабушка (дедушка) и проверяемый родитель ребенка (P) — [1] стр.48
+            /// </summary>
+            public const int CGV_ORD = 110;
         }
 
         public static class TypeOfCompute

@@ -9,6 +9,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace Relative
 {
@@ -21,6 +22,7 @@ namespace Relative
         {
             InitializeComponent();
             DataContext = new RelativeVM(profiles, computeMethods);
+            greateMethods("Progenitors", spProgenitors);
             greateMethods("Parents", spParents);
         }
 
@@ -31,11 +33,14 @@ namespace Relative
                 IEnumerable<IComputeMethod> methods;
                 switch (groupName)
                 {
+                    case "Progenitors":
+                        methods = rvm.Progenitors;
+                        break;
                     case "Parents":
                         methods = rvm.Parents;
                         break;
                     default:
-                        methods = rvm.Progenitors;
+                        methods = null;
                         break;
                 }
                 for (int i = 0; i < methods.Count(); i++)
@@ -44,20 +49,42 @@ namespace Relative
                     {
                         Name = methods.ElementAt(i).Type,
                         GroupName = "Methods",
-                        IsChecked = i == 0, 
+                        IsChecked = i == 0,
                         Content = methods.ElementAt(i).Caption,
                         DataContext = methods.ElementAt(i)
                     };
+                    RegisterName(rb.Name, rb);
                     rb.Checked += Method_Checked;
                     sp.Children.Add(rb);
                 }
             }
-
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             rbP.IsChecked = true;
+            tcTypeMethods.SelectionChanged += tcTypeMethods_SelectionChanged;
+        }
+
+        private void tcTypeMethods_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is TabControl tc)
+            {
+                switch (tc.SelectedIndex)
+                {
+                    case 1:
+                        var v = FindName(RelativeCommon.TypeOfCompute.r_child_grand_verifed) as RadioButton;
+                        v.IsChecked = true;
+                        Method_Checked(v, null);
+
+                        break;
+                    default:
+                        var vv = FindName(RelativeCommon.TypeOfCompute.r_child_grand_verifed) as RadioButton;
+                        vv.IsChecked = true;
+                        Method_Checked(vv, null);
+                        break;
+                }
+            }
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)

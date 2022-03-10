@@ -243,6 +243,17 @@
                         <StackPanel x:Name="spParents"/>
                     </ScrollViewer>
                 </TabItem>
+                <TabItem
+                    Header="{x:Static cmn:PluggersRes.calc_progenitors}">
+                    <ScrollViewer 
+                        x:Name="vsProgenitors"
+                        VerticalScrollBarVisibility="Auto">
+                        <ScrollViewer.Resources>
+                            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+                        </ScrollViewer.Resources>
+                        <StackPanel x:Name="spProgenitors"/>
+                    </ScrollViewer>
+                </TabItem>
             </TabControl>
         </GroupBox>
         <GroupBox 
