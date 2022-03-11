@@ -5,6 +5,7 @@ using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
+using Relative.Progenitors;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -506,19 +507,44 @@ namespace LiteGLTests.Compute
             CCCAA_P_Result(ct);
         }
 
+        [TestMethod()]
+        public void CGV_Test()
+        {
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Ребенок бабушка (дедушка) предполагаемый родитель.mgc");
+
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new CGV();
+
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+            Assert.IsFalse(cm.Options[ComputeOptionType.LR].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Известный родитель");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("2,961E-015", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,377E+014", ct.InvertDirect.ToString("E3"));
+
+        }
+
+        #region Help
+
         private static void CCCAA_P_Result(ComputeTable ct)
         {
             Assert.AreEqual("1,385E-070", ct.Direct.ToString("E3"));
             Assert.AreEqual("7,222E+069", ct.InvertDirect.ToString("E3"));
         }
-
         private void CheckCCCA_P_Result(ComputeTable ct)
         {
             Assert.AreEqual(0, ct.Reason.Count());
             Assert.AreEqual("8,006E-029", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,249E+028", ct.InvertDirect.ToString("E3"));
         }
-
         private static void CheckCCCA_LR_Result(ComputeTable ct)
         {
             Assert.AreEqual(0, ct.Reason.Count());
@@ -526,6 +552,8 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("1,385E-070", ct.Reverse.ToString("E3"));
             Assert.AreEqual("1,433E+032", ct.LR.ToString("E3"));
         }
+
+        #endregion
     }
 
 }

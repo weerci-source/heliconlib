@@ -51,7 +51,7 @@ namespace Relative
                         GroupName = "Methods",
                         IsChecked = i == 0,
                         Content = methods.ElementAt(i).Caption,
-                        DataContext = methods.ElementAt(i)
+                        DataContext = methods.ElementAt(i),
                     };
                     RegisterName(rb.Name, rb);
                     rb.Checked += Method_Checked;
@@ -73,18 +73,25 @@ namespace Relative
                 switch (tc.SelectedIndex)
                 {
                     case 1:
-                        var v = FindName(RelativeCommon.TypeOfCompute.r_child_grand_verifed) as RadioButton;
-                        v.IsChecked = true;
-                        Method_Checked(v, null);
-
+                        _SelectMethod(spProgenitors, RelativeCommon.TypeOfCompute.r_child_grand_verifed);
                         break;
                     default:
-                        var vv = FindName(RelativeCommon.TypeOfCompute.r_child_grand_verifed) as RadioButton;
-                        vv.IsChecked = true;
-                        Method_Checked(vv, null);
+                        _SelectMethod(spParents, RelativeCommon.TypeOfCompute.r_child_alleged);
                         break;
                 }
             }
+        }
+
+        private void _SelectMethod(StackPanel sp, string buttonName)
+        {
+            var buttons = Common.Routing.FindVisualChildren<RadioButton>(sp);
+            RadioButton button = buttons.Where(r => r.IsChecked == true).FirstOrDefault();
+            if (button == null)
+            {
+                button = FindName(buttonName) as RadioButton;
+                button.IsChecked = true;
+            }
+            Method_Checked(button, null);
         }
 
         private void Clear_Click(object sender, RoutedEventArgs e)

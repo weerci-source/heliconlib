@@ -277,19 +277,9 @@ namespace LiteGL.Compute
         GM_NOT_EQUAL,
 
         /// <summary>
-        /// Гетерозиготный совпадающий
+        /// Гомогетерозиготные пересекающиеся
         /// </summary>
-        GT_EQUAL,
-
-        /// <summary>
-        /// Гетерозиготный не совпадающий
-        /// </summary>
-        GT_NOT_EQUAL,
-
-        /// <summary>
-        /// Гетерозиготный пересекающийся
-        /// </summary>
-        GT_INTERSECT,
+        GM_GT_INTERSECT,
 
         /// <summary>
         /// Гомогетерозиготные не совпадающие
@@ -297,9 +287,22 @@ namespace LiteGL.Compute
         GM_GT_NOT_EQUAL,
 
         /// <summary>
-        /// Гомогетерозиготные пересекающиеся
+        /// Гетерозиготный совпадающий
         /// </summary>
-        GM_GT_INTERSECT,
+        GT_EQUAL,
+
+        /// <summary>
+        /// Гетерозиготный пересекающийся
+        /// </summary>
+        GT_INTERSECT,
+
+        /// <summary>
+        /// Гетерозиготный не совпадающий
+        /// </summary>
+        GT_NOT_EQUAL,
+
+
+        
     }
 
 }
