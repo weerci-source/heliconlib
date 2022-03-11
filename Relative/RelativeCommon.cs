@@ -226,6 +226,10 @@ namespace Relative
             /// Ребенок, бабушка (дедушка) и проверяемый родитель ребенка (P) — [1] стр.48
             /// </summary>
             public const int CGV_ORD = 110;
+            /// <summary>
+            /// Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка (P) — [1] стр.51
+            /// </summary>
+            public const int CKGV_ORD = 111;
         }
 
         public static class TypeOfCompute

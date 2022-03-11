@@ -249,11 +249,11 @@ namespace LiteGL.Compute
                 switch (Diff.Count)
                 {
                     case 0: return GenotypeCompareResult.GT_EQUAL;
-                    case 4: return GenotypeCompareResult.GT_NOT_EQUAL;
+                    case 4: return GenotypeCompareResult.GT_NOT_INTERSECT;
                     default: return GenotypeCompareResult.GT_INTERSECT;
                 }
             else
-                return Common.Count == 0 ? GenotypeCompareResult.GM_GT_NOT_EQUAL : GenotypeCompareResult.GM_GT_INTERSECT;
+                return Common.Count == 0 ? GenotypeCompareResult.GM_GT_NOT_INTERSECT : GenotypeCompareResult.GM_GT_INTERSECT;
 
         }
 
@@ -284,7 +284,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Гомогетерозиготные не совпадающие
         /// </summary>
-        GM_GT_NOT_EQUAL,
+        GM_GT_NOT_INTERSECT,
 
         /// <summary>
         /// Гетерозиготный совпадающий
@@ -299,7 +299,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Гетерозиготный не совпадающий
         /// </summary>
-        GT_NOT_EQUAL,
+        GT_NOT_INTERSECT,
 
 
         

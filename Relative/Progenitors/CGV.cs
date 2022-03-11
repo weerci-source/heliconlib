@@ -67,7 +67,10 @@ namespace Relative.Progenitors
 
                     // Получаем локусы прародителя и родителя 
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
+                    l1.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
+
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
+                    l2.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(2));
 
                     // Расчет ведется только по общим локусам
                     if (l1 == null || l2 == null)
@@ -123,7 +126,7 @@ namespace Relative.Progenitors
 
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_NOT_EQUAL:
+                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
                     {
                         string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res1);
                         string f2 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res2);
@@ -136,19 +139,13 @@ namespace Relative.Progenitors
                 case GenotypeCompareResult.GT_EQUAL:
                     {
                         // (pa + pb) × (2 – (pa + pb))
-                        double ra = cc.First[0].Freq;
-                        double rb = cc.First[1].Freq;
-
-                        string pa = ComputeOut.pn(cc.First[0].Name);
-                        string pb = ComputeOut.pn(cc.First[1].Name);
-
-                        row.DirectFormula = $"({pa} + {pb}) * (2 - ({pa} + {pb}))";
-                        row.DirectResult = (ra + rb) * (2 - (ra + rb));
+                        row.DirectFormula = ComputeOut.P_CAP(cc.First[0], cc.First[1], out double res);
+                        row.DirectResult = res;
                         row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.First[1] }, lc.OutFormat.Rtf);
 
                         break;
                     }
-                case GenotypeCompareResult.GT_NOT_EQUAL:
+                case GenotypeCompareResult.GT_NOT_INTERSECT:
                     {
                         string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res1);
                         string f2 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res2);

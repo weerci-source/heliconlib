@@ -177,7 +177,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.Second[0] }, lc.OutFormat.Rtf);
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_NOT_EQUAL:
+                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
                     {
                         //2 × 2pa pb × 2pa pс
                         string f1 = ComputeOut.P_GT(cc.GmGt.Item1[0], cc.GmGt.Item2[0], out double res);
@@ -212,7 +212,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(row.Zero.Union(row.First, new AlleleIdNameComparer()).ToList(), lc.OutFormat.Rtf);
                         break;
                     }
-                case GenotypeCompareResult.GT_NOT_EQUAL:
+                case GenotypeCompareResult.GT_NOT_INTERSECT:
                     {
                         string f1 = ComputeOut.P_GT(row.Zero[0], row.First[1], out double res);
                         string f2 = ComputeOut.P_GT(row.Zero[1], row.First[0], out double res1);

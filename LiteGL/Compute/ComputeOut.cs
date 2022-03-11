@@ -104,7 +104,6 @@ namespace LiteGL.Compute
 
             return sb.ToString();
         }
-
         public static string CAP_R(Allele a, Allele b)
         {
             StringBuilder sb = new StringBuilder();
@@ -292,6 +291,15 @@ namespace LiteGL.Compute
         {
             res = Math.Pow(a.Freq, 2);
             return $@"{pn(a.Name)}{pq(2)}";
+        }
+
+        /// <summary>
+        /// (pa+pb)*(2-(pa+pb))
+        /// </summary>
+        public static string P_CAP(Allele a, Allele b, out double res)
+        {
+            res = (a.Freq + b.Freq) * (2 - (a.Freq + b.Freq));
+            return $"({pn(a.Name)} + {pn(b.Name)}) * (2 - ({pn(a.Name)} + {pn(b.Name)}))";
         }
 
         /// <summary>

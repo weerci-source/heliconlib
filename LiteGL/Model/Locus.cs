@@ -341,6 +341,13 @@ namespace LiteGL.Model
             return res;
         }
 
+        public static List<Allele> DiffAlleliesList(IList<Allele> a1, IList<Allele> a2)
+        {
+            // public static List<Allele> DiffAllelies(IEnumerable<Allele> a1, IEnumerable<Allele> a2)
+            var intr = a1.Intersect(a2, new AlleleIdNameComparer());
+            return a1.Union(a2).Except(intr, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
         /// <summary>
         /// Находит локусы, в которые входит указанная аллель.
         /// </summary>

@@ -164,7 +164,7 @@ namespace Relative
 
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_NOT_EQUAL:
+                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
                     {
                         // Находим общюю аллель с предполагаемым родителем для гетерозиготного ребенка
                         Allele a = Locus.CommonAllelies(cc.GmGt.Item2, row.Third).FirstOrDefault();
@@ -192,7 +192,7 @@ namespace Relative
                         }
                         break;
                     }
-                case GenotypeCompareResult.GT_NOT_EQUAL:
+                case GenotypeCompareResult.GT_NOT_INTERSECT:
                     {
                         List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First }, new List<IList<Allele>> { row.Second });
 
