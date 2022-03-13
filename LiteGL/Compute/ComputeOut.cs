@@ -321,6 +321,13 @@ namespace LiteGL.Compute
             res = a.Freq * (2 - a.Freq);
             return $@"{pn(a.Name)}(2-{pn(a.Name)})";
         }
+
+        /// <summary>
+        /// (pa * (2 – pa))^2
+        /// </summary>
+        /// <param name="a"></param>
+        /// <param name="res"></param>
+        /// <returns></returns>
         public static string P_GA2(Allele a, out double res)
         {
             res = a.Freq * (2 - a.Freq);

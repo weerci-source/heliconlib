@@ -280,6 +280,7 @@
     <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Core\Common.cs" />
     <Compile Include="Core\Extensions\Converts.cs" />
+    <Compile Include="Core\Extensions\CsExtentions.cs" />
     <Compile Include="Core\Extensions\WpfExtensions.cs" />
     <Compile Include="Core\MessageView.xaml.cs">
       <DependentUpon>MessageView.xaml</DependentUpon>

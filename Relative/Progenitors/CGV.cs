@@ -110,7 +110,7 @@ namespace Relative.Progenitors
             GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
             switch (cc.CompareResult)
             {
-                case GenotypeCompareResult.GM_NOT_EQUAL:
+                case CCR.GM_NOT_EQUAL:
                     {
                         row.DirectFormula = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res);
                         row.DirectResult = res;
@@ -118,7 +118,7 @@ namespace Relative.Progenitors
 
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_INTERSECT:
+                case CCR.GM_GT_INTERSECT:
                     {
                         row.DirectFormula = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
                         row.DirectResult = res;
@@ -126,7 +126,7 @@ namespace Relative.Progenitors
 
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                case CCR.GM_GT_NOT_INTERSECT:
                     {
                         string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res1);
                         string f2 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res2);
@@ -136,7 +136,7 @@ namespace Relative.Progenitors
 
                         break;
                     }
-                case GenotypeCompareResult.GT_EQUAL:
+                case CCR.GT_EQUAL:
                     {
                         // (pa + pb) × (2 – (pa + pb))
                         row.DirectFormula = ComputeOut.P_CAP(cc.First[0], cc.First[1], out double res);
@@ -145,7 +145,7 @@ namespace Relative.Progenitors
 
                         break;
                     }
-                case GenotypeCompareResult.GT_NOT_INTERSECT:
+                case CCR.GT_NOT_INTERSECT:
                     {
                         string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res1);
                         string f2 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res2);
@@ -157,7 +157,7 @@ namespace Relative.Progenitors
 
                         break;
                     }
-                case GenotypeCompareResult.GT_INTERSECT:
+                case CCR.GT_INTERSECT:
                     {
                         string f1 = ComputeOut.P_GA(cc.Common[0], out double res1);
                         string f2 = ComputeOut.P_GT(cc.Diff[0], cc.Diff[1], out double res2);

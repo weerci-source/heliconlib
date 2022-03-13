@@ -158,7 +158,7 @@ namespace Relative.Progenitors
                 {
                     switch (cc.CompareResult)
                     {
-                        case GenotypeCompareResult.GM_GT_INTERSECT:
+                        case CCR.GM_GT_INTERSECT:
                             {
                                 // pa(2 – pa)
                                 row.DirectFormula = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
@@ -167,7 +167,7 @@ namespace Relative.Progenitors
                                 row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item1[0] }, lc.OutFormat.Rtf);
                                 break;
                             }
-                        case GenotypeCompareResult.GT_EQUAL:
+                        case CCR.GT_EQUAL:
                             {
                                 //(pa + pb) × (2 – (pa + pb))
                                 row.DirectFormula = ComputeOut.P_CAP(cc.First[0], cc.First[1], out double res);
@@ -175,7 +175,7 @@ namespace Relative.Progenitors
                                 row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.First[1] }, lc.OutFormat.Rtf);
                                 break;
                             }
-                        case GenotypeCompareResult.GT_INTERSECT:
+                        case CCR.GT_INTERSECT:
                             {
                                 //pa(2 – pa) + 2pb pc
                                 string f1 = ComputeOut.P_GA(cc.Common[0], out double res1);
@@ -185,7 +185,7 @@ namespace Relative.Progenitors
                                 row.Freq = ComputeOut.Freq(new List<Allele> { cc.Common[0], cc.Diff[0], cc.Diff[1] }, lc.OutFormat.Rtf);
                                 break;
                             }
-                        case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                        case CCR.GM_GT_NOT_INTERSECT:
                             {
                                 //2pa pc + 2pb pc
                                 string f1 = ComputeOut.P_GT(cc.GmGt.Item1[0], cc.GmGt.Item2[0], out double res1);
@@ -195,7 +195,7 @@ namespace Relative.Progenitors
                                 row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item1[0], cc.GmGt.Item2[0], cc.GmGt.Item2[1] }, lc.OutFormat.Rtf);
                                 break;
                             }
-                        case GenotypeCompareResult.GT_NOT_INTERSECT:
+                        case CCR.GT_NOT_INTERSECT:
                             {
                                 // 2pa pc + 2pa pd + 2pb pc + 2pb pd
                                 string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res1);
@@ -217,7 +217,7 @@ namespace Relative.Progenitors
                     Allele b = row.Zero.Where(n=>n != a).FirstOrDefault();
                     switch (cc.CompareResult)
                     {
-                        case GenotypeCompareResult.GM_GT_INTERSECT:
+                        case CCR.GM_GT_INTERSECT:
                             {
                                 // 2pa pb
                                 row.DirectFormula = ComputeOut.P_GT(cc.Common[0], cc.Diff[0], out double res);
@@ -225,7 +225,7 @@ namespace Relative.Progenitors
                                 row.Freq = ComputeOut.Freq(new List<Allele> { cc.Common[0], cc.Diff[0] }, lc.OutFormat.Rtf);
                                 break;
                             }
-                        case GenotypeCompareResult.GT_INTERSECT:
+                        case CCR.GT_INTERSECT:
                             {
                                 if (cc.Common[0].Equals(a)) // Если общая аллель для ребенка и известного родителя общая и для прародителя
                                 {
@@ -246,7 +246,7 @@ namespace Relative.Progenitors
                                 }
                                 break;
                             }
-                        case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                        case CCR.GM_GT_NOT_INTERSECT:
                             {
                                 // 2pb pc
                                 row.DirectFormula = ComputeOut.P_GT(row.Third[0], row.Third[1], out double res);
@@ -254,7 +254,7 @@ namespace Relative.Progenitors
                                 row.Freq = ComputeOut.Freq(new List<Allele> { row.Third[0], row.Third[1], }, lc.OutFormat.Rtf);
                                 break;
                             }
-                        case GenotypeCompareResult.GT_NOT_INTERSECT:
+                        case CCR.GT_NOT_INTERSECT:
                             {
                                 // 2pb pc + 2pb pd
                                 string f1 = ComputeOut.P_GT(b, row.Third[0], out double res1);

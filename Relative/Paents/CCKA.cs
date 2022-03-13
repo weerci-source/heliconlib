@@ -156,7 +156,7 @@ namespace Relative
             GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
             switch (cc.CompareResult)
             {
-                case GenotypeCompareResult.GM_NOT_EQUAL:
+                case CCR.GM_NOT_EQUAL:
                     {
                         row.DirectFormula = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res);
                         row.DirectResult = res;
@@ -164,7 +164,7 @@ namespace Relative
 
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                case CCR.GM_GT_NOT_INTERSECT:
                     {
                         // Находим общюю аллель с предполагаемым родителем для гетерозиготного ребенка
                         Allele a = Locus.CommonAllelies(cc.GmGt.Item2, row.Third).FirstOrDefault();
@@ -175,7 +175,7 @@ namespace Relative
 
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_INTERSECT:
+                case CCR.GM_GT_INTERSECT:
                     {
                         // Если генотип гетерозиготного ребенка совпадает с генотипом известного родителя
                         if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { cc.GmGt.Item2, row.Second }))
@@ -192,7 +192,7 @@ namespace Relative
                         }
                         break;
                     }
-                case GenotypeCompareResult.GT_NOT_INTERSECT:
+                case CCR.GT_NOT_INTERSECT:
                     {
                         List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First }, new List<IList<Allele>> { row.Second });
 
@@ -202,7 +202,7 @@ namespace Relative
 
                         break;
                     }
-                case GenotypeCompareResult.GT_INTERSECT:
+                case CCR.GT_INTERSECT:
                     {
                         Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> v = Locus.GetEqualDiffLocusEx(row.Second, new List<IList<Allele>> { row.Zero, row.First });
                         if (v.Item1.Count() > 0)

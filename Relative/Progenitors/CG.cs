@@ -107,7 +107,7 @@ namespace Relative.Progenitors
             {
                 switch (cc.CompareResult)
                 {
-                    case GenotypeCompareResult.GM_EQUAL:
+                    case CCR.GM_EQUAL:
                         {
                             // pa(2 – pa)
                             row.DirectFormula = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
@@ -115,8 +115,8 @@ namespace Relative.Progenitors
 
                             break;
                         }
-                    case GenotypeCompareResult.GM_NOT_EQUAL:
-                    case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                    case CCR.GM_NOT_EQUAL:
+                    case CCR.GM_GT_NOT_INTERSECT:
                         {
                             // pa × (pa(2 – pa)
                             string f1 = ComputeOut.P_GA(row.Zero[0], out double res);
@@ -125,7 +125,7 @@ namespace Relative.Progenitors
 
                             break;
                         }
-                    case GenotypeCompareResult.GM_GT_INTERSECT:
+                    case CCR.GM_GT_INTERSECT:
                         {
                             // (0,5 + 0,5pa) × (pa(2 – pa)
                             string f1 = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
@@ -147,7 +147,7 @@ namespace Relative.Progenitors
             {
                 switch (cc.CompareResult)
                 {
-                    case GenotypeCompareResult.GM_GT_INTERSECT:
+                    case CCR.GM_GT_INTERSECT:
                         {
                             // pb(2 – pb) + pb × (pa(2 – pa) – 2pa pb)
                             string f1 = ComputeOut.P_GA(cc.Diff[0], out double res1);
@@ -158,7 +158,7 @@ namespace Relative.Progenitors
                             row.DirectResult = (res2 + cc.Diff[0].Freq) * (res1 - res3);
                             break;
                         }
-                    case GenotypeCompareResult.GT_EQUAL:
+                    case CCR.GT_EQUAL:
                         {
                             // (0,5 + 0,5pa) × pb (2 – pb) + (0, 5 + 0, 5pb) ×pa(2 – pa) – 0,5(pa + pb) × 2pa pb
                             string pa = ComputeOut.pn(row.Zero[0].Name);
@@ -175,7 +175,7 @@ namespace Relative.Progenitors
 
                             break;
                         }
-                    case GenotypeCompareResult.GT_INTERSECT:
+                    case CCR.GT_INTERSECT:
                         {
                             // (0,5 + 0,5pa) × pb (2 – pb) + pb × pa(2 – pa) – 0,5pb × 2pa pb
                             string pa = ComputeOut.pn(row.Zero[0].Name);
@@ -191,8 +191,8 @@ namespace Relative.Progenitors
                             row.DirectResult = (0.5 + 0.5 * pa_r) * res2 + pb_r * res1 - 0.5 * pb_r * res3;
                             break;
                         }
-                    case GenotypeCompareResult.GT_NOT_INTERSECT:
-                    case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                    case CCR.GT_NOT_INTERSECT:
+                    case CCR.GM_GT_NOT_INTERSECT:
                         {
                             // pa × pb(2 – pb) + pb × pa(2 – pa)
                             string pa = ComputeOut.pn(row.Zero[0].Name);

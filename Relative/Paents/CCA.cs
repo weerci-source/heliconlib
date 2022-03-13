@@ -223,7 +223,7 @@ namespace Relative
 
             switch (cc.CompareResult)
             {
-                case GenotypeCompareResult.GM_NOT_EQUAL:
+                case CCR.GM_NOT_EQUAL:
                     {
                         Debug.WriteLine("GM_NOT_EQUAL");
                         // 2 * pa * pb
@@ -237,7 +237,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0] }, lc.OutFormat.Rtf);
                     }
                     break;
-                case GenotypeCompareResult.GT_NOT_INTERSECT:
+                case CCR.GT_NOT_INTERSECT:
                     {
                         Debug.WriteLine("GT_NOT_EQUAL");
                         // 2pp за ислкючением родительских
@@ -257,7 +257,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0], row.Zero[1], row.First[1] }, lc.OutFormat.Rtf);
                     }
                     break;
-                case GenotypeCompareResult.GM_GT_INTERSECT:
+                case CCR.GM_GT_INTERSECT:
                     {
                         Debug.WriteLine("GM_GT_INTERSECT");
                         var gm = cc.GmGt.Item1;
@@ -285,7 +285,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { gt[0], gt[1] }, lc.OutFormat.Rtf);
                     }
                     break;
-                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                case CCR.GM_GT_NOT_INTERSECT:
                     {
                         Debug.WriteLine("GM_GT_NOT_EQUAL");
                         var gm = cc.GmGt.Item1;
@@ -309,7 +309,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { gm[0], gt[0], gt[1] }, lc.OutFormat.Rtf);
                     }
                     break;
-                case GenotypeCompareResult.GT_INTERSECT:
+                case CCR.GT_INTERSECT:
                     {
                         Debug.WriteLine("GT_INTERSECT");
                         string f1 = $"2 * {ComputeOut.P_GA(cc.Common[0], out double res)}"; //2pa(2 – pa)
@@ -358,7 +358,7 @@ namespace Relative
             GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
             switch (cc.CompareResult)
             {
-                case GenotypeCompareResult.GM_NOT_EQUAL:
+                case CCR.GM_NOT_EQUAL:
                     {
                         row.DirectFormula = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res);
                         row.DirectResult = res;
@@ -366,7 +366,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.Second[0] }, lc.OutFormat.Rtf);
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_INTERSECT:
+                case CCR.GM_GT_INTERSECT:
                     {
                         row.DirectFormula = ComputeOut.P_GA(cc.Common[0], out double res);
                         row.DirectResult = res;
@@ -374,7 +374,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(new List<Allele> { cc.Common[0] }, lc.OutFormat.Rtf);
                         break;
                     }
-                case GenotypeCompareResult.GM_GT_NOT_INTERSECT:
+                case CCR.GM_GT_NOT_INTERSECT:
                     {
                         string s1 = ComputeOut.P_GT(cc.GmGt.Item1[0], cc.GmGt.Item2[0], out double res);
                         string s2 = ComputeOut.P_GT(cc.GmGt.Item1[0], cc.GmGt.Item2[1], out double res1);
@@ -384,7 +384,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(cc.Diff, lc.OutFormat.Rtf);
                         break;
                     }
-                case GenotypeCompareResult.GT_NOT_INTERSECT:
+                case CCR.GT_NOT_INTERSECT:
                     {
                         string f = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res);
                         string f1 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res1);
@@ -396,7 +396,7 @@ namespace Relative
                         row.Freq = ComputeOut.Freq(cc.Diff, lc.OutFormat.Rtf);
                     }
                     break;
-                case GenotypeCompareResult.GT_INTERSECT:
+                case CCR.GT_INTERSECT:
                     {
                         string f = ComputeOut.P_GA(cc.Common[0], out double res);
                         string f1 = ComputeOut.P_GT(cc.Diff[0], cc.Diff[1], out double res1);
