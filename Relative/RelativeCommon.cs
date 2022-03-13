@@ -230,6 +230,10 @@ namespace Relative
             /// Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка (P) — [1] стр.51
             /// </summary>
             public const int CKGV_ORD = 111;
+            /// <summary>
+            /// Проверяемое лицо и предполагаемая бабушка (дедушка) (LR) — [1] стр.98
+            /// </summary>
+            public const int CG_ORD = 112;
         }
 
         public static class TypeOfCompute
@@ -284,7 +288,7 @@ namespace Relative
             /// <summary>
             /// Проверяемое лицо и предполагаемая бабушка (дедушка)
             /// </summary>
-            public const string r_checked_person_allaged_progenitor = "r_checked_person_allaged_progenitor ";
+            public const string r_checked_person_allaged_progenitor = "r_checked_person_allaged_progenitor";
             /// <summary>
             /// Проверяемое лицо, предполагаемые бабушка и дедушка
             /// </summary>

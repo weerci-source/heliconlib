@@ -82,6 +82,7 @@
       <DependentUpon>MutationConfirmView.xaml</DependentUpon>
     </Compile>
     <Compile Include="MVVM\MutationConfirmVM.cs" />
+    <Compile Include="Progenitors\CG.cs" />
     <Compile Include="Progenitors\CGV.cs" />
     <Compile Include="Progenitors\CKGV.cs" />
     <Compile Include="RelativeCommon.cs" />

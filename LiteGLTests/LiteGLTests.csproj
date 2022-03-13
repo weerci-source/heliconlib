@@ -229,6 +229,9 @@
     <None Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Ребенок и предполагаемая бабушка %28дедушка%29.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="RelativeFiles\Ребенок известный родитель, бабушка %28дедушка%29 предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

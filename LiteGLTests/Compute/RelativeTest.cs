@@ -558,6 +558,29 @@ namespace LiteGLTests.Compute
 
         }
 
+        [TestMethod()]
+        public void CG_Test()
+        {
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Ребенок и предполагаемая бабушка (дедушка).mgc");
+
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new CG();
+
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка (дедушка)");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,376E-019", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,403E-031", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("3,124E+011", ct.LR.ToString("E3"));
+        }
+
         #region Help
 
         private static void CCCAA_P_Result(ComputeTable ct)
@@ -571,6 +594,7 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("8,006E-029", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,249E+028", ct.InvertDirect.ToString("E3"));
         }
+        
         private static void CheckCCCA_LR_Result(ComputeTable ct)
         {
             Assert.AreEqual(0, ct.Reason.Count());

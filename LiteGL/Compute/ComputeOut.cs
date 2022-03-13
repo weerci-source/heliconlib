@@ -321,6 +321,11 @@ namespace LiteGL.Compute
             res = a.Freq * (2 - a.Freq);
             return $@"{pn(a.Name)}(2-{pn(a.Name)})";
         }
+        public static string P_GA2(Allele a, out double res)
+        {
+            res = a.Freq * (2 - a.Freq);
+            return $@"({pn(a.Name)}(2-{pn(a.Name)})){pq(2)}";
+        }
 
         /// <summary>
         /// pa * (2 – pa) - вероятность генотипа с аллелем а
