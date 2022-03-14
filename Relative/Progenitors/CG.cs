@@ -87,7 +87,7 @@ namespace Relative.Progenitors
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Бабушка (дедушка): " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
-                    CG_P(row);
+                    CG_LR(row);
 
                     ct.Add(row);
 
@@ -100,7 +100,7 @@ namespace Relative.Progenitors
             }
         }
 
-        public static void CG_P(ComputeRow row)
+        public static void CG_LR(ComputeRow row)
         {
             GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
             if (Locus.IsGM(row.Zero))

@@ -234,6 +234,10 @@ namespace Relative
             /// Проверяемое лицо и предполагаемая бабушка (дедушка) (LR) — [1] стр.98
             /// </summary>
             public const int CG_ORD = 112;
+            /// <summary>
+            /// Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка) (LR) — [1] стр.108
+            /// </summary>
+            public const int CAG_ORD = 113;
         }
 
         public static class TypeOfCompute

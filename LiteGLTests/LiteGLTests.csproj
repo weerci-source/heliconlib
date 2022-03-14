@@ -235,6 +235,9 @@
     <None Include="RelativeFiles\Ребенок известный родитель, бабушка %28дедушка%29 предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Ребенок предполагаемый родитель бабушка.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="RelativeFiles\Ребенок, бабушка и дедушка.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

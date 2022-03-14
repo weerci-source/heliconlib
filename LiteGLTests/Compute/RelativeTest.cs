@@ -616,6 +616,32 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("1,322E+016", ct.LR.ToString("E3"));
         }
 
+        [TestMethod()]
+        public void CAG_Test()
+        {
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Ребенок предполагаемый родитель бабушка.mgc");
+
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new CAG();
+
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+            Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,684E-010", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,999E-039", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("3,368E+028", ct.LR.ToString("E3"));
+
+        }
+
         #region Help
 
         private static void CCCAA_P_Result(ComputeTable ct)

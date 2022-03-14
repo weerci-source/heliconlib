@@ -303,7 +303,7 @@ namespace LiteGL.Data
         {
             try
             {
-                return new ObservableCollection<Profile>(new FileStructEx(fileName).Profiles.ProfileOrder());
+                    return new ObservableCollection<Profile>(new FileStructEx(fileName).Profiles.ProfileOrder());
             }
             catch (Exception e)
             {
