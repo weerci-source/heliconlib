@@ -24,6 +24,7 @@ namespace Relative
             DataContext = new RelativeVM(profiles, computeMethods);
             greateMethods("Progenitors", spProgenitors);
             greateMethods("Parents", spParents);
+            greateMethods("Siblings", spSiblings);
         }
 
         private void greateMethods(string groupName, StackPanel sp)
@@ -38,6 +39,9 @@ namespace Relative
                         break;
                     case "Parents":
                         methods = rvm.Parents;
+                        break;
+                    case "Siblings":
+                        methods = rvm.Siblings;
                         break;
                     default:
                         methods = null;
@@ -74,6 +78,9 @@ namespace Relative
                 {
                     case 1:
                         _SelectMethod(spProgenitors, RelativeCommon.TypeOfCompute.r_child_grand_verifed);
+                        break;
+                    case 2:
+                        _SelectMethod(spSiblings, RelativeCommon.TypeOfCompute.r_checked_person_allaged_sibling);
                         break;
                     default:
                         _SelectMethod(spParents, RelativeCommon.TypeOfCompute.r_child_alleged);

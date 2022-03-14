@@ -26,6 +26,7 @@ namespace Relative
 
             Parents = computeMethods.Where(n=>getMethod(n.Type, 1)).OrderBy(n => n.Ord);
             Progenitors = computeMethods.Where(n => getMethod(n.Type, 2)).OrderBy(n => n.Ord);
+            Siblings = computeMethods.Where(n => getMethod(n.Type, 3)).OrderBy(n => n.Ord);
             CurrentMethod = Parents.ElementAt(0);
             AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
             AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
@@ -182,6 +183,10 @@ namespace Relative
                         type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_grandf_grandm ||
                         type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_parent_allaged_granparent ||
                         type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf);
+                case 3:
+                    return (type == RelativeCommon.TypeOfCompute.r_checked_person_allaged_sibling ||
+                        type == RelativeCommon.TypeOfCompute.r_checked_person_alaged_sibling_allaged_sibling ||
+                        type == RelativeCommon.TypeOfCompute.r_checked_person_alleged_parent_alleged_sibling);
                 default:
                     return true;
             }

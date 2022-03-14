@@ -725,9 +725,9 @@ namespace LiteGL.CommonSet
         public static string r_mutation_avg_period_2 { get; set; } = "из доступных (внесенных) фактических частот";
 
         /// <summary>
-        /// Verified parent, Проверяемый родитель
+        /// Verified person, Проверяемое лицо
         /// </summary>
-        public static string r_verified_name { get; set; } = "Проверяемый родитель";
+        public static string r_verified_name { get; set; } = "Проверяемое лицо";
 
         /// <summary>
         /// A child and one alleged parent (LR), Ребенок и один предполагаемый родитель (LR)
