@@ -112,192 +112,177 @@ namespace Relative.Progenitors
 
         public static void CGG_LR(ComputeRow row)
         {
-            GenotypeComparer cc1 = new GenotypeComparer(row.Zero, row.First);
-            GenotypeComparer cc2 = new GenotypeComparer(row.First, row.Second);
+            GenotypeComparer cc = new GenotypeComparer(row.First, row.Second);
 
             if (Locus.IsGM(row.Zero))
             {
-                if (cc1.CompareResult.In(CCR.GM_EQUAL))
+                if (cc.HaveGM_A(row.Zero[0]))
                 {
-                    // pa(2 – pa)
                     row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
                     row.DirectResult = res;
-
-                    // Revers formula (pa(2 – pa))^2
                     row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
-                    row.ReversResult = res1 * res1;
+                    row.ReversResult = res1;
 
                     row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
                 }
-                else if (cc1.CompareResult.In(CCR.GM_GT_INTERSECT))
+                else if (cc.HaveAll_A(row.Zero[0]))
                 {
-                    if (cc2.CompareResult.In(CCR.GM_NOT_EQUAL, CCR.GM_GT_NOT_INTERSECT, CCR.GT_NOT_INTERSECT))
-                    {
-                        // 0,5pa(2 – pa)
-                        row.DirectFormula = $"0,5 * {ComputeOut.P_GA(row.Zero[0], out double res)}";
-                        row.DirectResult = res;
-
-
-                    }
-                    else
-                    {
-                        // 0,75pa(2 – pa)
-                        row.DirectFormula = $"0,75 * {ComputeOut.P_GA(row.Zero[0], out double res)}";
-                        row.DirectResult = res;
-                    }
-
-                    // Revers formula (pa(2 – pa))^2
+                    row.DirectFormula = $"0,75 * {ComputeOut.P_GA(row.Zero[0], out double res)}";
+                    row.DirectResult = 0.75 * res;
                     row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
-                    row.ReversResult = res1 * res1;
+                    row.ReversResult = res1;
+
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+                }
+                else if (cc.HaveAny_A(row.Zero[0]))
+                {
+                    row.DirectFormula = $"0,5 * {ComputeOut.P_GA(row.Zero[0], out double res)}";
+                    row.DirectResult = 0.5 * res;
+                    row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
+                    row.ReversResult = res1;
 
                     row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
                 }
                 else
                 {
-                    // 0
                     row.DirectFormula = "-";
                     row.DirectResult = 1;
-
-                    // -
                     row.ReversFormula = "-";
                     row.ReversResult = 1;
-
                 }
             }
             else // Генотип ребенка гетерозиготен
             {
-                Allele b = Locus.DiffAllelies(cc1.GmGt.Item1, cc1.GmGt.Item2).ElementAtOrDefault(0);
-                Allele a = Locus.CommonAllelies(cc1.GmGt.Item1, cc1.GmGt.Item2).ElementAtOrDefault(0);
-
-                if (cc1.CompareResult.In(CCR.GM_GT_INTERSECT))
+                // Если аллели ребенка не присутствуют в аллелях родителей
+                if (!cc.HaveAll_AorB(row.Zero[0], row.Zero[1])) // Находим гомозиготный профиль
                 {
-
-                    if (cc2.CompareResult == CCR.GM_NOT_EQUAL)
-                    {
-                        // (pa + pb) × (2 – (pa + pb))
-                        string f1 = ComputeOut.P_GA(a, out double res1);
-                        row.DirectFormula = $"({ComputeOut.pn(a.Name)} + {ComputeOut.pn(b.Name)}) * {f1}";
-                        row.DirectResult = (a.Freq + b.Freq) * res1;
-
-                    }
-                    else if (Locus.CommonAllelies(row.Second, row.Zero)[0] == b)
-                    {
-                        // pb(2 – pb) + 0,5 × (pa(2 – pa) – 2pa pb)
-                        string f1 = ComputeOut.P_GA(b, out double res1);
-                        string f2 = ComputeOut.P_GA(a, out double res2);
-                        string f3 = ComputeOut.P_GT(a, b, out double res3);
-                        row.DirectFormula = $"{f1} + 0,5 * ({f2} - {f3})";
-                        row.DirectResult = res1 + 0.5 * (res2 - res3);
-                    }
-                    else
-                    {
-                        row.DirectFormula = ComputeOut.P_GA(a, out double res1);
-                        row.DirectResult = res1;
-                    }
-
-                    // Revers formula  2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
-                    string ff1 = ComputeOut.P_GA(row.Zero[0], out double rres1);
-                    string ff2 = ComputeOut.P_GA(row.Zero[1], out double rres2);
-                    string ff3 = ComputeOut.P_GT(row.Zero[0], row.Zero[0], out double rres3);
-
-                    row.ReversFormula = $"{ff1} * {ff2} - {ff3} * {ff3}";
-                    row.ReversResult = rres1 * rres2 - rres3 * rres3;
-
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-
-                }
-                else if (cc1.CompareResult.In(CCR.GT_EQUAL))
-                {
-                    if (cc2.CompareResult.In(CCR.GT_EQUAL))
-                    {
-                        // 0,75 × pa(2 – pa) + 0,75 × pb(2 – pb) – pa pb
-                        string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
-                        string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
-                        string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[0], out double res3);
-
-                        row.DirectFormula = $"0,75 * {f1} + 0,75 * {f2} - {f3}";
-                        row.DirectResult = 0.75 * res1 + 0.75 * res2 - res3;
-                    }
-                    else if (cc2.Common[0] == a)
-                    {
-                        // 0,75 × pb(2 – pb) + 0,5 ×(pa(2 – pa) – 2pa pb)
-                        string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
-                        string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
-                        string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[0], out double res3);
-
-                        row.DirectFormula = $"0,75 * {f2} + 0,5 * {f1} - {f3}";
-                        row.DirectResult = 0.75 * res2 + 0.5 * res1 - res3;
-                    }
-                    else
-                    {
-                        // 0,5 × pa(2 – pa) + 0,5 × pb(2 – pb)
-                        string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
-                        string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
-
-                        row.DirectFormula = $"0,5 * {f1} + 0,5 * {f2}";
-                        row.DirectResult = 0.5 * res1 + 0.5 * res2;
-                    }
-
-                    // Revers formula  2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
-                    string ff1 = ComputeOut.P_GA(row.Zero[0], out double rres1);
-                    string ff2 = ComputeOut.P_GA(row.Zero[1], out double rres2);
-                    string ff3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double rres3);
-
-                    row.ReversFormula = $"{ff1} * {ff2} - {ff3} * {ff3}";
-                    row.ReversResult = rres1 * rres2 - rres3 * rres3;
-
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-
-                }
-                else if (cc1.CompareResult.In(CCR.GT_INTERSECT))
-                {
-                    if (cc2.CompareResult.In(CCR.GT_EQUAL))
-                    {
-                        // 0,75pb(2 – pb)
-                        string f1 = ComputeOut.P_GA(row.Zero[1], out double res1);
-                        
-                        row.DirectFormula = $"0,75 * {f1}";
-                        row.DirectResult = 0.75 * res1;
-
-                    };
-                    if (Locus.DiffAllelies(row.Second, cc1.Diff).Count() == 0)
-                    {
-                        // 0,5 × pa(2 – pa) + 0,5 × (pb(2 – pb) – pa pb)
-                        string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
-                        string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
-                        string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
-
-                        row.DirectFormula = $"0,5 * {f1} + 0,5 * ({f2} - {f3})";
-                        row.DirectResult = 0.5 * res1 + 0.5 * (res2 - res3);
-                    }
-                    else
-                    {
-                        // 0,5pb(2 – pb)
-                        row.DirectFormula = $"0,5 * ({ComputeOut.P_GA(row.Zero[1], out double res)})";
-                        row.DirectResult = 0.5 * res;
-                    }
-
-                    // Revers formula  2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
-                    string ff1 = ComputeOut.P_GA(row.Zero[0], out double rres1);
-                    string ff2 = ComputeOut.P_GA(row.Zero[1], out double rres2);
-                    string ff3 = ComputeOut.P_GT(row.Zero[0], row.Zero[0], out double rres3);
-
-                    row.ReversFormula = $"{ff1} * {ff2} - {ff3} * {ff3}";
-                    row.ReversResult = rres1 * rres2 - rres3 * rres3;
-
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-
-                }
-                else
-                {
-                    // 0
                     row.DirectFormula = "-";
                     row.DirectResult = 1;
-
-                    // -
                     row.ReversFormula = "-";
                     row.ReversResult = 1;
                 }
+                else
+                {
+                    // Случай aa
+                    if (cc.HaveGM(out TGen gen))
+                    {
+                        if (cc.CompareResult.In(CCR.GM_NOT_EQUAL)) // Два гомозиготных аллеля
+                        {
+                            // (pa + pb) × (2 – (pa + pb))
+                            row.DirectFormula = ComputeOut.P_CAP(cc.First[0], cc.First[1], out double res);
+                            row.DirectResult = res;
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.First[1] }, lc.OutFormat.Rtf);
+
+                            CGG_R(row);
+                            return;
+                        }
+
+                        if (cc.CompareResult.In(CCR.GM_GT_INTERSECT, CCR.GM_EQUAL) && !cc.HaveAny_A(row.Zero[1]))
+                        {
+                            // pb(2 – pb)
+                            row.DirectFormula = ComputeOut.P_GA(row.Zero[1], out double res);
+                            row.DirectResult = res;
+                            CGG_R(row);
+
+                            return;
+                        }
+                        else
+                        {
+                            //pb(2 – pb) + 0,5 × (pa(2 – pa) – 2pa pb)
+                            string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
+                            string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
+                            string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
+                            row.DirectFormula = $"{f2} + 0,5 * ({f1} - {f3})";
+                            row.DirectResult = res2 + 0.5 * (res1 - res3);
+                            CGG_R(row);
+
+                            return;
+
+                        }
+                    }
+                    
+                    // Случай ab 
+                    if (cc.HaveEqualLocus(row.Zero, out TGen gen1)) // Имеются локусы совпадающие с локусом ребенка
+                    {
+                        if (cc.CompareResult == CCR.GT_EQUAL)
+                        {
+                            // 0,75 × pa(2 – pa) + 0,75 × pb(2 – pb) – pa pb
+                            string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
+                            string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
+                            string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
+                            row.DirectFormula = $"0,75 * {f1} + 0,75 * {f2} - {f3}";
+                            row.DirectResult = 0.75 * res1 + 0.75 * res2 - res3;
+                            CGG_R(row);
+
+                            return;
+                        }
+                        else if (cc.CompareResult == CCR.GT_INTERSECT)
+                        {
+                            // 0,75 × pb(2 – pb) + 0,5 ×(pa(2 – pa) – 2pa pb)
+                            string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
+                            string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
+                            string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
+                            row.DirectFormula = $"0,75 * {f2} + 0,5 * {f1} - {f3}";
+                            row.DirectResult = 0.75 * res2 + 0.5 * res1 - res3;
+                            CGG_R(row);
+
+                            return;
+                        }
+                        else
+                        {
+                            // 0,5 × pa(2 – pa) + 0,5 × pb(2 – pb)
+                            string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
+                            string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
+                            row.DirectFormula = $"0,5 * {f1} + 0,5 * {f2}";
+                            row.DirectResult = 0.5 * res1 + 0.5 * res2;
+                            CGG_R(row);
+
+                            return;
+                        }
+                    }
+                    else // Случай ac
+                    {
+                        if (cc.CompareResult == CCR.GT_EQUAL)
+                        {
+                            // 0,75 pb(2 – pb)
+                            string f1 = ComputeOut.P_GA(row.Zero[1], out double res1);
+                            row.DirectFormula = $"0,75 * {f1}";
+                            row.DirectResult = 0.75 * res1;
+                            CGG_R(row);
+
+                            return;
+                        }
+                        else if(cc.CompareResult != CCR.GT_INTERSECT)
+                        {
+                            // 0,5 × pa(2 – pa) + 0,5 × (pb(2 – pb) – pa pb)
+                            string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
+                            string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
+                            string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
+                            row.DirectFormula = $"0,5 * {f1} + 0,5 * {f2} - {f3}";
+                            row.DirectResult = 0.5 * res1 + 0.5 * res2 - res3;
+
+                            CGG_R(row);
+
+                            return;
+                        }
+                        else
+                        {
+                            // 0,5pb(2 – pb)
+                            string f1 = ComputeOut.P_GA(row.Zero[1], out double res1);
+                            row.DirectFormula = $"0,5 * {f1}";
+                            row.DirectResult = 0.5 * res1;
+
+                            CGG_R(row);
+
+                            return;
+                        }
+
+                    }
+
+
+                }
+
+
             }
         }
 
@@ -333,5 +318,22 @@ namespace Relative.Progenitors
             return;
         }
 
+        #region Helper
+
+        public static void CGG_R(ComputeRow row)
+        {
+            // Revers formula  2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
+            string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
+            string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
+            string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
+
+            row.ReversFormula = $"2 * {f1} * {f2} - {f3} * {f3}";
+            row.ReversResult = 2 * res1 * res2 - res3 * res3;
+
+            row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
+
+        }
+
+        #endregion
     }
 }

@@ -177,6 +177,17 @@ namespace LiteGL.Model
         //private double _Mutant = 1;
         public double Mutant => Common.Routing.GetLocusMutant(this);
 
+        /// <summary>
+        /// Определяет, содержит ли локус выбранную аллель
+        /// </summary>
+        /// <param name="locus">Локус</param>
+        /// <param name="allele">Аллель, наличие которой в локусе надо определить</param>
+        /// <returns></returns>
+        public static bool HaveAllele(IList<Allele> locus, Allele allele)
+        {
+            return locus.Contains(allele, new AlleleIdNameComparer());
+        }
+
         private Population _Population = new Population();
         /// <summary>
         /// The population to which the locus belongs

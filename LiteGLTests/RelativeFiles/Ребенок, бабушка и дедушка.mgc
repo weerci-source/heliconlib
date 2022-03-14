@@ -548,7 +548,7 @@
     </Profile>
     <Profile>
       <Id>a99ffa5a-d053-40e5-8455-fb51f6dc4626</Id>
-      <Name>Бабушка (дедушка)</Name>
+      <Name>Дедушка</Name>
       <TypeId>0</TypeId>
       <Locuses>
         <Locus>
@@ -1105,7 +1105,7 @@
     </Profile>
     <Profile>
       <Id>1c97c9cc-8422-4409-be8f-948b015467dd</Id>
-      <Name>Бабушка (дедушка)</Name>
+      <Name>Бабушка</Name>
       <TypeId>0</TypeId>
       <Locuses>
         <Locus>

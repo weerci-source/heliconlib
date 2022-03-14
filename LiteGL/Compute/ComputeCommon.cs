@@ -55,11 +55,11 @@ namespace LiteGL.Compute
         public static List<string> CheckRelativeReason(List<Profile> profiles, IComputeMethod cm)
         {
             // Проверка наличия всех нужных для расчета профилей
-            if (cm.Profiles.Where(n=>(bool)n.GetValue(WpfExtensions.IsCalcProfileProperty)).Where(n => n.Profile == null).Count() > 0)
+            if (cm.Profiles.Where(n => (bool)n.GetValue(WpfExtensions.IsCalcProfileProperty)).Where(n => n.Profile == null).Count() > 0)
                 return new List<string> { Common.Res.BlendWindow_Reason2 };
 
             if (profiles.Count() == 0)
-                return  new List<string> { Common.Res.BlendWindow_Reason2 };
+                return new List<string> { Common.Res.BlendWindow_Reason2 };
 
             for (int i = 0; i < profiles.Count(); i++)
             {
@@ -182,10 +182,12 @@ namespace LiteGL.Compute
             All = Locus.AllAllelies(new List<IEnumerable<Allele>> { l1, l2 });
             Diff = Locus.DiffAllelies(First, Second);
             Common = Locus.CommonAllelies(First, Second);
-            
+
             CompareResult = getResult();
             GmGt = IsGMT && First.Count == 1 ? new Tuple<IList<Allele>, IList<Allele>>(First, Second) : new Tuple<IList<Allele>, IList<Allele>>(Second, First);
         }
+
+        #region Properties
 
         /// <summary>
         /// Показывает, что пара локусов гомозиготна
@@ -218,6 +220,32 @@ namespace LiteGL.Compute
         public List<Allele> Diff { get; private set; }
 
         /// <summary>
+        /// Проверяет, есть ли в результате совпавшие локусы
+        /// </summary>
+        /// <param name="locus"></param>
+        /// <param name="gen"></param>
+        /// <returns></returns>
+        public bool HaveEqualLocus(IList<Allele> locus, out TGen gen)
+        {
+            gen = new TGen();
+            bool f1 = Locus.IsEqualAllele(new List<IEnumerable<Allele>> { locus, First});
+            bool f2 = Locus.IsEqualAllele(new List<IEnumerable<Allele>> { locus, Second });
+            if (f1)
+            {
+                gen.a = First;
+                gen.b = Second;
+                return true;
+            }
+            if (f2)
+            {
+                gen.a = Second;
+                gen.b = First;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// Возвращает список совпадающих аллелей локусов в порядке сортировки
         /// </summary>
         public List<Allele> Common { get; private set; }
@@ -236,6 +264,79 @@ namespace LiteGL.Compute
         /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
         /// </summary>
         public Tuple<IList<Allele>, IList<Allele>> GmGt { get; private set; }
+
+        #endregion
+
+        /// <summary>
+        /// Определяет, имеет ли локус гомозиготный профиль
+        /// </summary>
+        /// <param name="gen">Если только гетерозиготные - то возвращает локусы в порядке их инициализации в конструкторе, если есть гомозиготные
+        /// то a - гомозиготный, b - гетерозиготный, если оба гомозиготные - то возвращает в порядке инициализации</param>
+        /// <returns>True - если есть гомозиготный локус, False - если нет</returns>
+        public bool HaveGM(out TGen gen)
+        {
+            gen = new TGen();
+            if (IsGM && IsGT)
+            {
+                gen.a = First;
+                gen.b = Second;
+            }
+            else
+            {
+                gen.a = GmGt.Item1;
+                gen.b = GmGt.Item2;
+            }
+
+            return IsGM || IsGMT;
+        }
+
+        /// <summary>
+        /// Определяет, содержит ли набор гомозиготную аллель с аллелью a
+        /// </summary>
+        /// <param name="a">Аллель, наличие которой надо проверить</param>
+        /// <returns>True - если есть гомозиготный локус с аллелью as</returns>
+        public bool HaveGM_A(Allele a)
+        {
+            if (IsGM)
+                return First.Contains(a, new AlleleIdNameComparer()) || Second.Contains(a, new AlleleIdNameComparer());
+            if (IsGMT)
+                return GmGt.Item1.Contains(a, new AlleleIdNameComparer());
+
+            return false;
+        }
+        /// <summary>
+        /// Определяет, входит ли в оба локуса аллель а
+        /// </summary>
+        /// <param name="allele"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public bool HaveAll_A(Allele allele)
+        {
+            return First.Contains(allele, new AlleleIdNameComparer()) && Second.Contains(allele, new AlleleIdNameComparer() );
+        }
+
+        /// <summary>
+        /// Проверяет, входит ли хотя бы в один из локусов аллель а
+        /// </summary>
+        /// <param name="allele"></param>
+        /// <returns></returns>
+        public bool HaveAny_A(Allele allele)
+        {
+            return First.Contains(allele, new AlleleIdNameComparer()) || Second.Contains(allele, new AlleleIdNameComparer());
+        }
+
+        /// <summary>
+        /// Проверяет, содержит ли пара локусов аллели a или b в каждом из своих членов
+        /// </summary>
+        /// <param name="a"></param>
+        /// <param name="b"></param>
+        /// <returns>True - если а или b содержиться в каждой паре</returns>
+        public bool HaveAll_AorB(Allele a, Allele b)
+        {
+            bool havA = First.Contains(a, new AlleleIdNameComparer()) || First.Contains(b, new AlleleIdNameComparer());
+            bool havB = Second.Contains(a, new AlleleIdNameComparer()) || Second.Contains(b, new AlleleIdNameComparer());
+            return havA && havB;
+        }
 
         #region Helper
 
@@ -300,7 +401,13 @@ namespace LiteGL.Compute
         /// Гетерозиготный не совпадающий
         /// </summary>
         GT_NOT_INTERSECT,
-        
+
+    }
+
+    public struct TGen
+    {
+        public IList<Allele> a;
+        public IList<Allele> b;
     }
 
 }

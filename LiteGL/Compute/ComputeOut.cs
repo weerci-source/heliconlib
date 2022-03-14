@@ -330,7 +330,7 @@ namespace LiteGL.Compute
         /// <returns></returns>
         public static string P_GA2(Allele a, out double res)
         {
-            res = a.Freq * (2 - a.Freq);
+            res = Math.Pow(a.Freq * (2 - a.Freq), 2);
             return $@"({pn(a.Name)}(2-{pn(a.Name)})){pq(2)}";
         }
 
