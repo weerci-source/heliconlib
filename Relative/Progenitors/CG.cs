@@ -139,7 +139,7 @@ namespace Relative.Progenitors
 
                 // Revers formula (pa(2 – pa))^2
                 row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
-                row.ReversResult = res1 * res1;
+                row.ReversResult = res1;
                 row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
 
             }
