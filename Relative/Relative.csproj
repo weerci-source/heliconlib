@@ -83,6 +83,7 @@
     </Compile>
     <Compile Include="MVVM\MutationConfirmVM.cs" />
     <Compile Include="Progenitors\CAG.cs" />
+    <Compile Include="Progenitors\CAGG.cs" />
     <Compile Include="Progenitors\CG.cs" />
     <Compile Include="Progenitors\CGG.cs" />
     <Compile Include="Progenitors\CGV.cs" />

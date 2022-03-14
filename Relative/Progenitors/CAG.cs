@@ -108,7 +108,7 @@ namespace Relative.Progenitors
             }
         }
 
-        private void CAG_LR(ComputeRow row)
+        public static void CAG_LR(ComputeRow row)
         {
             GenotypeComparer cc = new GenotypeComparer(row.First, row.Second);
             if (Locus.IsGM(row.Zero))
