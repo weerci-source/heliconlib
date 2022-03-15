@@ -6,6 +6,7 @@ using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
 using Relative.Progenitors;
+using Relative.Siblings;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -676,6 +677,30 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("4,999E-039", ct.Reverse.ToString("E3"));
             Assert.AreEqual("1,056E+036", ct.LR.ToString("E3"));
 
+        }
+
+        [TestMethod()]
+        public void CS_Test()
+        {
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Siblings.mgc");
+
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new CS();
+
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+            Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("7,064E-039", ct.Direct.ToString("E3"));
+            Assert.AreEqual("7,217E-052", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("9,788E+012", ct.LR.ToString("E3"));
         }
 
         #region Help

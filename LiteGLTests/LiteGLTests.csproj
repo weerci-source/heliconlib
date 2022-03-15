@@ -214,6 +214,9 @@
     <None Include="RelativeFiles\ForError\Родитель с неизвестными аллелями.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Siblings.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="RelativeFiles\Двое детей, один известный и один предпалогаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

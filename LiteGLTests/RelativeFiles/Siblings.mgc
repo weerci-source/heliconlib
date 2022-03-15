@@ -79,6 +79,14 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
+              <Id>65</Id>
+              <Name>11</Name>
+              <Freq>0.2223</Freq>
+              <LocusId>4</LocusId>
+              <Ord>11</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
               <Id>66</Id>
               <Name>10</Name>
               <Freq>0.2763</Freq>
@@ -105,6 +113,14 @@
               <Freq>0.1596</Freq>
               <LocusId>5</LocusId>
               <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>80</Id>
+              <Name>14</Name>
+              <Freq>0.2182</Freq>
+              <LocusId>5</LocusId>
+              <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
@@ -352,14 +368,6 @@
           <AllowCalc>true</AllowCalc>
           <MinFreq>0.0003</MinFreq>
           <Allelies>
-            <Allele>
-              <Id>281</Id>
-              <Name>18</Name>
-              <Freq>0.0897</Freq>
-              <LocusId>15</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
             <Allele>
               <Id>287</Id>
               <Name>17</Name>
@@ -624,6 +632,14 @@
               <Freq>0.0228</Freq>
               <LocusId>25</LocusId>
               <Ord>12</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>495</Id>
+              <Name>13</Name>
+              <Freq>0.2347</Freq>
+              <LocusId>25</LocusId>
+              <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
@@ -1301,14 +1317,6 @@
               <Ord>8</Ord>
               <Unknown>0</Unknown>
             </Allele>
-            <Allele>
-              <Id>12</Id>
-              <Name>9</Name>
-              <Freq>0.0438</Freq>
-              <LocusId>1</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
           </Allelies>
           <Population>
             <Id>1</Id>
@@ -1322,14 +1330,6 @@
           <AllowCalc>true</AllowCalc>
           <MinFreq>0.0003</MinFreq>
           <Allelies>
-            <Allele>
-              <Id>24</Id>
-              <Name>11</Name>
-              <Freq>0.0008</Freq>
-              <LocusId>2</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
             <Allele>
               <Id>27</Id>
               <Name>14</Name>
@@ -1352,19 +1352,19 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>40</Id>
-              <Name>9</Name>
-              <Freq>0.0489</Freq>
-              <LocusId>3</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>41</Id>
               <Name>10</Name>
               <Freq>0.085</Freq>
               <LocusId>3</LocusId>
               <Ord>10</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>43</Id>
+              <Name>11</Name>
+              <Freq>0.3294</Freq>
+              <LocusId>3</LocusId>
+              <Ord>11</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
@@ -1380,14 +1380,6 @@
           <AllowCalc>true</AllowCalc>
           <MinFreq>0.0003</MinFreq>
           <Allelies>
-            <Allele>
-              <Id>65</Id>
-              <Name>11</Name>
-              <Freq>0.2223</Freq>
-              <LocusId>4</LocusId>
-              <Ord>11</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
             <Allele>
               <Id>66</Id>
               <Name>10</Name>
@@ -1439,19 +1431,11 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>88</Id>
-              <Name>9</Name>
-              <Freq>0.0928</Freq>
+              <Id>87</Id>
+              <Name>10</Name>
+              <Freq>0.0777</Freq>
               <LocusId>6</LocusId>
-              <Ord>9</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
-              <Id>90</Id>
-              <Name>8</Name>
-              <Freq>0.1489</Freq>
-              <LocusId>6</LocusId>
-              <Ord>8</Ord>
+              <Ord>10</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
@@ -1468,11 +1452,11 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>101</Id>
-              <Name>10</Name>
-              <Freq>0.0709</Freq>
+              <Id>103</Id>
+              <Name>13</Name>
+              <Freq>0.1823</Freq>
               <LocusId>7</LocusId>
-              <Ord>10</Ord>
+              <Ord>13</Ord>
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
@@ -1671,19 +1655,19 @@
           <MinFreq>0.0003</MinFreq>
           <Allelies>
             <Allele>
-              <Id>281</Id>
-              <Name>18</Name>
-              <Freq>0.0897</Freq>
-              <LocusId>15</LocusId>
-              <Ord>18</Ord>
-              <Unknown>0</Unknown>
-            </Allele>
-            <Allele>
               <Id>285</Id>
               <Name>19</Name>
               <Freq>0.1369</Freq>
               <LocusId>15</LocusId>
               <Ord>19</Ord>
+              <Unknown>0</Unknown>
+            </Allele>
+            <Allele>
+              <Id>287</Id>
+              <Name>17</Name>
+              <Freq>0.1815</Freq>
+              <LocusId>15</LocusId>
+              <Ord>17</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>
@@ -1945,11 +1929,11 @@
               <Unknown>0</Unknown>
             </Allele>
             <Allele>
-              <Id>495</Id>
-              <Name>13</Name>
-              <Freq>0.2347</Freq>
+              <Id>496</Id>
+              <Name>14</Name>
+              <Freq>0.3307</Freq>
               <LocusId>25</LocusId>
-              <Ord>13</Ord>
+              <Ord>14</Ord>
               <Unknown>0</Unknown>
             </Allele>
           </Allelies>

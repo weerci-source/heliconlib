@@ -117,7 +117,7 @@ namespace Relative.Siblings
                         {
                             //(2pa pb × 2pa pb) / (pb(2 – pb))^2
                             string f1 = ComputeOut.P_GT(row.Zero[0], row.First[0], out double res1);
-                            string f2 = ComputeOut.P_GA2(row.Zero[0], out double res2);
+                            string f2 = ComputeOut.P_GA2(row.First[0], out double res2);
                             row.DirectFormula = $"({f1} * {f1}) / {f2}";
                             row.DirectResult = (res1 * res1) / res2;
 
