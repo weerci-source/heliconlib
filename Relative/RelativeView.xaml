@@ -76,7 +76,7 @@
                             DisplayMemberPath="Name"
                             SelectionChanged="ComboBox_SelectionChanged"
                             Height="22" 
-                            Width="280"
+                            Width="191"
                             />
                     </DockPanel>
                     <Button

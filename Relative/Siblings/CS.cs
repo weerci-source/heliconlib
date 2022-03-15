@@ -159,20 +159,74 @@ namespace Relative.Siblings
                 switch (cc.CompareResult)
                 {
                     case CCR.GM_GT_INTERSECT:
-                        // (2pa(2 – pa) × 2pa pb – 2pa pb × 2pa pb) /  (pa(2 – pa))2
-                        break;
-                    case CCR.GM_GT_NOT_INTERSECT:
+                        {
+                            // (2pa(2 – pa) × 2pa pb – 2pa pb × 2pa pb) /  (pa(2 – pa))^2
+                            string f1 = ComputeOut.P_GA(cc.GmGt.Item2[0], out double res1); // pa(2 – pa)
+                            string f2 = ComputeOut.P_GT(cc.GmGt.Item2[0], cc.GmGt.Item2[1], out double res2); //2pa pb
+                            string f3 = ComputeOut.P_GA2(cc.GmGt.Item2[0], out double res3); // (pa(2 – pa))^2
+
+                            row.DirectFormula = $"(2 * {f1} * {f2} - {f2} * {f2}) / {f3}";
+                            row.DirectResult = (2 * res1 * res2 - res2 * res2) / res3;
+
+                            _ReverceGT(row);
+                        }
                         break;
                     case CCR.GT_EQUAL:
+                        {
+                            // 1
+                            row.DirectFormula = "1";
+                            row.DirectResult = 1;
+                            _ReverceGT(row);
+                        }
                         break;
                     case CCR.GT_INTERSECT:
+                        {
+                            // (2pa(2 – pa) × 2pb pc + 2 × 2pa pb × 2pa pc) / (2pa(2 – pa) × pc(2 – pc) – 2pa pc × 2pa pc)
+                            string f1 = ComputeOut.P_GA(cc.Common[0], out double res1); // pa(2 – pa)
+                            string f2 = ComputeOut.P_GA(cc.Diff[1], out double res2); // pc(2 – pc) 
+                            string f3 = ComputeOut.P_GT(cc.First[0], cc.First[1], out double res3); //2pa pb
+                            string f4 = ComputeOut.P_GT(cc.Second[0], cc.Second[1], out double res4); //2pa pc
+                            string f5 = ComputeOut.P_GT(cc.First[1], cc.Second[1], out double res5); //2pb pc
+                            row.DirectFormula = $"(2 * {f1} * {f5} + 2 * {f3} * {f4}) / (2 * {f1} * {f2} - {f4} * {f4})";
+                            row.DirectResult = (2 * res1 * res5 + 2 * res3 * res4) / (2 * res1 * res2 - res4 * res4);
+
+                            _ReverceGT(row);
+                        }
+                        break;
+                    case CCR.GM_GT_NOT_INTERSECT:
+                        {
+                            // (2 × 2pa pc × 2pb pc) / (pc(2 – pc))^2
+                            string f1 = ComputeOut.P_GA2(cc.GmGt.Item1[0], out double res1);
+                            string f2 = ComputeOut.P_GT(cc.GmGt.Item2[0], cc.GmGt.Item1[0], out double res2); // 2 pa pc
+                            string f3 = ComputeOut.P_GT(cc.GmGt.Item2[1], cc.GmGt.Item1[0], out double res3); // 2 pb pc
+
+                            row.DirectFormula = $"(2 * {f2} * {f3}) / {f1}";
+                            row.DirectResult = (2 * res2 * res3) / res1;
+
+                            _ReverceGT(row);
+                        }
                         break;
                     case CCR.GT_NOT_INTERSECT:
+                        {
+                            // (2 × 2pa pc × 2pb pd + 2 × 2pa pd × 2pb pc) / (2pc(2 – pc) × pd(2 – pd) – 2pc pd × 2pc pd)
+
+                            string f1 = ComputeOut.P_GA(cc.Second[0], out double res1); // pc(2 – pc)
+                            string f2 = ComputeOut.P_GA(cc.Second[1], out double res2); // pd(2 – pd) 
+                            string f3 = ComputeOut.P_GT(cc.First[0], cc.Second[0], out double res3); //2pa pc
+                            string f4 = ComputeOut.P_GT(cc.First[1], cc.Second[1], out double res4); //2pb pd
+                            string f5 = ComputeOut.P_GT(cc.First[0], cc.Second[1], out double res5); //2pa pd
+                            string f6 = ComputeOut.P_GT(cc.First[1], cc.Second[0], out double res6); //2pb pc
+                            string f7 = ComputeOut.P_GT(cc.Second[0], cc.Second[1], out double res7); //2pc pd
+                            row.DirectFormula = $"(2 * {f3} * {f4} + 2 * {f5} * {f6}) / (2 * {f1} * {f2} - {f7} * {f7})";
+                            row.DirectResult = (2 * res3 * res4 + 2 * res5 * res6) / (2 * res1 * res2 - res7 * res7);
+
+                            _ReverceGT(row);
+                        }
                         break;
                     default:
                         break;
                 }
-            }    
+            }
         }
 
         public override void AddLastRow(ComputeTable ct)
@@ -211,8 +265,8 @@ namespace Relative.Siblings
         private static void _ReverceGM(ComputeRow row)
         {
             // (pa(2 – pa))2
-            row.DirectFormula = ComputeOut.P_GA2(row.Zero[0], out double res);
-            row.DirectResult = res;
+            row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res);
+            row.ReversResult = res;
             row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
         }
 
