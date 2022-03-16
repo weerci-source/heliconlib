@@ -74,6 +74,7 @@
     <Compile Include="CA.cs" />
     <Compile Include="CKA.cs" />
     <Compile Include="CAA.cs" />
+    <Compile Include="GC.cs" />
     <Compile Include="MVVM\MutationConfirmView.xaml.cs">
       <DependentUpon>MutationConfirmView.xaml</DependentUpon>
     </Compile>
