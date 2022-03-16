@@ -229,10 +229,10 @@ namespace Relative.Siblings
                     Allele b = Locus.DiffAllelies(row.Zero, gen.g1)[0];
 
                     // Если b не содержиться в гетерозиготном локусе сиблинга -> ab | aa | ac
-                    if (Locus.CommonAlleliesList(gen.g2, new List<Allele> { b }))
-                    {
+                    //if (Locus.CommonAlleliesList(gen.g2, new List<Allele> { b }))
+                    //{
 
-                    }
+                    //}
 
                     string f1 = ComputeOut.P_GT(gen.g2[0], gen.g1[0], out double res1);         // 2pa pc       1
                     string f2 = ComputeOut.P_GT(row.Zero[1], gen.g1[0], out double res2);       // 2pb pc       2
