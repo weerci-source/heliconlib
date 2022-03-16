@@ -390,6 +390,12 @@ namespace LiteGL.Model
             return a1.Union(a2).Except(intr, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
 
+        public static List<Allele> DiffAlleliesList(List<Allele> a1, List<Allele> a2)
+        {
+            IEnumerable<Allele> intr = a1.Intersect(a2, new AlleleIdNameComparer());
+            return a1.Union(a2).Except(intr, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
         /// <summary>
         /// Возвращает список совпадающих аллелей локусов в порядке сортировки
         /// </summary>
@@ -400,7 +406,11 @@ namespace LiteGL.Model
         {
             return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
-      
+        public static List<Allele> CommonAlleliesList(List<Allele> a1, List<Allele> a2)
+        {
+            return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
         /// <summary>
         /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord, без дубликатов
         /// </summary>

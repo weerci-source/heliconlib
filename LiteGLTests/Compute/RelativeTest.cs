@@ -698,9 +698,45 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("7,064E-039", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,890E-036", ct.Direct.ToString("E3"));
             Assert.AreEqual("7,217E-052", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("9,788E+012", ct.LR.ToString("E3"));
+            Assert.AreEqual("2,618E+015", ct.LR.ToString("E3"));
+        }
+
+        [TestMethod()]
+        public void CSS_Test()
+        {
+            Project project = Project.Get;
+            project.Clear();
+            project.LoadFromFile("RelativeFiles\\Siblings.mgc");
+
+            ComputeTable ct = new ComputeTable();
+            IComputeMethod cm = new CSS();
+
+            Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
+            Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,353E-009", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,938E-036", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("2,739E+026", ct.LR.ToString("E3"));
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-3");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,353E-009", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,938E-036", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("2,739E+026", ct.LR.ToString("E3"));
         }
 
         #region Help

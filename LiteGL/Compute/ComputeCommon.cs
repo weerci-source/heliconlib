@@ -232,14 +232,14 @@ namespace LiteGL.Compute
             bool f2 = Locus.IsEqualAllele(new List<IEnumerable<Allele>> { locus, Second });
             if (f1)
             {
-                gen.a = First;
-                gen.b = Second;
+                gen.g1 = First;
+                gen.g2 = Second;
                 return true;
             }
             if (f2)
             {
-                gen.a = Second;
-                gen.b = First;
+                gen.g1 = Second;
+                gen.g2 = First;
                 return true;
             }
             return false;
@@ -268,23 +268,23 @@ namespace LiteGL.Compute
         #endregion
 
         /// <summary>
-        /// Определяет, имеет ли локус гомозиготный профиль
+        /// Определяет, имеет ли локус гомозиготный профиль. Если только гетерозиготные - то возвращает локусы в порядке их инициализации в конструкторе, если есть гомозиготные
+        /// то a - гомозиготный, b - гетерозиготный, если оба гомозиготные - то возвращает в порядке инициализации
         /// </summary>
-        /// <param name="gen">Если только гетерозиготные - то возвращает локусы в порядке их инициализации в конструкторе, если есть гомозиготные
-        /// то a - гомозиготный, b - гетерозиготный, если оба гомозиготные - то возвращает в порядке инициализации</param>
+        /// <param name="gen">Переменная, куда возвращается генотип</param>
         /// <returns>True - если есть гомозиготный локус, False - если нет</returns>
         public bool HaveGM(out TGen gen)
         {
             gen = new TGen();
             if (IsGM && IsGT)
             {
-                gen.a = First;
-                gen.b = Second;
+                gen.g1 = First;
+                gen.g2 = Second;
             }
             else
             {
-                gen.a = GmGt.Item1;
-                gen.b = GmGt.Item2;
+                gen.g1 = GmGt.Item1;
+                gen.g2 = GmGt.Item2;
             }
 
             return IsGM || IsGMT;
@@ -406,8 +406,8 @@ namespace LiteGL.Compute
 
     public struct TGen
     {
-        public IList<Allele> a;
-        public IList<Allele> b;
+        public IList<Allele> g1;
+        public IList<Allele> g2;
     }
 
 }

@@ -98,6 +98,7 @@
     <Compile Include="Paents\CCCA.cs" />
     <Compile Include="Paents\CCA.cs" />
     <Compile Include="Siblings\CS.cs" />
+    <Compile Include="Siblings\CSS.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

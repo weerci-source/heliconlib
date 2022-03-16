@@ -86,6 +86,7 @@ namespace Relative.Siblings
                     Debug.WriteLine(item.Name);
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Брат: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
+                    Debug.WriteLine("");
 
                     CS_LR(row);
 
@@ -110,7 +111,8 @@ namespace Relative.Siblings
                     case CCR.GM_EQUAL:
                         row.DirectFormula = "1";
                         row.DirectResult = 1;
-
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+                        
                         _ReverceGM(row);
                         break;
                     case CCR.GM_NOT_EQUAL:
@@ -120,6 +122,7 @@ namespace Relative.Siblings
                             string f2 = ComputeOut.P_GA2(row.First[0], out double res2);
                             row.DirectFormula = $"({f1} * {f1}) / {f2}";
                             row.DirectResult = (res1 * res1) / res2;
+                            row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0] }, lc.OutFormat.Rtf);
 
                             _ReverceGM(row);
                         }
@@ -132,6 +135,7 @@ namespace Relative.Siblings
                             string f3 = ComputeOut.P_GT(cc.GmGt.Item2[0], cc.GmGt.Item2[1], out double res3);
                             row.DirectFormula = $"(2 * {f1} * {f3} - {f3} * {f3}) / (2 * {f1} * {f2} - {f3} * {f3})";
                             row.DirectResult = (2 * res1 * res3 - res3 * res3) / (2 * res1 - res3 * res3);
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item2[0], cc.GmGt.Item2[1] }, lc.OutFormat.Rtf);
 
                             _ReverceGM(row);
                         }
@@ -146,6 +150,7 @@ namespace Relative.Siblings
                             string f5 = ComputeOut.P_GT(cc.GmGt.Item2[0], cc.GmGt.Item2[1], out double res5); //2pb pc
                             row.DirectFormula = $"(2 * {f3} * {f4}) / (2 * {f1} * {f2} - {f5} * {f5})";
                             row.DirectResult = (2 * res3 * res4) / (2 * res1 * res2 - res5 * res5);
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item1[0], cc.GmGt.Item2[0], cc.GmGt.Item2[1] }, lc.OutFormat.Rtf);
 
                             _ReverceGM(row);
                         }
@@ -167,6 +172,7 @@ namespace Relative.Siblings
 
                             row.DirectFormula = $"(2 * {f1} * {f2} - {f2} * {f2}) / {f3}";
                             row.DirectResult = (2 * res1 * res2 - res2 * res2) / res3;
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item2[0], cc.GmGt.Item2[1] }, lc.OutFormat.Rtf);
 
                             _ReverceGT(row);
                         }
@@ -176,6 +182,8 @@ namespace Relative.Siblings
                             // 1
                             row.DirectFormula = "1";
                             row.DirectResult = 1;
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item2[0], cc.GmGt.Item2[1] }, lc.OutFormat.Rtf);
+
                             _ReverceGT(row);
                         }
                         break;
@@ -189,6 +197,7 @@ namespace Relative.Siblings
                             string f5 = ComputeOut.P_GT(cc.First[1], cc.Second[1], out double res5); //2pb pc
                             row.DirectFormula = $"(2 * {f1} * {f5} + 2 * {f3} * {f4}) / (2 * {f1} * {f2} - {f4} * {f4})";
                             row.DirectResult = (2 * res1 * res5 + 2 * res3 * res4) / (2 * res1 * res2 - res4 * res4);
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.Common[0], cc.Diff[0], cc.Diff[1] }, lc.OutFormat.Rtf);
 
                             _ReverceGT(row);
                         }
@@ -202,6 +211,7 @@ namespace Relative.Siblings
 
                             row.DirectFormula = $"(2 * {f2} * {f3}) / {f1}";
                             row.DirectResult = (2 * res2 * res3) / res1;
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item2[0], cc.GmGt.Item2[1], cc.GmGt.Item1[0] }, lc.OutFormat.Rtf);
 
                             _ReverceGT(row);
                         }
@@ -219,6 +229,7 @@ namespace Relative.Siblings
                             string f7 = ComputeOut.P_GT(cc.Second[0], cc.Second[1], out double res7); //2pc pd
                             row.DirectFormula = $"(2 * {f3} * {f4} + 2 * {f5} * {f6}) / (2 * {f1} * {f2} - {f7} * {f7})";
                             row.DirectResult = (2 * res3 * res4 + 2 * res5 * res6) / (2 * res1 * res2 - res7 * res7);
+                            row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.First[1], cc.Second[0], cc.Second[1] }, lc.OutFormat.Rtf);
 
                             _ReverceGT(row);
                         }
@@ -267,7 +278,7 @@ namespace Relative.Siblings
             // (pa(2 – pa))2
             row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res);
             row.ReversResult = res;
-            row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+            
         }
 
         private static void _ReverceGT(ComputeRow row)
@@ -278,7 +289,6 @@ namespace Relative.Siblings
             string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
             row.ReversFormula = $"2 * {f1} * {f2} - {f3} * {f3}";
             row.ReversResult = 2 * res1 * res2 - res3 * res3;
-            row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
         }
 
         #endregion
