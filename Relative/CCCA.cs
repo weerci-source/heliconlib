@@ -37,8 +37,8 @@ namespace Relative
             ComputeCommon.SetOptions(this, ComputeOptionType.LR);
 
             Caption = PluggersRes.r_child_child_child_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_child_child_alleged;
-            Ord = RelativeCommon.Ord.CCCA_ORD;
+            Type = RC.TypeOfCompute.r_child_child_child_alleged;
+            Ord = RC.Ord.CCCA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -76,7 +76,7 @@ namespace Relative
                     return;
 
                 // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
-                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this) ).Count() != 0)
+                if ((ct.Reason = RC.CheckParentChildLocuses(profiles, this) ).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)

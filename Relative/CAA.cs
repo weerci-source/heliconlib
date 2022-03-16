@@ -41,8 +41,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_alleged_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_alleged_alleged;
-            Ord = RelativeCommon.Ord.CAA_ORD;
+            Type = RC.TypeOfCompute.r_child_alleged_alleged;
+            Ord = RC.Ord.CAA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -112,7 +112,7 @@ namespace Relative
                     Debug.WriteLine("Родитель_2: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций с первым предполагаемым родителем
-                    IEnumerable<Allele> isMut = RelativeCommon.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
+                    IEnumerable<Allele> isMut = RC.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
                     
                     row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)

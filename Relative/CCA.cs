@@ -34,8 +34,8 @@ namespace Relative
             ComputeCommon.SetOptions(this, ComputeOptionType.LR);
 
             Caption = PluggersRes.r_child_child_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_child_alleged;
-            Ord = RelativeCommon.Ord.CCA_ORD;
+            Type = RC.TypeOfCompute.r_child_child_alleged;
+            Ord = RC.Ord.CCA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {

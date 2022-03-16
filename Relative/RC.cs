@@ -9,7 +9,7 @@ using System.Linq;
 
 namespace Relative
 {
-    public static class RelativeCommon
+    public static class RC
     {
 
         /// <summary>

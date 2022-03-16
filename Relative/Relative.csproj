@@ -78,7 +78,7 @@
       <DependentUpon>MutationConfirmView.xaml</DependentUpon>
     </Compile>
     <Compile Include="MVVM\MutationConfirmVM.cs" />
-    <Compile Include="RelativeCommon.cs" />
+    <Compile Include="RC.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RelativeMenu.cs" />
     <Compile Include="RelativeView.xaml.cs">
