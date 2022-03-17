@@ -34,8 +34,8 @@ namespace Relative.Progenitors
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf;
-            Type = RelativeCommon.TypeOfCompute.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf;
-            Ord = RelativeCommon.Ord.CAGG_ORD;
+            Type = RC.TypeOfCompute.r_checked_person_allaged_parent_allaged_grndm_allaged_grandf;
+            Ord = RC.Ord.CAGG_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -84,7 +84,7 @@ namespace Relative.Progenitors
                         continue;
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies).Concat(l3.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies).Concat(l3.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -119,7 +119,7 @@ namespace Relative.Progenitors
         {
             if (Locus.IsGM(row.Zero))
             {
-                GenotypeComparer caa = new GenotypeComparer(row.Second, row.Third);
+                GC caa = new GC(row.Second, row.Third);
 
                 switch (caa.CompareResult)
                 {
@@ -156,9 +156,9 @@ namespace Relative.Progenitors
             }
             else // Ребенок гетерозиготен
             {
-                GenotypeComparer cc = new GenotypeComparer(row.First, row.Second);
+                GC cc = new GC(row.First, row.Second);
                 // Если генотипы родителя и ребенка совпадают ab | ab
-                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                if (Locus.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                 {
                     if (Locus.DiffAllelies(row.Zero.Concat(row.First), row.Second).Count() == 0 ||
                         cc.HaveGM_A(row.Zero[0]))
@@ -190,7 +190,7 @@ namespace Relative.Progenitors
                         return;
                     }
 
-                    GenotypeComparer caa = new GenotypeComparer(row.Second, row.Third);
+                    GC caa = new GC(row.Second, row.Third);
                     if (caa.HaveGM(out TGen gen))
                     {
                         row.DirectFormula = $"1";

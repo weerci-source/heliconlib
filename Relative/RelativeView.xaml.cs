@@ -73,10 +73,10 @@ namespace Relative
                 switch (tc.SelectedIndex)
                 {
                     case 1:
-                        _SelectMethod(spProgenitors, RelativeCommon.TypeOfCompute.r_child_grand_verifed);
+                        _SelectMethod(spProgenitors, RC.TypeOfCompute.r_child_grand_verifed);
                         break;
                     default:
-                        _SelectMethod(spParents, RelativeCommon.TypeOfCompute.r_child_alleged);
+                        _SelectMethod(spParents, RC.TypeOfCompute.r_child_alleged);
                         break;
                 }
             }

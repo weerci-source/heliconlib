@@ -237,7 +237,7 @@ namespace Relative
 
                         row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.First[0] }, lc.OutFormat.Rtf);
                     }
-                    break;
+                    break;  
                 case CCR.GT_NOT_INTERSECT:
                     {
                         Debug.WriteLine("GT_NOT_EQUAL");

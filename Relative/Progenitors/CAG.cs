@@ -33,8 +33,8 @@ namespace Relative.Progenitors
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_checked_person_allaged_parent_allaged_granparent;
-            Type = RelativeCommon.TypeOfCompute.r_checked_person_allaged_parent_allaged_granparent;
-            Ord = RelativeCommon.Ord.CAG_ORD;
+            Type = RC.TypeOfCompute.r_checked_person_allaged_parent_allaged_granparent;
+            Ord = RC.Ord.CAG_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -79,7 +79,7 @@ namespace Relative.Progenitors
                         continue;
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -110,10 +110,10 @@ namespace Relative.Progenitors
 
         public static void CAG_LR(ComputeRow row)
         {
-            GenotypeComparer cc = new GenotypeComparer(row.First, row.Second);
-            if (Locus.IsGM(row.Zero))
+            GC cc = new GC(row.First, row.Second);
+            if (RC.IsGM(row.Zero))
             {
-                GenotypeComparer caa = new GenotypeComparer(row.Zero, row.Second);
+                GC caa = new GC(row.Zero, row.Second);
                 switch (caa.CompareResult)
                 {
                     case CCR.GM_EQUAL:
@@ -144,15 +144,15 @@ namespace Relative.Progenitors
                 Allele b = row.First[1];
 
                 // Если генотипы родителя и ребенка совпадают ab | ab
-                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                 {
-                    if (Locus.DiffAllelies(row.Zero.Concat(row.First), row.Second).Count() == 0 ||
+                    if (RC.DiffAllelies(row.Zero.Concat(row.First), row.Second).Count() == 0 ||
                         cc.HaveGM_A(row.Zero[0]))
                     {
                         row.DirectFormula = $"1";
                         row.DirectResult = 1;
                     }
-                    else if (Locus.CommonAllelies(row.First, row.Second).Count() > 0) // Есть общие аллели
+                    else if (RC.CommonAllelies(row.First, row.Second).Count() > 0) // Есть общие аллели
                     {
                         // 0,5 + 0,5pa + 0,5pb
                         row.DirectFormula = $"0,5 + 0,5 * {ComputeOut.pn(a.Name)} + 0,5 * {ComputeOut.pn(b.Name)}";
@@ -167,12 +167,12 @@ namespace Relative.Progenitors
                 }
                 else // Если локус ребенка не совпадает с локусом родителя ab | an
                 {
-                    if (Locus.IsGM(row.Second) && Locus.CommonAllelies(row.Zero, row.Second)[0].Id == row.Second[0].Id)
+                    if (RC.IsGM(row.Second) && RC.CommonAllelies(row.Zero, row.Second)[0].Id == row.Second[0].Id)
                     {
                         row.DirectFormula = $"1";
                         row.DirectResult = 1;
                     }
-                    else if (!Locus.IsGM(row.Second) && Locus.CommonAllelies(row.Zero, row.Second).Count() > 0)
+                    else if (!RC.IsGM(row.Second) && RC.CommonAllelies(row.Zero, row.Second).Count() > 0)
                     {
                         // 0,5 + 0,5pb
                         row.DirectFormula = $"0,5 + 0,5 * {ComputeOut.pn(b.Name)}";

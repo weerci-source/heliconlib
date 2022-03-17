@@ -71,6 +71,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GC.cs" />
     <Compile Include="Parents\CA.cs" />
     <Compile Include="Parents\CCAA.cs" />
     <Compile Include="Parents\CCCAA.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="Progenitors\CGV.cs" />
     <Compile Include="Progenitors\CKGV.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RC.cs" />
     <Compile Include="RelativeMenu.cs" />
     <Compile Include="RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>

@@ -68,7 +68,7 @@ namespace Relative
         /// <summary>
         /// Результат пересечения двух локусов
         /// </summary>
-        public GenotypeCompareResult CompareResult { get; private set; }
+        public CCR CompareResult { get; private set; }
 
         /// <summary>
         /// Возвращает пару локусов, сначала гомозиготную, потом гетерозиготную
@@ -77,21 +77,21 @@ namespace Relative
 
         #region Helper
 
-        private GenotypeCompareResult getResult()
+        private CCR getResult()
         {
 
             if (IsGM)
-                return Diff.Count == 0 ? GenotypeCompareResult.GM_EQUAL : GenotypeCompareResult.GM_NOT_EQUAL;
+                return Diff.Count == 0 ? CCR.GM_EQUAL : CCR.GM_NOT_EQUAL;
 
             if (IsGT)
                 switch (Diff.Count)
                 {
-                    case 0: return GenotypeCompareResult.GT_EQUAL;
-                    case 4: return GenotypeCompareResult.GT_NOT_EQUAL;
-                    default: return GenotypeCompareResult.GT_INTERSECT;
+                    case 0: return CCR.GT_EQUAL;
+                    case 4: return CCR.GT_NOT_INTERSECT;
+                    default: return CCR.GT_INTERSECT;
                 }
             else
-                return Common.Count == 0 ? GenotypeCompareResult.GM_GT_NOT_EQUAL : GenotypeCompareResult.GM_GT_INTERSECT;
+                return Common.Count == 0 ? CCR.GM_GT_NOT_INTERSECT : CCR.GM_GT_INTERSECT;
 
         }
 
@@ -102,7 +102,7 @@ namespace Relative
     /// <summary>
     /// Перечисение представляет результат пересечения двух локусов 
     /// </summary>
-    public enum GenotypeCompareResult
+    public enum CCR
     {
         /// <summary>
         /// Гомозиготный совпадающий
@@ -122,7 +122,7 @@ namespace Relative
         /// <summary>
         /// Гетерозиготный не совпадающий
         /// </summary>
-        GT_NOT_EQUAL,
+        GT_NOT_INTERSECT,
 
         /// <summary>
         /// Гетерозиготный пересекающийся
@@ -132,7 +132,7 @@ namespace Relative
         /// <summary>
         /// Гомогетерозиготные не совпадающие
         /// </summary>
-        GM_GT_NOT_EQUAL,
+        GM_GT_NOT_INTERSECT,
 
         /// <summary>
         /// Гомогетерозиготные пересекающиеся
