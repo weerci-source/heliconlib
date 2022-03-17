@@ -31,8 +31,8 @@ namespace Relative.Progenitors
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = PluggersRes.r_child_grand_verifed;
-            Type = RelativeCommon.TypeOfCompute.r_child_grand_verifed;
-            Ord = RelativeCommon.Ord.CGV_ORD;
+            Type = RC.TypeOfCompute.r_child_grand_verifed;
+            Ord = RC.Ord.CGV_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -77,7 +77,7 @@ namespace Relative.Progenitors
                         continue;
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -107,7 +107,7 @@ namespace Relative.Progenitors
 
         public static void CGV_P(ComputeRow row)
         {
-            GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
+            GC cc = new GC(row.Zero, row.First);
             switch (cc.CompareResult)
             {
                 case CCR.GM_NOT_EQUAL:
