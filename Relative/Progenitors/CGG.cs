@@ -114,7 +114,7 @@ namespace Relative.Progenitors
         {
             GC cc = new GC(row.First, row.Second);
 
-            if (Locus.IsGM(row.Zero))
+            if (RC.IsGM(row.Zero))
             {
                 if (cc.HaveGM_A(row.Zero[0]))
                 {

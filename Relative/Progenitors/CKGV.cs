@@ -115,12 +115,12 @@ namespace Relative.Progenitors
 
         public static void CKGV_P(ComputeRow row)
         {
-            Tuple<List<IList<Allele>>, List<IList<Allele>>> lcs = Locus.HaveGM(new List<IList<Allele>> { row.Zero, row.First, row.Second });
+            Tuple<List<List<Allele>>, List<List<Allele>>> lcs = RC.HaveGM(new List<List<Allele>> { row.Zero, row.First, row.Second });
             if (lcs.Item1.Count > 0)
             {
                 if (lcs.Item1.Count == 2) // Найдено два гомозиготных профиля
                 {
-                    if (!Locus.IsEqualAllele(new List<List<Allele>> { lcs.Item1[0], lcs.Item1[1] }))
+                    if (!RC.IsEqualAllele(new List<List<Allele>> { lcs.Item1[0], lcs.Item1[1] }))
                     {
                         row.DirectFormula = ComputeOut.P_GT(lcs.Item1[0][0], lcs.Item1[1][0], out double res);
                         row.DirectResult = res;
@@ -131,7 +131,7 @@ namespace Relative.Progenitors
                 else
                 {
                     // Получаем локусы в которые входит гомозиготный аллель
-                    var ls = Locus.GetIncludedAllele(lcs.Item1[0][0], new List<IList<Allele>> { lcs.Item2[0], lcs.Item2[1] });
+                    var ls = RC.GetIncludedAllele(lcs.Item1[0][0], new List<List<Allele>> { lcs.Item2[0], lcs.Item2[1] });
                     if (ls.Item1.Count == 2) // Алель гомозиготного локуса присутствует в гетерозиготных аллелях
                     {
                         row.DirectFormula = ComputeOut.P_GA(lcs.Item1[0][0], out double res);
@@ -154,7 +154,7 @@ namespace Relative.Progenitors
             {
                 GC cc = new GC(row.Zero, row.Second);
                 // Если генотипы ребенка и известного родителя совпадают
-                if (Locus.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
+                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                 {
                     switch (cc.CompareResult)
                     {
@@ -213,7 +213,7 @@ namespace Relative.Progenitors
                 }
                 else
                 {
-                    Allele a = Locus.CommonAllelies(row.Zero, row.First)[0];
+                    Allele a = RC.CommonAllelies(row.Zero, row.First)[0];
                     Allele b = row.Zero.Where(n=>n != a).FirstOrDefault();
                     switch (cc.CompareResult)
                     {
@@ -234,7 +234,7 @@ namespace Relative.Progenitors
                                     string f2 = ComputeOut.P_GT(cc.Diff[0], cc.Diff[1], out double res2);
                                     row.DirectFormula = $"{f1} + {f2}";
                                     row.DirectResult = res1 + res2;
-                                    row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
+                                    row.Freq = ComputeOut.Freq(RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
                                     
                                 }
                                 else

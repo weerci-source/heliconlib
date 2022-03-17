@@ -103,7 +103,7 @@ namespace Relative.Progenitors
         public static void CG_LR(ComputeRow row)
         {
             GC cc = new GC(row.Zero, row.First);
-            if (Locus.IsGM(row.Zero))
+            if (RC.IsGM(row.Zero))
             {
                 switch (cc.CompareResult)
                 {

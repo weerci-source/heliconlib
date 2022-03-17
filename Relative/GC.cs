@@ -87,25 +87,98 @@ namespace Relative
         /// <param name="locus"></param>
         /// <param name="gen"></param>
         /// <returns></returns>
-        public bool HaveEqualLocus(IList<Allele> locus, out TGen gen)
+        public bool HaveEqualLocus(List<Allele> locus, out TGen gen)
         {
             gen = new TGen();
-            bool f1 = Locus.IsEqualAllele(new List<IEnumerable<Allele>> { locus, First });
-            bool f2 = Locus.IsEqualAllele(new List<IEnumerable<Allele>> { locus, Second });
+            bool f1 = RC.IsEqualAllele(new List<List<Allele>> { locus, First });
+            bool f2 = RC.IsEqualAllele(new List<List<Allele>> { locus, Second });
             if (f1)
             {
-                gen.a = First;
-                gen.b = Second;
+                gen.g1 = First;
+                gen.g2 = Second;
                 return true;
             }
             if (f2)
             {
-                gen.a = Second;
-                gen.b = First;
+                gen.g1 = Second;
+                gen.g2 = First;
                 return true;
             }
             return false;
         }
+
+        /// <summary>
+        /// Определяет, имеет ли локус гомозиготный профиль
+        /// </summary>
+        /// <param name="gen">Если только гетерозиготные - то возвращает локусы в порядке их инициализации в конструкторе, если есть гомозиготные
+        /// то a - гомозиготный, b - гетерозиготный, если оба гомозиготные - то возвращает в порядке инициализации</param>
+        /// <returns>True - если есть гомозиготный локус, False - если нет</returns>
+        public bool HaveGM(out TGen gen)
+        {
+            gen = new TGen();
+            if (IsGM && IsGT)
+            {
+                gen.g1 = First;
+                gen.g2 = Second;
+            }
+            else
+            {
+                gen.g1 = GmGt.Item1;
+                gen.g2 = GmGt.Item2;
+            }
+
+            return IsGM || IsGMT;
+        }
+
+        /// <summary>
+        /// Определяет, содержит ли набор гомозиготную аллель с аллелью a
+        /// </summary>
+        /// <param name="a">Аллель, наличие которой надо проверить</param>
+        /// <returns>True - если есть гомозиготный локус с аллелью as</returns>
+        public bool HaveGM_A(Allele a)
+        {
+            if (IsGM)
+                return First.Contains(a, new AlleleIdNameComparer()) || Second.Contains(a, new AlleleIdNameComparer());
+            if (IsGMT)
+                return GmGt.Item1.Contains(a, new AlleleIdNameComparer());
+
+            return false;
+        }
+
+        /// <summary>
+        /// Определяет, входит ли в оба локуса аллель а
+        /// </summary>
+        /// <param name="allele"></param>
+        /// <returns></returns>
+        /// <exception cref="NotImplementedException"></exception>
+        public bool HaveAll_A(Allele allele)
+        {
+            return First.Contains(allele, new AlleleIdNameComparer()) && Second.Contains(allele, new AlleleIdNameComparer());
+        }
+
+        /// <summary>
+        /// Проверяет, входит ли хотя бы в один из локусов аллель а
+        /// </summary>
+        /// <param name="allele"></param>
+        /// <returns></returns>
+        public bool HaveAny_A(Allele allele)
+        {
+            return First.Contains(allele, new AlleleIdNameComparer()) || Second.Contains(allele, new AlleleIdNameComparer());
+        }
+
+        /// <summary>
+        /// Проверяет, содержит ли пара локусов аллели a или b в каждом из своих членов
+        /// </summary>
+        /// <param name="a"></param>
+        /// <param name="b"></param>
+        /// <returns>True - если а или b содержиться в каждой паре</returns>
+        public bool HaveAll_AorB(Allele a, Allele b)
+        {
+            bool havA = First.Contains(a, new AlleleIdNameComparer()) || First.Contains(b, new AlleleIdNameComparer());
+            bool havB = Second.Contains(a, new AlleleIdNameComparer()) || Second.Contains(b, new AlleleIdNameComparer());
+            return havA && havB;
+        }
+
         #endregion
 
         #region Helper
