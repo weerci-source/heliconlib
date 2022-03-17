@@ -15,6 +15,55 @@ namespace Relative
         #region Calculation
 
         /// <summary>
+        /// Переданный набор локусов делит на гомозиготные и гетерозиготные, первые сохраняет в Item1, вторые в Item2
+        /// </summary>
+        /// <param name="list">Список локусов</param>
+        /// <returns>Item1 - список гомозиготных локусов, Item2 - список гетерозиготных локусов</returns>
+        public static Tuple<List<List<Allele>>, List<List<Allele>>> HaveGM(List<List<Allele>> list)
+        {
+            Tuple<List<List<Allele>>, List<List<Allele>>> res = Tuple.Create(new List<List<Allele>>(), new List<List<Allele>>());
+
+            foreach (var item in list)
+            {
+                if (IsGM(item))
+                    res.Item1.Add(item);
+                else
+                    res.Item2.Add(item);
+            }
+
+            return res;
+        }
+
+        /// <summary>
+        /// Находит локусы, в которые входит указанная аллель.
+        /// </summary>
+        /// <param name="a">Аллель, чье вхождение в локусы нужно определить</param>
+        /// <param name="l">Набор локусов, для которых определяется вхождение аллели</param>
+        /// <returns>Item1 - список локусов содержащих аллель, Item2 - список локусов, в которые аллель не входит</returns>
+        public static Tuple<List<List<Allele>>, List<List<Allele>>> GetIncludedAllele(Allele a, List<List<Allele>> ls)
+        {
+            Tuple<List<List<Allele>>, List<List<Allele>>> res = Tuple.Create(new List<List<Allele>>(), new List<List<Allele>>());
+            foreach (var item in ls)
+            {
+                if (item.Contains(a, new AlleleIdNameComparer()))
+                    res.Item1.Add(item);
+                else
+                    res.Item2.Add(item);
+            }
+            return res;
+        }
+
+        /// <summary>
+        /// Группирует переданные аллели и возвращает аллели с количеством их вхождений в группу
+        /// </summary>
+        /// <param name="alleles">Список аллелей</param>
+        /// <returns>Список из кортежей: Item1 - аллель, Item2 - количество ее вхождений в набор. Кортеж сортируется по количеству вхождений</returns>
+        public static List<Tuple<Allele, int>> GroupAllele(List<Allele> alleles)
+        {
+            return alleles.GroupBy(n => n, new AlleleIdNameComparer()).Select(n => Tuple.Create(n.Key, n.Count())).OrderByDescending(n => n.Item2).ToList();
+        }
+
+        /// <summary>
         /// Показывает является ли локус гомозиготным
         /// </summary>
         /// <param name="l">Локус о котором нужно знать - гомозиготен ли он</param>
@@ -39,7 +88,7 @@ namespace Relative
         /// </summary>
         /// <param name="list">Список локусов, в которых проверяются аллели</param>
         /// <returns>True - если аллели в локусах совпадают (по Id, Name и по количеству), false - в обратном случае</returns>
-        public static bool IsEqualAllele(List<IEnumerable<Allele>> list)
+        public static bool IsEqualAllele(List<List<Allele>> list)
         {
             if (list == null)
                 return false;
@@ -80,9 +129,9 @@ namespace Relative
         /// <param name="known">Локус, с которым сравнивается массив</param>
         /// <param name="other">Массив локусов, который сравнивается с локусом</param>
         /// <returns>Item1 - совпавшие локусы, Item2 - не совпавшие локусы</returns>
-        public static Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> GetEqualDiffLocusEx(List<Allele> known, List<List<Allele>> other)
+        public static Tuple<List<List<Allele>>, List<List<Allele>>> GetEqualDiffLocusEx(List<Allele> known, List<List<Allele>> other)
         {
-            var res = Tuple.Create(new List<IEnumerable<Allele>>(), new List<IEnumerable<Allele>>());
+            var res = Tuple.Create(new List<List<Allele>>(), new List<List<Allele>>());
             var k = known.AlleleOrder();
             foreach (List<Allele> item in other)
                 if (k.SequenceEqual(item.AlleleOrder(), new AlleleLocusIdNameComparer()))
@@ -169,7 +218,7 @@ namespace Relative
         /// </summary>
         /// <param name="list">Аллели локусов</param>
         /// <returns>Список одинаковых аллелей</returns>
-        public static List<Allele> AllAllelies(List<IEnumerable<Allele>> list)
+        public static List<Allele> AllAllelies(List<List<Allele>> list)
         {
             IEnumerable<Allele> res = list.ElementAt(0);
             for (int i = 1; i < list.Count; i++)

@@ -18,7 +18,7 @@ namespace Relative
             IsGM = RC.IsGM(First) && RC.IsGM(Second);
             IsGT = !RC.IsGM(First) && !RC.IsGM(Second);
             IsGMT = !IsGM && !IsGT;
-
+            All =   RC.AllAllelies(new List<List<Allele>> { l1, l2 });
             Diff = RC.DiffAllelies(First, Second);
             Common = RC.CommonAllelies(First, Second);
             CompareResult = getResult();
@@ -54,6 +54,11 @@ namespace Relative
         /// Возвращает разницу между локусами
         /// </summary>
         public List<Allele> Diff { get; private set; }
+
+        /// <summary>
+        /// Возвращает список всех аллелей, без повторений, в порядке сортировки
+        /// </summary>
+        public List<Allele> All { get; private set; }
 
         /// <summary>
         /// Возвращает список совпадающих аллелей локусов в порядке сортировки

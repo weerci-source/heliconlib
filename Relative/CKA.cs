@@ -106,7 +106,7 @@ namespace Relative
                         continue;
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList(), l2.Allelies.ToList() });
 
                     ComputeRow row = new ComputeRow
                     {
@@ -282,7 +282,7 @@ namespace Relative
                 double pa = row.Zero.ElementAt(0).Freq;
                 double pb = row.Zero.ElementAt(1).Freq;
                 // Если локусы ребенка и известного родителя совпадают
-                if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                 {
                     row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                     row.ReversResult = (pa + pb) * (2 - (pa + pb));
@@ -323,7 +323,7 @@ namespace Relative
                 double pa = row.Zero.ElementAt(0).Freq;
                 double pb = row.Zero.ElementAt(1).Freq;
                 // Если локусы ребенка и известного родителя совпадают
-                if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                 {
                     row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                     row.ReversResult = (pa + pb) * (2 - (pa + pb));

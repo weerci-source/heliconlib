@@ -128,16 +128,16 @@ namespace Relative
                     Debug.WriteLine("Родитель: " + l3.Allelies.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Генотип предполагаемого родителя должен содрежать аллели каждого из детей
-                    if (!RC.IncludeAnyAllelies(item.Allelies.ToList(), l3.Allelies.ToList()) ||
-                        !RC.IncludeAnyAllelies(l1.Allelies.ToList(), l3.Allelies.ToList()) ||
-                        !RC.IncludeAnyAllelies(l2.Allelies.ToList(), l3.Allelies.ToList()))
+                    // Генотип известного и предполагаемых родитей должны содрежать аллели каждого из детей
+                    List<string> child = new List<string>();
+                    if (!RC.ConsistOfParent(new List<Locus> { l3 }, new List<Locus> { item, l1, l2 }, child))
                     {
                         ct.Reason = new List<string> { string.Format(PluggersRes.error_locus_analitics_7, child.Aggregate((n, next) => $"{n} {next}")) };
                         return;
                     }
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies).Concat(l2.Allelies), l3.Allelies);
+                    RC.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies).Concat(l2.Allelies), l3.Allelies);
 
                     ComputeRow row = new ComputeRow
                     {
@@ -150,7 +150,7 @@ namespace Relative
 
                     // Если аллели в локусе для всех детей совпадают, то расчет ведется также как и для случая 
                     // ребенок - один предполагаемый родитель
-                    if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }))
+                    if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First, row.Second }))
                     {
                         row = new ComputeRow
                         {
@@ -222,7 +222,7 @@ namespace Relative
 
         private void CCCA_D(ComputeRow row)
         {
-            Tuple<List<IList<Allele>>, List<IList<Allele>>> l = Locus.HaveGM(new List<IList<Allele>> { row.Zero, row.First, row.Second });
+            Tuple<List<List<Allele>>, List<List<Allele>>> l = RC.HaveGM(new List<List<Allele>> { row.Zero, row.First, row.Second });
             if (l.Item1.Count > 0) // Имеются в наличии гомозиготные локусы
             {
                 if (l.Item1.Count == 2) // Имеется 2 гомозиготных локуса
@@ -235,7 +235,7 @@ namespace Relative
                 else
                 {
                     // Получаем локусы в которые входит гомозиготный аллель
-                    var ls = Locus.GetIncludedAllele(l.Item1[0][0], new List<IList<Allele>> { l.Item2[0], l.Item2[1] });
+                    var ls = RC.GetIncludedAllele(l.Item1[0][0], new List<List<Allele>> { l.Item2[0], l.Item2[1] });
                     if (ls.Item1.Count == 2) // Алель гомозиготного локуса присутствует в гетерозиготных аллелях
                     {
                         row.DirectFormula = ComputeOut.P_GA(l.Item1[0][0], out double res);
@@ -257,7 +257,7 @@ namespace Relative
             else // Только гетерозиготные локусы
             {
                 // Группируем аллели по количеству их вхождений в локусы
-                var als = Locus.GroupAllele(row.Zero.Concat(row.First).Concat(row.Second));
+                var als = RC.GroupAllele(row.Zero.Concat(row.First).Concat(row.Second).ToList());
                 /*
                     Группировка дает следующие возможные варианты:
                         1. 3 аллеля образуют двойные группы 2a 2b 2c
@@ -294,10 +294,10 @@ namespace Relative
                 if (als[0].Item2 == 2) // Аллель представлена в двух локусах
                 {
                     // Получаем локусы, в которых представлена аллель
-                    var lCommon = Locus.GetIncludedAllele(als[0].Item1, new List<IList<Allele>> { row.Zero, row.First, row.Second });
+                    var lCommon = RC.GetIncludedAllele(als[0].Item1, new List<List<Allele>> { row.Zero, row.First, row.Second });
 
                     // Если локусы имеют 5 аллелей
-                    if (Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }.ToList()).Count() == 5)
+                    if (RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second }.ToList()).Count() == 5)
                     {
                         string f1 = ComputeOut.P_GT(als[0].Item1, lCommon.Item2[0][0], out double res);
                         string f2 = ComputeOut.P_GT(als[0].Item1, lCommon.Item2[0][1], out double res1);
@@ -308,7 +308,7 @@ namespace Relative
                     }
                     else
                     {
-                        var lDiff = Locus.DiffAllelies(lCommon.Item1[0], lCommon.Item1[1]);
+                        var lDiff = RC.DiffAllelies(lCommon.Item1[0], lCommon.Item1[1]);
                         string f1 = ComputeOut.P_GT(als[0].Item1, lCommon.Item2[0][0], out double res);
                         string f2 = ComputeOut.P_GT(als[0].Item1, lCommon.Item2[0][1], out double res1);
                         string f3 = ComputeOut.P_GT(lDiff[0], lDiff[1], out double res2);
@@ -333,8 +333,8 @@ namespace Relative
         public static void CCCA_R(ComputeRow row)
         {
             // Если есть гомозиготные дети
-            List<IEnumerable<Allele>> locuses = new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second };
-            List<IEnumerable<Allele>> gm = locuses.Where(n => n.Count() == 1).ToList();
+            List<List<Allele>> locuses = new List<List<Allele>> { row.Zero, row.First, row.Second };
+            List<List<Allele>> gm = locuses.Where(n => n.Count() == 1).ToList();
             switch (gm.Count())
             {
                 case 1:
@@ -368,8 +368,8 @@ namespace Relative
                     break;
                 default: // Гомозиготных детей нет
                     {
-                        Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> eq = RC.GetEqualDiffLocusEx(row.Third, new List<List<Allele>> { row.Zero, row.First, row.Second });
-                        List<Allele> all = RC.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
+                        Tuple<List<List<Allele>>, List<List<Allele>>> eq = RC.GetEqualDiffLocusEx(row.Third, new List<List<Allele>> { row.Zero, row.First, row.Second });
+                        List<Allele> all = RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second, row.Third });
 
                         if (eq.Item1.Count > 0) // Если локус предполагаемого родителя совпадает с локусом одного из детей
                         {
@@ -390,7 +390,7 @@ namespace Relative
 
                         else
                         {
-                            List<Allele> alleles = RC.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
+                            List<Allele> alleles = RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second, row.Third });
                             
                             List<Allele> da = RC.MinusAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second},
                                 new List<List<Allele>> { row.Third});

@@ -115,7 +115,7 @@ namespace Relative
                     }
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { l2.Allelies, item.Allelies, l1.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { l2.Allelies.ToList(), item.Allelies.ToList(), l1.Allelies.ToList() });
 
                     ComputeRow row = new ComputeRow
                     {
@@ -132,7 +132,7 @@ namespace Relative
 
                     // Если аллели в локусе для обоих детей совпадают, то расчет ведется также как и для случая 
                     // ребенок - один предполагаемый родитель
-                    if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                    if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                     {
                         row = new ComputeRow
                         {
@@ -269,7 +269,7 @@ namespace Relative
                         row.ReversResult = (2 * res * res1) - (res1 * res1);
 
                         // При совпадаении гетерозиготных - p(2-p) по гомозиготному, при несовпадении - 2papb - по гетерозиготному
-                        if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { gt, row.Second }))
+                        if (RC.IsEqualAllele(new List<List<Allele>> { gt, row.Second }))
                         {
                             row.DirectFormula = f1;
                             row.DirectResult = res;
@@ -323,12 +323,12 @@ namespace Relative
                         // Если родитель и оба ребенка имеют общий аллель
                         if (RC.IncludeAnyAllelies(cc.Common, row.Second))
                         {
-                            if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Second, row.Zero }))
+                            if (RC.IsEqualAllele(new List<List<Allele>> { row.Second, row.Zero }))
                             {
                                 row.DirectFormula = $"{fFirst} + {f2}";
                                 row.DirectResult = res3 + res1;
                             }
-                            else if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Second, row.First }))
+                            else if (RC.IsEqualAllele(new List<List<Allele>> { row.Second, row.First }))
                             {
                                 row.DirectFormula = $"{fZero} + {f2}";
                                 row.DirectResult = res2 + res1;
@@ -353,7 +353,7 @@ namespace Relative
 
         public static void CCA_D(ComputeRow row)
         {
-            GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
+            GC cc = new GC(row.Zero, row.First);
             switch (cc.CompareResult)
             {
                 case GenotypeCompareResult.GM_NOT_EQUAL:

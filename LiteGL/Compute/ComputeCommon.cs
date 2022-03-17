@@ -93,7 +93,7 @@ namespace LiteGL.Compute
         /// Сравнивает аллели в списке и отмечает совпадающиее, присваивая значение true свойству расширения IsMatchedAlleleProperty
         /// </summary>
         /// <param name="alleles"></param>
-        public static void SetIsMatchedProperty(List<IEnumerable<Allele>> alleles)
+        public static void SetIsMatchedProperty(List<List<Allele>> alleles)
         {
             // First profile is blend
             foreach (Allele item in alleles[0])

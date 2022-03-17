@@ -30,8 +30,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = PluggersRes.r_child_child_alleged_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_child_alleged_alleged;
-            Ord = RelativeCommon.Ord.CCAA_ORD;
+            Type = RC.TypeOfCompute.r_child_child_alleged_alleged;
+            Ord = RC.Ord.CCAA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -88,14 +88,14 @@ namespace Relative
 
                     // Генотип известного и предполагаемых родитей должны содрежать аллели каждого из детей
                     List<string> child = new List<string>();
-                    if (!RelativeCommon.ConsistOfParent(new List<Locus> { l2, l3 }, new List<Locus> { item, l1 }, child))
+                    if (!RC.ConsistOfParent(new List<Locus> { l2, l3 }, new List<Locus> { item, l1 }, child))
                     {
                         ct.Reason = new List<string> { string.Format(PluggersRes.error_locus_analitics_7, child.Aggregate((n, next) => $"{n} {next}")) };
                         return;
                     }
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies), l2.Allelies.Concat(l3.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies), l2.Allelies.Concat(l3.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -111,7 +111,7 @@ namespace Relative
                      В случае, когда генотипы двух детей в исследуемом локусе совпадают, определение вероятности случайного совпадения генетических
                      признаков проводят так же, как и для случая, когда устанавливается родство между одним ребенком и парой предполагаемых родителей
                      */
-                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                    if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                     {
                         row = new ComputeRow
                         {
@@ -165,7 +165,7 @@ namespace Relative
 
         public static void CCAA_P(ComputeRow row)
         {
-            GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
+            GC cc = new GC(row.Zero, row.First);
             switch (cc.CompareResult)
             {
                 case GenotypeCompareResult.GM_NOT_EQUAL:

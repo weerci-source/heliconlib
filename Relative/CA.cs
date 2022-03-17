@@ -101,7 +101,7 @@ namespace Relative
                         continue;
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList() });
 
                     ComputeRow row = new ComputeRow
                     {
