@@ -86,7 +86,7 @@ namespace Blend
                         return;
                     };
 
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies, l2.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList(), l2.Allelies.ToList() });
 
                     ComputeRow cr = new ComputeRow
                     {

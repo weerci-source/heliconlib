@@ -32,8 +32,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = PluggersRes.r_child_child_known_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_child_known_alleged;
-            Ord = RelativeCommon.Ord.CCKA_ORD;
+            Type = RC.TypeOfCompute.r_child_child_known_alleged;
+            Ord = RC.Ord.CCKA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -84,14 +84,14 @@ namespace Relative
 
                     // Генотип известного и предполагаемых родитей должны содрежать аллели каждого из детей
                     List<string> child = new List<string>();
-                    if (!RelativeCommon.ConsistOfParent(new List<Locus> { l2, l3 }, new List<Locus> { item, l1 }, child))
+                    if (!RC.ConsistOfParent(new List<Locus> { l2, l3 }, new List<Locus> { item, l1 }, child))
                     {
                         ct.Reason = new List<string> { string.Format(PluggersRes.error_locus_analitics_7, child.Aggregate((n, next) => $"{n} {next}")) };
                         return;
                     }
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies), l2.Allelies.Concat(l3.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies), l2.Allelies.Concat(l3.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -113,7 +113,7 @@ namespace Relative
                         признаков проводят так же, как и для случая, когда устанавливается родство между одним ребенком, одним известным родителем и 
                         одним предполагаемым родителем.
                     */
-                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                    if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
                     {
                         row = new ComputeRow
                         {
@@ -153,7 +153,7 @@ namespace Relative
 
         public static void CCKA_P(ComputeRow row)
         {
-            GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
+            GC cc = new GC(row.Zero, row.First);
             switch (cc.CompareResult)
             {
                 case CCR.GM_NOT_EQUAL:
@@ -167,7 +167,7 @@ namespace Relative
                 case CCR.GM_GT_NOT_INTERSECT:
                     {
                         // Находим общюю аллель с предполагаемым родителем для гетерозиготного ребенка
-                        Allele a = Locus.CommonAllelies(cc.GmGt.Item2, row.Third).FirstOrDefault();
+                        Allele a = RC.CommonAllelies(cc.GmGt.Item2, row.Third).FirstOrDefault();
 
                         row.DirectFormula = ComputeOut.P_GT(cc.First[0], a, out double res);
                         row.DirectResult = res;
@@ -178,7 +178,7 @@ namespace Relative
                 case CCR.GM_GT_INTERSECT:
                     {
                         // Если генотип гетерозиготного ребенка совпадает с генотипом известного родителя
-                        if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { cc.GmGt.Item2, row.Second }))
+                        if (RC.IsEqualAllele(new List<List<Allele>> { cc.GmGt.Item2, row.Second }))
                         {
                             row.DirectFormula = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
                             row.DirectResult = res;
@@ -194,7 +194,7 @@ namespace Relative
                     }
                 case CCR.GT_NOT_INTERSECT:
                     {
-                        List<Allele> a = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First }, new List<IList<Allele>> { row.Second });
+                        List<Allele> a = RC.MinusAllelies(new List<List<Allele>> { row.Zero, row.First }, new List<List<Allele>> { row.Second });
 
                         row.DirectFormula = ComputeOut.P_GT(a[0], a[1], out double res);
                         row.DirectResult = res;
@@ -204,23 +204,23 @@ namespace Relative
                     }
                 case CCR.GT_INTERSECT:
                     {
-                        Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> v = Locus.GetEqualDiffLocusEx(row.Second, new List<IList<Allele>> { row.Zero, row.First });
+                        Tuple<List<List<Allele>>, List<List<Allele>>> v = RC.GetEqualDiffLocusEx(row.Second, new List<List<Allele>> { row.Zero, row.First });
                         if (v.Item1.Count() > 0)
                         {
-                            List<Allele> diff = Locus.DiffAllelies(row.Zero, row.First);
+                            List<Allele> diff = RC.DiffAllelies(row.Zero, row.First);
                             string f1 = ComputeOut.P_GT(v.Item2[0].ElementAt(0), v.Item2[0].ElementAt(1), out double res);
                             string f2 = ComputeOut.P_GT(diff[0], diff[1], out double res1);
                             row.DirectFormula = $"{f1} + {f2}";
                             row.DirectResult = res + res1;
 
-                            row.Freq = ComputeOut.Freq(Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
+                            row.Freq = ComputeOut.Freq(RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
                         }
                         else
                         {
                             Allele a = cc.Common.FirstOrDefault(); // Общая аллель для детей
                             if (row.Second.Contains(a, new AlleleIdNameComparer())) // Если известный родитель имеет ту же общую аллель, что и общая для детей
                             {
-                                List<Allele> al = Locus.DiffAllelies(row.First, row.Zero);
+                                List<Allele> al = RC.DiffAllelies(row.First, row.Zero);
                                 row.DirectFormula = ComputeOut.P_GT(al[0], al[1], out double res);
                                 row.DirectResult = res;
                                 row.Freq = ComputeOut.Freq(new List<Allele> { al[0], al[1] }, lc.OutFormat.Rtf);

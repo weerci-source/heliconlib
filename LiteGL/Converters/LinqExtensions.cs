@@ -36,9 +36,9 @@ namespace LiteGL.Converters
         /// <summary>
         /// LINQ extension for sorting alleles
         /// </summary>
-        public static ObservableCollection<Allele> AlleleOrder<T>(this IEnumerable<T> source)
+        public static List<Allele> AlleleOrder<T>(this IEnumerable<T> source)
         {
-            return new ObservableCollection<Allele>(((IEnumerable<Allele>)source).OrderBy(n => n, new SortAlleleLinq()));
+            return new List<Allele>(((IEnumerable<Allele>)source).OrderBy(n => n, new SortAlleleLinq()));
         }
     }
 }

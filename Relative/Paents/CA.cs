@@ -44,8 +44,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = Common.Res.CognationPresenter_MethodOneParent;
-            Type = RelativeCommon.TypeOfCompute.r_child_alleged;
-            Ord = RelativeCommon.Ord.CA_ORD;
+            Type = RC.TypeOfCompute.r_child_alleged;
+            Ord = RC.Ord.CA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -80,7 +80,7 @@ namespace Relative
                     return;
 
                 // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
-                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this)).Count() != 0)
+                if ((ct.Reason = RC.CheckParentChildLocuses(profiles, this)).Count() != 0)
                     return;
 
                 // Правка частот локусов, если выбран расчет по Pmin
@@ -101,7 +101,7 @@ namespace Relative
                         continue;
 
                     // Отмечаем общие аллели
-                    ComputeCommon.SetIsMatchedProperty(new List<IEnumerable<Allele>> { item.Allelies, l1.Allelies });
+                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList() });
 
                     ComputeRow row = new ComputeRow
                     {
@@ -117,7 +117,7 @@ namespace Relative
                     Debug.WriteLine("Частоты родителя: " + row.First.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка наличия мутаций - генотипы ребенка и родителя должны пересекаться
-                    IEnumerable<Allele> mut = RelativeCommon.HasMutCAs(profiles[0], new List<Profile> { profiles[1] }, item);
+                    IEnumerable<Allele> mut = RC.HasMutCAs(profiles[0], new List<Profile> { profiles[1] }, item);
 
                     row.IsMutant = mut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)

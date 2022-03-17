@@ -31,8 +31,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
 
             Caption = PluggersRes.r_child_child_child_alleged_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_child_child_alleged_alleged;
-            Ord = RelativeCommon.Ord.CCCAA_ORD;
+            Type = RC.TypeOfCompute.r_child_child_child_alleged_alleged;
+            Ord = RC.Ord.CCCAA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -88,14 +88,14 @@ namespace Relative
 
                     // Генотип известного и предполагаемых родитей должны содрежать аллели каждого из детей
                     List<string> child = new List<string>();
-                    if (!RelativeCommon.ConsistOfParent(new List<Locus> { l3, l4 }, new List<Locus> { item, l1, l2 }, child))
+                    if (!RC.ConsistOfParent(new List<Locus> { l3, l4 }, new List<Locus> { item, l1, l2 }, child))
                     {
                         ct.Reason = new List<string> { string.Format(PluggersRes.error_locus_analitics_7, child.Aggregate((n, next) => $"{n} {next}")) };
                         return;
                     }
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies).Concat(l2.Allelies), l3.Allelies.Concat(l4.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies.Concat(l1.Allelies).Concat(l2.Allelies), l3.Allelies.Concat(l4.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -112,7 +112,7 @@ namespace Relative
                      признаков проводят так же, как и для случая, когда устанавливается родство между одним ребенком и парой предполагаемых родителей
                      или между двумя детьми и парой предполагаемых родителей.
                      */
-                    Tuple<List<Locus>, List<Locus>> locuses = Locus.GetEqualDiffAllele(item, l1, l2);
+                    Tuple<List<Locus>, List<Locus>> locuses = RC.GetEqualDiffAllele(item, l1, l2);
                     if (locuses.Item1.Count == 3)
                     {
                         row = new ComputeRow
@@ -174,8 +174,8 @@ namespace Relative
 
         private void CCCAA_P(ComputeRow row)
         {
-            Tuple<List<IList<Allele>>, List<IList<Allele>>> l = Locus.HaveGM(new List<IList<Allele>> { row.Zero, row.First, row.Second });
-            List<Allele> al = Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second });
+            Tuple<List<List<Allele>>, List<List<Allele>>> l = RC.HaveGM(new List<List<Allele>> { row.Zero, row.First, row.Second });
+            List<Allele> al = RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second });
             if (l.Item1.Count > 0) // Имеются в наличии гомозиготные локусы
             {
                 if (l.Item1.Count == 2) // Имеется 2 гомозиготных локуса
@@ -188,7 +188,7 @@ namespace Relative
                 }
                 else
                 {
-                    List<Allele> diff = Locus.DiffAllelies(al, l.Item1[0]);
+                    List<Allele> diff = RC.DiffAllelies(al, l.Item1[0]);
                     //2 × 2pa pb × 2pa pc
                     string f1 = ComputeOut.P_GT(l.Item1[0][0], diff[0], out double res);
                     string f2 = ComputeOut.P_GT(l.Item1[0][0], diff[1], out double res1);
