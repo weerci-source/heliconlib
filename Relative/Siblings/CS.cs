@@ -32,8 +32,8 @@ namespace Relative.Siblings
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_checked_person_allaged_sibling;
-            Type = RelativeCommon.TypeOfCompute.r_checked_person_allaged_sibling;
-            Ord = RelativeCommon.Ord.CS_ORD;
+            Type = RC.TypeOfCompute.r_checked_person_allaged_sibling;
+            Ord =  RC.Ord.CS_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -74,7 +74,7 @@ namespace Relative.Siblings
                         continue;
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies, l1.Allelies);
+                     RC.SetIsMatchedRelative(item.Allelies, l1.Allelies);
 
                     ComputeRow row = new ComputeRow
                     {
@@ -103,8 +103,8 @@ namespace Relative.Siblings
 
         public static void CS_LR(ComputeRow row)
         {
-            GenotypeComparer cc = new GenotypeComparer(row.Zero, row.First);
-            if (Locus.IsGM(row.Zero))
+            GC cc = new GC(row.Zero, row.First);
+            if (RC.IsGM(row.Zero))
             {
                 switch (cc.CompareResult)
                 {

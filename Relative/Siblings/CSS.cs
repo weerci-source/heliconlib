@@ -33,8 +33,8 @@ namespace Relative.Siblings
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_checked_person_alaged_sibling_allaged_sibling;
-            Type = RelativeCommon.TypeOfCompute.r_checked_person_alaged_sibling_allaged_sibling;
-            Ord = RelativeCommon.Ord.CSS_ORD;
+            Type =  RC.TypeOfCompute.r_checked_person_alaged_sibling_allaged_sibling;
+            Ord =  RC.Ord.CSS_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -79,7 +79,7 @@ namespace Relative.Siblings
                         continue;
 
                     // Отмечаем общие аллели
-                    RelativeCommon.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
+                     RC.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -100,7 +100,7 @@ namespace Relative.Siblings
                     генотипы совпадают, то определение вероятностей проводят так же, как и для случая, когда устанавливается родство между 
                     проверяемым лицом и одним предполагаемым братом (сестрой).
                     */
-                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.First, row.Second }))
+                    if (RC.IsEqualAllele(new List<List<Allele>> { row.First, row.Second }))
                     {
                         row = new ComputeRow
                         {
@@ -130,9 +130,9 @@ namespace Relative.Siblings
 
         public static void CSS_LR(ComputeRow row)
         {
-            GenotypeComparer ccFS = new GenotypeComparer(row.First, row.Second);
-            GenotypeComparer ccZF = new GenotypeComparer(row.Zero, row.First);
-            if (Locus.IsGM(row.Zero))
+            GC ccFS = new GC(row.First, row.Second);
+            GC ccZF = new GC(row.Zero, row.First);
+            if (RC.IsGM(row.Zero))
             {
                 // Если локусы сиблингов не пересекаются aa | ab | cc or cd
                 if (ccFS.CompareResult == CCR.GT_NOT_INTERSECT)
@@ -148,7 +148,7 @@ namespace Relative.Siblings
                     row.DirectResult = 1;
                     row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
                 }
-                else if (ccFS.HaveGM(out TGen gen) && Locus.CommonAllelies(gen.g1, row.Zero).Count() == 0)
+                else if (ccFS.HaveGM(out TGen gen) && RC.CommonAllelies(gen.g1, row.Zero).Count() == 0)
                 {   // aa | bb | ab
                     // Если локус одного из сиблингов гомозиготен и не совпадает с локусом проверяемого лица
                     // (2pa pb × 2pa pb) / (2pb (2 – pb) × 2pa pb)
@@ -196,8 +196,8 @@ namespace Relative.Siblings
             else // Проверяемое лицо гетерозиготно
             {
 
-                if (Locus.CommonAllelies(row.Zero, row.First).Count() == 0 || 
-                    Locus.CommonAllelies(row.Zero, row.Second).Count() == 0)
+                if (RC.CommonAllelies(row.Zero, row.First).Count() == 0 || 
+                    RC.CommonAllelies(row.Zero, row.Second).Count() == 0)
                 {
                     // ab | Любой кроме an или bn | Любой кроме an или bn
                     // Если у проверяемого лица нет пересечений с сиблинками
@@ -205,8 +205,8 @@ namespace Relative.Siblings
                     return;
                 }
 
-                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }) || 
-                    Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.Second }))
+                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }) || 
+                    RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.Second }))
                 {
                     // ab | ab | Любой
                     // Если генотипы проверяемого лица и одного из сиблингов полностью совпадают 
@@ -226,7 +226,7 @@ namespace Relative.Siblings
                     // (2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pc)
 
                     // Находим у ребенка аллель не совпадающий с гомозиготным аллелм сиблинга
-                    Allele b = Locus.DiffAllelies(row.Zero, gen.g1)[0];
+                    Allele b = RC.DiffAllelies(row.Zero, gen.g1)[0];
 
                     // Если b не содержиться в гетерозиготном локусе сиблинга -> ab | aa | ac
                     //if (Locus.CommonAlleliesList(gen.g2, new List<Allele> { b }))

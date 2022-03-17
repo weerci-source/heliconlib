@@ -7,7 +7,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
 using Relative.Progenitors;
 using Relative.Siblings;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -64,7 +63,7 @@ namespace LiteGLTests.Compute
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CA();
             Project project = Project.Get;
-            
+
             project.Clear();
             project.LoadFromFile("RelativeFiles\\1-2-3_детей_и_1_предполагаемый_родитель_LR.mgc");
 
@@ -164,7 +163,7 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("1,600E-006", ct.Direct.ToString("E3"));
             Assert.AreEqual("7,869E-025", ct.Reverse.ToString("E3"));
             Assert.AreEqual("2,033E+018", ct.LR.ToString("E3"));
-            
+
             #endregion
         }
 
@@ -258,9 +257,9 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("1,294E-078", ct.Reverse.ToString("E3"));
             Assert.AreEqual("1,386E+034", ct.LR.ToString("E3"));
             #endregion
-            
+
             #region Расчет вероятности случайного совпадения
-            
+
             ComputeCommon.SetOptions(cm, ComputeOptionType.P);
             ct.Clear();
             cm.Compute(ct);
@@ -283,7 +282,7 @@ namespace LiteGLTests.Compute
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CCKA();
-            
+
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_2");
             cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Известный родитель");
@@ -378,7 +377,7 @@ namespace LiteGLTests.Compute
             cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
 
             #region Расчет LR
-            
+
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
 
             cm.Compute(ct);
@@ -752,7 +751,7 @@ namespace LiteGLTests.Compute
             Assert.AreEqual("8,006E-029", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,249E+028", ct.InvertDirect.ToString("E3"));
         }
-        
+
         private static void CheckCCCA_LR_Result(ComputeTable ct)
         {
             Assert.AreEqual(0, ct.Reason.Count());
