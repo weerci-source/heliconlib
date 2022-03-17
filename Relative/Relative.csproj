@@ -71,13 +71,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Paents\CA.cs" />
-    <Compile Include="Paents\CCAA.cs" />
-    <Compile Include="Paents\CCCAA.cs" />
-    <Compile Include="Paents\CCCKA.cs" />
-    <Compile Include="Paents\CCKA.cs" />
-    <Compile Include="Paents\CKA.cs" />
-    <Compile Include="Paents\CAA.cs" />
+    <Compile Include="Parents\CA.cs" />
+    <Compile Include="Parents\CCAA.cs" />
+    <Compile Include="Parents\CCCAA.cs" />
+    <Compile Include="Parents\CCCKA.cs" />
+    <Compile Include="Parents\CCKA.cs" />
+    <Compile Include="Parents\CKA.cs" />
+    <Compile Include="Parents\CAA.cs" />
     <Compile Include="MVVM\MutationConfirmView.xaml.cs">
       <DependentUpon>MutationConfirmView.xaml</DependentUpon>
     </Compile>
@@ -88,15 +88,14 @@
     <Compile Include="Progenitors\CGG.cs" />
     <Compile Include="Progenitors\CGV.cs" />
     <Compile Include="Progenitors\CKGV.cs" />
-    <Compile Include="RelativeCommon.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RelativeMenu.cs" />
     <Compile Include="RelativeView.xaml.cs">
       <DependentUpon>RelativeView.xaml</DependentUpon>
     </Compile>
     <Compile Include="RelativeVM.cs" />
-    <Compile Include="Paents\CCCA.cs" />
-    <Compile Include="Paents\CCA.cs" />
+    <Compile Include="Parents\CCCA.cs" />
+    <Compile Include="Parents\CCA.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
