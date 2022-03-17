@@ -41,8 +41,8 @@ namespace Relative
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_child_known_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_known_alleged;
-            Ord = RelativeCommon.Ord.CKA_ORD;
+            Type = RC.TypeOfCompute.r_child_known_alleged;
+            Ord = RC.Ord.CKA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -122,7 +122,7 @@ namespace Relative
                     Debug.WriteLine("Предполагаемый родитель: " + row.Second.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
                     // Проверка мутаций. Разница аллелей между ребенком и двумя родителями не должна быть больше нуля 
-                    IEnumerable<Allele> isMut = RelativeCommon.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
+                    IEnumerable<Allele> isMut = RC.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
 
                     row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
@@ -282,7 +282,7 @@ namespace Relative
                 double pa = row.Zero.ElementAt(0).Freq;
                 double pb = row.Zero.ElementAt(1).Freq;
                 // Если локусы ребенка и известного родителя совпадают
-                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
                 {
                     row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                     row.ReversResult = (pa + pb) * (2 - (pa + pb));
@@ -292,7 +292,7 @@ namespace Relative
                 }
                 else
                 {
-                    Allele diffAllele = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero }, new List<IList<Allele>> { row.First }).FirstOrDefault();
+                    Allele diffAllele = RC.MinusAllelies(new List<List<Allele>> { row.Zero }, new List<List<Allele>> { row.First }).FirstOrDefault();
                     row.ReversFormula = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
                     row.ReversResult = diffAllele.Freq * (2 - diffAllele.Freq);
                     // Частоты аллелей 
@@ -323,7 +323,7 @@ namespace Relative
                 double pa = row.Zero.ElementAt(0).Freq;
                 double pb = row.Zero.ElementAt(1).Freq;
                 // Если локусы ребенка и известного родителя совпадают
-                if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
+                if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First }))
                 {
                     row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
                     row.ReversResult = (pa + pb) * (2 - (pa + pb));
@@ -335,7 +335,7 @@ namespace Relative
                 }
                 else
                 {
-                    Allele diffAllele = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero }, new List<IList<Allele>> { row.First }).FirstOrDefault();
+                    Allele diffAllele = RC.MinusAllelies(new List<List<Allele>> { row.Zero }, new List<List<Allele>> { row.First }).FirstOrDefault();
                     row.ReversFormula = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
                     row.ReversResult = diffAllele.Freq * (2 - diffAllele.Freq);
                     // Частоты аллелей 

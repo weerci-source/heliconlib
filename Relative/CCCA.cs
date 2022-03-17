@@ -46,8 +46,8 @@ namespace Relative
             ComputeCommon.SetOptions(this, ComputeOptionType.P);
 
             Caption = PluggersRes.r_child_child_child_alleged;
-            Type = RelativeCommon.TypeOfCompute.r_child_child_child_alleged;
-            Ord = RelativeCommon.Ord.CCCA_ORD;
+            Type = RC.TypeOfCompute.r_child_child_child_alleged;
+            Ord = RC.Ord.CCCA_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -98,7 +98,7 @@ namespace Relative
                     return;
 
                 // Проверка вомзожности появления текущего набора локусов у детей по локусам их родителей
-                if ((ct.Reason = RelativeCommon.CheckParentChildLocuses(profiles, this)).Count() != 0)
+                if ((ct.Reason = RC.CheckParentChildLocuses(profiles, this) ).Count() != 0)
                     return;
 
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
@@ -127,9 +127,10 @@ namespace Relative
                     Debug.WriteLine("Ребенок 3: " + l2.Allelies.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Родитель: " + l3.Allelies.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
 
-                    // Генотип известного и предполагаемых родитей должны содрежать аллели каждого из детей
-                    List<string> child = new List<string>();
-                    if (!RelativeCommon.ConsistOfParent(new List<Locus> { l3 }, new List<Locus> { item, l1, l2 }, child))
+                    // Генотип предполагаемого родителя должен содрежать аллели каждого из детей
+                    if (!RC.IncludeAnyAllelies(item.Allelies.ToList(), l3.Allelies.ToList()) ||
+                        !RC.IncludeAnyAllelies(l1.Allelies.ToList(), l3.Allelies.ToList()) ||
+                        !RC.IncludeAnyAllelies(l2.Allelies.ToList(), l3.Allelies.ToList()))
                     {
                         ct.Reason = new List<string> { string.Format(PluggersRes.error_locus_analitics_7, child.Aggregate((n, next) => $"{n} {next}")) };
                         return;
@@ -149,7 +150,7 @@ namespace Relative
 
                     // Если аллели в локусе для всех детей совпадают, то расчет ведется также как и для случая 
                     // ребенок - один предполагаемый родитель
-                    if (Locus.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }))
+                    if (RC.IsEqualAllele(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second }))
                     {
                         row = new ComputeRow
                         {
@@ -170,7 +171,7 @@ namespace Relative
                     // два ребенка и один предполагаемый родитель
                     else
                     {
-                        Tuple<List<Locus>, List<Locus>> v = Locus.GetEqualDiffAllele(item, l1, l2);
+                        Tuple<List<Locus>, List<Locus>> v = RC.GetEqualDiffAllele(item, l1, l2);
 
                         if (v.Item1.Count == 2) // Два ребенка совпадают
                         {
@@ -339,12 +340,12 @@ namespace Relative
                 case 1:
                     {
                         Allele a = gm.ElementAt(0).ElementAt(0); // Гомозиготный аллель
-                        Allele b = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second }, new List<IList<Allele>> { row.Third }).FirstOrDefault();
+                        Allele b = RC.MinusAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second}, new List<List<Allele>> { row.Third}).FirstOrDefault();
 
                         row.DirectFormula = ComputeOut.P_GT(a, b, out double res);
                         row.DirectResult = res;
 
-                        Allele c = Locus.AllAllelies(locuses).Except(new List<Allele>() { a, b }, new AlleleIdNameComparer()).FirstOrDefault();
+                        Allele c = RC.AllAllelies(locuses).Except(new List<Allele>() { a, b }, new AlleleIdNameComparer()).FirstOrDefault();
                         row.ReversFormula = $"2 * {row.DirectFormula} * {ComputeOut.P_GT(a, c, out double res1)}";
                         row.ReversResult = 2 * res * res1;
 
@@ -367,8 +368,8 @@ namespace Relative
                     break;
                 default: // Гомозиготных детей нет
                     {
-                        Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> eq = Locus.GetEqualDiffLocusEx(row.Third, new List<IList<Allele>> { row.Zero, row.First, row.Second });
-                        List<Allele> all = Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
+                        Tuple<List<IEnumerable<Allele>>, List<IEnumerable<Allele>>> eq = RC.GetEqualDiffLocusEx(row.Third, new List<List<Allele>> { row.Zero, row.First, row.Second });
+                        List<Allele> all = RC.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
 
                         if (eq.Item1.Count > 0) // Если локус предполагаемого родителя совпадает с локусом одного из детей
                         {
@@ -389,10 +390,10 @@ namespace Relative
 
                         else
                         {
-                            List<Allele> alleles = Locus.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
-
-                            List<Allele> da = Locus.MinusAllelies(new List<IList<Allele>> { row.Zero, row.First, row.Second },
-                                new List<IList<Allele>> { row.Third });
+                            List<Allele> alleles = RC.AllAllelies(new List<IEnumerable<Allele>> { row.Zero, row.First, row.Second, row.Third });
+                            
+                            List<Allele> da = RC.MinusAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second},
+                                new List<List<Allele>> { row.Third});
 
                             row.DirectFormula = ComputeOut.P_GT(da[0], da[1], out double res);
                             row.DirectResult = res;
