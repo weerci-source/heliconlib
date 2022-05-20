@@ -901,7 +901,6 @@ namespace Settings
         /// </summary>
         public string SelectedTemplate { get => _SelectedTemplate; set { _SelectedTemplate = value; OnPropertyChanged("SelectedTemplate"); } }
 
-
         /// <summary>
         /// Вызывает диалог выбора файла для загрузки шаблона отчета
         /// </summary>
@@ -967,6 +966,58 @@ namespace Settings
                         case "btnLoadAA_P":
                             fileName = GetFileName(PluggersRes.settings_temp_blend_aa_p, Common.Settings.FILE_WORD);
                             SaveWordToDb(PluggersRes.settings_temp_blend_aa_p, fileName);
+                            break;
+                        case "btnLoadCAS_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cas_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cas_lr, fileName);
+                            break;
+                        case "btnLoadCSS_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_css_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_css_lr, fileName);
+                            break;
+                        case "btnLoadCS_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cs_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cs_lr, fileName);
+                            break;
+                        case "btnLoadCPP_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cpp_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cpp_lr, fileName);
+                            break;
+                        case "btnLoadCAPP_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_capp_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_capp_lr, fileName);
+                            break;
+                        case "btnLoadCAP_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cap_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cap_lr, fileName);
+                            break;
+                        case "btnLoadCP_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cp_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cp_lr, fileName);
+                            break;
+                        case "btnLoadCKPA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_ckpa_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_ckpa_p, fileName);
+                            break;
+                        case "btnLoadCPA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cpa_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cpa_p, fileName);
+                            break;
+                        case "btnLoadCCCKA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cccka_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cccka_p, fileName);
+                            break;
+                        case "btnLoadCCKA_P":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_ccka_p, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_ccka_p, fileName);
+                            break;
+                        case "btnLoadCKA_MUT_K_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cka_mut_k_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cka_mut_k_lr, fileName);
+                            break;
+                        case "btnLoadCKA_MUT_A_LR":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_cka_mut_a_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_cka_mut_a_lr, fileName);
                             break;
                         case "btnLoadCAA_MUT_LR":
                             fileName = GetFileName(PluggersRes.settings_temp_relative_caa_mut_lr, Common.Settings.FILE_WORD);
@@ -1116,46 +1167,6 @@ namespace Settings
                     }
                 }
             }));
-        private string GetFileName(string title, string filter)
-        {
-            var dlg = new OpenFileDialogVM
-            {
-                Title = title,
-                Filter = filter,
-                Multiselect = false
-            };
-
-            if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
-                return dlg.FileName;
-            else
-                return String.Empty;
-        }
-        private void SaveWordToDb(string title, string fileName)
-        {
-            if (String.IsNullOrEmpty(fileName))
-                return;
-#if TRIAL
-            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
-            Fb.Dictionary.SaveSettingToDb(title, title, File.ReadAllText(fileName));
-            MessageBox.Show(Common.Res.SettingsWindows_TemplateSaved, Common.Res.MainWindow_Title,
-                MessageBoxButton.OK, MessageBoxImage.Information);
-#endif
-        }
-        private void SaveExcelToDb(string title, string fileName)
-        {
-            if (String.IsNullOrEmpty(fileName))
-                return;
-#if TRIAL
-            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
-            byte[] b = File.ReadAllBytes(fileName);
-            Fb.Dictionary.SaveSettingToDb(title, title, Convert.ToBase64String(b));
-            MessageBox.Show(Common.Res.SettingsWindows_TemplateSaved, Common.Res.MainWindow_Title,
-                MessageBoxButton.OK, MessageBoxImage.Information);
-#endif
-        }
-
         /// <summary>
         /// Загружает документ шаблона для просмотра
         /// </summary>
@@ -1209,6 +1220,45 @@ namespace Settings
                                 break;
                             case "btnShowAA_P":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_p);
+                                break;
+                            case "btnShowCAS_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cas_lr);
+                                break;
+                            case "btnShowCSS_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_css_lr);
+                                break;
+                            case "btnShowCS_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cs_lr);
+                                break;
+                            case "btnShowCPP_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cpp_lr);
+                                break;
+                            case "btnShowCAPP_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_capp_lr);
+                                break;
+                            case "btnShowCAP_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cap_lr);
+                                break;
+                            case "btnShowCKA_P_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cp_lr);
+                                break;
+                            case "btnShowCKPA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ckpa_p);
+                                break;
+                            case "btnShowCPA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cpa_p);
+                                break;
+                            case "btnShowCCCKA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cccka_p);
+                                break;
+                            case "btnShowCCKA_P":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccka_p);
+                                break;
+                            case "btnShowCKA_MUT_K_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cka_mut_k_lr);
+                                break;
+                            case "btnShowCKA_MUT_A_LR":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cka_mut_a_lr);
                                 break;
                             case "btnShowCAA_MUT_LR":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_mut_lr);
@@ -1326,6 +1376,45 @@ namespace Settings
                     System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.Default;
                 }
             }));
+        private string GetFileName(string title, string filter)
+        {
+            var dlg = new OpenFileDialogVM
+            {
+                Title = title,
+                Filter = filter,
+                Multiselect = false
+            };
+
+            if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
+                return dlg.FileName;
+            else
+                return String.Empty;
+        }
+        private void SaveWordToDb(string title, string fileName)
+        {
+            if (String.IsNullOrEmpty(fileName))
+                return;
+#if TRIAL
+            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+            Fb.Dictionary.SaveSettingToDb(title, title, File.ReadAllText(fileName));
+            MessageBox.Show(Common.Res.SettingsWindows_TemplateSaved, Common.Res.MainWindow_Title,
+                MessageBoxButton.OK, MessageBoxImage.Information);
+#endif
+        }
+        private void SaveExcelToDb(string title, string fileName)
+        {
+            if (String.IsNullOrEmpty(fileName))
+                return;
+#if TRIAL
+            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+#else
+            byte[] b = File.ReadAllBytes(fileName);
+            Fb.Dictionary.SaveSettingToDb(title, title, Convert.ToBase64String(b));
+            MessageBox.Show(Common.Res.SettingsWindows_TemplateSaved, Common.Res.MainWindow_Title,
+                MessageBoxButton.OK, MessageBoxImage.Information);
+#endif
+        }
 
         #endregion
 

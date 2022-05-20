@@ -605,11 +605,11 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_pp}" 
                                             Style="{StaticResource CaptionTemplate}"
-                                        Grid.ColumnSpan="2" />
+                                            Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
                                         <TextBlock 
                                             Text="Word" 
@@ -944,14 +944,14 @@
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadCKA_P" 
+                                            CommandParameter="btnLoad_1KN_1S_PR_W" 
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
                                             <Image Source="/LiteGL;component/img/add_40x.png" />
                                         </Button>
                                         <Button 
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowCKA_P" 
+                                            CommandParameter="btnShow_1KN_1S_PR_W" 
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -986,7 +986,7 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
                                         Text="{x:Static cmn:PluggersRes.settings_temp_relative_cka_mut_k_lr}" 
@@ -1040,7 +1040,7 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_cccka_p}" 
                                             Style="{StaticResource CaptionTemplate}"
@@ -1071,7 +1071,7 @@
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
                                 <DockPanel 
-                                    IsEnabled="False"
+                                    IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_cpa_p}" 
@@ -1098,7 +1098,7 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
-                                    IsEnabled="False"
+                                    IsEnabled="True"
                                     Height="28">
                                     <TextBlock 
                                         TextWrapping="Wrap"
@@ -1127,7 +1127,7 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_cp_lr}" 
                                             Style="{StaticResource CaptionTemplate}"
@@ -1153,7 +1153,7 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
-                                    IsEnabled="False"
+                                    IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_cpp_lr}" 
@@ -1181,7 +1181,7 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
                                         Text="{x:Static cmn:PluggersRes.settings_temp_relative_cap_lr}" 
@@ -1209,7 +1209,7 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
                                         Text="{x:Static cmn:PluggersRes.settings_temp_relative_capp_lr}" 
@@ -1241,7 +1241,7 @@
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
                                 <DockPanel 
-                                    IsEnabled="False"
+                                    IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_cs_lr}" 
@@ -1268,7 +1268,7 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
-                                    IsEnabled="False"
+                                    IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_css_lr}" 
@@ -1296,7 +1296,7 @@
                                 </DockPanel>
                                 <DockPanel 
                                     Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
                                         Text="{x:Static cmn:PluggersRes.settings_temp_relative_cas_lr}" 
