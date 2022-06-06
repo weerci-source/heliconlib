@@ -159,7 +159,6 @@ namespace HelLocus.MVVM
             return HasChanged() && !Valid.HasErrors;
         }
 
-
         private string getHash()
         {
             return $"{_LocusName}{_MinFreq.Replace('.', ',')}{_Mutant.Replace('.', ',')}{_AllowCalculate}";
