@@ -707,7 +707,7 @@ namespace LiteGLTests.Compute
         {
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile("RelativeFiles\\Siblings.mgc");
+            project.LoadFromFile("RelativeFiles\\ForError\\Siblings.mgc");
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CSS();
