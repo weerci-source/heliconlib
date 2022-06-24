@@ -1,9 +1,8 @@
-﻿using LiteGL.Model;
+﻿using LiteGL.Converters;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Relative
 {
@@ -17,8 +16,9 @@ namespace Relative
             Second = l2;
             IsGM = RC.IsGM(First) && RC.IsGM(Second);
             IsGT = !RC.IsGM(First) && !RC.IsGM(Second);
+            IsIntersect = RC.CommonAllelies(First, Second).Count > 0;
             IsGMT = !IsGM && !IsGT;
-            All =   RC.AllAllelies(new List<List<Allele>> { l1, l2 });
+            All = RC.AllAllelies(new List<List<Allele>> { l1, l2 });
             Diff = RC.DiffAllelies(First, Second);
             Common = RC.CommonAllelies(First, Second);
             CompareResult = getResult();
@@ -26,6 +26,11 @@ namespace Relative
         }
 
         #region Properties
+
+        /// <summary>
+        /// Определяет, является ли пара локусов пересекающимися
+        /// </summary>
+        public bool IsIntersect { get; private set; }
 
         /// <summary>
         /// Показывает, что пара локусов гомозиготна
@@ -146,6 +151,82 @@ namespace Relative
         }
 
         /// <summary>
+        /// Определяет, содержит ли набор, гетерозиготный локус совпадающий с als
+        /// </summary>
+        /// <param name="als">Гетерозиготный локус переданный для сравнения</param>
+        /// <returns>True - если в наборе есть геторозиготный локус идентичный als, false - в противном случае</returns>
+        public bool HaveGT_AB(List<Allele> als)
+        {
+            if (IsGMT)
+                return new GC(GmGt.Item2, als).CompareResult == CCR.GT_EQUAL;
+            if (IsGT)
+                return
+                    new GC(First, als).CompareResult == CCR.GT_EQUAL ||
+                    new GC(Second, als).CompareResult == CCR.GT_EQUAL;
+
+            return false;
+        }
+        /// <summary>
+        /// Определяет, есть ли в наборе гетерозиготный локус не пересекающийся с аллелями als
+        /// </summary>
+        /// <param name="als"></param>
+        /// <returns></returns>
+        public bool HaveGT_Not_AorB(List<Allele> als)
+        {
+            if (IsGMT)
+                return !new GC(GmGt.Item2, als).IsIntersect;
+            if (IsGT)
+                return !(new GC(First, als).IsIntersect || new GC(Second, als).IsIntersect);
+
+            return false;
+        }
+
+        /// <summary>
+        /// Определяет, имеется ли у набора гомозиготный локус, который пересекается с одним из 
+        /// </summary>
+        /// <param name="als"></param>
+        /// <returns></returns>
+        public bool HaveGM_AorB(List<Allele> als)
+        {
+            if (IsGMT )
+                return GmGt.Item1.Except(als, new AlleleIdNameComparer()).Count() > 0;
+            if (IsGM)
+            {
+                return 
+                    First.Except(als, new AlleleIdNameComparer()).Count() > 0 ||
+                    Second.Except(als, new AlleleIdNameComparer()).Count() > 0;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// Набор содержит гомозиготный локус не содержащий аллеля a
+        /// </summary>
+        /// <param name="a">Аллель отстутствие которого надо проверить</param>
+        /// <returns>True - если гомозиготный локус не содержит аллея а, false - в противном случае</returns>
+        public bool HaveGM_Not_A(Allele a)
+        {
+            if (IsGM)
+                return !(First.Contains(a, new AlleleIdNameComparer()) || Second.Contains(a, new AlleleIdNameComparer()));
+            if (IsGMT)
+                return !GmGt.Item1.Contains(a, new AlleleIdNameComparer());
+
+            return false;
+        }
+
+        public bool HaveGM_Not_AorB(List<Allele> als)
+        {
+            if (IsGM)
+                return 
+                    !(First.Contains(als[0], new AlleleIdNameComparer()) || Second.Contains(als[0], new AlleleIdNameComparer())) &&
+                    !(First.Contains(als[1], new AlleleIdNameComparer()) || Second.Contains(als[1], new AlleleIdNameComparer()));
+            if (IsGMT)
+                return !(GmGt.Item1.Contains(als[0], new AlleleIdNameComparer()) || GmGt.Item1.Contains(als[1], new AlleleIdNameComparer()));
+
+            return false;
+        }
+
+        /// <summary>
         /// Определяет, входит ли в оба локуса аллель а
         /// </summary>
         /// <param name="allele"></param>
@@ -172,11 +253,23 @@ namespace Relative
         /// <param name="a"></param>
         /// <param name="b"></param>
         /// <returns>True - если а или b содержиться в каждой паре</returns>
-        public bool HaveAll_AorB(Allele a, Allele b)
+        public bool HaveAll_AorB(List<Allele> als)
         {
+            Allele a = als[0];
+            Allele b = als[1];
             bool havA = First.Contains(a, new AlleleIdNameComparer()) || First.Contains(b, new AlleleIdNameComparer());
             bool havB = Second.Contains(a, new AlleleIdNameComparer()) || Second.Contains(b, new AlleleIdNameComparer());
             return havA && havB;
+        }
+
+        /// <summary>
+        /// Возвращает набор аллелей двух локусов, за минусом тех аллелей, что были переданы в параметре
+        /// </summary>
+        /// <param name="als">Аллели, которые надо удалить из результирующего набора</param>
+        /// <returns>Набор аллелей за вычитом als</returns>
+        public List<Allele> Minus_Allelies(List<Allele> als)
+        {
+            return First.Union(Second, new AlleleIdNameComparer()).Except(als, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
 
         #endregion
@@ -244,6 +337,7 @@ namespace Relative
         /// Гомогетерозиготные пересекающиеся
         /// </summary>
         GM_GT_INTERSECT,
+
     }
 
     public struct TGen

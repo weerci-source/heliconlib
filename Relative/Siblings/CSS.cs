@@ -33,8 +33,8 @@ namespace Relative.Siblings
             Options.Enabled(new ComputeOptionType[] { ComputeOptionType.LR }, true);
 
             Caption = PluggersRes.r_checked_person_alaged_sibling_allaged_sibling;
-            Type =  RC.TypeOfCompute.r_checked_person_alaged_sibling_allaged_sibling;
-            Ord =  RC.Ord.CSS_ORD;
+            Type = RC.TypeOfCompute.r_checked_person_alaged_sibling_allaged_sibling;
+            Ord = RC.Ord.CSS_ORD;
 
             Profiles = new ObservableCollection<ComputeProfile>
             {
@@ -79,7 +79,7 @@ namespace Relative.Siblings
                         continue;
 
                     // Отмечаем общие аллели
-                     RC.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
+                    RC.SetIsMatchedRelative(item.Allelies, l1.Allelies.Concat(l2.Allelies));
 
                     ComputeRow row = new ComputeRow
                     {
@@ -131,175 +131,203 @@ namespace Relative.Siblings
         public static void CSS_LR(ComputeRow row)
         {
             GC ccFS = new GC(row.First, row.Second);
-            GC ccZF = new GC(row.Zero, row.First);
             if (RC.IsGM(row.Zero))
             {
-                // Если локусы сиблингов не пересекаются aa | ab | cc or cd
-                if (ccFS.CompareResult == CCR.GT_NOT_INTERSECT)
+                // Для всех кроме пр.г = 0 обратная гипотеза (pa(2 – pa))^2
+                _ReverceGM(row);
+
+                // Если пара содержит гомозиготный локус равный локусу предполагаемого лица:
+                if (ccFS.HaveGM_A(row.Zero[0]))
+                {
+                    row.DirectFormula = $"1";
+                    row.DirectResult = 1;
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+
+                    return;
+                }
+
+                // Если локусы сиблингов гетерозиготны и не пересекаются  ab | cd
+                if (ccFS.CompareResult == CCR.GT_NOT_INTERSECT || ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT)
                 {
                     _ResultZero(row);
                     return;
                 }
 
-                if (ccFS.HaveGM_A(row.Zero[0])) // aa | aa | any
+                // Если пара содержит гомозиготный локус не пересекающийся с локусом предполагаемого лица:
+                if (ccFS.HaveGM_Not_A(row.Zero[0]))
+                // (2pa pb × 2pa pb) / (2pb (2 – pb) × 2pa pb)
                 {
-                    // 1
-                    row.DirectFormula = "1";
-                    row.DirectResult = 1;
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-                }
-                else if (ccFS.HaveGM(out TGen gen) && RC.CommonAllelies(gen.g1, row.Zero).Count() == 0)
-                {   // aa | bb | ab
-                    // Если локус одного из сиблингов гомозиготен и не совпадает с локусом проверяемого лица
-                    // (2pa pb × 2pa pb) / (2pb (2 – pb) × 2pa pb)
-                    string f1 = ComputeOut.P_GA(gen.g1[0], out double res1);                // pb (2 - pb)
-                    string f2 = ComputeOut.P_GT(row.Zero[0], gen.g1[0], out double res2);   // 2 pa pb
-                    row.DirectFormula = $"(2 * {f2} * {f2}) / (2 * {f1} * {f2})";
-                    row.DirectResult = (2 * res2 * res2) / (2 * res1 * res2);
+                    string f1 = ComputeOut.P_GT(row.Zero[0], ccFS.GmGt.Item1[0], out double res1);      // 2pa pb
+                    string f2 = ComputeOut.P_GA(ccFS.GmGt.Item1[0], out double res2);                   // pb (2 - pb)
 
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], gen.g1[0] }, lc.OutFormat.Rtf);
+                    row.DirectFormula = $"({f1} * {f1}) / (2 * {f2} * {f1})";
+                    row.DirectResult = (res1 * res1) / (2 * res2 * res1);
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], ccFS.GmGt.Item1[0] }, lc.OutFormat.Rtf);
 
+                    return;
                 }
-                else if (ccFS.CompareResult == CCR.GT_INTERSECT && ccFS.Common[0].Id == row.Zero[0].Id)
-                {   // aa |ab | ac
-                    // Локусы сиблингов пересекаются по гомозиготному локусу проверяемого лица
-                    // (2 × 2pa pb × 2pa pc) / (2pa(2 – pa) × 2pb pc + 2 × 2pa pb × 2pa pc)
-                    string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);                  // pa(2 – pa)
-                    string f2 = ComputeOut.P_GT(row.Zero[0], ccFS.Diff[0], out double res2);    // 2pa pb
-                    string f3 = ComputeOut.P_GT(row.Second[0], row.Second[1], out double res3); // 2pa pc
+
+                // Если локусы сиблингов пересекаются по локусу предполагаемого лица:
+                if (ccFS.HaveAll_A(row.Zero[0]))
+                // пр.г. (2 × 2pa pb × 2pa pc) / (2pa(2 – pa) × 2pb pc + 2 × 2pa pb × 2pa pc), где а - локус пред. лица
+                {
+                    string f1 = ComputeOut.P_GT(row.Zero[0], ccFS.Diff[0], out double res1);    // 2pa pb
+                    string f2 = ComputeOut.P_GT(row.Zero[0], ccFS.Diff[1], out double res2);    // 2pa pc
+                    string f3 = ComputeOut.P_GA(row.Zero[0], out double res3);                  // pa (2 - pa)
                     string f4 = ComputeOut.P_GT(ccFS.Diff[0], ccFS.Diff[1], out double res4);   // 2pb pc
 
-                    row.DirectFormula = $"(2 * {f1} * {f3}) / (2 * {f1} * {f4} + 2 * {f2} * {f3})";
-                    row.DirectResult = (2 * res1 * res3) / (2 * res1 * res4 + 2 * res2 * res3);
+                    row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f4} + 2 * {f1} * {f2})";
+                    row.DirectResult = (2 * res1 * res2) / (2 * res3 * res4 + 2 * res1 * res2);
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], ccFS.Diff[0], ccFS.Diff[1] }, lc.OutFormat.Rtf);
 
-                    row.Freq = ComputeOut.Freq(new List<Allele> { ccFS.Common[0], ccFS.Diff[0], ccFS.Diff[1] }, lc.OutFormat.Rtf);
-                }
-                else
+                    return;
+                };
+
+                // Если локусы сиблингов пересекаются не по локусу предполагаемого лица:
+                Allele b = ccFS.Common[0];
+                if (!Allele.Equal(b, row.Zero[0]))
+                // 2 × 2pa pb × 2pa pc) / (2pb(2 – pb) × 2pa pc + 2 × 2pa pb × 2pb pc)
                 {
-                    // aa | ab | bc
-                    // (2 × 2pa pb × 2pa pc) / (2pb(2 – pb) × 2pa pc + 2 × 2pa pb × 2pb pc)
+                    Allele c = ccFS.Minus_Allelies(new List<Allele> { row.Zero[0], b }).FirstOrDefault();
+                    string f1 = ComputeOut.P_GT(row.Zero[0], b, out double res1);       // 2pa pb
+                    string f2 = ComputeOut.P_GT(row.Zero[0], c, out double res2);       // 2pa pc
+                    string f3 = ComputeOut.P_GA(b, out double res3);                    // pb (2 - pb)
+                    string f4 = ComputeOut.P_GT(b, c, out double res4);                 // 2pb pc
 
-                    string f1 = ComputeOut.P_GA(ccFS.Common[0], out double res1);                   // pb(2 – pb)
-                    string f2 = ComputeOut.P_GT(row.Zero[0], ccFS.Common[0], out double res2);      // 2pa pb
-                    string f3 = ComputeOut.P_GT(ccFS.Diff[0], ccFS.Diff[1], out double res3);       // 2pa pc
-                    string f4 = ComputeOut.P_GT(ccFS.Common[0], ccFS.Diff[1], out double res4);     // 2pb pc
+                    row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f2} + 2 * {f1} * {f4})";
+                    row.DirectResult = (2 * res1 * res2) / (2 * res3 * res2 + 2 * res1 * res4);
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], b, c }, lc.OutFormat.Rtf);
 
-                    row.DirectFormula = $"(2 * {f1} * {f3}) / (2 * {f1} * {f4} + 2 * {f2} * {f3})";
-                    row.DirectResult = (2 * res1 * res3) / (2 * res1 * res4 + 2 * res2 * res3);
-
-                    row.Freq = ComputeOut.Freq(new List<Allele> { ccFS.Common[0], ccFS.Diff[0], ccFS.Diff[1] }, lc.OutFormat.Rtf);
-
+                    return;
                 }
-
-                _ReverceGM(row);
             }
             else // Проверяемое лицо гетерозиготно
             {
+                // Для всех случаев, кроме мутаций обратная гипотеза равна - 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
+                _ReverceGT(row);
 
-                if (RC.CommonAllelies(row.Zero, row.First).Count() == 0 || 
-                    RC.CommonAllelies(row.Zero, row.Second).Count() == 0)
+                // Если среди сиблингов имеется генотип совпадающий с предполагаемым лицом:
+                if (ccFS.HaveGT_AB(row.Zero))
                 {
-                    // ab | Любой кроме an или bn | Любой кроме an или bn
-                    // Если у проверяемого лица нет пересечений с сиблинками
-                    _ResultZero(row);
-                    return;
-                }
-
-                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }) || 
-                    RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.Second }))
-                {
-                    // ab | ab | Любой
-                    // Если генотипы проверяемого лица и одного из сиблингов полностью совпадают 
                     row.DirectFormula = "1";
                     row.DirectResult = 1;
                     row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
 
-                    _ReverceGT(row);
                     return;
                 }
-                if (ccFS.HaveGM(out TGen gen)) 
+
+                // Если у проверяемого лица нет пересечений с сиблинками
+                if (RC.CommonAllelies(row.Zero, row.First).Count() == 0 && RC.CommonAllelies(row.Zero, row.Second).Count() == 0)
                 {
-                    // Сиблинги меют гомозиготный генотип рассмотрим три случая:
-                    // 1. aa | ac
-                    // 2. aa | bn 
-                    // 3. aa | cc или cd
-                    // (2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pc)
+                    _ResultZero(row);
+                    return;
+                }
 
-                    // Находим у ребенка аллель не совпадающий с гомозиготным аллелм сиблинга
-                    Allele b = RC.DiffAllelies(row.Zero, gen.g1)[0];
+                // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом и сиблинги пересекаются:
+                if(ccFS.HaveGM_AorB(row.Zero) && ccFS.CompareResult == CCR.GM_GT_INTERSECT)
+                // (2pa pb × 2pa pc) / (2pa(2 – pa) × 2pa pc)
+                {
+                    string f1 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res1);         // 2pa pb
+                    string f2 = ComputeOut.P_GT(ccFS.Common[0], ccFS.Diff[0], out double res2);     // 2pa pc
+                    string f3 = ComputeOut.P_GA(ccFS.Common[0], out double res3);                   // pa(2 - pa)
 
-                    // Если b не содержиться в гетерозиготном локусе сиблинга -> ab | aa | ac
-                    //if (Locus.CommonAlleliesList(gen.g2, new List<Allele> { b }))
-                    //{
-
-                    //}
-
-                    string f1 = ComputeOut.P_GT(gen.g2[0], gen.g1[0], out double res1);         // 2pa pc       1
-                    string f2 = ComputeOut.P_GT(row.Zero[1], gen.g1[0], out double res2);       // 2pb pc       2
-                    string f3 = ComputeOut.P_GA(gen.g1[0], out double res3);                    // pc(2 – pc)   3
-
-                    row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1})";
-                    row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1);
-
-                    row.Freq = ComputeOut.Freq(new List<Allele> { gen.g2[0], row.Zero[1], gen.g1[0] }, lc.OutFormat.Rtf);
-
-                    _ReverceGT(row);
+                    row.DirectFormula = $"({f1} * {f2}) / (2 * {f3} * {f2})";
+                    row.DirectResult = (res1 * res2) / (2 * res3 * res2);
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], ccFS.Diff[0] }, lc.OutFormat.Rtf);
 
                     return;
                 }
 
-                //if (Locus.DiffAllelies(row.First.Concat(row.Second), row.Zero).Count() == 1) // Сиблинги минус проверяемое лицо = 1
-                //{
-                //    // (2 × 2pa pb × 2pa pc + 2 × 2pa pb × 2pb pc +2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pb + 2 × 2pa pc × 2pb pc)
-                //    string f1 = ComputeOut.P_GA(ccFS.Common[0], out double res1);                 // pc(2 – pc)   1
-                //    string f2 = ComputeOut.P_GT(ccFS.Diff[0], ccFS.Common[0], out double res2);     // 2pa pc       2
-                //    string f3 = ComputeOut.P_GT(ccFS.Diff[1], ccFS.Common[0], out double res3);     // 2pb pc       3
-                //    string f4 = ComputeOut.P_GT(ccFS.Diff[0], ccFS.Diff[1], out double res4);       // 2pa pb       4
+                // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом, оба сиблинга имеют совпадающие локусы с
+                // предполагаемым лицом, но сами не пересекаются:
+                if (ccFS.HaveGM_AorB(row.Zero) && ccFS.HaveAll_AorB(row.Zero) && ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT)
+                {
+                    row.DirectFormula = $"1";
+                    row.DirectResult = 1;
 
-                //    row.DirectFormula = $"(2 * {f4} * {f2} + 2 * {f4} * {f3} + 2 * {f2} * {f3}) / (2 * {f1} * {f4} + 2 * {f2} * {f3})";
-                //    row.DirectResult = (2 * res4 * res2 + 2 * res4 * res3 + 2 * res2 * res3) / (2 * res1 * res4 + 2 * res2 * res3);
+                    return;
+                }
 
-                //    row.Freq = ComputeOut.Freq(new List<Allele> { ccFS.Common[0], ccFS.Diff[0], ccFS.Diff[1] }, lc.OutFormat.Rtf);
+                // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом, сами не пересекаются и гетерозиготный локус не
+                // пересекается с предполагаемым лицом:
+                if( ccFS.HaveGM_AorB(row.Zero) 
+                    && ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT 
+                    && RC.IncludeAnyAllelies(row.Zero, ccFS.GmGt.Item2))
+                {
+                    _ResultZero(row);
+                    return;
+                }
 
-                //    _ReverceGT(row);
+                // Если пересечение сиблингов - гетерозиготное
+                if (ccFS.IsGT)
+                {
+                    // Если оба сиблинга пересекаются с предполагаемым лицом и между собой
+                    if (ccFS.HaveAll_AorB(row.Zero) && ccFS.IsIntersect )
+                    // (2 × 2pa pb × 2pa pc + 2 × 2pa pb × 2pb pc +2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pb + 2 × 2pa pc × 2pb pc)
+                    {
+                        Allele c = ccFS.Common[0];
+                        string f1 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res1);     // 2pa pb
+                        string f2 = ComputeOut.P_GT(row.Zero[0], c, out double res2);               // 2pa pc
+                        string f3 = ComputeOut.P_GT(row.Zero[1], c, out double res3);               // 2pb pc
+                        string f4 = ComputeOut.P_GA(c, out double res4);                            // pc (2 - pc)
 
-                //    return;
-                //}
+                        row.DirectFormula = $"(2 * {f1} * {f2} + 2 * {f1} * {f3} + 2 * {f2} * {f3}) / (2 * {f4} * {f1} + 2 * {f2} * {f3})";
+                        row.DirectResult = (2 * res1 * res2 + 2 * res1 * res2 + 2 * res2 * res3) / (2 * res4 * res1 + 2 * res2 * res3);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], c }, lc.OutFormat.Rtf);
 
-                //if (Locus.DiffAllelies(row.First.Concat(row.Second), row.Zero).Count() == 2) // Сиблинги минус проверяемое лицо = 2
-                //{
-                //    // (2 × 2pa pd × 2pb pc) / (2 × 2pa pb × 2pc pd + 2 × 2pa pd × 2pb pc)
-                //    string f1 = ComputeOut.P_GT(row.First[0], row.Second[1], out double res1);  // 2pa pd       1
-                //    string f2 = ComputeOut.P_GT(row.Second[0], row.First[1], out double res2);  // 2pb pc       2
-                //    string f3 = ComputeOut.P_GT(row.First[0], row.Second[0], out double res3);  // 2pa pb       3
-                //    string f4 = ComputeOut.P_GT(row.First[1], row.Second[1], out double res4);  // 2pc pd       4
+                        return;
+                    }
 
-                //    row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f4} + 2 * {f1} * {f2})";
-                //    row.DirectResult = (2 * res1 * res2) / (2 * res3 * res4 + 2 * res1 * res2);
+                    // Если оба сиблинга пересекаются с предполагаемым лицом, но не пересекаются между собой
+                    if (ccFS.HaveAll_AorB(row.Zero) && !ccFS.IsIntersect)
+                    // (2 × 2pa pd × 2pb pc) / (2 × 2pa pb × 2pc pd + 2 × 2pa pd × 2pb pc)
+                    {
+                        List<Allele> als = RC.DiffAllelies(ccFS.All, row.Zero);
+                        string f1 = ComputeOut.P_GT(row.First[0], row.Second[1], out double res1);  // 2pa pd
+                        string f2 = ComputeOut.P_GT(row.Second[0], row.First[1], out double res2);  // 2pb pc
+                        string f3 = ComputeOut.P_GT(row.First[0], row.Second[0], out double res3);  // 2pa pb
+                        string f4 = ComputeOut.P_GT(row.First[1], row.Second[1], out double res4);  // 2pc pd
 
-                //    row.Freq = ComputeOut.Freq(new List<Allele> { row.First[0], row.Second[0], row.First[1], row.Second[1] }, lc.OutFormat.Rtf);
+                        row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f4} + 2 * {f1} * {f2})";
+                        row.DirectResult = (2 * res1 * res2) / (2 * res3 * res4 + 2 * res1 * res2);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.First[0], row.First[1], row.Second[0], row.Second[1] }, lc.OutFormat.Rtf);
 
-                //    _ReverceGT(row);
+                        return;
+                    }
 
-                //    return;
-                //}
-                
-                //if (Locus.DiffAllelies(row.First.Concat(row.Second), row.Zero).Count() == 3) // Пересечение сиблингов Diff = 3
-                //{
-                //    //(2 × 2pa pd × 2pb pc) / (2pc(2 – pc) × 2pa pd + 2 × 2pa pc × 2pc pd)
-                //    string f1 = ComputeOut.P_GT(ccFS.Diff[0], ccFS.Diff[1], out double res1);   // 2pa pd       1
-                //    string f2 = ComputeOut.P_GT(row.Zero[1], ccFS.Common[0], out double res2);  // 2pb pc       2
-                //    string f3 = ComputeOut.P_GA(ccFS.Common[0], out double res3);               // pc(2 – pc)   3
-                //    string f4 = ComputeOut.P_GT(ccFS.Diff[0], ccFS.Common[0], out double res4); // 2 pa pc      4
-                //    string f5 = ComputeOut.P_GT(ccFS.Common[0], ccFS.Diff[1], out double res5); //2 pc pd
+                    // Если в сиблингах имеется гомозиготный локус, который не пересекается с предполагаемым лицом, но пересекается с сиблингом
+                    if (ccFS.HaveGM_Not_AorB(row.Zero) && ccFS.IsIntersect)
+                    // (2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pc)
+                    {
+                        Allele c = ccFS.GmGt.Item1[0];
+                        string f1 = ComputeOut.P_GT(row.Zero[0], c, out double res1);  // 2pa pc
+                        string f2 = ComputeOut.P_GT(row.Zero[1], c, out double res2);  // 2pb pc
+                        string f3 = ComputeOut.P_GA(c, out double res3);               // pc (2 - pc)
 
-                //    row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1} + 2 * {f4} * {f5})";
-                //    row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1 + 2 * res4 * res5);
+                        row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1})";
+                        row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], c }, lc.OutFormat.Rtf);
 
-                //    row.Freq = ComputeOut.Freq(new List<Allele> { ccFS.Diff[0], ccFS.Diff[1], ccFS.Common[0], ccFS.Diff[1] }, lc.OutFormat.Rtf);
+                        return;
+                    }
 
-                //    _ReverceGT(row);
-                //}
+                    // Если в сиблингах есть гетерозиготный локус не пересекающийся с предполагаемым лицом, но пересекающийся с сиблингом
+                    if (ccFS.HaveGT_Not_AorB(row.Zero) && ccFS.IsIntersect)
+                    // (2 × 2pa pd × 2pb pc) / (2pc(2 – pc) × 2pa pd + 2 × 2pa pc × 2pc pd)
+                    {
+                        string f1 = ComputeOut.P_GT(row.Zero[0], c, out double res1);  // 2pa pd
+                        string f2 = ComputeOut.P_GT(row.Zero[1], c, out double res2);  // 2pb pc
+                        string f3 = ComputeOut.P_GA(c, out double res3);               // pc (2 - pc)
+                        string f4 = ComputeOut.P_GT(row.Zero[1], c, out double res4);  // 2pa pc
+                        string f5 = ComputeOut.P_GT(row.Zero[1], c, out double res4);  // 2pc pd
+
+                        row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1})";
+                        row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], c }, lc.OutFormat.Rtf);
+
+                        return;
+                    }
+                }
             }
         }
 
