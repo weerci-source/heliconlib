@@ -171,36 +171,38 @@ namespace Relative
         /// </summary>
         /// <param name="als"></param>
         /// <returns></returns>
-        public bool HaveGT_Not_AorB(List<Allele> als)
+        public List<Allele> HaveGT_Not_AorB(List<Allele> als)
         {
-            if (IsGMT)
-                return !new GC(GmGt.Item2, als).IsIntersect;
-            if (IsGT)
-                return !(new GC(First, als).IsIntersect || new GC(Second, als).IsIntersect);
+            if (IsGMT && !new GC(GmGt.Item2, als).IsIntersect)
+                return GmGt.Item2;
+            if (IsGT && !(new GC(First, als).IsIntersect))
+                return First;
+            else if (IsGT && !(new GC(Second, als).IsIntersect))
+                return Second;
 
-            return false;
+            return new List<Allele>();
         }
 
         /// <summary>
-        /// Определяет, имеется ли у набора гомозиготный локус, который пересекается с одним из 
+        /// Определяет, имеется ли у набора гомозиготный локус, который пересекается с als
         /// </summary>
         /// <param name="als"></param>
         /// <returns></returns>
         public bool HaveGM_AorB(List<Allele> als)
         {
             if (IsGMT )
-                return GmGt.Item1.Except(als, new AlleleIdNameComparer()).Count() > 0;
+                return GmGt.Item1.Intersect(als, new AlleleIdNameComparer()).Count() > 0;
             if (IsGM)
             {
                 return 
-                    First.Except(als, new AlleleIdNameComparer()).Count() > 0 ||
-                    Second.Except(als, new AlleleIdNameComparer()).Count() > 0;
+                    First.Intersect(als, new AlleleIdNameComparer()).Count() > 0 ||
+                    Second.Intersect(als, new AlleleIdNameComparer()).Count() > 0;
             }
             return false;
         }
 
         /// <summary>
-        /// Набор содержит гомозиготный локус не содержащий аллеля a
+        /// Набор содержит гомозиготный локус не содержащий аллель a
         /// </summary>
         /// <param name="a">Аллель отстутствие которого надо проверить</param>
         /// <returns>True - если гомозиготный локус не содержит аллея а, false - в противном случае</returns>
@@ -214,6 +216,11 @@ namespace Relative
             return false;
         }
 
+        /// <summary>
+        /// Определяет содержит хотя бы один локус из набора аллели abs
+        /// </summary>
+        /// <param name="als"></param>
+        /// <returns></returns>
         public bool HaveGM_Not_AorB(List<Allele> als)
         {
             if (IsGM)

@@ -207,6 +207,7 @@ namespace Relative.Siblings
                 _ReverceGT(row);
 
                 // Если среди сиблингов имеется генотип совпадающий с предполагаемым лицом:
+                // ab | ab | любой
                 if (ccFS.HaveGT_AB(row.Zero))
                 {
                     row.DirectFormula = "1";
@@ -216,7 +217,8 @@ namespace Relative.Siblings
                     return;
                 }
 
-                // Если у проверяемого лица нет пересечений с сиблинками
+                // Если у проверяемого лица нет пересечений с сиблингами
+                // ab | Любой, кроме an или bn | Любой, кроме an или bn 
                 if (RC.CommonAllelies(row.Zero, row.First).Count() == 0 && RC.CommonAllelies(row.Zero, row.Second).Count() == 0)
                 {
                     _ResultZero(row);
@@ -224,6 +226,7 @@ namespace Relative.Siblings
                 }
 
                 // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом и сиблинги пересекаются:
+                // ab | aa | ac
                 if(ccFS.HaveGM_AorB(row.Zero) && ccFS.CompareResult == CCR.GM_GT_INTERSECT)
                 // (2pa pb × 2pa pc) / (2pa(2 – pa) × 2pa pc)
                 {
@@ -240,19 +243,47 @@ namespace Relative.Siblings
 
                 // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом, оба сиблинга имеют совпадающие локусы с
                 // предполагаемым лицом, но сами не пересекаются:
+                // ab | aa | bn
                 if (ccFS.HaveGM_AorB(row.Zero) && ccFS.HaveAll_AorB(row.Zero) && ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT)
                 {
                     row.DirectFormula = $"1";
                     row.DirectResult = 1;
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
 
                     return;
                 }
 
-                // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом, сами не пересекаются и гетерозиготный локус не
+                // Если имеется гомозиготный сиблинг, пересекающийся с предполагаемым лицом, сиблинги не пересекаются и гетерозиготный локус не
                 // пересекается с предполагаемым лицом:
+                // ab | aa | cd
                 if( ccFS.HaveGM_AorB(row.Zero) 
                     && ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT 
                     && RC.IncludeAnyAllelies(row.Zero, ccFS.GmGt.Item2))
+                {
+                    _ResultZero(row);
+                    return;
+                }
+
+                // Если в сиблингах имеется гомозиготный локус, который не пересекается с предполагаемым лицом, но пересекается с сиблингом
+                // ab | ac | cc
+                if (ccFS.HaveGM_Not_AorB(row.Zero) && ccFS.IsIntersect)
+                // (2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pc)
+                {
+                    Allele c = ccFS.GmGt.Item1[0];
+                    string f1 = ComputeOut.P_GT(row.Zero[0], c, out double res1);  // 2pa pc
+                    string f2 = ComputeOut.P_GT(row.Zero[1], c, out double res2);  // 2pb pc
+                    string f3 = ComputeOut.P_GA(c, out double res3);               // pc (2 - pc)
+
+                    row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1})";
+                    row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1);
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], c }, lc.OutFormat.Rtf);
+
+                    return;
+                }
+
+                // Если сиблинги гомозиготны оба и один из них не пересекается с предполагаемым лицом и между собой они не пересекаются
+                // ab | aa | cc
+                if (ccFS.HaveGM_Not_AorB(row.Zero) && !ccFS.IsIntersect )
                 {
                     _ResultZero(row);
                     return;
@@ -262,6 +293,7 @@ namespace Relative.Siblings
                 if (ccFS.IsGT)
                 {
                     // Если оба сиблинга пересекаются с предполагаемым лицом и между собой
+                    // ab | ac | bc 
                     if (ccFS.HaveAll_AorB(row.Zero) && ccFS.IsIntersect )
                     // (2 × 2pa pb × 2pa pc + 2 × 2pa pb × 2pb pc +2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pb + 2 × 2pa pc × 2pb pc)
                     {
@@ -279,6 +311,7 @@ namespace Relative.Siblings
                     }
 
                     // Если оба сиблинга пересекаются с предполагаемым лицом, но не пересекаются между собой
+                    // ab | ac | bd
                     if (ccFS.HaveAll_AorB(row.Zero) && !ccFS.IsIntersect)
                     // (2 × 2pa pd × 2pb pc) / (2 × 2pa pb × 2pc pd + 2 × 2pa pd × 2pb pc)
                     {
@@ -295,38 +328,26 @@ namespace Relative.Siblings
                         return;
                     }
 
-                    // Если в сиблингах имеется гомозиготный локус, который не пересекается с предполагаемым лицом, но пересекается с сиблингом
-                    if (ccFS.HaveGM_Not_AorB(row.Zero) && ccFS.IsIntersect)
-                    // (2 × 2pa pc × 2pb pc) / (2pc(2 – pc) × 2pa pc)
-                    {
-                        Allele c = ccFS.GmGt.Item1[0];
-                        string f1 = ComputeOut.P_GT(row.Zero[0], c, out double res1);  // 2pa pc
-                        string f2 = ComputeOut.P_GT(row.Zero[1], c, out double res2);  // 2pb pc
-                        string f3 = ComputeOut.P_GA(c, out double res3);               // pc (2 - pc)
-
-                        row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1})";
-                        row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1);
-                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], c }, lc.OutFormat.Rtf);
-
-                        return;
-                    }
-
                     // Если в сиблингах есть гетерозиготный локус не пересекающийся с предполагаемым лицом, но пересекающийся с сиблингом
-                    if (ccFS.HaveGT_Not_AorB(row.Zero) && ccFS.IsIntersect)
+                    // ab | ac | cd
+                    List<Allele> res = ccFS.HaveGT_Not_AorB(row.Zero);
+                    if (res.Count > 0 && ccFS.IsIntersect)
                     // (2 × 2pa pd × 2pb pc) / (2pc(2 – pc) × 2pa pd + 2 × 2pa pc × 2pc pd)
                     {
-                        string f1 = ComputeOut.P_GT(row.Zero[0], c, out double res1);  // 2pa pd
-                        string f2 = ComputeOut.P_GT(row.Zero[1], c, out double res2);  // 2pb pc
-                        string f3 = ComputeOut.P_GA(c, out double res3);               // pc (2 - pc)
-                        string f4 = ComputeOut.P_GT(row.Zero[1], c, out double res4);  // 2pa pc
-                        string f5 = ComputeOut.P_GT(row.Zero[1], c, out double res4);  // 2pc pd
+                        string f1 = ComputeOut.P_GT(row.Zero[0], res[1], out double res1);  // 2pa pd
+                        string f2 = ComputeOut.P_GT(row.Zero[1], res[0], out double res2);  // 2pb pc
+                        string f3 = ComputeOut.P_GA(res[0], out double res3);               // pc (2 - pc)
+                        string f4 = ComputeOut.P_GT(row.Zero[0], res[0], out double res4);  // 2pa pc
+                        string f5 = ComputeOut.P_GT(res[0], res[1], out double res5);       // 2pc pd
 
-                        row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1})";
-                        row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1);
-                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], c }, lc.OutFormat.Rtf);
+                        row.DirectFormula = $"(2 * {f1} * {f2}) / (2 * {f3} * {f1} + 2 * {f4} * {f5})";
+                        row.DirectResult = (2 * res1 * res2) / (2 * res3 * res1 + 2 * res4 * res5);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], res[0], res[1] }, lc.OutFormat.Rtf);
 
                         return;
                     }
+
+                    _ResultZero(row);
                 }
             }
         }
