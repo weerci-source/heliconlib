@@ -193,7 +193,6 @@ namespace Relative
 
         }
 
-
         private void _Compute()
         {
             ComputeTable ct = ComputeTable.DeepCopy;

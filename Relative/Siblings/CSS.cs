@@ -150,6 +150,7 @@ namespace Relative.Siblings
                 if (ccFS.CompareResult == CCR.GT_NOT_INTERSECT || ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT)
                 {
                     _ResultZero(row);
+                    row.IsMutant = true;
                     return;
                 }
 
@@ -222,6 +223,7 @@ namespace Relative.Siblings
                 if (RC.CommonAllelies(row.Zero, row.First).Count() == 0 && RC.CommonAllelies(row.Zero, row.Second).Count() == 0)
                 {
                     _ResultZero(row);
+                    row.IsMutant = true;
                     return;
                 }
 
@@ -261,6 +263,7 @@ namespace Relative.Siblings
                     && RC.IncludeAnyAllelies(row.Zero, ccFS.GmGt.Item2))
                 {
                     _ResultZero(row);
+                    row.IsMutant = true;
                     return;
                 }
 
@@ -286,6 +289,7 @@ namespace Relative.Siblings
                 if (ccFS.HaveGM_Not_AorB(row.Zero) && !ccFS.IsIntersect )
                 {
                     _ResultZero(row);
+                    row.IsMutant = true;
                     return;
                 }
 
@@ -348,6 +352,7 @@ namespace Relative.Siblings
                     }
 
                     _ResultZero(row);
+                    row.IsMutant = true;
                 }
             }
         }
