@@ -117,100 +117,136 @@ namespace Relative.Progenitors
 
         public static void CAGG_LR(ComputeRow row)
         {
+            
+            // Если проверяемый локус гомозиготен
             if (RC.IsGM(row.Zero))
             {
-                GC caa = new GC(row.Second, row.Third);
-
-                switch (caa.CompareResult)
-                {
-                    case CCR.GM_EQUAL:
-                    case CCR.GM_NOT_EQUAL:
-                    case CCR.GM_GT_INTERSECT:
-                    case CCR.GM_GT_NOT_INTERSECT:
-                        row.DirectFormula = $"1";
-                        row.DirectResult = 1;
-                        break;
-                    default:
-                        {
-                            List<Allele> cross = RC.CommonAllelies(row.Second, row.Third);
-                            if (cross.Count() > 0 && cross[0].Id == row.Zero[0].Id)
-                            {
-                                // 0,75
-                                row.DirectFormula = $"0,75";
-                                row.DirectResult = 0.75;
-                            }
-                            else
-                            {
-                                // 0.5
-                                row.DirectFormula = "0,5";
-                                row.DirectResult = 0.5;
-                            }
-                            break;
-                        }
-                }
-
-                // Revers formula (pa(2 – pa))^2
+                // Revers formula (pa(2 – pa))^2 для всех случаев одинакова
                 row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double rres1);
                 row.ReversResult = rres1;
                 row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-            }
-            else // Ребенок гетерозиготен
-            {
-                GC cc = new GC(row.First, row.Second);
-                // Если генотипы родителя и ребенка совпадают ab | ab
-                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
+
+                GC st = new GC(row.Second, row.Third);
+                GC zf = new GC(row.Zero, row.First);
+
+                // Если локус проверяемого лица и предполагаемого родителя имеют пересечение
+                if (zf.IsIntersect)
                 {
-                    if (RC.DiffAllelies(row.Zero.Concat(row.First), row.Second).Count() == 0 ||
-                        cc.HaveGM_A(row.Zero[0]))
+                    // Если в одном из локусов предполагаемого прародителя совпадает с проверяемым лицом
+                    // aa | an | aa | any
+                    if (st.HaveGM_A(row.Zero[0]))
                     {
                         row.DirectFormula = $"1";
                         row.DirectResult = 1;
-                    }
-                    else if (RC.CommonAllelies(row.First, row.Second).Count() > 0 && RC.CommonAllelies(row.First, row.Third).Count() > 0)
-                    {
-                        row.DirectFormula = $"0,75";
-                        row.DirectResult = 0.75;
-                    }
-                    else
-                    {
-                        row.DirectFormula = $"0,5";
-                        row.DirectResult = 0.5;
-                    }
-
-                    _Reverse(row);
-                }
-                else // Если локус ребенка не равен локусу родителя ab | an
-                {
-                    if (RC.CommonAllelies(row.Zero, row.Second).Count == 0 && RC.CommonAllelies(row.Zero, row.Third).Count == 0)
-                    {
-                        row.DirectFormula = "-";
-                        row.DirectResult = 1;
-                        row.ReversFormula = "-";
-                        row.ReversResult = 1;
                         return;
                     }
 
-                    GC caa = new GC(row.Second, row.Third);
-                    if (caa.HaveGM(out TGen gen))
-                    {
-                        row.DirectFormula = $"1";
-                        row.DirectResult = 1;
-
-                        _Reverse(row);
-                    }
-                    else if (RC.CommonAllelies(row.Second, row.Third).Count() > 0 )
+                    // Если локусы прародителей гетерозиготны и каждый имеет общий локус с проверяемым лицом
+                    // aa | an | ab | an, where n != a
+                    if (st.IsGT && st.HaveAll_A(row.Zero[0]))
                     {
                         row.DirectFormula = $"0,75";
                         row.DirectResult = 0.75;
-
-                        _Reverse(row);
+                        return;
                     }
-                    else
+
+                    // Если локусы прародителей гетерозиготны и один из них не имеет общего аллеля с проверяемым лицом
+                    // aa | an | ab | любой кроме an
+                    if (st.IsGT && !st.HaveAll_A(row.Zero[0]))
+                    {
+                        row.DirectFormula = "0,5";
+                        row.DirectResult = 0.5;
+                    }
+                }
+  
+            }
+            else // Ребенок гетерозиготен
+            {
+                // Revers formula 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
+                string ff1 = ComputeOut.P_GA(row.Zero[0], out double rres1);
+                string ff2 = ComputeOut.P_GA(row.Zero[1], out double rres2);
+                string ff3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double rres3);
+                row.ReversFormula = $"2 * {ff1} * {ff2} - {ff3} * {ff3}";
+                row.ReversResult = 2 * rres1 * rres2 - rres3 * rres3;
+                row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
+
+                GC zf = new GC(row.Zero, row.First);
+                GC st = new GC(row.Second, row.Third);
+
+
+                // Если локусы проверяемого лица и предполагаемого родителя совпадают
+                if (zf.Diff.Count == 0)
+                {
+                    // Если у прародителей есть гомозиготный локус совпадающий с любым из аллелей проверяемого лица или
+                    // есть гетерозиготный локус совпадающий с ним
+                    // ab | ab | aa or ab | any
+                    if (st.HaveGM_AorB(row.Zero) || st.HaveGT_AB(row.Zero))
+                    {
+                        row.DirectFormula = $"1";
+                        row.DirectResult = 1;
+                        return;
+                    }
+
+                    // Если каждый из локусов прародителей содержит аллель a или b
+                    // ab | ab | an or bn, where n != a,b | an or bn, where n != an or bn
+                    // случаи n != a,b отсекаются предыдущим условием
+                    if (RC.CommonAllelies(row.Zero, row.Second).Count > 0 && RC.CommonAllelies(row.Zero, row.Third).Count > 0)
+                    {
+                        row.DirectFormula = $"0,75";
+                        row.DirectResult = 0.75;
+                        return;
+                    }
+
+                    // Если локусы прародителей не пересекаются
+                    // ab | ab | an or bn, where n != a,b | Любой, кроме an или bn
+                    if (!st.IsIntersect)
                     {
                         row.DirectFormula = $"0,5";
                         row.DirectResult = 0.5;
+                        return;
+                    }
+                    return;
+                };
+                
+                // Если локусы проверяемого лица и предполагаемого родителя пересекаются
+                if(zf.IsIntersect)
+                {
+                    // У прародителя имеется гомозиготный локус содержащий непересекшуюся аллель проверяемого лица и предполагаемого родителя
+                    // ab | an, где n ≠ b | bb | any
+                    if (st.HaveGM_A(zf.Diff[0]))
+                    {
+                        row.DirectFormula = $"1";
+                        row.DirectResult = 1;
+                        return;
+                    }
 
-                        _Reverse(row);
+                    // Если локусы прародителей имеют оба общий аллель совпадающий с непересекшимся аллелем предполагаемого родителя
+                    // и проверяемого лица
+                    // ab | an, где n ≠ b | bn, где n ≠ b | bn, где n ≠ b
+                    if (st.HaveAll_A(zf.Diff[0]))
+                    {
+                        row.DirectFormula = $"0,75";
+                        row.DirectResult = 0.75;
+                        return;
+                    }
+
+                    // Если локус одного из прародителей пересекается по непересеченной аллели проверяемого лица и предполагаемого родителя,
+                    // но локусы прародителей не сопадают
+                    // ab | an, где n ≠ b | bn, где n ≠ b | Любой, кроме bn
+                    if (st.HaveAny_A(zf.Diff[0]) && !st.IsIntersect)
+                    {
+                        row.DirectFormula = $"0,5";
+                        row.DirectResult = 0.5;
+                        return;
+                    }
+
+                    // Если оба прародителя не имеют общей аллели с непересекшимся аллелем проверяемого лица и предполагаемого родителя
+                    // ab | an, где n ≠ b | Любой, кроме bn | Любой, кроме bn
+                    if (!st.HaveAny_A(zf.Diff[0]))
+                    {
+                        row.DirectFormula = $"0";
+                        row.DirectResult = 0;
+                        return;
                     }
                 }
             }
@@ -250,17 +286,6 @@ namespace Relative.Progenitors
         }
 
         #region Helper
-
-        private static void _Reverse(ComputeRow row)
-        {
-            // Revers formula 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
-            string ff1 = ComputeOut.P_GA(row.Zero[0], out double rres1);
-            string ff2 = ComputeOut.P_GA(row.Zero[1], out double rres2);
-            string ff3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double rres3);
-            row.ReversFormula = $"2 * {ff1} * {ff2} - {ff3} * {ff3}";
-            row.ReversResult = 2 * rres1 * rres2 - rres3 * rres3;
-            row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
-        }
 
         #endregion
     }

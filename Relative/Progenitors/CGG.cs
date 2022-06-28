@@ -154,7 +154,7 @@ namespace Relative.Progenitors
             else // Генотип ребенка гетерозиготен
             {
                 // Если аллели ребенка не присутствуют в аллелях родителей
-                if (!cc.HaveAll_AorB(row.Zero[0], row.Zero[1])) // Находим гомозиготный профиль
+                if (!cc.HaveAll_AorB(new List<Allele> { row.Zero[0], row.Zero[1] })) // Находим гомозиготный профиль
                 {
                     row.DirectFormula = "-";
                     row.DirectResult = 1;
