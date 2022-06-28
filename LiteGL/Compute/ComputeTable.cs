@@ -80,7 +80,7 @@ namespace LiteGL.Compute
         /// <summary>
         /// Список мутированных локусов
         /// </summary>
-        public IEnumerable<ComputeRow> Mutants => Items.Where(n=>n.IsMutant);
+        public List<ComputeRow> Mutants => Items.Where(n=>n.IsMutant).ToList();
 
         #endregion
 
