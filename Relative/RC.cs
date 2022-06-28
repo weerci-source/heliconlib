@@ -241,7 +241,18 @@ namespace Relative
         }
 
         /// <summary>
-        /// Определяет, включает ли локус la, хотя бы одну из переданных аллелей a
+        /// Из локуса from вычитает локус to
+        /// </summary>
+        /// <param name="from"></param>
+        /// <param name="to"></param>
+        /// <returns></returns>
+        public static List<Allele> MinusLocuses(List<Allele> from, List<Allele> to)
+        {
+            return from.Except(to, new AlleleIdNameComparer()).AlleleOrder().ToList();
+        }
+
+        /// <summary>
+        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
         /// </summary>
         /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
         /// <param name="la">Список аллелей локуса</param>

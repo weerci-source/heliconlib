@@ -663,9 +663,9 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("5,279E-003", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,635E-004", ct.Direct.ToString("E3"));
             Assert.AreEqual("4,999E-039", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,056E+036", ct.LR.ToString("E3"));
+            Assert.AreEqual("9,272E+034", ct.LR.ToString("E3"));
 
             cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Дедушка");
             cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка");
@@ -673,9 +673,9 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("5,279E-003", ct.Direct.ToString("E3"));
+            Assert.AreEqual("4,635E-004", ct.Direct.ToString("E3"));
             Assert.AreEqual("4,999E-039", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,056E+036", ct.LR.ToString("E3"));
+            Assert.AreEqual("9,272E+034", ct.LR.ToString("E3"));
 
         }
 

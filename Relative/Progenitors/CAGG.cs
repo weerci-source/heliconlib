@@ -213,7 +213,7 @@ namespace Relative.Progenitors
                 {
                     // У прародителя имеется гомозиготный локус содержащий непересекшуюся аллель проверяемого лица и предполагаемого родителя
                     // ab | an, где n ≠ b | bb | any
-                    if (st.HaveGM_A(zf.Diff[0]))
+                    if (st.HaveGM_A(RC.MinusLocuses(row.Zero, row.First)[0]))
                     {
                         row.DirectFormula = $"1";
                         row.DirectResult = 1;
@@ -223,7 +223,7 @@ namespace Relative.Progenitors
                     // Если локусы прародителей имеют оба общий аллель совпадающий с непересекшимся аллелем предполагаемого родителя
                     // и проверяемого лица
                     // ab | an, где n ≠ b | bn, где n ≠ b | bn, где n ≠ b
-                    if (st.HaveAll_A(zf.Diff[0]))
+                    if (st.HaveAll_A(RC.MinusLocuses(row.Zero, row.First)[0]))
                     {
                         row.DirectFormula = $"0,75";
                         row.DirectResult = 0.75;
@@ -233,7 +233,7 @@ namespace Relative.Progenitors
                     // Если локус одного из прародителей пересекается по непересеченной аллели проверяемого лица и предполагаемого родителя,
                     // но локусы прародителей не сопадают
                     // ab | an, где n ≠ b | bn, где n ≠ b | Любой, кроме bn
-                    if (st.HaveAny_A(zf.Diff[0]) && !st.IsIntersect)
+                    if (st.HaveAny_A(RC.MinusLocuses(row.Zero, row.First)[0]))
                     {
                         row.DirectFormula = $"0,5";
                         row.DirectResult = 0.5;
@@ -242,7 +242,7 @@ namespace Relative.Progenitors
 
                     // Если оба прародителя не имеют общей аллели с непересекшимся аллелем проверяемого лица и предполагаемого родителя
                     // ab | an, где n ≠ b | Любой, кроме bn | Любой, кроме bn
-                    if (!st.HaveAny_A(zf.Diff[0]))
+                    if (!st.HaveAny_A(RC.MinusLocuses(row.Zero, row.First)[0]))
                     {
                         row.DirectFormula = "-";
                         row.DirectResult = 1;
