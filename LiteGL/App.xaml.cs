@@ -5,6 +5,7 @@ using LiteGL.View;
 using LiteGL.ViewModels;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Input;
 
 namespace LiteGL
 {
@@ -93,5 +94,22 @@ namespace LiteGL
             e.Handled = true;
         }
 
+        private void Split_V_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeWE;
+        }
+
+        private void Split_H_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeNS;
+        }
+
+        private void Split_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.Arrow;
+        }
     }
 }
