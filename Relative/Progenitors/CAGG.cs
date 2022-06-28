@@ -117,7 +117,7 @@ namespace Relative.Progenitors
 
         public static void CAGG_LR(ComputeRow row)
         {
-            
+
             // Если проверяемый локус гомозиготен
             if (RC.IsGM(row.Zero))
             {
@@ -158,7 +158,7 @@ namespace Relative.Progenitors
                         row.DirectResult = 0.5;
                     }
                 }
-  
+
             }
             else // Ребенок гетерозиготен
             {
@@ -207,9 +207,9 @@ namespace Relative.Progenitors
                     }
                     return;
                 };
-                
+
                 // Если локусы проверяемого лица и предполагаемого родителя пересекаются
-                if(zf.IsIntersect)
+                if (zf.IsIntersect)
                 {
                     // У прародителя имеется гомозиготный локус содержащий непересекшуюся аллель проверяемого лица и предполагаемого родителя
                     // ab | an, где n ≠ b | bb | any
@@ -244,8 +244,11 @@ namespace Relative.Progenitors
                     // ab | an, где n ≠ b | Любой, кроме bn | Любой, кроме bn
                     if (!st.HaveAny_A(zf.Diff[0]))
                     {
-                        row.DirectFormula = $"0";
-                        row.DirectResult = 0;
+                        row.DirectFormula = "-";
+                        row.DirectResult = 1;
+                        row.ReversFormula = "-";
+                        row.ReversResult = 1;
+                        row.IsMutant = true;
                         return;
                     }
                 }
