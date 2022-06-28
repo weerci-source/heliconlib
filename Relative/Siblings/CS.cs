@@ -130,11 +130,11 @@ namespace Relative.Siblings
                     case CCR.GM_GT_INTERSECT:
                         {
                             // (2pa(2 – pa) × 2pa pb – 2pa pb × 2pa pb) / (2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb)
-                            string f1 = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res1);
-                            string f2 = ComputeOut.P_GA(cc.Diff[0], out double res2);
-                            string f3 = ComputeOut.P_GT(cc.GmGt.Item2[0], cc.GmGt.Item2[1], out double res3);
-                            row.DirectFormula = $"(2 * {f1} * {f3} - {f3} * {f3}) / (2 * {f1} * {f2} - {f3} * {f3})";
-                            row.DirectResult = (2 * res1 * res3 - res3 * res3) / (2 * res1 - res3 * res3);
+                            string f1 = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res1);                                         // pa(2 – pa)
+                            string f2 = ComputeOut.P_GT(cc.GmGt.Item2[0], cc.GmGt.Item2[1], out double res2);                       // 2pa pb
+                            string f3 = ComputeOut.P_GA(cc.Diff[0], out double res3);                                               // pb(2 – pb)
+                            row.DirectFormula = $"(2 * {f1} * {f2} - {f2} * {f2}) / (2 * {f1} * {f3} - {f2} * {f2})";
+                            row.DirectResult = (2 * res1 * res2 - res2 * res2) / (2 * res1 * res3 - res2 * res2);
                             row.Freq = ComputeOut.Freq(new List<Allele> { cc.GmGt.Item2[0], cc.GmGt.Item2[1] }, lc.OutFormat.Rtf);
 
                             _ReverceGM(row);

@@ -684,7 +684,7 @@ namespace LiteGLTests.Compute
         {
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile("RelativeFiles\\Siblings.mgc");
+            project.LoadFromFile("RelativeFiles\\Проект_для_GL__проверяемое_лицо_и_один_предполагаемый_брат__сестра__.mgc");
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CS();
@@ -692,15 +692,15 @@ namespace LiteGLTests.Compute
             Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
             Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-2");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "проверяемый");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "предполагаемый брат (сестра)");
 
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("1,890E-036", ct.Direct.ToString("E3"));
-            Assert.AreEqual("7,217E-052", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("2,618E+015", ct.LR.ToString("E3"));
+            Assert.AreEqual("2,085E-013", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,641E-018", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("7,894E+004", ct.LR.ToString("E3"));
         }
 
         [TestMethod()]
