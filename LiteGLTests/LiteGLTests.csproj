@@ -223,6 +223,9 @@
     <None Include="RelativeFiles\Ошибка_анализа_профилей_при_мутации.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_дедушка_и_предполагаемая_бабушка_.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="RelativeFiles\Ребенок бабушка %28дедушка%29 предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
