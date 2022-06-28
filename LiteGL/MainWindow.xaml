@@ -198,21 +198,21 @@
         <Grid Grid.Row="2" >
             <Grid.RowDefinitions>
                 <RowDefinition />
-                <RowDefinition Height="auto"/>
+                <RowDefinition Height="3"/>
                 <RowDefinition/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="200" />
-                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="3"/>
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <GridSplitter  Grid.Row="1" Style="{StaticResource SplitterForWindowsH}"/>
-            <GridSplitter  Grid.Column="1" Grid.RowSpan="3" Style="{StaticResource SplitterForWindows}"/>
+            <GridSplitter  Grid.Column="1" Grid.RowSpan="3" Style="{StaticResource SplitterForWindowsV}"/>
             <Border Style="{StaticResource BorderForWindow}" Margin="3,3,0,2"/>
             <Border Grid.Row="2" Style="{StaticResource BorderForWindow}" Margin="3,2,1,2"/>
             <Border Grid.Column="2" Grid.RowSpan="3" Style="{StaticResource BorderForWindow}" Margin="1,3,3,2"/>
             <ListView x:Name="lvProjectProfileView" ItemsSource="{Binding ProjectProfileView}" BorderThickness="0" 
-                  Margin="5,5,2,4"  IsSynchronizedWithCurrentItem="True" KeyUp="lvProjectProfileView_KeyUp"
+                  Margin="5,5,2,3"  IsSynchronizedWithCurrentItem="True" KeyUp="lvProjectProfileView_KeyUp"
                   ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
                 <ListView.View>
                     <GridView>
@@ -301,7 +301,7 @@
                 </ListView.ContextMenu>
             </ListView>
             <ListView x:Name="lvProfiles" Grid.Row="2" ItemsSource="{Binding ProfileView}" BorderThickness="0" SelectionMode="Single"
-                  Margin="5,4,3,4"  IsSynchronizedWithCurrentItem="True" ItemContainerStyle="{StaticResource ProfileFFDoubleEvent}">
+                  Margin="5,3,3,4"  IsSynchronizedWithCurrentItem="True" ItemContainerStyle="{StaticResource ProfileFFDoubleEvent}">
                 <ListView.View>
                     <GridView>
                         <GridViewColumn Header="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" DisplayMemberBinding="{Binding Name}" Width="150"/>
