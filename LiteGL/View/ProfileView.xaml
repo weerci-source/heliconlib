@@ -33,7 +33,7 @@
             <RowDefinition/>
             <RowDefinition Height="25"/>
         </Grid.RowDefinitions>
-        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindows}" d:IsLocked="True"/>
+        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}" d:IsLocked="True"/>
         <ToolBar Grid.ColumnSpan="4" Style="{DynamicResource ToolBarStyleResearch}" d:IsLocked="True">
             <ToolBar.Resources>
                 <Style TargetType="{x:Type ToolBarPanel}">

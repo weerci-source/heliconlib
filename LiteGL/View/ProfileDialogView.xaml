@@ -25,7 +25,7 @@
             <RowDefinition />
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
-        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindows}"/>
+        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
         <ToolBar Grid.ColumnSpan="3" Style="{DynamicResource ToolBarStyleResearch}" ToolBarTray.IsLocked="True">
             <ToolBar.Resources>
                 <Style TargetType="{x:Type ToolBarPanel}">
