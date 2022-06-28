@@ -70,10 +70,10 @@ namespace Relative.Progenitors
 
                     // Получаем локусы прародителей 
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l1.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
+                    l1?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
 
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l2.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(2));
+                    l2?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(2));
 
 
                     // Расчет ведется только по общим локусам
@@ -154,7 +154,7 @@ namespace Relative.Progenitors
             else // Генотип ребенка гетерозиготен
             {
                 // Если аллели ребенка не присутствуют в аллелях родителей
-                if (!cc.HaveAll_AorB(row.Zero)) // Находим гомозиготный профиль
+                if (!cc.HaveAll_AorB(new List<Allele> { row.Zero[0], row.Zero[1] })) // Находим гомозиготный профиль
                 {
                     row.DirectFormula = "-";
                     row.DirectResult = 1;

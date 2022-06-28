@@ -190,11 +190,11 @@ namespace Relative
         /// <returns></returns>
         public bool HaveGM_AorB(List<Allele> als)
         {
-            if (IsGMT )
+            if (IsGMT)
                 return GmGt.Item1.Intersect(als, new AlleleIdNameComparer()).Count() > 0;
             if (IsGM)
             {
-                return 
+                return
                     First.Intersect(als, new AlleleIdNameComparer()).Count() > 0 ||
                     Second.Intersect(als, new AlleleIdNameComparer()).Count() > 0;
             }
@@ -224,7 +224,7 @@ namespace Relative
         public bool HaveGM_Not_AorB(List<Allele> als)
         {
             if (IsGM)
-                return 
+                return
                     !(First.Contains(als[0], new AlleleIdNameComparer()) || Second.Contains(als[0], new AlleleIdNameComparer())) &&
                     !(First.Contains(als[1], new AlleleIdNameComparer()) || Second.Contains(als[1], new AlleleIdNameComparer()));
             if (IsGMT)

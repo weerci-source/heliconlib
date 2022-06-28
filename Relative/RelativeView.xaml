@@ -35,6 +35,17 @@
                 </DataTrigger>
             </Style.Triggers>
         </Style>
+        <Style x:Key="SplitterForWindowsV" TargetType="GridSplitter">
+            <EventSetter Event="MouseEnter" Handler="Split_V_MousEnter"/>
+            <EventSetter Event="MouseLeave" Handler="Split_V__MouseLeave"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="3"/>
+            <Setter Property="Margin" Value="-2 0"/>
+            <Setter Property="ResizeDirection" Value="Columns"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
+        </Style>
+
     </UserControl.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -43,13 +54,21 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="3"/>
             <ColumnDefinition Width="400"/>
+            <ColumnDefinition Width="3"/>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
+        <GridSplitter  
+            Style="{StaticResource SplitterForWindowsV}"
+            Grid.Column="1"/>
+        <GridSplitter  
+            Style="{StaticResource SplitterForWindowsV}"
+            Grid.Column="3"/>
         <GroupBox
             x:Name="gbRelation"
             Header="{x:Static cmn:PluggersRes.r_faces}"
-            Margin="4,0">
+            Margin="4 0 1 0">
             <Grid >
                 <Grid.RowDefinitions>
                     <RowDefinition Height="28"/>
@@ -80,18 +99,31 @@
                             />
                     </DockPanel>
                     <Button
-                            x:Name="btnZeroClear"
-                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
-                            HorizontalAlignment="Right"
-                            Width="22"
-                            Height="22"
-                            IsEnabled="{Binding ElementName=cbxZero, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
-                            VerticalAlignment="Center"
-                            Click="Clear_Click"
-                            CommandParameter="1">
-                        <Image
-                                Source="/LiteGL;component/img/Delete.png"/>
+                        DockPanel.Dock="Right"
+                        x:Name="btnZeroClear"
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
+                        Width="22"
+                        Height="22"
+                        IsEnabled="{Binding ElementName=cbxZero, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
+                        VerticalAlignment="Center"
+                        Click="Clear_Click"
+                        CommandParameter="1">
+                        <Image Source="/LiteGL;component/img/Delete.png"/>
                     </Button>
+                    <DockPanel Margin="4 0">
+                        <TextBlock 
+                            DockPanel.Dock="Left"
+                            x:Name="tbZeroPerson"
+                            Text="{Binding CurrentMethod.Fields[1].Caption}" 
+                            VerticalAlignment="Center"/>
+                        <ComboBox 
+                            Margin="10 0 0 0"
+                            Name="cbxZero"
+                            ItemsSource="{Binding ProfileList[0]}" 
+                            DisplayMemberPath="Name"
+                            SelectionChanged="ComboBox_SelectionChanged"
+                            Height="22" />
+                    </DockPanel>
                 </DockPanel>
                 <TextBlock 
                     x:Name="tbFirstPerson"
@@ -99,32 +131,29 @@
                     Visibility="{Binding CurrentMethod.Fields[2].Visible}"    
                     Grid.Row="1" 
                     VerticalAlignment="Center"/>
-                <DockPanel Grid.Row="1" Grid.Column="1" >
+                <DockPanel Grid.Row="1" Grid.Column="1"  >
+                    <Button
+                        DockPanel.Dock="Right"
+                        x:Name="btnFirstClear"
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
+                        Height="22"
+                        Visibility="{Binding CurrentMethod.Fields[2].Visible}"
+                        IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
+                        VerticalAlignment="Center"
+                        Click="Clear_Click"
+                        CommandParameter="2">
+                        <Image Source="/LiteGL;component/img/Delete.png"/>
+                    </Button>
                     <ComboBox
                         Name="cbxFirst"
                         ItemsSource="{Binding ProfileList[1]}" 
                         Visibility="{Binding CurrentMethod.Fields[2].Visible}"
                         IsEnabled="{Binding CurrentMethod.Fields[2].Enabled}"
-                        Margin="1" 
-                        Height="22" Width="191"
+                        Margin="5 0 4 0" 
+                        Height="22" 
                         DisplayMemberPath="Name" 
                         SelectionChanged="ComboBox_SelectionChanged" 
-                        IsVisibleChanged="cbVisibleChanged"
-                        />
-                    <Button
-                            x:Name="btnFirstClear"
-                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
-                            HorizontalAlignment="Right"
-                            Width="22"
-                            Height="22"
-                            Visibility="{Binding CurrentMethod.Fields[2].Visible}"
-                            IsEnabled="{Binding ElementName=cbxFirst, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
-                            VerticalAlignment="Center"
-                            Click="Clear_Click"
-                            CommandParameter="2">
-                        <Image
-                                Source="/LiteGL;component/img/Delete.png"/>
-                    </Button>
+                        IsVisibleChanged="cbVisibleChanged"/>
                 </DockPanel>
                 <TextBlock 
                         x:Name="tbSecond"
@@ -133,31 +162,29 @@
                         Grid.Row="2" 
                         VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="2" Grid.Column="1" >
-                    <ComboBox 
-                            Name="cbxSecond"
-                            ItemsSource="{Binding ProfileList[2]}"
-                            Height="22" Width="191"
-                            Margin="1" 
-                            DisplayMemberPath="Name" 
-                            SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding CurrentMethod.Fields[3].Visible}"
-                            IsEnabled="{Binding CurrentMethod.Fields[3].Enabled}"
-                            IsVisibleChanged="cbVisibleChanged"
-                            />
                     <Button
-                            x:Name="btnSecondClear"
-                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
-                            HorizontalAlignment="Right"
-                            Width="22"
-                            Height="22"
-                            Visibility="{Binding CurrentMethod.Fields[3].Visible}"
-                            IsEnabled="{Binding ElementName=cbxSecond, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
-                            VerticalAlignment="Center"
-                            Click="Clear_Click"
-                            CommandParameter="3">
-                        <Image
-                                Source="/LiteGL;component/img/Delete.png"/>
+                        DockPanel.Dock="Right"
+                        x:Name="btnSecondClear"
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
+                        HorizontalAlignment="Right"
+                        Height="22"
+                        Visibility="{Binding CurrentMethod.Fields[3].Visible}"
+                        IsEnabled="{Binding ElementName=cbxSecond, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
+                        VerticalAlignment="Center"
+                        Click="Clear_Click"
+                        CommandParameter="3">
+                        <Image Source="/LiteGL;component/img/Delete.png"/>
                     </Button>
+                    <ComboBox 
+                        Name="cbxSecond"
+                        ItemsSource="{Binding ProfileList[2]}"
+                        Height="22"
+                        Margin="5 0 4 0"
+                        DisplayMemberPath="Name" 
+                        SelectionChanged="ComboBox_SelectionChanged"
+                        Visibility="{Binding CurrentMethod.Fields[3].Visible}"
+                        IsEnabled="{Binding CurrentMethod.Fields[3].Enabled}"
+                        IsVisibleChanged="cbVisibleChanged"/>
                 </DockPanel>
                 <TextBlock 
                    x:Name="tbThird"
@@ -166,31 +193,28 @@
                    Grid.Row="3" 
                    VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="3" Grid.Column="1" >
-                    <ComboBox 
-                            Name="cbxThird"
-                            ItemsSource="{Binding ProfileList[3]}"
-                            Height="22" Width="191"
-                            Margin="1" 
-                            DisplayMemberPath="Name" 
-                            SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding CurrentMethod.Fields[4].Visible}"
-                            IsEnabled="{Binding CurrentMethod.Fields[4].Enabled}"
-                            IsVisibleChanged="cbVisibleChanged"
-                            />
                     <Button
-                            x:Name="btnThirdClear"
-                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
-                            HorizontalAlignment="Right"
-                            Width="22"
-                            Height="22"
-                            Visibility="{Binding CurrentMethod.Fields[4].Visible}"
-                            IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
-                            VerticalAlignment="Center"
-                            Click="Clear_Click"
-                            CommandParameter="3">
-                        <Image
-                                Source="/LiteGL;component/img/Delete.png"/>
+                        DockPanel.Dock="Right"
+                        x:Name="btnThirdClear"
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
+                        Height="22"
+                        Visibility="{Binding CurrentMethod.Fields[4].Visible}"
+                        IsEnabled="{Binding ElementName=cbxThird, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
+                        VerticalAlignment="Center"
+                        Click="Clear_Click"
+                        CommandParameter="3">
+                        <Image Source="/LiteGL;component/img/Delete.png"/>
                     </Button>
+                    <ComboBox 
+                        Name="cbxThird"
+                        ItemsSource="{Binding ProfileList[3]}"
+                        Height="22" 
+                        Margin="5 0 4 0" 
+                        DisplayMemberPath="Name" 
+                        SelectionChanged="ComboBox_SelectionChanged"
+                        Visibility="{Binding CurrentMethod.Fields[4].Visible}"
+                        IsEnabled="{Binding CurrentMethod.Fields[4].Enabled}"
+                        IsVisibleChanged="cbVisibleChanged"/>
                 </DockPanel>
                 <TextBlock 
                     x:Name="tbFourth"
@@ -199,36 +223,33 @@
                     Grid.Row="4" 
                     VerticalAlignment="Center"/>
                 <DockPanel Grid.Row="4" Grid.Column="1" >
-                    <ComboBox 
-                            Name="cbxFourth"
-                            ItemsSource="{Binding ProfileList[4]}"
-                            Height="22" Width="191"
-                            Margin="1" 
-                            DisplayMemberPath="Name" 
-                            SelectionChanged="ComboBox_SelectionChanged"
-                            Visibility="{Binding CurrentMethod.Fields[5].Visible}"
-                            IsEnabled="{Binding CurrentMethod.Fields[5].Enabled}"
-                            IsVisibleChanged="cbVisibleChanged"
-                            />
                     <Button
-                            x:Name="btnFourthClear"
-                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
-                            HorizontalAlignment="Right"
-                            Width="22"
-                            Height="22"
-                            Visibility="{Binding CurrentMethod.Fields[5].Visible}"
-                            IsEnabled="{Binding ElementName=cbxFourth, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
-                            VerticalAlignment="Center"
-                            Click="Clear_Click"
-                            CommandParameter="3">
-                        <Image
-                            Source="/LiteGL;component/img/Delete.png"/>
+                        DockPanel.Dock="Right"
+                        x:Name="btnFourthClear"
+                        ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Clear}"
+                        Height="22"
+                        Visibility="{Binding CurrentMethod.Fields[5].Visible}"
+                        IsEnabled="{Binding ElementName=cbxFourth, Path=SelectedItem, Converter={x:Static cnv:Converters.ConvertNullToBool}}"
+                        VerticalAlignment="Center"
+                        Click="Clear_Click"
+                        CommandParameter="3">
+                        <Image Source="/LiteGL;component/img/Delete.png"/>
                     </Button>
+                    <ComboBox 
+                        Name="cbxFourth"
+                        ItemsSource="{Binding ProfileList[4]}"
+                        Height="22" 
+                        Margin="5 0 4 0" 
+                        DisplayMemberPath="Name" 
+                        SelectionChanged="ComboBox_SelectionChanged"
+                        Visibility="{Binding CurrentMethod.Fields[5].Visible}"
+                        IsEnabled="{Binding CurrentMethod.Fields[5].Enabled}"
+                        IsVisibleChanged="cbVisibleChanged"/>
                 </DockPanel>
             </Grid>
         </GroupBox>
         <GroupBox 
-            Grid.Column="1" 
+            Grid.Column="2" 
             Header="{x:Static cmn:PluggersRes.calc_type_calculation}">
             <TabControl
                 x:Name="tcTypeMethods">
@@ -269,8 +290,8 @@
         </GroupBox>
         <GroupBox 
             x:Name="gbOptions"
-            Grid.Column="2" 
-            Margin="4 0"
+            Grid.Column="4" 
+            Margin="1 0 4 0"
             Header="{x:Static cmn:PluggersRes.calc_calculation_method}">
             <StackPanel>
                 <RadioButton 
@@ -316,7 +337,7 @@
         </GroupBox>
         <StackPanel 
             Grid.Row="1" 
-            Grid.ColumnSpan="3"
+            Grid.ColumnSpan="5"
             Visibility="{Binding ComputeTable.Reason, Converter={x:Static cnv:Converters.ConvertListStringToVisible}}" 
             Panel.ZIndex="100" 
             MinHeight="27" 
@@ -335,7 +356,7 @@
             ItemsSource="{Binding ComputeTable.Items}" 
             Grid.Row="2" 
             Margin="4" 
-            Grid.ColumnSpan="3">
+            Grid.ColumnSpan="5">
             <ListView.ItemContainerStyle>
                 <Style TargetType="ListViewItem">
                     <Style.Triggers>

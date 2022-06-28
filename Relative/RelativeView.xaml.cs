@@ -1,4 +1,5 @@
 ﻿using HLibCore.Win;
+using LiteGL;
 using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Model;
@@ -9,6 +10,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Threading;
 
 namespace Relative
@@ -55,7 +57,8 @@ namespace Relative
                         GroupName = "Methods",
                         IsChecked = i == 0,
                         Content = methods.ElementAt(i).Caption,
-                        DataContext = methods.ElementAt(i),
+                        ToolTip = methods.ElementAt(i).Caption,
+                        DataContext = methods.ElementAt(i)
                     };
                     RegisterName(rb.Name, rb);
                     rb.Checked += Method_Checked;
@@ -235,5 +238,17 @@ namespace Relative
             }
         }
 
+        private void Split_V_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeWE;
+        }
+
+        private void Split_V__MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.Arrow;
+
+        }
     }
 }
