@@ -80,7 +80,7 @@ namespace Relative
                     l3?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(3));
 
                     Locus l4 = profiles.ElementAt(4).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l4.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(4));
+                    l4?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(4));
 
                     // Расчет ведется только по общим локусам
                     if (l1 == null || l2 == null || l3 == null || l4 == null)
