@@ -63,21 +63,21 @@ namespace Relative.Progenitors
                 if ((ct.Reason = ComputeCommon.CheckRelativeReason(profiles, this)).Count() != 0)
                     return;
 
-                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по ребенку*/)
+                foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по проверяемому лицу*/)
                 {
                     // Удаление не расчетных локусов или локусов с отсутствующими аллелями
                     if (!item.AllowCalc || item.Allelies.Count == 0)
                         continue;
 
-                    // Получаем локусы родителя и прародителя 
+                    // Получаем локусы родителя
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l1.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
+                    l1?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
 
                     Locus l2 = profiles.ElementAt(2).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l2.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(2));
+                    l2?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(2));
 
                     Locus l3 = profiles.ElementAt(3).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l3.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(3));
+                    l3?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(3));
 
                     // Расчет ведется только по общим локусам
                     if (l1 == null || l2 == null || l3 == null)

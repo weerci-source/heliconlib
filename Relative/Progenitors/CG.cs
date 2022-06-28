@@ -67,7 +67,7 @@ namespace Relative.Progenitors
 
                     // Получаем локусы прародителя 
                     Locus l1 = profiles.ElementAt(1).Locuses.FirstOrDefault(n => n.Name == item.Name);
-                    l1.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
+                    l1?.SetValue(HLibCore.Extensions.WpfExtensions.LinkToProfileProperty, profiles.ElementAt(1));
 
                     // Расчет ведется только по общим локусам
                     if (l1 == null)
