@@ -637,9 +637,9 @@ namespace LiteGLTests.Compute
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("1,684E-010", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,801E-015", ct.Direct.ToString("E3"));
             Assert.AreEqual("4,999E-039", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("3,368E+028", ct.LR.ToString("E3"));
+            Assert.AreEqual("5,604E+023", ct.LR.ToString("E3"));
         }
 
         [TestMethod()]

@@ -74,6 +74,17 @@ namespace Relative
         }
 
         /// <summary>
+        /// Если локус гомозиготен и имеет аллель а
+        /// </summary>
+        /// <param name="l"></param>
+        /// <param name="a"></param>
+        /// <returns></returns>
+        public static bool IsGM_A(List<Allele> l, Allele a)
+        {
+            return l.Count == 1 && l.Contains(a, new AlleleIdNameComparer());
+        }
+
+        /// <summary>
         /// Определяет, является ли локус гомозиготным
         /// </summary>
         /// <param name="l">Локус, для которого определяется гомозиготность</param>
