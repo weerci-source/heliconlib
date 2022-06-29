@@ -140,52 +140,6 @@ namespace Relative.Progenitors
             }
             else // Ребенок гетерозиготен
             {
-                Allele a = row.First[0];
-                Allele b = row.First[1];
-
-                // Если генотипы родителя и ребенка совпадают ab | ab
-                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
-                {
-                    if (RC.DiffAllelies(row.Zero.Concat(row.First), row.Second).Count() == 0 ||
-                        cc.HaveGM_A(row.Zero[0]))
-                    {
-                        row.DirectFormula = $"1";
-                        row.DirectResult = 1;
-                    }
-                    else if (RC.CommonAllelies(row.First, row.Second).Count() > 0) // Есть общие аллели
-                    {
-                        // 0,5 + 0,5pa + 0,5pb
-                        row.DirectFormula = $"0,5 + 0,5 * {ComputeOut.pn(a.Name)} + 0,5 * {ComputeOut.pn(b.Name)}";
-                        row.DirectResult = 0.5 + 0.5 * a.Freq + 0.5 * b.Freq;
-                    }
-                    else
-                    {
-                        //pa + pb
-                        row.DirectFormula = $"{ComputeOut.pn(a.Name)} + {ComputeOut.pn(b.Name)}";
-                        row.DirectResult = a.Freq + b.Freq;
-                    }
-                }
-                else // Если локус ребенка не совпадает с локусом родителя ab | an
-                {
-                    if (RC.IsGM(row.Second) && RC.CommonAllelies(row.Zero, row.Second)[0].Id == row.Second[0].Id)
-                    {
-                        row.DirectFormula = $"1";
-                        row.DirectResult = 1;
-                    }
-                    else if (!RC.IsGM(row.Second) && RC.CommonAllelies(row.Zero, row.Second).Count() > 0)
-                    {
-                        // 0,5 + 0,5pb
-                        row.DirectFormula = $"0,5 + 0,5 * {ComputeOut.pn(b.Name)}";
-                        row.DirectResult = 0.5 + 0.5 * b.Freq;
-                    }
-                    else
-                    {
-                        // pb
-                        row.DirectFormula = $"{ComputeOut.pn(b.Name)}";
-                        row.DirectResult = b.Freq;
-                    }
-                }
-
                 // Revers formula 2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
                 string ff1 = ComputeOut.P_GA(row.Zero[0], out double rres1);
                 string ff2 = ComputeOut.P_GA(row.Zero[1], out double rres2);
@@ -193,6 +147,80 @@ namespace Relative.Progenitors
                 row.ReversFormula = $"2 * {ff1} * {ff2} - {ff3} * {ff3}";
                 row.ReversResult = 2 * rres1 * rres2 - rres3 * rres3;
                 row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
+
+                GC zf = new GC(row.Zero, row.First);
+                GC fs = new GC(row.First, row.Second);
+
+                // Если генотипы проверяемого лица и предполагаемого родителя совпадают
+                if (zf.Diff.Count == 0)
+                {
+                    // Если прародитель имеет имеет гомозиготный локус совпадающий с аллелями прародителя или локус совпадающий с ним
+                    // ab | ab | aa or ab 
+                    if (fs.HaveGM_AorB(row.Zero) || fs.CompareResult == CCR.GT_EQUAL)
+                    {
+                        row.DirectFormula = $"1";
+                        row.DirectResult = 1;
+                        return;
+                    }
+
+                    // Если проверяемое лицо и прародитель имеют пересечение
+                    // ab | ab | ac or bc
+                    if (fs.IsIntersect)
+                    {
+                        // 0,5 + 0,5pa + 0,5pb
+                        row.DirectFormula = $"0,5 + 0,5 * {ComputeOut.pn(row.Zero[0].Name)} + 0,5 * {ComputeOut.pn(row.Zero[1].Name)}";
+                        row.DirectResult = 0.5 + 0.5 * row.Zero[0].Freq + 0.5 * row.Zero[1].Freq;
+                        return;
+                    }
+
+                    // Если проверяемое лицо и прародитель не имеют пересечение
+                    // ab | ab | ac or bc
+                    if (!fs.IsIntersect)
+                    {
+                        //pa + pb
+                        row.DirectFormula = $"{ComputeOut.pn(row.Zero[0].Name)} + {ComputeOut.pn(row.Zero[1].Name)}";
+                        row.DirectResult = row.Zero[0].Freq + row.Zero[1].Freq;
+                        return;
+                    }
+
+                    return;
+                };
+
+                // Если генотипы проверяемого лица и предполагаемого родителя не совпадают
+                if(zf.Diff.Count > 0)
+                {
+                    // Локус содержащийся в проверяемом лице, но не содержащийся в предполагаемом родителе
+                    // ab | an => b
+                    Allele b = RC.MinusLocuses(row.Zero, row.First)[0];
+
+                    // Если локус прародителя имеет гомозиготный локус совпадающий с b
+                    // ab | an | bb
+                    if (RC.IsGM_A(row.Second, b))
+                    {
+                        row.DirectFormula = $"1";
+                        row.DirectResult = 1;
+                        return;
+                    };
+
+                    // Если локус прародителя пересекается с b
+                    // ab | an | bn, где n ≠ b
+                    if (row.Second.Contains(b, new AlleleIdNameComparer()))
+                    {
+                        // 0,5 + 0,5pb
+                        row.DirectFormula = $"0,5 + 0,5 * {ComputeOut.pn(b.Name)}";
+                        row.DirectResult = 0.5 + 0.5 * b.Freq;
+                        return;
+                    };
+
+                    // Если локус прародителя не пересекается с b
+                    if (!row.Second.Contains(b, new AlleleIdNameComparer()))
+                    {
+                        // pb
+                        row.DirectFormula = $"{ComputeOut.pn(b.Name)}";
+                        row.DirectResult = b.Freq;
+                        return;
+                    };
+                }
             }
         }
 
