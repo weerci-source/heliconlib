@@ -260,7 +260,7 @@ namespace Relative.Siblings
                 // ab | aa | cd
                 if( ccFS.HaveGM_AorB(row.Zero) 
                     && ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT 
-                    && RC.IncludeAnyAllelies(row.Zero, ccFS.GmGt.Item2))
+                    && RC.HaveAnyAllelies(row.Zero, ccFS.GmGt.Item2))
                 {
                     _ResultZero(row);
                     row.IsMutant = true;
