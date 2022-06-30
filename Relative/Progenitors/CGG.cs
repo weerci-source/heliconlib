@@ -114,36 +114,45 @@ namespace Relative.Progenitors
         {
             GC cc = new GC(row.First, row.Second);
 
+            // Если генотип проверяемого лица гомозиготен
             if (RC.IsGM(row.Zero))
             {
+                row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
+                row.ReversResult = res1;
+                row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+
+                // Если один из прародителей имеет генотип совпадающий с проверяемым лицом
+                // aa | aa | any
                 if (cc.HaveGM_A(row.Zero[0]))
                 {
+                    //pa(2 – pa)
                     row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
                     row.DirectResult = res;
-                    row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
-                    row.ReversResult = res1;
+                    return;
+                };
 
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-                }
-                else if (cc.HaveAll_A(row.Zero[0]))
+                // Если генотипы прародителей имеют общие алели с проверяемым лицом
+                // aa | ab | an, где n ≠ a
+                if (cc.HaveAll_A(row.Zero[0]))
                 {
+                    // 0,75pa(2 – pa)
                     row.DirectFormula = $"0,75 * {ComputeOut.P_GA(row.Zero[0], out double res)}";
                     row.DirectResult = 0.75 * res;
-                    row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
-                    row.ReversResult = res1;
+                    return;
+                };
 
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
-                }
-                else if (cc.HaveAny_A(row.Zero[0]))
+                // Если генотипы прародителей не пересекаются
+                // aa | ab | Любой, кроме an
+                if (!cc.IsIntersect)
                 {
+                    // 0,5pa(2 – pa)
                     row.DirectFormula = $"0,5 * {ComputeOut.P_GA(row.Zero[0], out double res)}";
                     row.DirectResult = 0.5 * res;
-                    row.ReversFormula = ComputeOut.P_GA2(row.Zero[0], out double res1);
-                    row.ReversResult = res1;
-
-                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+                    return;
                 }
-                else
+                
+                // Если генотипы прародителей не имеют общих пересечений с генотипом проверяемого лица
+                if()
                 {
                     row.DirectFormula = "-";
                     row.DirectResult = 1;
