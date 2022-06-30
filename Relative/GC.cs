@@ -9,7 +9,11 @@ namespace Relative
 
     public class GC
     {
-
+        /// <summary>
+        /// Содежит результат пересечения двух локусов
+        /// </summary>
+        /// <param name="l1">Первый локус</param>
+        /// <param name="l2">Второй локус</param>
         public GC(List<Allele> l1, List<Allele> l2)
         {
             First = l1;

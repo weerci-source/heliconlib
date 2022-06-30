@@ -154,7 +154,8 @@ namespace Relative.Progenitors
                 // Если генотипы прародителей не имеют общих пересечений с генотипом проверяемого лица
                 if (!cc.HaveAll_A(row.Zero[0]))
                 {
-                    _DirectZero(row);
+                    RC.DirectZero(row);
+                    return;
                 }
             }
             else // Генотип проверяемого лица гетерозиготен
@@ -306,19 +307,10 @@ namespace Relative.Progenitors
                 // Если аллели ребенка не присутствуют в аллелях прародителей
                 if (!fs.HaveGM_AorB(row.Zero))
                 {
-                    _DirectZero(row);
+                    RC.DirectZero(row);
+                    return;
                 }
             }
-        }
-
-        private static void _DirectZero(ComputeRow row)
-        {
-            row.DirectFormula = "-";
-            row.DirectResult = 1;
-            row.ReversFormula = "-";
-            row.ReversResult = 1;
-            row.IsMutant = true;
-            return;
         }
 
         public override void AddLastRow(ComputeTable ct)

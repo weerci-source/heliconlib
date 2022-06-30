@@ -110,8 +110,8 @@ namespace Relative
                         continue;
 
                     // Генотип предполагаемого родителя должен содрежать аллели каждого из детей
-                    if (!RC.IncludeAnyAllelies(item.Allelies.ToList(), l2.Allelies.ToList()) || 
-                        !RC.IncludeAnyAllelies(l1.Allelies.ToList(), l2.Allelies.ToList()))
+                    if (!RC.HaveAnyAllelies(item.Allelies.ToList(), l2.Allelies.ToList()) || 
+                        !RC.HaveAnyAllelies(l1.Allelies.ToList(), l2.Allelies.ToList()))
                     {
                         ct.Reason = new List<string> { PluggersRes.r_list_allele_error_1 };
                         return;
@@ -324,7 +324,7 @@ namespace Relative
                         row.ReversResult = (2 * res * res1) + (2 * res2 * res3);
 
                         // Если родитель и оба ребенка имеют общий аллель
-                        if (RC.IncludeAnyAllelies(cc.Common, row.Second))
+                        if (RC.HaveAnyAllelies(cc.Common, row.Second))
                         {
                             if (RC.IsEqualAllele(new List<List<Allele>> { row.Second, row.Zero }))
                             {
