@@ -12,7 +12,33 @@ namespace Relative
 {
     public static class RC
     {
-        #region Calculation
+        #region Have
+
+        /// <summary>
+        /// Определяет, включает ли каждый элемент набора локусов, выбранную аллель
+        /// </summary>
+        /// <param name="als">Набор локусов</param>
+        /// <param name="a">Выбранная аллель</param>
+        /// <returns>True - если в каждом элементе из заданного набора присуствует аллель a, false - в обратном случае</returns>
+        public static bool HaveAll_A(List<List<Allele>> als, Allele a)
+        {
+            foreach (var item in als)
+                if (!item.Contains(a, new AlleleIdNameComparer()))
+                    return false;
+
+            return true;
+        }
+
+        /// <summary>
+        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
+        /// </summary>
+        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
+        /// <param name="la">Список аллелей локуса</param>
+        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
+        public static bool HaveAnyAllelies(List<Allele> a, List<Allele> la)
+        {
+            return a.Intersect(la, new AlleleIdNameComparer()).Any();
+        }
 
         /// <summary>
         /// Переданный набор локусов делит на гомозиготные и гетерозиготные, первые сохраняет в Item1, вторые в Item2
@@ -33,6 +59,32 @@ namespace Relative
 
             return res;
         }
+
+        /// <summary>
+        /// Расчет не возможен, возвращается пустая строка, помченная как мутированная
+        /// </summary>
+        /// <param name="row"></param>
+        public static void DirectZero(ComputeRow row)
+        {
+            row.DirectFormula = "-";
+            row.DirectResult = 1;
+            row.ReversFormula = "-";
+            row.ReversResult = 1;
+            row.IsMutant = true;
+        }
+
+        /// <summary>
+        /// Определяет, включает ли локус все из переданных аллелей
+        /// </summary>
+        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
+        /// <param name="la">Список аллелей локуса</param>
+        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
+        public static bool Have_AandB(List<Allele> la, Allele a, Allele b)
+        {
+            return la.Contains(a, new AlleleIdNameComparer()) && la.Contains(b, new AlleleIdNameComparer());
+        }
+
+        #endregion
 
         /// <summary>
         /// Находит локусы, в которые входит указанная аллель.
@@ -71,6 +123,28 @@ namespace Relative
         public static bool IsGM(List<Allele> l)
         {
             return l.Count == 1;
+        }
+
+        /// <summary>
+        /// Если локус гомозиготен и имеет аллель а
+        /// </summary>
+        /// <param name="l"></param>
+        /// <param name="a"></param>
+        /// <returns></returns>
+        public static bool IsGM_A(List<Allele> l, Allele a)
+        {
+            return l.Count == 1 && l.Contains(a, new AlleleIdNameComparer());
+        }
+
+        /// <summary>
+        /// Определяет, является ли локус гомозиготным и отсутствие в нем переданной аллели
+        /// </summary>
+        /// <param name="l">Локус</param>
+        /// <param name="a">Аллель</param>
+        /// <returns>True - если локус гомозиготен и не содержит аллель а, false - в обратном слчае</returns>
+        public static bool IsGM_NA(List<Allele> l, Allele a)
+        {
+            return l.Count == 1 && !l.Contains(a, new AlleleIdNameComparer());
         }
 
         /// <summary>
@@ -212,7 +286,6 @@ namespace Relative
             return a1.Intersect(a2, new AlleleIdNameComparer()).AlleleOrder().ToList();
         }
 
-
         /// <summary>
         /// Возвращает список всех аллелей всех переданных локусов в порядке сортировки по Ord, без дубликатов
         /// </summary>
@@ -252,28 +325,6 @@ namespace Relative
         }
 
         /// <summary>
-        /// Определяет, включает ли локус хотя бы одну из переданных аллелей
-        /// </summary>
-        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
-        /// <param name="la">Список аллелей локуса</param>
-        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
-        public static bool IncludeAnyAllelies(List<Allele> a, List<Allele> la)
-        {
-            return a.Intersect(la, new AlleleIdNameComparer()).Any();
-        }
-
-        /// <summary>
-        /// Определяет, включает ли локус все из переданных аллелей
-        /// </summary>
-        /// <param name="a">Список аллелей для проверки принадлежности их локусу</param>
-        /// <param name="la">Список аллелей локуса</param>
-        /// <returns>True - если локус включает в себя переданные аллели, false - если не включает</returns>
-        public static bool IncludeAllAllelies(List<Allele> a, List<Allele> la)
-        {
-            return a.Except(la, new AlleleIdNameComparer()).Count() == 0;
-        }
-
-        /// <summary>
         /// Группирует переданные аллели и возвращает ту, у которой нет парной
         /// </summary>
         /// <param name="alleles">Список аллелей</param>
@@ -283,7 +334,7 @@ namespace Relative
             return alleles.GroupBy(n => n, new AlleleIdNameComparer()).Single(n => n.Count() == 1).Key;
         }
 
-        #endregion
+
 
         /// <summary>
         /// Определяет есть ли мутированные аллели у ребенка и родителей
@@ -293,7 +344,7 @@ namespace Relative
         /// <returns>Если находятся мутированные аллели, то возвращается локус ребенка и профили ребенка и родителя отмечаются как мутированные (через dependency property)</returns>
         public static List<Allele> HasMutCAs(Profile child, List<Profile> parents, Locus locus)
         {
-            var ca = child.Locuses.FirstOrDefault(n=>n.Id == locus.Id).Allelies.ToList();
+            var ca = child.Locuses.FirstOrDefault(n => n.Id == locus.Id).Allelies.ToList();
             // Для одного ребенка и одного родителя локусы должны пересекаться, чтобы не иметь мутации
             if (parents.Count() == 1)
             {
@@ -439,7 +490,7 @@ namespace Relative
             foreach (Allele item in children)
             {
                 List<Allele> pa = parents.Where(n => n.Id == item.Id).ToList();
-                pa.ForEach(p => {p.SetValue(LiteGL.Converters.WpfExtensions.IsMatchedAlleleProperty, true);});
+                pa.ForEach(p => { p.SetValue(LiteGL.Converters.WpfExtensions.IsMatchedAlleleProperty, true); });
                 if (pa.Count() > 0)
                     item.SetValue(LiteGL.Converters.WpfExtensions.IsMatchedAlleleProperty, true);
             }
@@ -660,7 +711,7 @@ namespace Relative
                             if (v.Item1.Count > 0)
                                 res.Add(string.Format(PluggersRes.error_locus_analitics_6,
                                     p.Key.Name,
-                                    v.Item1.Select(n=>((Profile)n.GetValue(hc.WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n,next) => $"'{n}' '{next}'"),
+                                    v.Item1.Select(n => ((Profile)n.GetValue(hc.WpfExtensions.LinkToProfileProperty)).Name).Aggregate((n, next) => $"'{n}' '{next}'"),
                                     ((Profile)parent[0].GetValue(hc.WpfExtensions.LinkToProfileProperty)).Name));
                             Debug.WriteLine(res.LastOrDefault());
                         }

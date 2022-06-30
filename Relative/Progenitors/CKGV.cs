@@ -115,40 +115,63 @@ namespace Relative.Progenitors
 
         public static void CKGV_P(ComputeRow row)
         {
-            Tuple<List<List<Allele>>, List<List<Allele>>> lcs = RC.HaveGM(new List<List<Allele>> { row.Zero, row.First, row.Second });
-            if (lcs.Item1.Count > 0)
+            GC zf = new GC(row.Zero, row.First);
+            GC zs = new GC(row.Zero, row.Second);
+
+            // Если локусы проверяемого лица и известного родителя не пересекаются - мутация
+            if (!zf.IsIntersect)
             {
-                if (lcs.Item1.Count == 2) // Найдено два гомозиготных профиля
-                {
-                    if (!RC.IsEqualAllele(new List<List<Allele>> { lcs.Item1[0], lcs.Item1[1] }))
-                    {
-                        row.DirectFormula = ComputeOut.P_GT(lcs.Item1[0][0], lcs.Item1[1][0], out double res);
-                        row.DirectResult = res;
+                RC.DirectZero(row);
+                return;
+            }
 
-                        row.Freq = ComputeOut.Freq(new List<Allele> { lcs.Item1[0][0], lcs.Item1[1][0] }, lc.OutFormat.Rtf);
-                    }
+            if (RC.IsGM(row.Zero))
+            {
+                // Если локусы известного родителя, прародителя и предполагаемого родителя пересекются по а
+                // aa | an | an | an
+                if (RC.HaveAll_A(new List<List<Allele>> { row.First, row.Second, row.Third}, row.Zero[0]))
+                {
+                    //pa(2 – pa)
+                    row.DirectFormula = ComputeOut.P_GA(row.Zero[0], out double res);
+                    row.DirectResult = res;
+
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+                    return;
                 }
-                else
-                {
-                    // Получаем локусы в которые входит гомозиготный аллель
-                    var ls = RC.GetIncludedAllele(lcs.Item1[0][0], new List<List<Allele>> { lcs.Item2[0], lcs.Item2[1] });
-                    if (ls.Item1.Count == 2) // Алель гомозиготного локуса присутствует в гетерозиготных аллелях
-                    {
-                        row.DirectFormula = ComputeOut.P_GA(lcs.Item1[0][0], out double res);
-                        row.DirectResult = res;
 
-                        row.Freq = ComputeOut.Freq(new List<Allele> { lcs.Item1[0][0] }, lc.OutFormat.Rtf);
-                    }
-                    else
+                // Если прародитель имеет гомозиготный профиль не совпадающий с проверяемым лицом и предполагаемый родитель ab
+                // aa | an | bb | ab
+                if (RC.IsGM_NA(row.Second, row.Zero[0]))
+                {
+                    // 2pa pb
+                    row.DirectFormula = ComputeOut.P_GT(row.Zero[0], row.Second[0], out double res);
+                    row.DirectResult = res;
+
+                    row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Second[0] }, lc.OutFormat.Rtf);
+                    return;
+                }
+
+                // Если предполагаемое лицо и прародитель не пересекаются и прародитель гетерозиготен
+                if (!zs.IsIntersect && !RC.IsGM(row.Second))
+                {
+                    List<Allele> ab = new List<Allele> { row.Zero[0], row.Second[0] };
+                    List<Allele> ac = new List<Allele> { row.Zero[0], row.Second[1] };
+                    // Если предполагаемый родитель ab или ac
+                    if (RC.IsEqualAllele(new List<List<Allele>> { row.Third, ab}) ||
+                        RC.IsEqualAllele(new List<List<Allele>> { row.Third, ac }))
                     {
-                        string f1 = ComputeOut.P_GT(lcs.Item1[0][0], ls.Item2[0][0], out double res);
-                        string f2 = ComputeOut.P_GT(lcs.Item1[0][0], ls.Item2[0][1], out double res1);
+                        // 2pa pb + 2pa pc
+                        string f1 = ComputeOut.P_GT(row.Zero[0], row.Second[0], out double res1);
+                        string f2 = ComputeOut.P_GT(row.Zero[0], row.Second[1], out double res2);
                         row.DirectFormula = $"{f1} + {f2}";
-                        row.DirectResult = res + res1;
+                        row.DirectResult = res1 + res2;
 
-                        row.Freq = ComputeOut.Freq(new List<Allele> { lcs.Item1[0][0], ls.Item2[0][0], ls.Item2[0][1] }, lc.OutFormat.Rtf);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Second[0], row.Second[1] }, lc.OutFormat.Rtf);
+                        return;
                     }
+
                 }
+
             }
             else // Только гетерозиготные локусы
             {
@@ -211,10 +234,14 @@ namespace Relative.Progenitors
                             break;
                     }
                 }
+
+                // Если генотипы ребенка и известного родителя не совпадают
+                // ab | an, где n ≠ b
                 else
-                {
+                { 
                     Allele a = RC.CommonAllelies(row.Zero, row.First)[0];
                     Allele b = row.Zero.Where(n=>n != a).FirstOrDefault();
+                    
                     switch (cc.CompareResult)
                     {
                         case CCR.GM_GT_INTERSECT:
@@ -257,8 +284,8 @@ namespace Relative.Progenitors
                         case CCR.GT_NOT_INTERSECT:
                             {
                                 // 2pb pc + 2pb pd
-                                string f1 = ComputeOut.P_GT(b, row.Third[0], out double res1);
-                                string f2 = ComputeOut.P_GT(b, row.Third[1], out double res2);
+                                string f1 = ComputeOut.P_GT(b, row.Second[0], out double res1);
+                                string f2 = ComputeOut.P_GT(b, row.Second[1], out double res2);
                                 row.DirectFormula = $"{f1} + {f2}";
                                 row.DirectResult = res1 + res2;
                                 row.Freq = ComputeOut.Freq(new List<Allele> { b, row.Third[0], row.Third[1], }, lc.OutFormat.Rtf);

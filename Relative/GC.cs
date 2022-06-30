@@ -9,7 +9,11 @@ namespace Relative
 
     public class GC
     {
-
+        /// <summary>
+        /// Содежит результат пересечения двух локусов
+        /// </summary>
+        /// <param name="l1">Первый локус</param>
+        /// <param name="l2">Второй локус</param>
         public GC(List<Allele> l1, List<Allele> l2)
         {
             First = l1;
@@ -267,6 +271,13 @@ namespace Relative
             bool havA = First.Contains(a, new AlleleIdNameComparer()) || First.Contains(b, new AlleleIdNameComparer());
             bool havB = Second.Contains(a, new AlleleIdNameComparer()) || Second.Contains(b, new AlleleIdNameComparer());
             return havA && havB;
+        }
+
+        public bool HaveAny_AorB(List<Allele> als)
+        {
+            return 
+                First.Contains(als[0], new AlleleIdNameComparer()) || First.Contains(als[1], new AlleleIdNameComparer()) ||
+                Second.Contains(als[0], new AlleleIdNameComparer()) || Second.Contains(als[1], new AlleleIdNameComparer());
         }
 
         /// <summary>
