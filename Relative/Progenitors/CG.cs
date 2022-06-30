@@ -129,7 +129,7 @@ namespace Relative.Progenitors
                         {
                             // (0,5 + 0,5pa) × (pa(2 – pa)
                             string f1 = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
-                            row.DirectFormula = $"(0,5 + 0,5{ComputeOut.pn(cc.GmGt.Item1[0].Name)}) * {f1})";
+                            row.DirectFormula = $"(0,5 + 0,5{ComputeOut.pn(cc.GmGt.Item1[0].Name)}) * {f1}";
                             row.DirectResult = (0.5 + 0.5 * cc.GmGt.Item1[0].Freq) * res;
                             break;
                         }
@@ -149,13 +149,13 @@ namespace Relative.Progenitors
                 {
                     case CCR.GM_GT_INTERSECT:
                         {
-                            // pb(2 – pb) + pb × (pa(2 – pa) – 2pa pb)
+                            // pb(2 – pb) + pb × pa(2 – pa) – 2pa pb
                             string f1 = ComputeOut.P_GA(cc.Diff[0], out double res1);
                             string f2 = ComputeOut.P_GA(cc.Common[0], out double res2);
                             string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
 
                             row.DirectFormula = $"{f1} + {ComputeOut.pn(cc.Diff[0].Name)} * {f2} - {f3}";
-                            row.DirectResult = (res2 + cc.Diff[0].Freq) * (res1 - res3);
+                            row.DirectResult = res1 + cc.Diff[0].Freq * res2 - res3;
                             break;
                         }
                     case CCR.GT_EQUAL:
@@ -217,8 +217,8 @@ namespace Relative.Progenitors
                 string r2 = ComputeOut.P_GA(cc.First[1], out double rres2);
                 string r3 = ComputeOut.P_GT(cc.First[0], cc.First[1], out double rres3);
 
-                row.ReversFormula = $"2 * {r1} * {r2} - 2 * {r3} * {r3}";
-                row.ReversResult = (2 * rres1 * rres2) - (2 * rres3 * rres3);
+                row.ReversFormula = $"2 * {r1} * {r2} - {r3} * {r3}";
+                row.ReversResult = (2 * rres1 * rres2) - rres3 * rres3;
 
                 row.Freq = ComputeOut.Freq(new List<Allele> { cc.First[0], cc.First[1] }, lc.OutFormat.Rtf);
             }
