@@ -537,7 +537,7 @@ namespace LiteGLTests.Compute
         {
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile("RelativeFiles\\Ребенок известный родитель, бабушка (дедушка) предполагаемый родитель.mgc");
+            project.LoadFromFile("RelativeFiles\\Проект_для_GL__проверяемое_лицо__известный_родитель__дедушка__бабушка__и_предполагаемый_родитель__.mgc");
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CKGV();
@@ -545,16 +545,16 @@ namespace LiteGLTests.Compute
             Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
             Assert.IsFalse(cm.Options[ComputeOptionType.LR].IsEnable);
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Известный родитель");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка");
-            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "известный родитель");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка (бабушка)");
+            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "предполагаемый родитель");
 
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("9,894E-027", ct.Direct.ToString("E3"));
-            Assert.AreEqual("1,011E+026", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("3,907E-021", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,560E+020", ct.InvertDirect.ToString("E3"));
 
         }
 
