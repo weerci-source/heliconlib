@@ -586,7 +586,7 @@ namespace LiteGLTests.Compute
         {
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile("RelativeFiles\\Ребенок, бабушка и дедушка.mgc");
+            project.LoadFromFile("RelativeFiles\\Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc");
 
             ComputeTable ct = new ComputeTable();
             IComputeMethod cm = new CGG();
@@ -594,26 +594,26 @@ namespace LiteGLTests.Compute
             Assert.IsFalse(cm.Options[ComputeOptionType.PP].IsEnable);
             Assert.IsFalse(cm.Options[ComputeOptionType.P].IsEnable);
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Дедушка");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "проверяемый");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "бабушка");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка");
 
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("4,652E-014", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,519E-030", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,322E+016", ct.LR.ToString("E3"));
+            Assert.AreEqual("2,624E-014", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,693E-023", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,551E+009", ct.LR.ToString("E3"));
 
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Дедушка");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "бабушка");
 
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("4,652E-014", ct.Direct.ToString("E3"));
-            Assert.AreEqual("3,519E-030", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,322E+016", ct.LR.ToString("E3"));
+            Assert.AreEqual("2,624E-014", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,693E-023", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,551E+009", ct.LR.ToString("E3"));
         }
 
         [TestMethod()]

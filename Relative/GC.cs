@@ -269,6 +269,13 @@ namespace Relative
             return havA && havB;
         }
 
+        public bool HaveAny_AorB(List<Allele> als)
+        {
+            return 
+                First.Contains(als[0], new AlleleIdNameComparer()) || First.Contains(als[1], new AlleleIdNameComparer()) ||
+                Second.Contains(als[0], new AlleleIdNameComparer()) || Second.Contains(als[1], new AlleleIdNameComparer());
+        }
+
         /// <summary>
         /// Возвращает набор аллелей двух локусов, за минусом тех аллелей, что были переданы в параметре
         /// </summary>
