@@ -98,6 +98,7 @@
     <Compile Include="RelativeVM.cs" />
     <Compile Include="Parents\CCCA.cs" />
     <Compile Include="Parents\CCA.cs" />
+    <Compile Include="Siblings\CAS.cs" />
     <Compile Include="Siblings\CS.cs" />
     <Compile Include="Siblings\CSS.cs" />
   </ItemGroup>

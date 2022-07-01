@@ -146,6 +146,9 @@ namespace Relative
         /// <returns>True - если есть гомозиготный локус с аллелью as</returns>
         public bool HaveGM_A(Allele a)
         {
+            if (a == null)
+                return false;
+
             if (IsGM)
                 return First.Contains(a, new AlleleIdNameComparer()) || Second.Contains(a, new AlleleIdNameComparer());
             if (IsGMT)
@@ -161,6 +164,9 @@ namespace Relative
         /// <returns>True - если в наборе есть геторозиготный локус идентичный als, false - в противном случае</returns>
         public bool HaveGT_AB(List<Allele> als)
         {
+            if (als == null || als.Count == 0)
+                return false;
+
             if (IsGMT)
                 return new GC(GmGt.Item2, als).CompareResult == CCR.GT_EQUAL;
             if (IsGT)
@@ -194,6 +200,9 @@ namespace Relative
         /// <returns></returns>
         public bool HaveGM_AorB(List<Allele> als)
         {
+            if (als == null || als.Count == 0)
+                return false;
+
             if (IsGMT)
                 return GmGt.Item1.Intersect(als, new AlleleIdNameComparer()).Count() > 0;
             if (IsGM)
@@ -212,6 +221,9 @@ namespace Relative
         /// <returns>True - если гомозиготный локус не содержит аллея а, false - в противном случае</returns>
         public bool HaveGM_Not_A(Allele a)
         {
+            if (a == null)
+                return false;
+ 
             if (IsGM)
                 return !(First.Contains(a, new AlleleIdNameComparer()) || Second.Contains(a, new AlleleIdNameComparer()));
             if (IsGMT)
@@ -227,6 +239,9 @@ namespace Relative
         /// <returns></returns>
         public bool HaveGM_Not_AorB(List<Allele> als)
         {
+            if (als == null || als.Count == 0)
+                return false;
+
             if (IsGM)
                 return
                     !(First.Contains(als[0], new AlleleIdNameComparer()) || Second.Contains(als[0], new AlleleIdNameComparer())) &&
@@ -245,6 +260,9 @@ namespace Relative
         /// <exception cref="NotImplementedException"></exception>
         public bool HaveAll_A(Allele allele)
         {
+            if (allele == null)
+                return false;
+
             return First.Contains(allele, new AlleleIdNameComparer()) && Second.Contains(allele, new AlleleIdNameComparer());
         }
 
@@ -255,6 +273,9 @@ namespace Relative
         /// <returns></returns>
         public bool HaveAny_A(Allele allele)
         {
+            if (allele == null)
+                return false;
+
             return First.Contains(allele, new AlleleIdNameComparer()) || Second.Contains(allele, new AlleleIdNameComparer());
         }
 

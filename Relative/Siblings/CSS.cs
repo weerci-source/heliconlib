@@ -149,8 +149,7 @@ namespace Relative.Siblings
                 // Если локусы сиблингов гетерозиготны и не пересекаются  ab | cd
                 if (ccFS.CompareResult == CCR.GT_NOT_INTERSECT || ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT)
                 {
-                    _ResultZero(row);
-                    row.IsMutant = true;
+                    RC.DirectZero(row);
                     return;
                 }
 
@@ -222,8 +221,7 @@ namespace Relative.Siblings
                 // ab | Любой, кроме an или bn | Любой, кроме an или bn 
                 if (RC.CommonAllelies(row.Zero, row.First).Count() == 0 && RC.CommonAllelies(row.Zero, row.Second).Count() == 0)
                 {
-                    _ResultZero(row);
-                    row.IsMutant = true;
+                    RC.DirectZero(row);
                     return;
                 }
 
@@ -262,8 +260,7 @@ namespace Relative.Siblings
                     && ccFS.CompareResult == CCR.GM_GT_NOT_INTERSECT 
                     && RC.HaveAnyAllelies(row.Zero, ccFS.GmGt.Item2))
                 {
-                    _ResultZero(row);
-                    row.IsMutant = true;
+                    RC.DirectZero(row);
                     return;
                 }
 
@@ -288,8 +285,7 @@ namespace Relative.Siblings
                 // ab | aa | cc
                 if (ccFS.HaveGM_Not_AorB(row.Zero) && !ccFS.IsIntersect )
                 {
-                    _ResultZero(row);
-                    row.IsMutant = true;
+                    RC.DirectZero(row);
                     return;
                 }
 
@@ -351,8 +347,7 @@ namespace Relative.Siblings
                         return;
                     }
 
-                    _ResultZero(row);
-                    row.IsMutant = true;
+                    RC.DirectZero(row);
                 }
             }
         }
@@ -391,13 +386,6 @@ namespace Relative.Siblings
 
         #region Helper
 
-        private static void _ResultZero(ComputeRow row)
-        {
-            row.DirectFormula = "-";
-            row.DirectResult = 1;
-            row.ReversFormula = "-";
-            row.ReversResult = 1;
-        }
 
         private static void _ReverceGM(ComputeRow row)
         {
