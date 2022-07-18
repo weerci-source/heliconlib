@@ -23,15 +23,21 @@ namespace Blend
     {
         public Direct()
         {
-            Fields[ComputeFields.Zero].Caption = PluggersRes.profile_name;
-            Fields[ComputeFields.First].Caption = PluggersRes.profile_name;
-            Fields[ComputeFields.Second].Caption = PluggersRes.profile_name;
-            Fields[ComputeFields.Third].Caption = PluggersRes.profile_name;
-            Fields[ComputeFields.Fourth].Caption = PluggersRes.profile_name;
-            Fields.Hide(new ComputeFields[] { ComputeFields.Revers, ComputeFields.ReversFormula });
-            Fields.UnEnabled(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth });
+            _P = new Fields();
+            _P[ComputeFields.Zero].Caption = PluggersRes.profile_name;
+            _P.Hide(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
 
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
+            _LR = new Fields();
+            _LR[ComputeFields.Zero].Caption = PluggersRes.profile_name;
+            _LR[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
+            _LR.Hide(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth });
+
+            _PP = new Fields();
+            _PP[ComputeFields.Zero].Caption = PluggersRes.profile_name;
+            _PP.Hide(new ComputeFields[] { ComputeFields.First, ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR, ComputeOptionType.PP }, true);
+
             Caption = Common.Res.ProfileWindow_DirectIdentification;
             Type = BlendCommon.Type.r_direct;
             Ord = BlendCommon.Ord.DIR_ORD;
@@ -39,16 +45,27 @@ namespace Blend
             Profiles = new ObservableCollection<ComputeProfile>
             {
                 new ComputeProfile{ Caption = PluggersRes.profile_name},
-                new ComputeProfile{ Caption = PluggersRes.profile_name},
-                new ComputeProfile{ Caption = PluggersRes.profile_name},
-                new ComputeProfile{ Caption = PluggersRes.profile_name},
-                new ComputeProfile{ Caption = PluggersRes.profile_name},
             };
+        }
 
-            Profiles[1].SetValue(WpfExtensions.IsCalcProfileProperty, false);
-            Profiles[2].SetValue(WpfExtensions.IsCalcProfileProperty, false);
-            Profiles[3].SetValue(WpfExtensions.IsCalcProfileProperty, false);
-            Profiles[4].SetValue(WpfExtensions.IsCalcProfileProperty, false);
+        private readonly Fields _P;
+        private readonly Fields _LR;
+        private readonly Fields _PP;
+
+        public override Fields Fields
+        {
+            get
+            {
+                switch (ComputeCommon.SelectedOptionsType(this))
+                {
+                    case ComputeOptionType.LR:
+                        return _LR;
+                    case ComputeOptionType.PP:
+                        return _PP;
+                    default:
+                        return _P;
+                }
+            }
         }
 
         public override void Compute(ComputeTable ct)
@@ -85,20 +102,19 @@ namespace Blend
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Частоты: " + row.Zero.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
 
-                    /*  N   |   Ребенок |  Формула 
-                        1   |   aa      |   pa*pa     
-                        2   |   ab      |  2*pa*pb
-                    */
-                    if (row.Zero.Count() == 1) // Гомозиготный локус
+                    switch(ComputeCommon.SelectedOptionsType(this))
                     {
-                        row.DirectFormula = ComputeOut.P_GM(row.Zero.ElementAt(0), out double res);
-                        row.DirectResult = res;
+                        case ComputeOptionType.LR:
+                            DIR_LR(row);
+                            break;
+                        case ComputeOptionType.PP:
+                            DIR_PP(row);
+                            break;
+                        default:
+                            DIR_P(row);
+                            break;
                     }
-                    else // Гетерозиготный локус
-                    {
-                        row.DirectFormula = ComputeOut.P_GT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), out double res);
-                        row.DirectResult = res;
-                    }
+
 
                     Debug.WriteLine($"Direct result: {row.DirectResult:E3}");
                     Debug.WriteLine($"Total result: {ct.Direct:E3}");
@@ -121,23 +137,98 @@ namespace Blend
             }
         }
 
+        public static void DIR_P(ComputeRow row)
+        {
+            /*  N   |   Ребенок |  Формула 
+                1   |   aa      |   pa*pa     
+                2   |   ab      |  2*pa*pb
+            */
+            if (row.Zero.Count() == 1) // Гомозиготный локус
+            {
+                row.DirectFormula = ComputeOut.P_GM(row.Zero.ElementAt(0), out double res);
+                row.DirectResult = res;
+            }
+            else // Гетерозиготный локус
+            {
+                row.DirectFormula = ComputeOut.P_GT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), out double res);
+                row.DirectResult = res;
+            }
+        }
+
+        public static void DIR_LR(ComputeRow row)
+        {
+            row.DirectFormula = "1";
+            row.DirectResult = 1;
+            /*  N   |   Ребенок |  Формула 
+                1   |   aa      |   pa*pa     
+                2   |   ab      |  2*pa*pb
+            */
+            if (row.Zero.Count() == 1) // Гомозиготный локус
+            {
+                row.ReversFormula = ComputeOut.P_GM(row.Zero.ElementAt(0), out double res);
+                row.ReversResult = res;
+                row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0] }, lc.OutFormat.Rtf);
+            }
+            else // Гетерозиготный локус
+            {
+                row.ReversFormula = ComputeOut.P_GT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), out double res);
+                row.ReversResult = res;
+                row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1] }, lc.OutFormat.Rtf);
+            }
+        }
+
+        public static void DIR_PP(ComputeRow row)
+        {
+
+        }
+
         public override void AddLastRow(ComputeTable ct)
         {
             base.AddLastRow(ct);
-            ct.Add(new ComputeRow
+
+            switch (ComputeCommon.SelectedOptionsType(this))
             {
-                Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                DirectResult = ct.Direct,
-                IsTotal = true,
-                obj1 = "Last",
-            });
-            ct.Add(new ComputeRow
-            {
-                Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                DirectResult = ct.InvertDirect,
-                IsTotal = true,
-                obj1 = "Last",
-            });
+                case ComputeOptionType.LR:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                    }
+                    break;
+                default:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                    }
+                    break;
+            }
+
+            
         }
 
         public override void Report(ComputeTable ct)
