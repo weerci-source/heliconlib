@@ -396,10 +396,12 @@
                                 ToolTip="Open Menu">
                                 <Image Source="/LiteGL;Component/img/SyncArrow_32.png" />
                             </Button>
-                            <Border Style="{StaticResource BorderForWindow}" 
+                            <Border 
+                                Style="{StaticResource BorderForWindow}" 
                                     Margin="1,3, 0,2"
                                     Padding="0 2 8 0">
                                 <StackPanel
+                                    d:Visibility="Hidden"
                                     Orientation="Vertical">
                                     <TextBlock 
                                     Margin="5 0"
@@ -476,7 +478,8 @@
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviDirect}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
-                                <DockPanel Style="{StaticResource RowReport}">
+                                <DockPanel 
+                                    Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Width="170"
                                             Text="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}" 
@@ -497,6 +500,48 @@
                                             Style="{StaticResource ShowLoadReportButton}" 
                                             Command="{Binding ShowReportCommand}" 
                                             CommandParameter="btnShowDirW"
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                        <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadDirE" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowDirE" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                            <Image Source="/LiteGL;component/img/View_32x.png" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel 
+                                    Style="{StaticResource RowReport}">
+                                    <TextBlock 
+                                            Width="170"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_d_lr}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                        <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
+                                        <Button 
+                                            x:Name="btnLoadDirLRW" 
+                                            Style="{StaticResource ShowLoadReportButton}"
+                                            Command="{Binding LoadReportCommand}" 
+                                            CommandParameter="btnLoadDirLRW" 
+                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
+                                            <Image Source="/LiteGL;component/img/add_40x.png" />
+                                        </Button>
+                                        <Button 
+                                            Style="{StaticResource ShowLoadReportButton}" 
+                                            Command="{Binding ShowReportCommand}" 
+                                            CommandParameter="btnShowDirLRW"
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
@@ -548,6 +593,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -764,6 +810,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCAA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -928,6 +975,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCKA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -1067,6 +1115,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviProgenitors}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -1237,6 +1286,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviSiblings}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -1324,6 +1374,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviBlend2}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -1464,6 +1515,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviBlend3}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -1653,6 +1705,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCards}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">

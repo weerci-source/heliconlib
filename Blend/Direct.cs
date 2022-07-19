@@ -102,7 +102,7 @@ namespace Blend
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Частоты: " + row.Zero.Select(n => n.Freq.ToString("E3")).Aggregate((n, next) => n + ", " + next));
 
-                    switch(ComputeCommon.SelectedOptionsType(this))
+                    switch (ComputeCommon.SelectedOptionsType(this))
                     {
                         case ComputeOptionType.LR:
                             DIR_LR(row);
@@ -228,21 +228,39 @@ namespace Blend
                     break;
             }
 
-            
+
         }
 
         public override void Report(ComputeTable ct)
         {
             string text = Fb.Dictionary.LoadReportTemplate(Type);
 
-            new ReportToWord().Upload(text?
-                .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
-                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
-                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
+            switch (ComputeCommon.SelectedOptionsType(this))
+            {
+                case ComputeOptionType.LR:
+                    new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_d_lr)?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
+                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                    break;
+                case ComputeOptionType.PP:
+                    //DIR_PP(row);
+                    break;
+                default:
+                    new ReportToWord().Upload(text?
+                    .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                    .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                    .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
+                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
+                    break;
+            }
+
+
         }
 
-        
+
     }
 
 }

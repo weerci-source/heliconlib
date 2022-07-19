@@ -913,8 +913,11 @@ namespace Settings
                 {
                     switch (name)
                     {
-                        #region Report for 1.3.x vercion
-
+                        #region Report for 1.3.x version
+                        case "btnLoadDirLRW":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_d_lr, Common.Settings.FILE_WORD);
+                            SaveWordToDb(PluggersRes.settings_temp_relative_d_lr, fileName);
+                            break;
                         case "btnLoadDNA":
                             fileName = GetFileName(PluggersRes.settings_temp_card_dna, Common.Settings.FILE_EXCEL);
                             SaveExcelToDb(PluggersRes.settings_temp_card_dna, fileName);
@@ -1082,7 +1085,7 @@ namespace Settings
                             fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
                             SaveWordToDb(cs.Settings.ToWord(NC.direct), fileName);
                             break;
-                        case "btnLoadDirE":
+                       case "btnLoadDirE":
                             fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_EXCEL);
                             SaveExcelToDb(cs.Settings.ToExcel(NC.direct), fileName);
                             break;
@@ -1181,7 +1184,9 @@ namespace Settings
                         switch (name)
                         {
                             #region Report fo 1.3.x version
-
+                            case "btnShowDirLRW":
+                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_d_lr);
+                                break;
                             case "btnShowDNA":
                                 new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_dna);
                                 break;
@@ -1304,6 +1309,7 @@ namespace Settings
                                 break;
 
                             #endregion
+                            
                             case "btnShowDirW":
                                 new ReportTemplates().ShowWordReport(NC.direct);
                                 break;
