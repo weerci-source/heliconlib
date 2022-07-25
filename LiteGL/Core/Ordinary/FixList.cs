@@ -7,7 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 
-namespace HLibCore.Ordinary
+namespace LIteGL.Core.Ordinary
 {
     public class FixList
     {

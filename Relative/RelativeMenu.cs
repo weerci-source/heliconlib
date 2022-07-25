@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
@@ -49,7 +49,7 @@ namespace Relative
         private RelayCommand _Command =>  new RelayCommand(obj =>
             {
                 BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);
-                HLibCore.PlugWindow.Create(uc).ShowDialog();
+                LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
             }, obj => Common.Routing.GetMainVM().ProjectNotEmpty);
 
 

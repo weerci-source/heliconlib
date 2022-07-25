@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HLibCore.Ordinary
+namespace LIteGL.Core.Ordinary
 {
     public class LgValid
     {

@@ -1,4 +1,5 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.ViewModels;
@@ -50,7 +51,7 @@ namespace Blend
         private RelayCommand _Command => new RelayCommand(obj =>
         {
             BaseControl uc = new BlendView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().BlendPluggs);
-            HLibCore.PlugWindow.Create(uc).ShowDialog();
+            LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
         }, obj => Common.Routing.GetMainVM().ProjectNotEmpty);
 
         private Button _Button;

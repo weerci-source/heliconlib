@@ -209,6 +209,34 @@ namespace Blend
                         });
                     }
                     break;
+                case ComputeOptionType.PP:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                    }
+                    break;
                 default:
                     {
                         ct.Add(new ComputeRow

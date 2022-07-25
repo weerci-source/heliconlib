@@ -8,7 +8,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace HLibCore.Extensions
+namespace LIteGL.Core.Extensions
 {
     public static class WpfExtensions
     {

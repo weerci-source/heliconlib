@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Ordinary;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Ordinary;
 using LiteGL.Data;
 using LiteGL.Model;
 using System;

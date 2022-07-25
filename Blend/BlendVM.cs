@@ -1,4 +1,4 @@
-﻿using HLibCore.MVVM;
+﻿using LIteGL.Core.MVVM;
 using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Model;
@@ -14,7 +14,7 @@ namespace Blend
 {
     public class BlendVM : BaseVM
     {
-        public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+        //public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
         public BlendVM(IEnumerable<Profile> profiles, IEnumerable<IComputeMethod> computeMethods) : base(true)
         {
@@ -25,8 +25,8 @@ namespace Blend
 
             Methods = computeMethods.OrderBy(n => n.Ord);
             CurrentMethod = Methods.ElementAt(0);
-            AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
-            AsyncCompute.Tick += (sender, e) => { CurrentMethod.Compute(ComputeTable); ; AsyncCompute.Stop(); };
+            //AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+            //AsyncCompute.Tick += (sender, e) => { CurrentMethod.Compute(ComputeTable); ; AsyncCompute.Stop(); };
 
         }
 
@@ -109,7 +109,7 @@ namespace Blend
                         ComputeCommon.SetOptions(CurrentMethod, cot);
                         OnPropertyChanged("CurrentMethod");
 
-                        AsyncCompute.Start();
+                        //AsyncCompute.Start();
 
                     }
                     finally

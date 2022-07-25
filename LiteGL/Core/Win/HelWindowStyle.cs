@@ -9,9 +9,9 @@ using System.Windows.Interop;
 using System.Runtime.InteropServices;
 using System.Windows.Media;
 using System.Collections;
-using HLibCore;
-using HLibCore.Ordinary;
-using HLibCore.Win;
+using LIteGL.Core;
+using LIteGL.Core.Ordinary;
+using LIteGL.Core.Win;
 
 namespace HelWidowStyle.CustomizedWindow
 {

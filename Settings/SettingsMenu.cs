@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using LiteGL.Research;
 using System;
@@ -37,7 +37,7 @@ namespace Settings
                     Command = new RelayCommand(obj =>
                     {
                         BaseControl uc = new Settings();
-                        HLibCore.PlugWindow.Create(uc).ShowDialog();
+                        LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
                     })
                 });
 
@@ -62,7 +62,7 @@ namespace Settings
                     Command = new RelayCommand(obj =>
                     {
                         BaseControl uc = new Settings();
-                        HLibCore.PlugWindow.Create(uc).ShowDialog();
+                        LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
                     }),
                     Content = image,
                 };

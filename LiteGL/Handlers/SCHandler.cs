@@ -1,6 +1,6 @@
-﻿using HLibCore;
+﻿using LIteGL.Core;
 using System;
-using hco = HLibCore.Observer;
+using hco = LIteGL.Core.Observer;
 
 namespace LiteGL.Handlers
 {

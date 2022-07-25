@@ -1,4 +1,4 @@
-﻿using HLibCore.MVVM;
+﻿using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -9,7 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace HLibCore.Ordinary
+namespace LIteGL.Core.Ordinary
 {
     public static class Routine
     {

@@ -2,10 +2,11 @@
 using System.Diagnostics;
 using System.Windows.Input;
 
-namespace HLibCore.MVVM
+namespace LIteGL.Core.MVVM
 {
     public class RelayCommand : ICommand
     {
+        public event EventHandler CanExecuteChanged;
 
         public RelayCommand(Action<object> execute, Func<object, bool> canExecute = null)
         {
@@ -31,19 +32,19 @@ namespace HLibCore.MVVM
             return result;
         }
 
-        public event EventHandler CanExecuteChanged
-        {
-            add
-            {
-                if (_canExecute != null)
-                    CommandManager.RequerySuggested += value;
-            }
-            remove
-            {
-                if (_canExecute != null)
-                    CommandManager.RequerySuggested -= value;
-            }
-        }
+        //public event EventHandler CanExecuteChanged
+        //{
+        //    add
+        //    {
+        //        //if (_canExecute != null)
+        //        //    CommandManager.RequerySuggested += value;
+        //    }
+        //    remove
+        //    {
+        //        //if (_canExecute != null)
+        //        //    CommandManager.RequerySuggested -= value;
+        //    }
+        //}
 
         public void Execute(object parameter)
         {
@@ -56,6 +57,8 @@ namespace HLibCore.MVVM
 
         readonly Action<object> _execute;
         readonly Func<object, bool> _canExecute;
+
+        public object Tag { get; set; }
 
         #endregion // Fields
     }

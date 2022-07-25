@@ -1,7 +1,7 @@
 ﻿using HelLocus.MVVM;
-using HLibCore.MVVM;
-using HLibCore.Observer;
-using HLibCore.Ordinary;
+using LIteGL.Core.MVVM;
+using LIteGL.Core.Observer;
+using LIteGL.Core.Ordinary;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
@@ -136,7 +136,7 @@ namespace HelLocus
 
                             SysMessage.Get.Start(new SysMessageInfo
                             {
-                                MessageType = HLibCore.Observer.MessageType.AddLocus,
+                                MessageType = LIteGL.Core.Observer.MessageType.AddLocus,
                                 obj = locus,
                             });
 
@@ -152,10 +152,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                HLibCore.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -206,7 +206,7 @@ namespace HelLocus
                                     Fb.Locus.MutationClear(locus.Id);
                                     SysMessage.Get.Start(new SysMessageInfo
                                     {
-                                        MessageType = HLibCore.Observer.MessageType.ClearMutation,
+                                        MessageType = LIteGL.Core.Observer.MessageType.ClearMutation,
                                         obj = locus,
                                     });
                                 }
@@ -215,7 +215,7 @@ namespace HelLocus
 
                                 SysMessage.Get.Start(new SysMessageInfo
                                 {
-                                    MessageType = HLibCore.Observer.MessageType.EditLocus,
+                                    MessageType = LIteGL.Core.Observer.MessageType.EditLocus,
                                     obj = copyLocus,
                                 });
 
@@ -236,10 +236,10 @@ namespace HelLocus
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -278,7 +278,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {
@@ -366,7 +366,7 @@ namespace HelLocus
                             LocusHandler.Item.AddAllele(allele);
                             SysMessage.Get.Start(new SysMessageInfo
                             {
-                                MessageType = HLibCore.Observer.MessageType.AddAllele,
+                                MessageType = LIteGL.Core.Observer.MessageType.AddAllele,
                                 obj = allele,
                             });
 
@@ -378,10 +378,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                HLibCore.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -433,7 +433,7 @@ namespace HelLocus
                                 LocusHandler.Item.EditAllele(copyAllele);
                                 SysMessage.Get.Start(new SysMessageInfo
                                 {
-                                    MessageType = HLibCore.Observer.MessageType.EditAllele,
+                                    MessageType = LIteGL.Core.Observer.MessageType.EditAllele,
                                     obj = allele,
                                 });
 #endif
@@ -443,10 +443,10 @@ namespace HelLocus
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -489,7 +489,7 @@ namespace HelLocus
                     LocusHandler.Item.DeleteAllele(allelies);
                     SysMessage.Get.Start(new SysMessageInfo
                     {
-                        MessageType = HLibCore.Observer.MessageType.DeleteAllele,
+                        MessageType = LIteGL.Core.Observer.MessageType.DeleteAllele,
                         obj = allelies
 
                     });
@@ -498,7 +498,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {
@@ -513,12 +513,12 @@ namespace HelLocus
             base.OnNext(value);
             switch (value.MessageType)
             {
-                case HLibCore.Observer.MessageType.EditAllele:
-                case HLibCore.Observer.MessageType.DeleteAllele:
-                case HLibCore.Observer.MessageType.AddAllele:
-                case HLibCore.Observer.MessageType.AddLocus:
-                case HLibCore.Observer.MessageType.EditLocus:
-                case HLibCore.Observer.MessageType.ClearMutation:
+                case LIteGL.Core.Observer.MessageType.EditAllele:
+                case LIteGL.Core.Observer.MessageType.DeleteAllele:
+                case LIteGL.Core.Observer.MessageType.AddAllele:
+                case LIteGL.Core.Observer.MessageType.AddLocus:
+                case LIteGL.Core.Observer.MessageType.EditLocus:
+                case LIteGL.Core.Observer.MessageType.ClearMutation:
                     Mutations.Load();
                     break;
                 default:

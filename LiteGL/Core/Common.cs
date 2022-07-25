@@ -1,9 +1,9 @@
-using HLibCore.Observer;
-using HLibCore.Ordinary;
+using LIteGL.Core.Observer;
+using LIteGL.Core.Ordinary;
 using System.Data;
 using System.Data.SQLite;
 
-namespace HLibCore
+namespace LIteGL.Core
 {
     public static class Common
     {
@@ -30,7 +30,7 @@ namespace HLibCore
         #endregion
 
 
-        //public static readonly ResourceDictionary Dictionary = new ResourceDictionary { Source = new Uri("pack://application:,,,/HLibCore;component/Win/HelWindowStyle.xaml") };
+        //public static readonly ResourceDictionary Dictionary = new ResourceDictionary { Source = new Uri("pack://application:,,,/LIteGL.Core;component/Win/HelWindowStyle.xaml") };
 
 #if DEBUG
         private static readonly SQLiteConnection _Connect = new SQLiteConnection("Data Source = ld.dll");

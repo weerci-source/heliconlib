@@ -1,4 +1,4 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 
 namespace HelLocus.MVVM
 {

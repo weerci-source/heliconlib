@@ -1,8 +1,8 @@
-﻿using HLibCore.Observer;
+﻿using LIteGL.Core.Observer;
 using LiteGL.CommonSet;
 using System;
 
-namespace HLibCore.MVVM
+namespace LIteGL.Core.MVVM
 {
     public class BaseVM : BaseNotify, IObserverHL<SysMessageInfo>
     {

@@ -82,12 +82,6 @@ namespace MegaC.Reports
             }
         }
 
-
-        public void EmptyExcelReport(ComputeTable ct)
-        {
-
-        }
-
         /// <summary>
         /// Выгрузка локусов в Excel
         /// </summary>
@@ -123,6 +117,7 @@ namespace MegaC.Reports
                 Mouse.OverrideCursor = Cursors.Arrow;
             }
         }
+
 
         /// <summary>
         /// В Excel выгружается таблица генотипов
@@ -704,7 +699,7 @@ namespace MegaC.Reports
         /// <param name="typeTemplates">Тип отчета</param>
         public static void SaveExcelTemplateToFile(string templateName)
         {
-            string text = Fb.Dictionary.LoadReportFromDb(templateName, "emtpy_excel");
+            string text = Fb.Dictionary.LoadReportFromDb(templateName, "empty_excel");
             File.WriteAllBytes(Common.Settings.TEMP_PATH, Convert.FromBase64String(text));
         }
 

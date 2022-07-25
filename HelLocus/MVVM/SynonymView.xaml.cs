@@ -1,6 +1,6 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Ordinary;
-using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Ordinary;
+using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
 using System.Linq;

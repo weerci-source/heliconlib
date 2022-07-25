@@ -1,4 +1,4 @@
-﻿using HLibCore.MVVM;
+﻿using LIteGL.Core.MVVM;
 using LiteGL.Compute;
 using LiteGL.Model;
 using System;

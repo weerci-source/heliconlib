@@ -1,4 +1,5 @@
-﻿using LiteGL.Model;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;

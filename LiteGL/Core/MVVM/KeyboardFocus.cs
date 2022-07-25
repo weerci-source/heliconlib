@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 
-namespace HLibCore.MVVM
+namespace LIteGL.Core.MVVM
 {
 
     public static class KeyboardFocus

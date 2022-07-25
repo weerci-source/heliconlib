@@ -1,7 +1,7 @@
-﻿using HLibCore.MVVM;
+﻿using LIteGL.Core.MVVM;
 using System.Windows.Controls;
 
-namespace HLibCore.Win
+namespace LIteGL.Core.Win
 {
     public class BaseControl : UserControl
     {

@@ -1,4 +1,4 @@
-﻿namespace HLibCore.Observer
+﻿namespace LIteGL.Core.Observer
 {
     /// <summary>
     /// The information is contained in the message

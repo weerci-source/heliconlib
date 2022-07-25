@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using LiteGL.Model;
 using System;
@@ -19,7 +19,7 @@ namespace HelLocus
         public static RelayCommand RunPlugin = new RelayCommand(obj =>
         {
             BaseControl uc = new HelLocuses();
-            HLibCore.PlugWindow.Create(uc).ShowDialog();
+            LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
         });
 
         private Menu _Menu;
@@ -80,11 +80,11 @@ namespace HelLocus
 
     public class LocusPlugCallback : PlugCallback
     {
-        private DispatcherTimer _AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+        //private DispatcherTimer _AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
         public LocusPlugCallback()
         {
-            _AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+            //_AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
         }
 
         public override double GetDouble(object obj)
@@ -100,8 +100,8 @@ namespace HelLocus
         {
             if (obj is Tuple<string, string> t && t.Item1 == "show_plugin")
             {
-                _AsyncCompute.Tick += (sender, e) => { LocusMenu.RunPlugin.Execute(null); _AsyncCompute.Stop(); };
-                _AsyncCompute.Start();
+                //_AsyncCompute.Tick += (sender, e) => { LocusMenu.RunPlugin.Execute(null); _AsyncCompute.Stop(); };
+                //_AsyncCompute.Start();
                 return null;
             }
             return 0;

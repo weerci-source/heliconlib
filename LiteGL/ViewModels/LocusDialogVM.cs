@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LIteGL.Core.MVVM;
+using System;
 
 namespace LiteGL.ViewModels
 {

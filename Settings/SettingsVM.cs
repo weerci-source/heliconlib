@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using hco = HLibCore.Observer;
+﻿using LIteGL.Core.MVVM;
+using hco = LIteGL.Core.Observer;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
@@ -15,7 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using cs = LiteGL.CommonSet;
-using mvvm = HLibCore.MVVM;
+using mvvm = LIteGL.Core.MVVM;
 using System.Collections.ObjectModel;
 
 namespace Settings

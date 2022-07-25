@@ -1,6 +1,6 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Observer;
-using HLibCore.Ordinary;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Observer;
+using LIteGL.Core.Ordinary;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
@@ -68,10 +68,10 @@ namespace HelLocus.MVVM
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                HLibCore.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -129,10 +129,10 @@ namespace HelLocus.MVVM
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -172,7 +172,7 @@ namespace HelLocus.MVVM
                 }
                 catch (Exception ex)
                 {
-                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {

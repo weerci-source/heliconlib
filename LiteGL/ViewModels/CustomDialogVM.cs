@@ -1,5 +1,5 @@
-﻿using LiteGL.CommonSet;
-using LiteGL.Compute;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Core;
 using System;
 using System.Collections.Generic;

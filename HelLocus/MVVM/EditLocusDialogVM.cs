@@ -1,6 +1,6 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Observer;
-using HLibCore.Ordinary;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Observer;
+using LIteGL.Core.Ordinary;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;

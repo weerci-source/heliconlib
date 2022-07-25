@@ -1,4 +1,4 @@
-﻿using HLibCore.Observer;
+﻿using LIteGL.Core.Observer;
 using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;

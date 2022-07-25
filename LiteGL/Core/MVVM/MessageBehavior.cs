@@ -1,4 +1,4 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 
-namespace HLibCore.MVVM
+namespace LIteGL.Core.MVVM
 {
     public static class MessageBehavior
     {

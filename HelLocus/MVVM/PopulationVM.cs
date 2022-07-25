@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Observer;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Observer;
 using LiteGL.CommonSet;
 using LiteGL.Model;
 using System;
@@ -57,7 +57,7 @@ namespace HelLocus.MVVM
                         }
                         catch (Exception ex)
                         {
-                            HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                            LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -98,7 +98,7 @@ namespace HelLocus.MVVM
                             }
                             catch (Exception ex)
                             {
-                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -131,7 +131,7 @@ namespace HelLocus.MVVM
                     }
                     catch (Exception ex)
                     {
-                        HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                     }
                     finally
                     {
