@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.Reports;
@@ -73,12 +74,18 @@ namespace MegaC.Reports
 
                 // Выгружаем полученный отчет
                 SaveExcelTemplateToFile(Settings.ToExcel(NC.direct));
-                new ReportToExcel().UpLoad(null, null, reportBody);
+                new ReportToExcel().Upload(null, null, reportBody);
             }
             finally
             {
                 Mouse.OverrideCursor = Cursors.Arrow;
             }
+        }
+
+
+        public void EmptyExcelReport(ComputeTable ct)
+        {
+
         }
 
         /// <summary>
@@ -97,11 +104,11 @@ namespace MegaC.Reports
                 {
                     int j = 0;
                     foreach (var item in l.Allelies.OrderBy(n => n.Ord))
-                        body[i, j++] = $"{ item.Name} = {item.Freq}";
+                        body[i, j++] = $"{item.Name} = {item.Freq}";
                     i++;
                 }
 
-               // string[] columns = new string[] { "Локусы", "Аллели и их частоты" };
+                // string[] columns = new string[] { "Локусы", "Аллели и их частоты" };
                 string[] rows = locuses.Select(n => n.Name).ToArray();
 
                 //byte[] b = File.ReadAllBytes(@"C:\temp\Книга1.xlsx");
@@ -109,7 +116,7 @@ namespace MegaC.Reports
 
                 SaveExcelTemplateToFile(Settings.ToExcel(NC.genetable));
 
-                new ReportToExcel().UpLoad(rows, null, body);
+                new ReportToExcel().Upload(rows, null, body);
             }
             finally
             {
@@ -130,7 +137,7 @@ namespace MegaC.Reports
 
                 // Выгружаем полученный отчет
                 SaveExcelTemplateToFile(Settings.ToExcel(NC.genetable));
-                new ReportToExcel().UpLoad(reportColumn, reportRow, reportBody);
+                new ReportToExcel().Upload(reportColumn, reportRow, reportBody);
             }
             finally
             {
@@ -154,7 +161,7 @@ namespace MegaC.Reports
             try
             {
 
-                string[] reportColumn = list.Select(n => n.LocusName).Union(new List<string>() {"", Common.Res.CompareWindow_Inverse }).ToArray();
+                string[] reportColumn = list.Select(n => n.LocusName).Union(new List<string>() { "", Common.Res.CompareWindow_Inverse }).ToArray();
 
                 List<string> headers = new List<string>();
                 switch (nc)
@@ -230,7 +237,7 @@ namespace MegaC.Reports
                     reportBody[list.Count() + 1, 5] = list[list.Count() - 1].DirectRR.ToString("E3");
 
                 SaveExcelTemplateToFile(Settings.ToExcel(nc));
-                new ReportToExcel().UpLoad(reportColumn, headers.ToArray(), reportBody);
+                new ReportToExcel().Upload(reportColumn, headers.ToArray(), reportBody);
             }
             finally
             {
@@ -691,16 +698,14 @@ namespace MegaC.Reports
         private readonly ReportToWord _ReportToWord = new ReportToWord();
 
         /// <summary>
-        /// Получает шаблон отчета Excel из базы данных и сохраняет его во временный файл
+        /// Получает шаблон отчета Excel из базы данных и сохраняет его во временный файл,
+        /// если шаблон отчета не найден выгружается файл по умолчанию
         /// </summary>
         /// <param name="typeTemplates">Тип отчета</param>
         public static void SaveExcelTemplateToFile(string templateName)
         {
-            string text = Fb.Dictionary.LoadReportFromDb(templateName);
-            if (!String.IsNullOrEmpty(text))
-                File.WriteAllBytes(Common.Settings.TEMP_PATH, Convert.FromBase64String(text));
-            else
-                Common.Routing.SaveToFile(Common.Settings.TEMP_PATH, String.Empty);
+            string text = Fb.Dictionary.LoadReportFromDb(templateName, "emtpy_excel");
+            File.WriteAllBytes(Common.Settings.TEMP_PATH, Convert.FromBase64String(text));
         }
 
         /// <summary>
@@ -743,7 +748,7 @@ namespace MegaC.Reports
                         if (locus.Count() == 0)
                             continue;
 
-                        IEnumerable<string> allele = locus.First().Allelies.OrderBy(n=>n.Ord).Select(n => n.Name);
+                        IEnumerable<string> allele = locus.First().Allelies.OrderBy(n => n.Ord).Select(n => n.Name);
                         if (allele.Count() == 0)
                             continue;
 

@@ -5,6 +5,7 @@ using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.Reports;
 using LiteGL.Research;
+using MegaC.Reports;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -246,7 +247,8 @@ namespace Blend
                     .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
                     break;
                 case ComputeOptionType.PP:
-                    //DIR_PP(row);
+                    string res = Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_d_pp);
+                    //new ReportToExcel().Upload(null, );
                     break;
                 default:
                     new ReportToWord().Upload(text?

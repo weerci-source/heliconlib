@@ -17,7 +17,8 @@
     ext:WpfExtensions.HeightParent="360"
     mc:Ignorable="d" 
     Background="White"
-    xmlns:cmn="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
+    xmlns:cmn="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" 
+    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels;assembly=LiteGL" d:DataContext="{d:DesignInstance Type=local:SettingsVM}"
     d:DesignHeight="320" d:DesignWidth="540">
     <UserControl.Resources>
         <Style x:Key="BorderForWindow" TargetType="Border">
@@ -520,15 +521,25 @@
                                         </Button>
                                     </StackPanel>
                                 </DockPanel>
-                                <DockPanel 
-                                    Style="{StaticResource RowReport}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="189"/>
+                                    </Grid.ColumnDefinitions>
                                     <TextBlock 
                                             Width="170"
                                             Text="{x:Static cmn:PluggersRes.settings_temp_relative_d_lr}" 
                                             HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
                                             Grid.ColumnSpan="2" />
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
+                                    <StackPanel 
+                                        Orientation="Horizontal" Grid.Column="1" Margin="0,0,6,0" >
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                        </Grid>
                                         <TextBlock Text="Word" VerticalAlignment="Center" Margin="3,0" />
                                         <Button 
                                             x:Name="btnLoadDirLRW" 
@@ -545,23 +556,44 @@
                                             ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
                                             <Image Source="/LiteGL;component/img/View_32x.png" />
                                         </Button>
-                                        <TextBlock Text="Excel" VerticalAlignment="Center" Margin="15,0,3,0" />
-                                        <Button 
-                                            Style="{StaticResource ShowLoadReportButton}" 
-                                            Command="{Binding LoadReportCommand}" 
-                                            CommandParameter="btnLoadDirE" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}">
-                                            <Image Source="/LiteGL;component/img/add_40x.png" />
-                                        </Button>
-                                        <Button 
-                                            Style="{StaticResource ShowLoadReportButton}" 
-                                            Command="{Binding ShowReportCommand}" 
-                                            CommandParameter="btnShowDirE" 
-                                            ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
-                                            <Image Source="/LiteGL;component/img/View_32x.png" />
-                                        </Button>
+
                                     </StackPanel>
-                                </DockPanel>
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="189"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock 
+                                            Width="170"
+                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_d_pp}" 
+                                            HorizontalAlignment="Left" 
+                                            VerticalAlignment="Center" 
+                                            Grid.ColumnSpan="2" />
+                                    <Grid Grid.Column="1">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Orientation="Horizontal" Grid.Column="1" Margin="5,0,6,0" >
+                                            <TextBlock Text="Excel" VerticalAlignment="Center" Margin="3,0" />
+                                            <Button 
+                                                Command="{Binding LoadReportCommand}" 
+                                                CommandParameter="btnLoadPP_E" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsSaveTemplate}" 
+                                                Style="{StaticResource ShowLoadReportButton}" >
+                                                <Image Source="/LiteGL;component/img/add_40x.png" />
+                                            </Button>
+                                            <Button 
+                                                Style="{StaticResource ShowLoadReportButton}" 
+                                                Command="{Binding ShowReportCommand}" 
+                                                CommandParameter="btnShowPP_E" 
+                                                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsLoadTemplate}">
+                                                <Image Source="/LiteGL;component/img/View_32x.png" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
                                 <DockPanel
                                         Name="dpGeneTable"
                                         Style="{StaticResource RowReport}">

@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Compute;
 using System;
 using System.Linq;
 using Excel = Microsoft.Office.Interop.Excel;
@@ -7,14 +8,14 @@ namespace MegaC.Reports
 {
     public class ReportToExcel
     {
-
+        
         /// <summary>
         /// Выгрузка в документ Excel
         /// </summary>
         /// <param name="selectColum">Список столбцов отчета</param>
         /// <param name="selectRow">Список строк отета</param>
         /// <param name="body">Тело отчета</param>
-        public void UpLoad(string[] selectColum, string[] selectRow, string[,] body)
+        public void Upload(string[] selectColum, string[] selectRow, string[,] body)
         {
             try
             {

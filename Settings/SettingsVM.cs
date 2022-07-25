@@ -914,6 +914,10 @@ namespace Settings
                     switch (name)
                     {
                         #region Report for 1.3.x version
+                        case "btnLoadPP_E":
+                            fileName = GetFileName(PluggersRes.settings_temp_relative_d_pp, Common.Settings.FILE_EXCEL);
+                            SaveExcelToDb(PluggersRes.settings_temp_relative_d_pp, fileName);
+                            break;
                         case "btnLoadDirLRW":
                             fileName = GetFileName(PluggersRes.settings_temp_relative_d_lr, Common.Settings.FILE_WORD);
                             SaveWordToDb(PluggersRes.settings_temp_relative_d_lr, fileName);
@@ -1184,6 +1188,9 @@ namespace Settings
                         switch (name)
                         {
                             #region Report fo 1.3.x version
+                            case "btnShowPP_E":
+                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_relative_d_pp);
+                                break;
                             case "btnShowDirLRW":
                                 new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_d_lr);
                                 break;

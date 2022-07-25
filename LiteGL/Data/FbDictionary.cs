@@ -106,14 +106,17 @@ namespace LiteGL.Data
         /// Выгружает из базы данных шаблон отчета
         /// </summary>
         /// <param name="name">Имя шаблона отчета</param>
-        public string LoadReportFromDb(string name)
+        /// <param name="def">Если применяется значение по умолчанию, то загружается дефолтный шаблон Word, если значение параметра = 
+        /// 'empty_excel' - загружается шаблон Excel</param>
+        public string LoadReportFromDb(string name, string def = "empty")
         {
             string res = LoadSettingFromDb(name);
             if (string.IsNullOrEmpty(res))
             {
                 using (SQLiteCommand cmd = Fb.Res.CreateCommand())
                 {
-                    cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = 'empty'";
+
+                    cmd.CommandText = $"select TEXTBLOB from REPORT_ENG where name = '{def}'";
                     res = cmd.ExecuteScalar()?.ToString();
                 }
             }
@@ -125,7 +128,6 @@ namespace LiteGL.Data
     /// </summary>
     /// <param name="ct"></param>
     /// <returns></returns>
-
     public string LoadReportTemplate(string ct)
     {
         using (SQLiteCommand cmd = Fb.Res.CreateCommand())
