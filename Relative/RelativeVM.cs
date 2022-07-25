@@ -15,7 +15,7 @@ namespace Relative
 {
     public class RelativeVM : BaseVM
     {
-        //public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+        public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
 
         public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)   
@@ -28,8 +28,8 @@ namespace Relative
             Progenitors = computeMethods.Where(n => getMethod(n.Type, 2)).OrderBy(n => n.Ord);
             Siblings = computeMethods.Where(n => getMethod(n.Type, 3)).OrderBy(n => n.Ord);
             CurrentMethod = Parents.ElementAt(0);
-            //AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
-            //AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
+            AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
+            AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
         }
 
         
@@ -141,7 +141,7 @@ namespace Relative
                         ComputeCommon.SetOptions(CurrentMethod, cot);
                         OnPropertyChanged("CurrentMethod");
 
-                        //AsyncCompute.Start();
+                        AsyncCompute.Start();
 
                     }
                     finally
