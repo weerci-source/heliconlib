@@ -4,63 +4,72 @@ using System.Windows.Input;
 
 namespace LIteGL.Core.MVVM
 {
-    public class RelayCommand : ICommand
+    public class AllwaysExecCommand<T> : ICommand
     {
         public event EventHandler CanExecuteChanged;
 
-        public RelayCommand(Action<object> execute, Func<object, bool> canExecute = null)
-        {
-            if (execute == null)
-                throw new ArgumentNullException("execute");
+        private readonly Action<T> _execute;
 
+
+        public AllwaysExecCommand(Action<T> execute)
+        {
+            _execute = execute;
+        }
+
+        public bool CanExecute(object parameter)
+        {
+            return true;
+        }
+
+        public void Execute(object parameter)
+        {
+            _execute((T)parameter);
+        }
+
+        public void RaiseCanExecuteChanged()
+        {
+            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+        }
+
+        public object Tag { get; set; }
+
+    }
+
+    public class ActionCommand<T> : ICommand, IDisposable
+    {
+        public event EventHandler CanExecuteChanged;
+
+        private readonly Func<T, bool> _canExecute;
+        private readonly Action<T> _execute;
+        private readonly BaseVM _BaseVM;
+
+        public ActionCommand(BaseVM baseVM, Action<T> execute, Func<T, bool> canExecute)
+        {
+            _BaseVM = baseVM;
+            _BaseVM.Commands.Add(this as ActionCommand<object>);
             _execute = execute;
             _canExecute = canExecute;
         }
 
-        #region ICommand Members
-
-        [DebuggerStepThrough]
         public bool CanExecute(object parameter)
         {
-            bool result = true;
-
-            if (_canExecute != null)
-            {
-                result = _canExecute(parameter);
-                CommandManager.InvalidateRequerySuggested();
-            }
-            return result;
+            return _canExecute((T)parameter);
         }
-
-        //public event EventHandler CanExecuteChanged
-        //{
-        //    add
-        //    {
-        //        //if (_canExecute != null)
-        //        //    CommandManager.RequerySuggested += value;
-        //    }
-        //    remove
-        //    {
-        //        //if (_canExecute != null)
-        //        //    CommandManager.RequerySuggested -= value;
-        //    }
-        //}
 
         public void Execute(object parameter)
         {
-            _execute(parameter);
+            _execute((T)parameter);
         }
 
-        #endregion // ICommand Members
+        public void RaiseCanExecuteChanged()
+        {
+            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
+        }
 
-        #region Fields
-
-        readonly Action<object> _execute;
-        readonly Func<object, bool> _canExecute;
-
-        public object Tag { get; set; }
-
-        #endregion // Fields
+        public void Dispose()
+        {
+            _BaseVM.Commands.Remove(this as ActionCommand<object>);
+        }
     }
 
 }

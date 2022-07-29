@@ -15,7 +15,7 @@ using Cursors = System.Windows.Input.Cursors;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileDialogVM : CustomDialogVM
+    public class ProfileDialogVM : BaseVM
     {
         #region Constructor
 
@@ -150,8 +150,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывает форму выбора нового аллеля, для добавления в локус
         /// </summary>
-        private RelayCommand addAlleleCommand;
-        public RelayCommand AddAlleleCommand => addAlleleCommand ?? (addAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand addAlleleCommand;
+        public AllwaysExecCommand AddAlleleCommand => addAlleleCommand ?? (addAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 Locus locus = _CurrentProfileLocus;
@@ -201,8 +201,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Очищается список аллелей локуса
         /// </summary>
-        private RelayCommand _DeleteAlleleCommand;
-        public RelayCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand _DeleteAlleleCommand;
+        public AllwaysExecCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 Locus locus = _CurrentProfileLocus;
@@ -229,8 +229,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбор или снятие выбора локуса
         /// </summary>
-        private RelayCommand _SelectLocusCommand;
-        public RelayCommand SelectLocusCommand => _SelectLocusCommand ?? (_SelectLocusCommand = new RelayCommand(
+        private AllwaysExecCommand _SelectLocusCommand;
+        public AllwaysExecCommand SelectLocusCommand => _SelectLocusCommand ?? (_SelectLocusCommand = new AllwaysExecCommand(
             obj =>
             {
                 CheckedLocus locus = obj as CheckedLocus;
@@ -247,8 +247,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаляется локус не существующий в базе данных
         /// </summary>
-        private RelayCommand _DeleteUnexistLocus;
-        public RelayCommand DeleteUnexistLocus => _DeleteUnexistLocus ?? (_DeleteUnexistLocus = new RelayCommand(
+        private AllwaysExecCommand _DeleteUnexistLocus;
+        public AllwaysExecCommand DeleteUnexistLocus => _DeleteUnexistLocus ?? (_DeleteUnexistLocus = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is Locus l)
@@ -259,8 +259,8 @@ namespace LiteGL.ViewModels
         /// Возникает при двойном клике на выбранном checklocus, локус выбирается в список выбранных (если не выбран)
         /// и открывется форма выбора аллелей локуса
         /// </summary>
-        private RelayCommand _DoubleAddAlleleCommand;
-        public RelayCommand DoubleAddAlleleCommand => _DoubleAddAlleleCommand ?? (_DoubleAddAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand _DoubleAddAlleleCommand;
+        public AllwaysExecCommand DoubleAddAlleleCommand => _DoubleAddAlleleCommand ?? (_DoubleAddAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is CheckedLocus locus)
@@ -276,8 +276,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме экспертов/контролей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand helpCommand;
+        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.ProfileWork);

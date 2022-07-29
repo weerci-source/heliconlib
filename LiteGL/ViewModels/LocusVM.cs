@@ -63,15 +63,15 @@ namespace LiteGL.ViewModels
 
         #region Commands
 
-        private RelayCommand _ToExcelCommand;
-        public RelayCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new RelayCommand(
+        private AllwaysExecCommand _ToExcelCommand;
+        public AllwaysExecCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new AllwaysExecCommand(
             obj =>
             {
                 new ReportTemplates().LocusToExcel(Locuses.LocusOrderEx());
             }));
 
-        private RelayCommand _ShowSynWindowsCommand;
-        public RelayCommand ShowSynWindowsCommand => _ShowSynWindowsCommand ?? (_ShowSynWindowsCommand = new RelayCommand(
+        private AllwaysExecCommand _ShowSynWindowsCommand;
+        public AllwaysExecCommand ShowSynWindowsCommand => _ShowSynWindowsCommand ?? (_ShowSynWindowsCommand = new AllwaysExecCommand(
             obj =>
             {
                 new SynonymVM()
@@ -89,8 +89,8 @@ namespace LiteGL.ViewModels
         /// Локус перемещается вверх по списку
         /// </summary>
         /// <returns></returns>
-        private RelayCommand _UpLocusCommand;
-        public RelayCommand UpLocusCommand => _UpLocusCommand ?? (_UpLocusCommand = new RelayCommand(
+        private AllwaysExecCommand _UpLocusCommand;
+        public AllwaysExecCommand UpLocusCommand => _UpLocusCommand ?? (_UpLocusCommand = new AllwaysExecCommand(
             obj =>
             {
                 Locus old = _CurrentLocus;
@@ -105,8 +105,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Локус перемещается вниз по списку
         /// </summary>
-        private RelayCommand _DownLocusCommand;
-        public RelayCommand DownLocusCommand => _DownLocusCommand ?? (_DownLocusCommand = new RelayCommand(
+        private AllwaysExecCommand _DownLocusCommand;
+        public AllwaysExecCommand DownLocusCommand => _DownLocusCommand ?? (_DownLocusCommand = new AllwaysExecCommand(
             obj =>
             {
                 Locus old = _CurrentLocus;
@@ -121,8 +121,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Создание нового локуса
         /// </summary>
-        private RelayCommand _AddLocusCommand;
-        public RelayCommand AddLocusCommand => _AddLocusCommand ?? (_AddLocusCommand = new RelayCommand(
+        private AllwaysExecCommand _AddLocusCommand;
+        public AllwaysExecCommand AddLocusCommand => _AddLocusCommand ?? (_AddLocusCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new LocusDialogVM
@@ -167,8 +167,8 @@ namespace LiteGL.ViewModels
         /// Редактируется существующий локус
         /// </summary>
         /// <returns>Команда редактирования нового локуса</returns>
-        private RelayCommand _EditLocusCommand;
-        public RelayCommand EditLocusCommand => _EditLocusCommand ?? (_EditLocusCommand = new RelayCommand(
+        private AllwaysExecCommand _EditLocusCommand;
+        public AllwaysExecCommand EditLocusCommand => _EditLocusCommand ?? (_EditLocusCommand = new AllwaysExecCommand(
                 obj =>
                 {
                     this.Dialogs.Add(new LocusDialogVM
@@ -217,8 +217,8 @@ namespace LiteGL.ViewModels
         /// Удаление существующего локса
         /// </summary>
         /// <returns>Комнда для удаления локуса</returns>
-        private RelayCommand deleteLocusCommand;
-        public RelayCommand DeleteLocusCommand => deleteLocusCommand ?? (deleteLocusCommand = new RelayCommand(
+        private AllwaysExecCommand deleteLocusCommand;
+        public AllwaysExecCommand DeleteLocusCommand => deleteLocusCommand ?? (deleteLocusCommand = new AllwaysExecCommand(
                 obj =>
                 {
                     IList<Locus> locus = (obj as IList<Object>).Cast<Locus>().ToList();
@@ -254,8 +254,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// К выбранному локусу добавляется новая аллель
         /// </summary>
-        private RelayCommand _AddAlleleCommand;
-        public RelayCommand AddAlleleCommand => _AddAlleleCommand ?? (_AddAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand _AddAlleleCommand;
+        public AllwaysExecCommand AddAlleleCommand => _AddAlleleCommand ?? (_AddAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new AlleleDialogVM
@@ -299,8 +299,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается форма редактирования аллеля выбранного локуса
         /// </summary>
-        private RelayCommand _EditAlleleCommand;
-        public RelayCommand EditAlleleCommand => _EditAlleleCommand ?? (_EditAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand _EditAlleleCommand;
+        public AllwaysExecCommand EditAlleleCommand => _EditAlleleCommand ?? (_EditAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 Allele allele = obj as Allele;
@@ -355,8 +355,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранная аллель удаляется из выбранного локуса
         /// </summary>
-        private RelayCommand _DeleteAlleleCommand;
-        public RelayCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand _DeleteAlleleCommand;
+        public AllwaysExecCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 IList<Allele> allele = (obj as IList<Object>).Cast<Allele>().ToList();
@@ -389,8 +389,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызов справки
         /// </summary>
-        private RelayCommand _HelpCommand;
-        public RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new RelayCommand(
+        private AllwaysExecCommand _HelpCommand;
+        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Locus);

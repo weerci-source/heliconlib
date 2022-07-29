@@ -61,8 +61,8 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        private RelayCommand revertCommand;
-        public RelayCommand RevertCommand => revertCommand ?? (revertCommand = new RelayCommand(
+        private AllwaysExecCommand revertCommand;
+        public AllwaysExecCommand RevertCommand => revertCommand ?? (revertCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string s)
@@ -83,8 +83,8 @@ namespace LiteGL.ViewModels
                 }
             }));
 
-        private RelayCommand deSelectAllCommand;
-        public RelayCommand DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new RelayCommand(
+        private AllwaysExecCommand deSelectAllCommand;
+        public AllwaysExecCommand DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string s)
@@ -107,8 +107,8 @@ namespace LiteGL.ViewModels
             obj => ProfilesDNA.Union(ProfilesIK2).Union(ProfilesIKL).Any(n => n.IsChecked)
         ));
 
-        private RelayCommand selectAllCommand;
-        public RelayCommand SelectAllCommand => selectAllCommand ?? (selectAllCommand = new RelayCommand(
+        private AllwaysExecCommand selectAllCommand;
+        public AllwaysExecCommand SelectAllCommand => selectAllCommand ?? (selectAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string s)
@@ -134,8 +134,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Изменяет доступность кнопки OK на IsEnabled = true, если есть выбранные профили
         /// </summary>
-        private RelayCommand selectLocusCommand;
-        public RelayCommand SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new RelayCommand(
+        private AllwaysExecCommand selectLocusCommand;
+        public AllwaysExecCommand SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand(
             obj =>
             {
                 IsEnabled = ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => n.IsChecked);
@@ -144,8 +144,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме загрузки профилей из файла
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand helpCommand;
+        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile3m);

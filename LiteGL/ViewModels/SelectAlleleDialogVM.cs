@@ -94,15 +94,15 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме выбора аллелей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand helpCommand;
+        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SelectAllele);
             }));
 
-        private RelayCommand _AddTempAllele;
-        public RelayCommand AddTempAllele => _AddTempAllele ?? (_AddTempAllele = new RelayCommand(
+        private AllwaysExecCommand _AddTempAllele;
+        public AllwaysExecCommand AddTempAllele => _AddTempAllele ?? (_AddTempAllele = new AllwaysExecCommand(
             obj =>
             {
                 Dialogs.Add(new AlleleDialogVM
@@ -139,8 +139,8 @@ namespace LiteGL.ViewModels
                 });
             }));
 
-        private RelayCommand _EditTempAllele;
-        public RelayCommand EditTempAllele => _EditTempAllele ?? (_EditTempAllele = new RelayCommand(
+        private AllwaysExecCommand _EditTempAllele;
+        public AllwaysExecCommand EditTempAllele => _EditTempAllele ?? (_EditTempAllele = new AllwaysExecCommand(
             obj =>
             {
                 CheckedAllele allele = obj as CheckedAllele;
@@ -186,16 +186,16 @@ namespace LiteGL.ViewModels
                 });
             }));
 
-        private RelayCommand _DeleteTempAllele;
-        public RelayCommand DeleteTempAllele => _DeleteTempAllele ?? (_DeleteTempAllele = new RelayCommand(
+        private AllwaysExecCommand _DeleteTempAllele;
+        public AllwaysExecCommand DeleteTempAllele => _DeleteTempAllele ?? (_DeleteTempAllele = new AllwaysExecCommand(
             obj =>
             {
                 IList<Allele> allele = (obj as IList<Object>).Cast<Allele>().ToList();
                 LocusHandler.Item.DeleteTempAllele(allele);
             }));
 
-        private RelayCommand _DeleteAllTempAllele;
-        public RelayCommand DeleteAllTempAllele => _DeleteAllTempAllele ?? (_DeleteAllTempAllele = new RelayCommand(
+        private AllwaysExecCommand _DeleteAllTempAllele;
+        public AllwaysExecCommand DeleteAllTempAllele => _DeleteAllTempAllele ?? (_DeleteAllTempAllele = new AllwaysExecCommand(
             obj =>
             {
                 if (Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed)

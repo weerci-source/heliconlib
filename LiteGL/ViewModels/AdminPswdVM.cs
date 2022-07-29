@@ -1,11 +1,12 @@
 ﻿using LiteGL.CommonSet;
+using LIteGL.Core.MVVM;
 using System;
 using System.Windows;
 using System.Windows.Input;
 
 namespace LiteGL.ViewModels
 {
-    public class AdminPswdVM : CustomDialogVM
+    public class AdminPswdVM : BaseVM
     {
         public AdminPswdVM(bool isConfirm)
         {
@@ -14,6 +15,9 @@ namespace LiteGL.ViewModels
 
             ButtonsPanel = PasswordPanel = _IsConfirm ? Visibility.Collapsed : Visibility.Visible;
             AdminInput = _IsConfirm ? Visibility.Visible : Visibility.Collapsed;
+
+            OnOk = (sender) => { Ok(); };
+            OnCancel = (sender) => { Cancel(); }; 
         }
 
 
@@ -59,7 +63,7 @@ namespace LiteGL.ViewModels
 
         #endregion
 
-        protected override void Ok(object obj)
+        private void Ok()
         {
             Mouse.OverrideCursor = Cursors.Wait;
             try
@@ -98,7 +102,7 @@ namespace LiteGL.ViewModels
             }
         }
 
-        protected override void Cancel(object obj)
+        private void Cancel()
         {
             App.Current.MainWindow.Close();
         }

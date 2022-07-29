@@ -60,8 +60,8 @@ namespace Relative
 
         #region Command
 
-        private RelayCommand _CompareCommand;
-        public RelayCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new RelayCommand(
+        private AllwaysExecCommand _CompareCommand;
+        public AllwaysExecCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new AllwaysExecCommand(
             obj =>
             {
                 List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
@@ -74,15 +74,15 @@ namespace Relative
                 Common.Routing.GetMainVM().Dialogs.Add(compareVM);
             }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
-        private RelayCommand _ToWordCommand;
-        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+        private AllwaysExecCommand _ToWordCommand;
+        public AllwaysExecCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new AllwaysExecCommand(
             obj =>
             {
                 ComputeReports.Relative(ComputeTable, CurrentMethod);
             }, obj => ComputeTable.Items.Count > 0));
 
-        private RelayCommand _SelectMethodCommand;
-        public RelayCommand SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new RelayCommand(
+        private AllwaysExecCommand _SelectMethodCommand;
+        public AllwaysExecCommand SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is IComputeMethod cm)
@@ -109,8 +109,8 @@ namespace Relative
                 CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
         }
 
-        private RelayCommand _SelectProfileCommand;
-        public RelayCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _SelectProfileCommand;
+        public AllwaysExecCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is Tuple<int, Profile, Profile> t)
@@ -129,8 +129,8 @@ namespace Relative
                 }
             }));
 
-        private RelayCommand _SelectOptionCommand;
-        public RelayCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new RelayCommand(
+        private AllwaysExecCommand _SelectOptionCommand;
+        public AllwaysExecCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is ComputeOptionType cot)

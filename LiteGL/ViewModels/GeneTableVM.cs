@@ -35,8 +35,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Составление отчета и вывод его в Excel
         /// </summary>
-        private RelayCommand _ToExcelCommand;
-        public RelayCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new RelayCommand(
+        private AllwaysExecCommand _ToExcelCommand;
+        public AllwaysExecCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new AllwaysExecCommand(
             obj =>
             {
                 new ReportTemplates().GeneTableToExcel(_CheckedList.ToArray());
@@ -46,8 +46,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Составление отчета и вывод его в Excel
         /// </summary>
-        private RelayCommand _ToWordCommand;
-        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+        private AllwaysExecCommand _ToWordCommand;
+        public AllwaysExecCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new AllwaysExecCommand(
             obj =>
             {
                 new ReportTemplates().GeneTableToWord(_CheckedList.ToArray());
@@ -57,8 +57,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Проверка возможности вывода данных в отчет
         /// </summary>
-        private RelayCommand _CheckItemCommand;
-        public RelayCommand CheckItemCommand => _CheckItemCommand ?? (_CheckItemCommand = new RelayCommand(
+        private AllwaysExecCommand _CheckItemCommand;
+        public AllwaysExecCommand CheckItemCommand => _CheckItemCommand ?? (_CheckItemCommand = new AllwaysExecCommand(
             obj =>
             {
                 CheckedProfile cp = (CheckedProfile)obj;
@@ -74,8 +74,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех генотипов устнавливает состояние выбран
         /// </summary>
-        private RelayCommand _CheckAllCommand;
-        public RelayCommand CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new RelayCommand(
+        private AllwaysExecCommand _CheckAllCommand;
+        public AllwaysExecCommand CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = true);
@@ -86,8 +86,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех генотипов устанавливает состояние checkbox в false
         /// </summary>
-        private RelayCommand _UncheckAllCommand;
-        public RelayCommand UncheckAllCommand => _UncheckAllCommand ?? (_UncheckAllCommand = new RelayCommand(
+        private AllwaysExecCommand _UncheckAllCommand;
+        public AllwaysExecCommand UncheckAllCommand => _UncheckAllCommand ?? (_UncheckAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = false);
@@ -99,8 +99,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранные генотипы становятся не выбранными и наоборот
         /// </summary>
-        private RelayCommand _ReverseCommand;
-        public RelayCommand ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new RelayCommand(
+        private AllwaysExecCommand _ReverseCommand;
+        public AllwaysExecCommand ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new AllwaysExecCommand(
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
@@ -109,8 +109,8 @@ namespace LiteGL.ViewModels
             ));
 
 
-        private RelayCommand _HelpCommand;
-        public RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new RelayCommand(
+        private AllwaysExecCommand _HelpCommand;
+        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Gen);

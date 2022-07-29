@@ -46,7 +46,7 @@ namespace Relative
             }
         }
 
-        private RelayCommand _Command =>  new RelayCommand(obj =>
+        private AllwaysExecCommand _Command =>  new AllwaysExecCommand(obj =>
             {
                 BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);
                 LIteGL.Core.PlugWindow.Create(uc).ShowDialog();

@@ -30,8 +30,8 @@ namespace Relative.MVVM
         /// </summary>
         public bool IsMutation { get; set; } = true;
 
-        private RelayCommand _IsMutationCommand;
-        public RelayCommand IsMutationCommand => _IsMutationCommand ?? (_IsMutationCommand = new RelayCommand(
+        private AllwaysExecCommand _IsMutationCommand;
+        public AllwaysExecCommand IsMutationCommand => _IsMutationCommand ?? (_IsMutationCommand = new AllwaysExecCommand(
             obj =>
             {
                 IsMutation = Convert.ToInt32(obj) == 1;

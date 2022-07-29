@@ -45,8 +45,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех карточек устнавливает состояние выбран
         /// </summary>
-        private RelayCommand _CheckAllCommand;
-        public RelayCommand CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new RelayCommand(
+        private AllwaysExecCommand _CheckAllCommand;
+        public AllwaysExecCommand CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string s)
@@ -71,8 +71,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех карточек устанавливает состояние checkbox в false
         /// </summary>
-        private RelayCommand _UncheckAllCommand;
-        public RelayCommand UncheckAllCommand => _UncheckAllCommand ?? (_UncheckAllCommand = new RelayCommand(
+        private AllwaysExecCommand _UncheckAllCommand;
+        public AllwaysExecCommand UncheckAllCommand => _UncheckAllCommand ?? (_UncheckAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string s)
@@ -97,8 +97,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранные карточки становятся не выбранными и наоборот
         /// </summary>
-        private RelayCommand _ReverseCommand;
-        public RelayCommand ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new RelayCommand(
+        private AllwaysExecCommand _ReverseCommand;
+        public AllwaysExecCommand ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string s)
@@ -122,8 +122,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Обработка выбора (снятия выбора) одного из профилей
         /// </summary>
-        private RelayCommand _CheckProfileCommand;
-        public RelayCommand CheckProfileCommand => _CheckProfileCommand ?? (_CheckProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _CheckProfileCommand;
+        public AllwaysExecCommand CheckProfileCommand => _CheckProfileCommand ?? (_CheckProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)

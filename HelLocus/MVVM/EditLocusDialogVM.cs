@@ -131,15 +131,15 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Sets the possibility of locus participation in calculations
         /// </summary>
-        private RelayCommand allowCalculateCommand;
-        public RelayCommand AllowCalculateCommand => allowCalculateCommand ?? (allowCalculateCommand = new RelayCommand(
+        private AllwaysExecCommand allowCalculateCommand;
+        public AllwaysExecCommand AllowCalculateCommand => allowCalculateCommand ?? (allowCalculateCommand = new AllwaysExecCommand(
             obj =>
             {
                 AllowCalculate = (bool)obj;
             }));
 
-        private RelayCommand _MutationClearCommand;
-        public RelayCommand MutationClearCommand => _MutationClearCommand ?? (_MutationClearCommand = new RelayCommand(
+        private AllwaysExecCommand _MutationClearCommand;
+        public AllwaysExecCommand MutationClearCommand => _MutationClearCommand ?? (_MutationClearCommand = new AllwaysExecCommand(
             obj =>
             {
                 Mutant = Mutations.Locus(LocusId, true).ToString("0.0000");

@@ -22,7 +22,7 @@ using Cursors = System.Windows.Input.Cursors;
 
 namespace LiteGL.ViewModels
 {
-    public class MainVM : BaseDialog, IObserverLg<MessageInfo>
+    public class MainVM : BaseVM, IObserverLg<MessageInfo>
     {
         private readonly MdiContainer _MdiContainer;
 
@@ -101,8 +101,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Unload profiles to excel cards
         /// </summary>
-        private RelayCommand _ExportToExcelCommand;
-        public RelayCommand ExportToExcelCommand => _ExportToExcelCommand ?? (_ExportToExcelCommand = new RelayCommand(
+        private AllwaysExecCommand _ExportToExcelCommand;
+        public AllwaysExecCommand ExportToExcelCommand => _ExportToExcelCommand ?? (_ExportToExcelCommand = new AllwaysExecCommand(
             obj =>
             {
                 Dialogs.Add(new ProfileFromFile3VM(Project.Profiles.Cast<Profile>().ProfileOrder())
@@ -157,8 +157,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
         /// </summary>
-        private RelayCommand _ExportToFileCommand;
-        public RelayCommand ExportToFileCommand => _ExportToFileCommand ?? (_ExportToFileCommand = new RelayCommand(
+        private AllwaysExecCommand _ExportToFileCommand;
+        public AllwaysExecCommand ExportToFileCommand => _ExportToFileCommand ?? (_ExportToFileCommand = new AllwaysExecCommand(
             obj =>
             {
                 Dialogs.Add(new ProfileFromFileVM(Project.Profiles.Cast<Profile>())
@@ -210,8 +210,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма исследования смеси
         /// </summary>
-        private RelayCommand _OpenBlendCommand;
-        public RelayCommand OpenBlendCommand => _OpenBlendCommand ?? (_OpenBlendCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenBlendCommand;
+        public AllwaysExecCommand OpenBlendCommand => _OpenBlendCommand ?? (_OpenBlendCommand = new AllwaysExecCommand(
             obj =>
             {
                 new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
@@ -228,8 +228,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма исследования родства
         /// </summary>
-        private RelayCommand _OpenCognationVMCommand;
-        public RelayCommand OpenCognationVMCommand => _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenCognationVMCommand;
+        public AllwaysExecCommand OpenCognationVMCommand => _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new AllwaysExecCommand(
             obj =>
             {
                 _ = new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
@@ -246,8 +246,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма таблицы генотипов
         /// </summary>
-        private RelayCommand _OpenGeneTableCommand;
-        public RelayCommand OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenGeneTableCommand;
+        public AllwaysExecCommand OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new AllwaysExecCommand(
             obj =>
             {
                 new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
@@ -264,8 +264,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма сравнения
         /// </summary>
-        private RelayCommand _OpenCompareCommand;
-        public RelayCommand OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenCompareCommand;
+        public AllwaysExecCommand OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new CompareVM(false)
@@ -278,8 +278,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
         /// </summary>
-        private RelayCommand _OpenLocusViewCommand;
-        public RelayCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenLocusViewCommand;
+        public AllwaysExecCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new LocusVM());
@@ -288,8 +288,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда открывает форму настроек программы
         /// </summary>
-        private RelayCommand _ShowSettingsWindowCommand;
-        public RelayCommand ShowSettingsWindowCommand => _ShowSettingsWindowCommand ?? (_ShowSettingsWindowCommand = new RelayCommand(
+        private AllwaysExecCommand _ShowSettingsWindowCommand;
+        public AllwaysExecCommand ShowSettingsWindowCommand => _ShowSettingsWindowCommand ?? (_ShowSettingsWindowCommand = new AllwaysExecCommand(
             obj =>
             {
                 SettingsVM svm = new SettingsVM();
@@ -303,8 +303,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма редактирования экспертов
         /// </summary>
-        private RelayCommand _ShowExpertWindowCommand;
-        public RelayCommand ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new RelayCommand(
+        private AllwaysExecCommand _ShowExpertWindowCommand;
+        public AllwaysExecCommand ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new ProfileVM());
@@ -313,8 +313,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Закрывается основное окно приложения
         /// </summary>
-        private RelayCommand _CloseMainWindowCommand;
-        public RelayCommand CloseMainWindowCommand => _CloseMainWindowCommand ?? (_CloseMainWindowCommand = new RelayCommand(
+        private AllwaysExecCommand _CloseMainWindowCommand;
+        public AllwaysExecCommand CloseMainWindowCommand => _CloseMainWindowCommand ?? (_CloseMainWindowCommand = new AllwaysExecCommand(
             obj =>
             {
                 App.Current.MainWindow.Close();
@@ -323,8 +323,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Показывается окно "О программе"
         /// </summary>  
-        private RelayCommand _OpenAboutBoxCommand;
-        public RelayCommand OpenAboutBoxCommand => _OpenAboutBoxCommand ?? (_OpenAboutBoxCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenAboutBoxCommand;
+        public AllwaysExecCommand OpenAboutBoxCommand => _OpenAboutBoxCommand ?? (_OpenAboutBoxCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new AboutVM());
@@ -335,8 +335,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается окно mdi с локусами выбранного профиля эксперта/контроля
         /// </summary>
-        private RelayCommand _OpenProfileForm;
-        public RelayCommand OpenProfileForm => _OpenProfileForm ?? (_OpenProfileForm = new RelayCommand(
+        private AllwaysExecCommand _OpenProfileForm;
+        public AllwaysExecCommand OpenProfileForm => _OpenProfileForm ?? (_OpenProfileForm = new AllwaysExecCommand(
             obj =>
             {
                 Profile profile = _CurrentExpertControl;
@@ -349,14 +349,13 @@ namespace LiteGL.ViewModels
                     Content = new FrameProfile(profile, Dialogs),
                     Profile = profile
                 });
-
             }));
 
         /// <summary>
         /// Открывается окно mdi с локусами выбранного профиля
         /// </summary>
-        private RelayCommand _OpenProjectProfileForm;
-        public RelayCommand OpenProjectProfileForm => _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new RelayCommand(
+        private AllwaysExecCommand _OpenProjectProfileForm;
+        public AllwaysExecCommand OpenProjectProfileForm => _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new AllwaysExecCommand(
             obj =>
             {
                 Profile profile = _CurrentProjectProfile;
@@ -378,8 +377,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Добавление нового профиля
         /// </summary>
-        private RelayCommand _AddProfileCommand;
-        public RelayCommand AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _AddProfileCommand;
+        public AllwaysExecCommand AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new ProfileDialogVM(null, PROFILE_TYPE_WINDOW.handle)
@@ -429,8 +428,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Редкатирование существующего профиля
         /// </summary>
-        private RelayCommand _EditProfileCommand;
-        public RelayCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _EditProfileCommand;
+        public AllwaysExecCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new ProfileDialogVM(_CurrentProjectProfile, PROFILE_TYPE_WINDOW.fromFile)
@@ -469,8 +468,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление существующего профиля
         /// </summary>
-        private RelayCommand _DeleteProfileCommand;
-        public RelayCommand DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _DeleteProfileCommand;
+        public AllwaysExecCommand DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 IList<ComparerProfile> profile = (obj as IList<Object>).Cast<ComparerProfile>().ToList();
@@ -509,8 +508,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Профили загружаются из файла
         /// </summary>
-        private RelayCommand loadProfileCommand;
-        public RelayCommand LoadProfileCommand => loadProfileCommand ?? (loadProfileCommand = new RelayCommand(
+        private AllwaysExecCommand loadProfileCommand;
+        public AllwaysExecCommand LoadProfileCommand => loadProfileCommand ?? (loadProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 OpenFileDialogVM dlg = new OpenFileDialogVM
@@ -567,8 +566,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда создания нового проекта
         /// </summary>
-        private RelayCommand newProjectCommand;
-        public RelayCommand NewProjectCommand => newProjectCommand ?? (newProjectCommand = new RelayCommand(
+        private AllwaysExecCommand newProjectCommand;
+        public AllwaysExecCommand NewProjectCommand => newProjectCommand ?? (newProjectCommand = new AllwaysExecCommand(
             obj =>
             {
                 // Проверяем сохранность изменений проекта
@@ -594,8 +593,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда открытия формы сравнения для совпавших профилей
         /// </summary>
-        private RelayCommand _OpenEqualProfileCommand;
-        public RelayCommand OpenEqualProfileCommand => _OpenEqualProfileCommand ?? (_OpenEqualProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenEqualProfileCommand;
+        public AllwaysExecCommand OpenEqualProfileCommand => _OpenEqualProfileCommand ?? (_OpenEqualProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is ComparerProfile cp)
@@ -617,8 +616,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда загрузки проекта из файла
         /// </summary>
-        private RelayCommand loadProjectCommand;
-        public RelayCommand LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new RelayCommand(
+        private AllwaysExecCommand loadProjectCommand;
+        public AllwaysExecCommand LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -641,8 +640,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда сохранения проекта
         /// </summary>
-        private RelayCommand saveProjectCommand;
-        public RelayCommand SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new RelayCommand(
+        private AllwaysExecCommand saveProjectCommand;
+        public AllwaysExecCommand SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new AllwaysExecCommand(
             obj =>
             {
                 saveProjectCommand.Tag = true;
@@ -666,8 +665,8 @@ namespace LiteGL.ViewModels
             }, obj => Project.Count > 0 && Project.IsChanged));
 
 
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand helpCommand;
+        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string o && o == "about")
@@ -696,7 +695,7 @@ namespace LiteGL.ViewModels
                 {
                     case MessageBoxResult.OK:
                     case MessageBoxResult.Yes:
-                        RelayCommand rc = SaveProjectCommand;
+                        AllwaysExecCommand rc = SaveProjectCommand;
                         rc.Execute(null);
                         return (bool)rc.Tag;
                     case MessageBoxResult.Cancel:

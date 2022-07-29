@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,11 +10,10 @@ using System.Windows;
 
 namespace LiteGL.ViewModels
 {
-    public class AboutVM : CustomDialogVM
+    public class AboutVM : BaseVM
     {
         public AboutVM()
         {
-            IsModal = true;
             AssemblyTitle = getAssemblyTitle();
             AssemblyVersion = getAssemblyVersion();
             AssemblyCopyright = getAssemblyCopyright();

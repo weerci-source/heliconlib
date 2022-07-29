@@ -63,8 +63,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения окна подтверждения удаления локуса
         /// </summary>
-        private RelayCommand comfirmDeleteLocusAllCommand;
-        public RelayCommand ComfirmDeleteLocusAllCommand => comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new RelayCommand(
+        private AllwaysExecCommand comfirmDeleteLocusAllCommand;
+        public AllwaysExecCommand ComfirmDeleteLocusAllCommand => comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -77,8 +77,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения окна подтверждения удаления аллели для всех пользователей
         /// </summary>
-        private RelayCommand comfirmDeleteAlleleAllCommand;
-        public RelayCommand ComfirmDeleteAlleleAllCommand => comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new RelayCommand(
+        private AllwaysExecCommand comfirmDeleteAlleleAllCommand;
+        public AllwaysExecCommand ComfirmDeleteAlleleAllCommand => comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -91,8 +91,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения окна подтверждения удаления локуса для всех пользователей
         /// </summary>
-        private RelayCommand comfirmDeleteLocusCommand;
-        public RelayCommand ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new RelayCommand(
+        private AllwaysExecCommand comfirmDeleteLocusCommand;
+        public AllwaysExecCommand ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -105,8 +105,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения окна подтверждения удаления аллели
         /// </summary>
-        private RelayCommand comfirmDeleteAlleleCommand;
-        public RelayCommand ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new RelayCommand(
+        private AllwaysExecCommand comfirmDeleteAlleleCommand;
+        public AllwaysExecCommand ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -119,8 +119,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения окна подтверждения удаления профиля
         /// </summary>
-        private RelayCommand comfirmDeleteProfileCommand;
-        public RelayCommand ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new RelayCommand(
+        private AllwaysExecCommand comfirmDeleteProfileCommand;
+        public AllwaysExecCommand ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -130,11 +130,11 @@ namespace LiteGL.ViewModels
                 }
             }));
 
-        private RelayCommand comfirmDeleteSynonymCommand;
+        private AllwaysExecCommand comfirmDeleteSynonymCommand;
         /// <summary>
         /// Установка отображения окна подтверждения удаления синонима
         /// </summary>
-        public RelayCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new RelayCommand(
+        public AllwaysExecCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -207,8 +207,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private RelayCommand loadColorBoxCommand;
-        public RelayCommand LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new RelayCommand(
+        private AllwaysExecCommand loadColorBoxCommand;
+        public AllwaysExecCommand LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new AllwaysExecCommand(
             obj =>
             {
                 string name = obj as string;
@@ -251,8 +251,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private RelayCommand saveColorCommand;
-        public RelayCommand SaveColorCommand => saveColorCommand ?? (saveColorCommand = new RelayCommand(
+        private AllwaysExecCommand saveColorCommand;
+        public AllwaysExecCommand SaveColorCommand => saveColorCommand ?? (saveColorCommand = new AllwaysExecCommand(
             obj =>
             {
                 // Color
@@ -274,8 +274,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Восстанавливаются установки цветов из класса Common.Settings
         /// </summary>
-        private RelayCommand cancelColorCommand;
-        public RelayCommand CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new RelayCommand(
+        private AllwaysExecCommand cancelColorCommand;
+        public AllwaysExecCommand CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new AllwaysExecCommand(
             obj =>
             {
                 // Color
@@ -296,8 +296,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private RelayCommand restoreColorCommand;
-        public RelayCommand RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new RelayCommand(
+        private AllwaysExecCommand restoreColorCommand;
+        public AllwaysExecCommand RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (new MessageBoxVM
@@ -323,8 +323,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения профиля типа Control на основной форме
         /// </summary>
-        private RelayCommand _SetVisibleControlCommand;
-        public RelayCommand SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new RelayCommand(
+        private AllwaysExecCommand _SetVisibleControlCommand;
+        public AllwaysExecCommand SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -339,8 +339,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения профиля типа Expert на основной форме
         /// </summary>
-        private RelayCommand _SetVisibleExpertCommand;
-        public RelayCommand SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new RelayCommand(
+        private AllwaysExecCommand _SetVisibleExpertCommand;
+        public AllwaysExecCommand SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -355,8 +355,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения профиля типа Profile на основной форме
         /// </summary>
-        private RelayCommand _SetVisibleProfileCommand;
-        public RelayCommand SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _SetVisibleProfileCommand;
+        public AllwaysExecCommand SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -381,8 +381,8 @@ namespace LiteGL.ViewModels
         private Lang _CurrentLang;
         public Lang CurrentLang { get => _CurrentLang; set { _CurrentLang = value; OnPropertyChanged("CurrentLang"); } }
 
-        private RelayCommand _SetPminCommand;
-        public RelayCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new RelayCommand(
+        private AllwaysExecCommand _SetPminCommand;
+        public AllwaysExecCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -392,8 +392,8 @@ namespace LiteGL.ViewModels
                 }
             }));
 
-        private RelayCommand _SetLang;
-        public RelayCommand SetLang => _SetLang ?? (_SetLang = new RelayCommand(
+        private AllwaysExecCommand _SetLang;
+        public AllwaysExecCommand SetLang => _SetLang ?? (_SetLang = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is Lang lg)
@@ -408,8 +408,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения меню
         /// </summary>
-        private RelayCommand _SetShowMenuCommand;
-        public RelayCommand SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new RelayCommand(
+        private AllwaysExecCommand _SetShowMenuCommand;
+        public AllwaysExecCommand SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -422,8 +422,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения панели инструментов
         /// </summary>
-        private RelayCommand _SetShowToolBarCommand;
-        public RelayCommand SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new RelayCommand(
+        private AllwaysExecCommand _SetShowToolBarCommand;
+        public AllwaysExecCommand SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -436,8 +436,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения строки состояния
         /// </summary>
-        private RelayCommand _SetShowStatusBarCommand;
-        public RelayCommand SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new RelayCommand(
+        private AllwaysExecCommand _SetShowStatusBarCommand;
+        public AllwaysExecCommand SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -450,8 +450,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Отображение кнопок ToolBar
         /// </summary>
-        private RelayCommand _SetVisibleButtonCommand;
-        public RelayCommand SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new RelayCommand(
+        private AllwaysExecCommand _SetVisibleButtonCommand;
+        public AllwaysExecCommand SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is CheckBox cb)
@@ -517,8 +517,8 @@ namespace LiteGL.ViewModels
 
         #region Import/Export
 
-        private RelayCommand _ImportExpert;
-        public RelayCommand ImportExpert => _ImportExpert ?? (_ImportExpert = new RelayCommand(
+        private AllwaysExecCommand _ImportExpert;
+        public AllwaysExecCommand ImportExpert => _ImportExpert ?? (_ImportExpert = new AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -526,8 +526,8 @@ namespace LiteGL.ViewModels
 #endif
             }));
 
-        private RelayCommand _ExportExpert;
-        public RelayCommand ExportExpert => _ExportExpert ?? (_ExportExpert = new RelayCommand(
+        private AllwaysExecCommand _ExportExpert;
+        public AllwaysExecCommand ExportExpert => _ExportExpert ?? (_ExportExpert = new AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -535,8 +535,8 @@ namespace LiteGL.ViewModels
 #endif
             }));
 
-        private RelayCommand _ImportLocusLibrary;
-        public RelayCommand ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new RelayCommand(
+        private AllwaysExecCommand _ImportLocusLibrary;
+        public AllwaysExecCommand ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -544,8 +544,8 @@ namespace LiteGL.ViewModels
 #endif
             }));
 
-        private RelayCommand _ExportLocusLibrary;
-        public RelayCommand ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new RelayCommand(
+        private AllwaysExecCommand _ExportLocusLibrary;
+        public AllwaysExecCommand ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -591,8 +591,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Именяется пароль пользователя, время сокрытия от пользователя функционала администратора и длина пароля
         /// </summary>
-        private RelayCommand _SavePasswordAdminCommand;
-        public RelayCommand SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new RelayCommand(
+        private AllwaysExecCommand _SavePasswordAdminCommand;
+        public AllwaysExecCommand SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new AllwaysExecCommand(
             obj =>
             {
                 ScPswd.SaveAdminPswd(NewAdminPswd);
@@ -604,8 +604,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Сбрасывается пароль администратора и привязка к диску
         /// </summary>
-        private RelayCommand _ClearAdminCommand;
-        public RelayCommand ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new RelayCommand(
+        private AllwaysExecCommand _ClearAdminCommand;
+        public AllwaysExecCommand ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new AllwaysExecCommand(
             obj =>
             {
                 Mouse.OverrideCursor = Cursors.Wait;
@@ -623,8 +623,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вкладка с настройками для администратора закрывается
         /// </summary>
-        private RelayCommand _CloseAdminCommand;
-        public RelayCommand CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new RelayCommand(
+        private AllwaysExecCommand _CloseAdminCommand;
+        public AllwaysExecCommand CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new AllwaysExecCommand(
             obj =>
             {
                 SCHandler.Item.ActivateAdmin(false);
@@ -651,8 +651,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Копирование данных из другой базы данных
         /// </summary>
-        private RelayCommand _CopyDbCommand;
-        public RelayCommand CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new RelayCommand(
+        private AllwaysExecCommand _CopyDbCommand;
+        public AllwaysExecCommand CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new AllwaysExecCommand(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -683,8 +683,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
         /// </summary>
-        private RelayCommand _OpenLocusViewCommand;
-        public RelayCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new RelayCommand(
+        private AllwaysExecCommand _OpenLocusViewCommand;
+        public AllwaysExecCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new LocusVM());
@@ -742,8 +742,8 @@ namespace LiteGL.ViewModels
             }
         }
 
-        private RelayCommand _SetTimeElapsed;
-        public RelayCommand SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new RelayCommand(
+        private AllwaysExecCommand _SetTimeElapsed;
+        public AllwaysExecCommand SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is string elapsed)
@@ -764,8 +764,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Задается новый пароль для модератора
         /// </summary>
-        private RelayCommand _NewModeratorPswdCommand;
-        public RelayCommand SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new RelayCommand(
+        private AllwaysExecCommand _NewModeratorPswdCommand;
+        public AllwaysExecCommand SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new AllwaysExecCommand(
             obj =>
             {
                 ScPswd.SaveModeratorPswd(NewModeratorPswd);
@@ -775,8 +775,8 @@ namespace LiteGL.ViewModels
 
             }));
 
-        private RelayCommand _CheckModeratorCommand;
-        public RelayCommand CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new RelayCommand(
+        private AllwaysExecCommand _CheckModeratorCommand;
+        public AllwaysExecCommand CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new AllwaysExecCommand(
             obj =>
             {
                 PasswordBox ps = obj as PasswordBox;
@@ -795,8 +795,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывает диалог выбора файла для загрузки шаблона отчета
         /// </summary>
-        private RelayCommand _LoadReportCommand;
-        public RelayCommand LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new RelayCommand(
+        private AllwaysExecCommand _LoadReportCommand;
+        public AllwaysExecCommand LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new AllwaysExecCommand(
             obj =>
             {
                 string fileName;
@@ -936,8 +936,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Загружает документ шаблона для просмотра
         /// </summary>
-        private RelayCommand _ShowReportCommand;
-        public RelayCommand ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new RelayCommand(
+        private AllwaysExecCommand _ShowReportCommand;
+        public AllwaysExecCommand ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
@@ -1021,8 +1021,8 @@ namespace LiteGL.ViewModels
 
         #endregion
 
-        private RelayCommand _HelpCommand;
-        public RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new RelayCommand(
+        private AllwaysExecCommand _HelpCommand;
+        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is TabControl tc)

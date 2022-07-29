@@ -375,7 +375,6 @@
     <Compile Include="ViewModels\CognationVM.cs" />
     <Compile Include="ViewModels\ColorBoxDialogVM.cs" />
     <Compile Include="ViewModels\CompareVM.cs" />
-    <Compile Include="ViewModels\CustomDialogVM.cs" />
     <Compile Include="ViewModels\DialogBehavior.cs" />
     <Compile Include="ViewModels\GeneTableVM.cs" />
     <Compile Include="ViewModels\IDialogBoxPresenter.cs" />

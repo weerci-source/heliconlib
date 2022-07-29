@@ -16,26 +16,26 @@ namespace LIteGL.Core.Ordinary
 
         #region Common command
 
-        private static RelayCommand helpCommand;
+        private static AllwaysExecCommand<string> helpCommand;
         /// <summary>
         /// Displays help for the window whose name is passed as a command parameter
-        /// </summary>
-        public static RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
-        obj =>
+        /// </summary>        
+        public static AllwaysExecCommand<string> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<string>(
+        winName =>
         {
-            if (obj is string winName)
-                System.Windows.Forms.Help.ShowHelp(null, Common.HelpFile, System.Windows.Forms.HelpNavigator.Topic, winName);
+            System.Windows.Forms.Help.ShowHelp(null, Common.HelpFile, System.Windows.Forms.HelpNavigator.Topic, winName);
         }));
 
-        private static RelayCommand _UserMessagesShowCommand;
+        private static AllwaysExecCommand<object> _UserMessagesShowCommand;
         /// <summary>
         /// Displays list of error and message of application
         /// </summary>
-        public static RelayCommand UserMessagesShowCommand => _UserMessagesShowCommand ?? (_UserMessagesShowCommand = new RelayCommand(
-        obj =>
-        {
-            PlugWindow.Create(new MessageView()).ShowDialog();
-        }));
+        public static AllwaysExecCommand<object> UserMessagesShowCommand =>  _UserMessagesShowCommand ?? ( 
+            _UserMessagesShowCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                PlugWindow.Create(new MessageView()).ShowDialog();
+            }));
 
         #endregion
 

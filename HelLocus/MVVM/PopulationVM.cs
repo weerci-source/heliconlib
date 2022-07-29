@@ -33,8 +33,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Add new population
         /// </summary>
-        private RelayCommand _AddPopulationCommand;
-        public RelayCommand AddPopulationCommand => _AddPopulationCommand ?? (_AddPopulationCommand = new RelayCommand(
+        private AllwaysExecCommand _AddPopulationCommand;
+        public AllwaysExecCommand AddPopulationCommand => _AddPopulationCommand ?? (_AddPopulationCommand = new AllwaysExecCommand(
             obj =>
             {
                 CreateDialog(new PopulationDialogVM()
@@ -76,8 +76,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Edit population
         /// </summary>
-        private RelayCommand _EditPopulationCommand;
-        public RelayCommand EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new RelayCommand(
+        private AllwaysExecCommand _EditPopulationCommand;
+        public AllwaysExecCommand EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is Population population)
@@ -118,8 +118,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Delete population
         /// </summary>
-        private RelayCommand _DeletePopulationCommand;
-        public RelayCommand DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new RelayCommand(
+        private AllwaysExecCommand _DeletePopulationCommand;
+        public AllwaysExecCommand DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is IEnumerable<Population> popilations)

@@ -12,14 +12,15 @@ using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
+using core = LIteGL.Core;
 
 namespace LiteGL.ViewModels
 {
-    public class FrameProfileVM : CustomDialogVM
+    public class FrameProfileVM : BaseVM
     {
-        public FrameProfileVM(Profile profile, ObservableCollection<IDialogViewModel> dialogs)
+        public FrameProfileVM(Profile profile, BaseVM dialog)
         {
-            Dialogs = dialogs;
+            Dialog = dialog;
             Profile = profile;
         }
 
@@ -27,18 +28,18 @@ namespace LiteGL.ViewModels
 
         public bool IsExpertControl => Profile.TypeId == 1 || Profile.TypeId == 2;
 
-        public string HeaderListAllelies => $"{Common.Res.ProfileWindow_Alleles}    " + Profile.Locuses.GroupBy(g => g.Allelies.Count()).OrderBy(n=>n.Key)
+        public string HeaderListAllelies => $"{Common.Res.ProfileWindow_Alleles}    " + Profile.Locuses.GroupBy(g => g.Allelies.Count()).OrderBy(n => n.Key)
             .Select(g => $"{(g.Key == 0 ? "0" : Common.ToRoman(g.Key))}-{g.Count()}").Aggregate((n, next) => n + "; " + next);
-        
-        public string HeaderListLocuses => $"{Common.Res.MainWindow_Locuses}   {Profile.Locuses.Count()} ({Profile.Locuses.Where(n=>n.Allelies.Count() > 0).Count()})";
+
+        public string HeaderListLocuses => $"{Common.Res.MainWindow_Locuses}   {Profile.Locuses.Count()} ({Profile.Locuses.Where(n => n.Allelies.Count() > 0).Count()})";
 
         #region Command
 
         /// <summary>
         /// Загрузка профилией из файла
         /// </summary>
-        private RelayCommand _LoadProfileCommand;
-        public RelayCommand LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _LoadProfileCommand;
+        public AllwaysExecCommand<object> LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -48,9 +49,9 @@ namespace LiteGL.ViewModels
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(this.Dialog))
                 {
-                    this.Dialogs.Add(new ProfileFromFileVM(dlg.FileName)
+                    CreateDialog(new ProfileFromFileVM(dlg.FileName)
                     {
                         Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -89,34 +90,17 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда вызова прямой идентификации
         /// </summary>
-        private RelayCommand directIdentCommand;
-        public RelayCommand DirectIdentCommand => directIdentCommand ?? (directIdentCommand = new RelayCommand(
+        private AllwaysExecCommand<object> directIdentCommand;
+        public AllwaysExecCommand<object> DirectIdentCommand => directIdentCommand ?? (directIdentCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 // Проверка двух аллелей
                 if (Profile.Locuses.Any(n => n.Allelies.Count() > 2))
-                {
-                    new MessageBoxVM
-                    {
-                        Caption = Common.Res.MainWindow_Title,
-                        Message = Common.Res.DirectIdentity_Message,
-                        Buttons = MessageBoxButton.OK,
-                        Image = MessageBoxImage.Warning
-                    }.Show(this.Dialogs);
-                    return;
-                }
+                    core.Common.UserMessage.Send(Common.Res.DirectIdentity_Message, MessageBoxImage.Warning);
 
                 if (Profile.Locuses.SelectMany(n => n.Allelies).Count() == 0)
-                {
-                    new MessageBoxVM
-                    {
-                        Caption = Common.Res.MainWindow_Title,
-                        Message = Common.Res.ExceptionExistsAlleleForLocus,
-                        Buttons = MessageBoxButton.OK,
-                        Image = MessageBoxImage.Warning
-                    }.Show(this.Dialogs);
-                    return;
-                }
+                    core.Common.UserMessage.Send(Common.Res.ExceptionExistsAlleleForLocus, MessageBoxImage.Warning);
+
 
                 CognationPresenter.Build(Profile);
                 new ReportTemplates().RecognationToExcel(CognationPresenter.Presenter, CognationPresenter.Method);
@@ -126,33 +110,17 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда выгрузки прямого отчета в Word
         /// </summary>
-        private RelayCommand _DirectIdentToWordCommand;
-        public RelayCommand DirectIdentToWordCommand => _DirectIdentToWordCommand ?? (_DirectIdentToWordCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _DirectIdentToWordCommand;
+        public AllwaysExecCommand<object> DirectIdentToWordCommand => _DirectIdentToWordCommand ?? (_DirectIdentToWordCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 // Проверка двух аллелей
                 if (Profile.Locuses.Any(n => n.Allelies.Count() > 2))
-                {
-                    new MessageBoxVM
-                    {
-                        Caption = Common.Res.MainWindow_Title,
-                        Message = Common.Res.DirectIdentity_Message,
-                        Buttons = MessageBoxButton.OK,
-                        Image = MessageBoxImage.Warning
-                    }.Show(this.Dialogs);
-                    return;
-                }
+                    core.Common.UserMessage.Send(Common.Res.DirectIdentity_Message, MessageBoxImage.Warning);
+
                 if (Profile.Locuses.SelectMany(n => n.Allelies).Count() == 0)
-                {
-                    new MessageBoxVM
-                    {
-                        Caption = Common.Res.MainWindow_Title,
-                        Message = Common.Res.ExceptionExistsAlleleForLocus,
-                        Buttons = MessageBoxButton.OK,
-                        Image = MessageBoxImage.Warning
-                    }.Show(this.Dialogs);
-                    return;
-                }
+                    core.Common.UserMessage.Send(Common.Res.ExceptionExistsAlleleForLocus, MessageBoxImage.Warning);
+
 
                 CognationPresenter.Build(Profile);
                 new ReportTemplates().DirectIdentityToWord(CognationPresenter.Presenter);
@@ -161,14 +129,14 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Редактирование профиля
         /// </summary>
-        private RelayCommand _EditProfileCommand;
-        public RelayCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _EditProfileCommand;
+        public AllwaysExecCommand<object> EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 if (IsExpertControl)
                     return;
 
-                this.Dialogs.Add(new ProfileDialogVM(Profile, PROFILE_TYPE_WINDOW.fromFile, true)
+                CreateDialog(new ProfileDialogVM(Profile, PROFILE_TYPE_WINDOW.fromFile, true)
                 {
                     Caption = Common.Res.ProfileWindow_EditProfile,
                     IsEnabled = false,
@@ -201,14 +169,14 @@ namespace LiteGL.ViewModels
                 });
             }));
 
-        private RelayCommand _CopyProfileCommand;
-        public RelayCommand CopyProfileCommand => _CopyProfileCommand ?? (_CopyProfileCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _CopyProfileCommand;
+        public AllwaysExecCommand<object> CopyProfileCommand => _CopyProfileCommand ?? (_CopyProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 /*
                  Sidorov: CSF1PO - 10, 13; D3S1358 - 15.1, 17; D5S818 - 10,10; D7S820 - 7.3, 7.3; ... и т.д.
                  */
-                
+
                 bool isClearProfile = Profile.Locuses.Where(n => n.Allelies.Count() > 2).Count() == 0;
 
                 StringBuilder sb = new StringBuilder(Profile.Name + ": ");
@@ -225,7 +193,7 @@ namespace LiteGL.ViewModels
                         sb.Append($"{alleleName}, {alleleName}");
                     }
                     else
-                        sb.Append(item.Allelies.OrderBy(n=>n.Ord).Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"));
+                        sb.Append(item.Allelies.OrderBy(n => n.Ord).Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"));
                     sb.Append("; ");
                 }
                 sb.Length -= 2;
@@ -234,15 +202,15 @@ namespace LiteGL.ViewModels
                 var myEncoding = Encoding.Default;
                 var abyDataStr = myEncoding.GetBytes(sb.ToString());
                 Clipboard.SetDataObject(myEncoding.GetString(abyDataStr));
-                
+
                 new MessageBoxVM { Message = string.Format(Common.Res.ProfileWindow_ProfileCopied, sb.ToString()), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Information }.Show(Dialogs);
             }));
 
         /// <summary>
         /// Вызов справки
         /// </summary>
-        private RelayCommand _HelpCommand;
-        public RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _HelpCommand;
+        public AllwaysExecCommand<object> HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.ProfileWork);

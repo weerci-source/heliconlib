@@ -53,8 +53,8 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        private RelayCommand _ImportCommand;
-        public RelayCommand ImportCommand => _ImportCommand ?? (_ImportCommand = new RelayCommand(
+        private AllwaysExecCommand _ImportCommand;
+        public AllwaysExecCommand ImportCommand => _ImportCommand ?? (_ImportCommand = new AllwaysExecCommand(
     obj =>
     {
         var dlg = new OpenFileDialogVM
@@ -97,8 +97,8 @@ namespace LiteGL.ViewModels
     }));
 
 
-        private RelayCommand _ExportCommand;
-        public RelayCommand ExportCommand => _ExportCommand ?? (_ExportCommand = new RelayCommand(
+        private AllwaysExecCommand _ExportCommand;
+        public AllwaysExecCommand ExportCommand => _ExportCommand ?? (_ExportCommand = new AllwaysExecCommand(
             obj =>
             {
 
@@ -151,8 +151,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Загрузка профилией из файла
         /// </summary>
-        private RelayCommand _LoadProfileCommand;
-        public RelayCommand LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _LoadProfileCommand;
+        public AllwaysExecCommand LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -195,8 +195,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Добавление нового профиля
         /// </summary>
-        private RelayCommand _AddProfileCommand;
-        public RelayCommand AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _AddProfileCommand;
+        public AllwaysExecCommand AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new ProfileDialogVM
@@ -242,8 +242,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Редкатирование существующего профиля
         /// </summary>
-        private RelayCommand _EditProfileCommand;
-        public RelayCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _EditProfileCommand;
+        public AllwaysExecCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 this.Dialogs.Add(new ProfileDialogVM(ViewProfiles.CurrentItem as Profile)
@@ -302,8 +302,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление существующего локуса
         /// </summary>
-        private RelayCommand _DeleteProfileCommand;
-        public RelayCommand DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new RelayCommand(
+        private AllwaysExecCommand _DeleteProfileCommand;
+        public AllwaysExecCommand DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand(
             obj =>
             {
                 IList<Profile> profile = (obj as IList<Object>).Cast<Profile>().ToList();
@@ -328,8 +328,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме экспертов/контролей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand helpCommand;
+        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.WorkWithBase);
