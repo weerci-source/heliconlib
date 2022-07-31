@@ -185,7 +185,7 @@ namespace HelLocus
                         Mouse.OverrideCursor = Cursors.Arrow;
                         try
                         {
-                                // copying the object in case the method UpdateDb throws an exception
+                            // copying the object in case the method UpdateDb throws an exception
                             Locus copyLocus = locus.ShallowCopy;
                             EditLocusDialogVM editLocusForm = (EditLocusDialogVM)sender;
 
@@ -224,7 +224,7 @@ namespace HelLocus
                             locus.MinFreq = copyLocus.MinFreq;
                             locus.Population = copyLocus.Population;
 
-                                // Update view
+                            // Update view
                             ViewLocuses.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditLocusCommand" };
 
@@ -395,69 +395,66 @@ namespace HelLocus
         /// <summary>
         /// Edit locus
         /// </summary>
-        private ActionCommand<Locus> _EditAlleleCommand;
-        public ActionCommand<Locus> EditAlleleCommand => _EditAlleleCommand ?? (_EditAlleleCommand = new ActionCommand<Locus>(
-            obj =>
+        private ActionCommand<Allele> _EditAlleleCommand;
+        public ActionCommand<Allele> EditAlleleCommand => _EditAlleleCommand ?? (_EditAlleleCommand = new ActionCommand<Allele>(this,
+            allele =>
             {
-                if (obj is Allele allele)
+                CreateDialog(new AlleleDialogVM(allele)
                 {
-                    CreateDialog(new AlleleDialogVM(allele)
+                    Caption = PluggersRes.allele_edit,
+                    DialogType = DialogType.Modal,
+                    OnOk = (sender) =>
                     {
-                        Caption = PluggersRes.allele_edit,
-                        DialogType = DialogType.Modal,
-                        OnOk = (sender) =>
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                        try
                         {
-                            Mouse.OverrideCursor = Cursors.Arrow;
-                            try
-                            {
                                 // copying the object in case the method UpdateDb throws an exception
-                                Allele copyAllele = allele.ShallowCopy;
+                            Allele copyAllele = allele.ShallowCopy;
 
-                                copyAllele.Name = ((AlleleDialogVM)sender).Name;
-                                copyAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
+                            copyAllele.Name = ((AlleleDialogVM)sender).Name;
+                            copyAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
 
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
-                                allele.Name = copyAllele.Name;
-                                allele.Freq = copyAllele.Freq;
+                            allele.Name = copyAllele.Name;
+                            allele.Freq = copyAllele.Freq;
 
                                 // Update view
-                                ViewAllelies.Refresh();
-                                InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
+                            ViewAllelies.Refresh();
+                            InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
 
-                                LocusHandler.Item.EditAllele(copyAllele);
-                                SysMessage.Get.Start(new SysMessageInfo
-                                {
-                                    MessageType = LIteGL.Core.Observer.MessageType.EditAllele,
-                                    obj = allele,
-                                });
+                            LocusHandler.Item.EditAllele(copyAllele);
+                            SysMessage.Get.Start(new SysMessageInfo
+                            {
+                                MessageType = LIteGL.Core.Observer.MessageType.EditAllele,
+                                obj = allele,
+                            });
 #endif
-                                this.Close();
-                            }
-                            catch (Exception ex)
-                            {
-                                if (ex.Message.Contains("UNIQUE"))
-                                {
-                                    LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
-                                }
-                                else
-                                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                            }
-                            finally
-                            {
-                                Mouse.OverrideCursor = Cursors.Arrow;
-                            }
-
-                        },
-                        OnCancel = (sender) =>
-                        {
                             this.Close();
                         }
-                    });
-                }
+                        catch (Exception ex)
+                        {
+                            if (ex.Message.Contains("UNIQUE"))
+                            {
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                            }
+                            else
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        }
+                        finally
+                        {
+                            Mouse.OverrideCursor = Cursors.Arrow;
+                        }
 
-            }, obj => ViewAllelies.Count > 0));
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        this.Close();
+                    }
+                });
+
+            }, allele => ViewAllelies.Count > 0));
 
         /// <summary>
         /// Delete locuses

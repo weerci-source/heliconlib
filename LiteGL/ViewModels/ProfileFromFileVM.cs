@@ -87,8 +87,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранные профили становятся не выбранными и наоборот
         /// </summary>
-        private AllwaysExecCommand revertCommand;
-        public AllwaysExecCommand RevertCommand => revertCommand ?? (revertCommand = new AllwaysExecCommand(
+        private ActionCommand<object> revertCommand;
+        public ActionCommand<object> RevertCommand => revertCommand ?? (revertCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
@@ -99,8 +99,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех профилей устанавливает состояние checkbox в false
         /// </summary>
-        private AllwaysExecCommand deSelectAllCommand;
-        public AllwaysExecCommand DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new AllwaysExecCommand(
+        private ActionCommand<object> deSelectAllCommand;
+        public ActionCommand<object> DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = false);
@@ -112,8 +112,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех профилей устанавливает состояние checkbox в true
         /// </summary>
-        private AllwaysExecCommand selectAllCommand;
-        public AllwaysExecCommand SelectAllCommand => selectAllCommand ?? (selectAllCommand = new AllwaysExecCommand(
+        private ActionCommand<object> selectAllCommand;
+        public ActionCommand<object> SelectAllCommand => selectAllCommand ?? (selectAllCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = true);
@@ -125,8 +125,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Изменяет доступность кнопки OK на IsEnabled = true, если есть выбранные профили
         /// </summary>
-        private AllwaysExecCommand selectLocusCommand;
-        public AllwaysExecCommand SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> selectLocusCommand;
+        public AllwaysExecCommand<object> SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 IsEnabled = _Profiles.Any(n => n.IsChecked);
@@ -135,8 +135,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме загрузки профилей из файла
         /// </summary>
-        private AllwaysExecCommand helpCommand;
-        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile);

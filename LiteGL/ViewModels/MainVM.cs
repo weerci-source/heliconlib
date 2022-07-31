@@ -1,5 +1,4 @@
-﻿using LIteGL.Core.MVVM;
-using LiteGL.CommonSet;
+﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Frames;
@@ -7,8 +6,8 @@ using LiteGL.Handlers;
 using LiteGL.mdi;
 using LiteGL.Model;
 using LiteGL.Reports;
-using LiteGL.Research;
 using LiteGL.Search;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -19,6 +18,8 @@ using System.Windows.Data;
 using System.Windows.Forms;
 using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
+using core = LIteGL.Core;
+using LIteGL.Core.Ordinary;
 
 namespace LiteGL.ViewModels
 {
@@ -53,7 +54,6 @@ namespace LiteGL.ViewModels
 #else
         private string _Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
 #endif
-        public string Caption { get => _Caption; set { _Caption = value; OnPropertyChanged("Caption"); } }
 
         // Профили контролей и экпертов
         private readonly List<Profile> _Profiles = Fb.Profile.Load();
@@ -101,11 +101,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Unload profiles to excel cards
         /// </summary>
-        private AllwaysExecCommand _ExportToExcelCommand;
-        public AllwaysExecCommand ExportToExcelCommand => _ExportToExcelCommand ?? (_ExportToExcelCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ExportToExcelCommand;
+        public ActionCommand<object> ExportToExcelCommand =>
+            _ExportToExcelCommand ?? (_ExportToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
-                Dialogs.Add(new ProfileFromFile3VM(Project.Profiles.Cast<Profile>().ProfileOrder())
+                CreateDialog(new ProfileFromFile3VM(Project.Profiles.Cast<Profile>().ProfileOrder())
                 {
                     Caption = Common.Res.CardCreateIK,
 
@@ -123,21 +124,17 @@ namespace LiteGL.ViewModels
                                     Description = Common.Res.MainWindow_UnloadCardExcel,
                                 };
 
-                                if (dlg.Show(this.Dialogs))
+                                if (dlg.Show(Dialog))
                                 {
                                     MarkerReport.ToGeneMarkerExcel(dlg.SelectedPath,
                                         pvm.ProfilesIKL.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesDNA.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>());
                                     sender.Close();
-                                    new MessageBoxVM
-                                    {
-                                        Caption = Common.Res.MainWindow_Title,
-                                        Message = Common.Res.MainWindows_ExprotIsDone,
-                                        Buttons = MessageBoxButton.OK,
-                                        Image = MessageBoxImage.Information
-                                    }.Show(this.Dialogs);
-                                } else
+
+                                    core.Common.UserMessage.Send(Common.Res.MainWindows_ExprotIsDone, MessageBoxImage.Information);
+                                }
+                                else
                                     sender.Close();
                             }
                         }
@@ -151,17 +148,17 @@ namespace LiteGL.ViewModels
                         sender.Close();
                     }
                 });
-
             }, obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
         /// </summary>
-        private AllwaysExecCommand _ExportToFileCommand;
-        public AllwaysExecCommand ExportToFileCommand => _ExportToFileCommand ?? (_ExportToFileCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ExportToFileCommand;
+        public ActionCommand<object> ExportToFileCommand =>
+            _ExportToFileCommand ?? (_ExportToFileCommand = new ActionCommand<object>(this,
             obj =>
             {
-                Dialogs.Add(new ProfileFromFileVM(Project.Profiles.Cast<Profile>())
+                CreateDialog(new ProfileFromFileVM(Project.Profiles.Cast<Profile>())
                 {
                     Caption = Common.Res.CardExportToFile,
 
@@ -180,18 +177,15 @@ namespace LiteGL.ViewModels
                                     FileName = $"exp_{DateTime.Now:ddMMyyyy}.txt"
                                 };
 
-                                if (dlg.Show(this.Dialogs))
-                                { 
+                                if (dlg.Show(Dialog))
+                                {
                                     MarkerReport.ToGeneMarkerFile(pvm.Profiles.Where(n => n.IsChecked).Cast<Profile>().ToList(), dlg.FileName);
                                     sender.Close();
-                                    new MessageBoxVM
-                                    {
-                                        Caption = Common.Res.MainWindow_Title,
-                                        Message = Common.Res.MainWindows_ExprotIsDone,
-                                        Buttons = MessageBoxButton.OK,
-                                        Image = MessageBoxImage.Information
-                                    }.Show(this.Dialogs);
-                                } else
+
+                                    core.Common.UserMessage.Send(Common.Res.MainWindows_ExprotIsDone, MessageBoxImage.Information);
+
+                                }
+                                else
                                     sender.Close();
                             }
                         }
@@ -210,11 +204,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма исследования смеси
         /// </summary>
-        private AllwaysExecCommand _OpenBlendCommand;
-        public AllwaysExecCommand OpenBlendCommand => _OpenBlendCommand ?? (_OpenBlendCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _OpenBlendCommand;
+        public ActionCommand<object> OpenBlendCommand =>
+            _OpenBlendCommand ?? (_OpenBlendCommand = new ActionCommand<object>(this,
             obj =>
             {
-                new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                CreateDialog(new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 {
                     Caption = Common.Res.MainWindow_Mix,
 
@@ -222,17 +217,18 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(Dialogs);
+                });
             }, obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма исследования родства
         /// </summary>
-        private AllwaysExecCommand _OpenCognationVMCommand;
-        public AllwaysExecCommand OpenCognationVMCommand => _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _OpenCognationVMCommand;
+        public ActionCommand<object> OpenCognationVMCommand =>
+            _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new ActionCommand<object>(this,
             obj =>
             {
-                _ = new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                CreateDialog(new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 {
                     Caption = Common.Res.CognationWindow_Title,
 
@@ -240,17 +236,18 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(this.Dialogs);
+                });
             }, obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма таблицы генотипов
         /// </summary>
-        private AllwaysExecCommand _OpenGeneTableCommand;
-        public AllwaysExecCommand OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _OpenGeneTableCommand;
+        public ActionCommand<object> OpenGeneTableCommand =>
+            _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new ActionCommand<object>(this,
             obj =>
             {
-                new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
+                CreateDialog(new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
                 {
                     Caption = Common.Res.GeneTable_Title,
 
@@ -258,17 +255,18 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(this.Dialogs);
+                });
             }, obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма сравнения
         /// </summary>
-        private AllwaysExecCommand _OpenCompareCommand;
-        public AllwaysExecCommand OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _OpenCompareCommand;
+        public ActionCommand<object> OpenCompareCommand =>
+            _OpenCompareCommand ?? (_OpenCompareCommand = new ActionCommand<object>(this,
             obj =>
             {
-                this.Dialogs.Add(new CompareVM(false)
+                CreateDialog(new CompareVM(false)
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
@@ -278,18 +276,20 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
         /// </summary>
-        private AllwaysExecCommand _OpenLocusViewCommand;
-        public AllwaysExecCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _OpenLocusViewCommand;
+        public AllwaysExecCommand<object> OpenLocusViewCommand =>
+            _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new LocusVM());
+                CreateDialog(new LocusVM());
             }));
 
         /// <summary>
         /// Команда открывает форму настроек программы
         /// </summary>
-        private AllwaysExecCommand _ShowSettingsWindowCommand;
-        public AllwaysExecCommand ShowSettingsWindowCommand => _ShowSettingsWindowCommand ?? (_ShowSettingsWindowCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ShowSettingsWindowCommand;
+        public AllwaysExecCommand<object> ShowSettingsWindowCommand =>
+            _ShowSettingsWindowCommand ?? (_ShowSettingsWindowCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 SettingsVM svm = new SettingsVM();
@@ -297,24 +297,26 @@ namespace LiteGL.ViewModels
                 //Устанавливаем цвета из MegaCSetting
                 svm.CancelColorCommand.Execute(null);
 
-                this.Dialogs.Add(svm);
+                CreateDialog(svm);
             }));
 
         /// <summary>
         /// Открывается форма редактирования экспертов
         /// </summary>
-        private AllwaysExecCommand _ShowExpertWindowCommand;
-        public AllwaysExecCommand ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ShowExpertWindowCommand;
+        public AllwaysExecCommand<object> ShowExpertWindowCommand =>
+            _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new ProfileVM());
+                CreateDialog(new ProfileVM());
             }));
 
         /// <summary>
         /// Закрывается основное окно приложения
         /// </summary>
-        private AllwaysExecCommand _CloseMainWindowCommand;
-        public AllwaysExecCommand CloseMainWindowCommand => _CloseMainWindowCommand ?? (_CloseMainWindowCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _CloseMainWindowCommand;
+        public AllwaysExecCommand<object> CloseMainWindowCommand =>
+            _CloseMainWindowCommand ?? (_CloseMainWindowCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 App.Current.MainWindow.Close();
@@ -323,11 +325,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Показывается окно "О программе"
         /// </summary>  
-        private AllwaysExecCommand _OpenAboutBoxCommand;
-        public AllwaysExecCommand OpenAboutBoxCommand => _OpenAboutBoxCommand ?? (_OpenAboutBoxCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _OpenAboutBoxCommand;
+        public AllwaysExecCommand<object> OpenAboutBoxCommand =>
+            _OpenAboutBoxCommand ?? (_OpenAboutBoxCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new AboutVM());
+                CreateDialog(new AboutVM());
             }));
 
         #endregion
@@ -335,8 +338,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается окно mdi с локусами выбранного профиля эксперта/контроля
         /// </summary>
-        private AllwaysExecCommand _OpenProfileForm;
-        public AllwaysExecCommand OpenProfileForm => _OpenProfileForm ?? (_OpenProfileForm = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _OpenProfileForm;
+        public AllwaysExecCommand<object> OpenProfileForm => _OpenProfileForm ?? (_OpenProfileForm = new AllwaysExecCommand<object>(
             obj =>
             {
                 Profile profile = _CurrentExpertControl;
@@ -346,7 +349,7 @@ namespace LiteGL.ViewModels
                 _MdiContainer.Children.Add(new MdiChild()
                 {
                     Title = Common.Routing.TitleMdiForm(profile),
-                    Content = new FrameProfile(profile, Dialogs),
+                    Content = new FrameProfile(profile, Dialog),
                     Profile = profile
                 });
             }));
@@ -354,8 +357,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается окно mdi с локусами выбранного профиля
         /// </summary>
-        private AllwaysExecCommand _OpenProjectProfileForm;
-        public AllwaysExecCommand OpenProjectProfileForm => _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new AllwaysExecCommand(
+        private ActionCommand<object> _OpenProjectProfileForm;
+        public ActionCommand<object> OpenProjectProfileForm =>
+            _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new ActionCommand<object>(this,
             obj =>
             {
                 Profile profile = _CurrentProjectProfile;
@@ -366,7 +370,7 @@ namespace LiteGL.ViewModels
                 _MdiContainer.Children.Add(new MdiChild()
                 {
                     Title = profileName,
-                    Content = new FrameProfile(profile, Dialogs),
+                    Content = new FrameProfile(profile, Dialog),
                     Profile = profile
                 });
 
@@ -377,11 +381,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Добавление нового профиля
         /// </summary>
-        private AllwaysExecCommand _AddProfileCommand;
-        public AllwaysExecCommand AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddProfileCommand;
+        public AllwaysExecCommand<object> AddProfileCommand =>
+            _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new ProfileDialogVM(null, PROFILE_TYPE_WINDOW.handle)
+                CreateDialog(new ProfileDialogVM(null, PROFILE_TYPE_WINDOW.handle)
                 {
                     Caption = Common.Res.ProfileWindow_AddProfile,
                     IsEnabled = false,
@@ -407,7 +412,7 @@ namespace LiteGL.ViewModels
                                 ProjectProfileView.MoveCurrentTo(profile);
 
                                 if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
-                                    ComparerProfile.ShowMatchedProfile(Project.Profiles, this.Dialogs);
+                                    ComparerProfile.ShowMatchedProfile(Project.Profiles);
 
                             }
                             sender.Close();
@@ -428,11 +433,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Редкатирование существующего профиля
         /// </summary>
-        private AllwaysExecCommand _EditProfileCommand;
-        public AllwaysExecCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _EditProfileCommand;
+        public ActionCommand<object> EditProfileCommand =>
+            _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
             obj =>
             {
-                this.Dialogs.Add(new ProfileDialogVM(_CurrentProjectProfile, PROFILE_TYPE_WINDOW.fromFile)
+                CreateDialog(new ProfileDialogVM(_CurrentProjectProfile, PROFILE_TYPE_WINDOW.fromFile)
                 {
                     Caption = Common.Res.ProfileWindow_EditProfile,
                     IsEnabled = false,
@@ -468,26 +474,19 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление существующего профиля
         /// </summary>
-        private AllwaysExecCommand _DeleteProfileCommand;
-        public AllwaysExecCommand DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _DeleteProfileCommand;
+        public AllwaysExecCommand<object> DeleteProfileCommand =>
+            _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 IList<ComparerProfile> profile = (obj as IList<Object>).Cast<ComparerProfile>().ToList();
                 int curPos = ProjectProfileView.CurrentPosition;
 
-                if (Common.Settings.EnableConfirmProfileDelete)
-                {
-                    if (new MessageBoxVM
-                    {
-                        Caption = Common.Res.ProfileWindow_DeleteProfile,
-                        Message = profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                if (!Routine.Confirm(
+                    profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
-                        Buttons = MessageBoxButton.YesNo,
-                        Image = MessageBoxImage.Question
-                    }
-                        .Show(this.Dialogs) == MessageBoxResult.Yes)
-                        innerProfileDelete(profile);
-                }
+                    Common.Settings.EnableConfirmProfileDelete))
+                    return;
                 else
                     innerProfileDelete(profile);
 
@@ -508,8 +507,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Профили загружаются из файла
         /// </summary>
-        private AllwaysExecCommand loadProfileCommand;
-        public AllwaysExecCommand LoadProfileCommand => loadProfileCommand ?? (loadProfileCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> loadProfileCommand;
+        public AllwaysExecCommand<object> LoadProfileCommand =>
+            loadProfileCommand ?? (loadProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 OpenFileDialogVM dlg = new OpenFileDialogVM
@@ -519,9 +519,9 @@ namespace LiteGL.ViewModels
                     Multiselect = false
                 };
 
-                if (dlg.Show(Dialogs))
+                if (dlg.Show(Dialog))
                 {
-                    Dialogs.Add(new ProfileFromFileVM(dlg.FileName)
+                    CreateDialog(new ProfileFromFileVM(dlg.FileName)
                     {
                         Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -544,7 +544,7 @@ namespace LiteGL.ViewModels
                                 ProjectProfileView.Refresh();
 
                                 if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
-                                    ComparerProfile.ShowMatchedProfile(Project.Profiles, Dialogs);
+                                    ComparerProfile.ShowMatchedProfile(Project.Profiles);
 
                                 sender.Close();
 
@@ -566,8 +566,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда создания нового проекта
         /// </summary>
-        private AllwaysExecCommand newProjectCommand;
-        public AllwaysExecCommand NewProjectCommand => newProjectCommand ?? (newProjectCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> newProjectCommand;
+        public AllwaysExecCommand<object> NewProjectCommand =>
+            newProjectCommand ?? (newProjectCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 // Проверяем сохранность изменений проекта
@@ -593,22 +594,20 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда открытия формы сравнения для совпавших профилей
         /// </summary>
-        private AllwaysExecCommand _OpenEqualProfileCommand;
-        public AllwaysExecCommand OpenEqualProfileCommand => _OpenEqualProfileCommand ?? (_OpenEqualProfileCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<ComparerProfile> _OpenEqualProfileCommand;
+        public AllwaysExecCommand<ComparerProfile> OpenEqualProfileCommand =>
+            _OpenEqualProfileCommand ?? (_OpenEqualProfileCommand = new AllwaysExecCommand<ComparerProfile>(
+            cp =>
             {
-                if (obj is ComparerProfile cp)
+                List<Profile> list = new List<Profile>(cp.EqualPrifiles);
+                list.Insert(0, cp as Profile);
+                CompareVM compareVM = new CompareVM(false)
                 {
-                    List<Profile> list = new List<Profile>(cp.EqualPrifiles);
-                    list.Insert(0, cp as Profile);
-                    CompareVM compareVM = new CompareVM(false)
-                    {
-                        Caption = Common.Res.MainWindow_Compare,
-                        Profiles = new ObservableCollection<Profile>(list)
-                    };
-                    compareVM.SelectProfile(list);
-                    this.Dialogs.Add(compareVM);
-                }
+                    Caption = Common.Res.MainWindow_Compare,
+                    Profiles = new ObservableCollection<Profile>(list)
+                };
+                compareVM.SelectProfile(list);
+                CreateDialog(compareVM);
             }));
 
         #endregion
@@ -616,8 +615,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда загрузки проекта из файла
         /// </summary>
-        private AllwaysExecCommand loadProjectCommand;
-        public AllwaysExecCommand LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> loadProjectCommand;
+        public AllwaysExecCommand<object> LoadProjectCommand =>
+            loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -627,7 +627,7 @@ namespace LiteGL.ViewModels
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Dialog))
                 {
                     NewProjectCommand.Execute(null);
                     Project.LoadFromFile(dlg.FileName);
@@ -640,8 +640,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда сохранения проекта
         /// </summary>
-        private AllwaysExecCommand saveProjectCommand;
-        public AllwaysExecCommand SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new AllwaysExecCommand(
+        private ActionCommand<object> saveProjectCommand;
+        public ActionCommand<object> SaveProjectCommand =>
+            saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(this,
             obj =>
             {
                 saveProjectCommand.Tag = true;
@@ -653,7 +654,7 @@ namespace LiteGL.ViewModels
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Dialog))
                 {
 
                     Project.SaveToFile(dlg.FileName);
@@ -665,8 +666,9 @@ namespace LiteGL.ViewModels
             }, obj => Project.Count > 0 && Project.IsChanged));
 
 
-        private AllwaysExecCommand helpCommand;
-        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => 
+            helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 if (obj is string o && o == "about")
@@ -683,13 +685,17 @@ namespace LiteGL.ViewModels
         {
             if (Project.IsChanged)
             {
+                if (!Routine.Confirm())
+                {
+
+                }
                 MessageBoxResult dialogResult = new MessageBoxVM
                 {
                     Caption = Common.Res.MainWindow_SaveProject,
                     Message = Common.Res.MainWindow_SaveProjectDialog,
                     Buttons = MessageBoxButton.YesNoCancel,
                     Image = MessageBoxImage.Question
-                }.Show(this.Dialogs);
+                }.Show(Dialog);
 
                 switch (dialogResult)
                 {

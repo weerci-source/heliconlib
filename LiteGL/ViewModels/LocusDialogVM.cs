@@ -3,7 +3,7 @@ using System;
 
 namespace LiteGL.ViewModels
 {
-    public class LocusDialogVM : CustomDialogVM
+    public class LocusDialogVM : BaseVM
     {
         #region Properties
 

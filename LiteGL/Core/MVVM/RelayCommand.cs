@@ -38,6 +38,7 @@ namespace LIteGL.Core.MVVM
     public class ActionCommand<T> : ICommand, IDisposable
     {
         public event EventHandler CanExecuteChanged;
+        public object Tag { get; set; }
 
         private readonly Func<T, bool> _canExecute;
         private readonly Action<T> _execute;

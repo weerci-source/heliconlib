@@ -11,7 +11,7 @@ using System.Windows.Forms;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileFromFile3VM : CustomDialogVM
+    public class ProfileFromFile3VM : BaseVM
     {
         #region Constructor && Properties
 

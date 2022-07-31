@@ -17,7 +17,7 @@ using System.Windows.Media;
 
 namespace LiteGL.ViewModels
 {
-    public class SettingsVM : CustomDialogVM, IObserverLg<MessageInfo>, IDataErrorInfo
+    public class SettingsVM : BaseVM, IObserverLg<MessageInfo>, IDataErrorInfo
     {
         public SettingsVM()
         {

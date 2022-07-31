@@ -9,7 +9,7 @@ using System.Windows.Forms;
 
 namespace LiteGL.ViewModels
 {
-    public class GeneTableVM : CustomDialogVM
+    public class GeneTableVM : BaseVM
     {
         public GeneTableVM(IEnumerable<Profile> profiles, bool isModal = true) : base(isModal)
         {

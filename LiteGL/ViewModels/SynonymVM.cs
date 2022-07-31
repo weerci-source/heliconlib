@@ -16,7 +16,7 @@ using Cursors = System.Windows.Input.Cursors;
 
 namespace LiteGL.ViewModels
 {
-    public class SynonymVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class SynonymVM : BaseVM, IObserverLg<MessageInfo>
     {
         private readonly List<Synonym> _Synonyms = Fb.Locus.LoadSynonym();
 

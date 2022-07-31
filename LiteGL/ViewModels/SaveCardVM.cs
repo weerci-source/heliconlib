@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace LiteGL.ViewModels
 {
-    public class SaveCardVM : CustomDialogVM
+    public class SaveCardVM : BaseVM
     {
         private ObservableCollection<CheckedProfile> _ProfilesIKL;
         public ObservableCollection<CheckedProfile> ProfilesIKL

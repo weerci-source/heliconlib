@@ -14,7 +14,7 @@ using System.Windows.Input;
 
 namespace LiteGL.ViewModels
 {
-    public class SelectAlleleDialogVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class SelectAlleleDialogVM : BaseVM, IObserverLg<MessageInfo>
     {
 
         #region Constructor

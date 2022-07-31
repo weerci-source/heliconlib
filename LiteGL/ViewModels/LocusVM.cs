@@ -14,10 +14,12 @@ using System.Windows.Data;
 using System.Windows.Forms;
 using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
+using LIteGL.Core.Ordinary;
+using core = LIteGL.Core;
 
 namespace LiteGL.ViewModels
 {
-    public class LocusVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class LocusVM : BaseVM, IObserverLg<MessageInfo>
     {
         public LocusVM(bool isModal = true) : base(isModal)
         {
@@ -63,18 +65,20 @@ namespace LiteGL.ViewModels
 
         #region Commands
 
-        private AllwaysExecCommand _ToExcelCommand;
-        public AllwaysExecCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ToExcelCommand;
+        public AllwaysExecCommand<object> ToExcelCommand =>
+            _ToExcelCommand ?? (_ToExcelCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 new ReportTemplates().LocusToExcel(Locuses.LocusOrderEx());
             }));
 
-        private AllwaysExecCommand _ShowSynWindowsCommand;
-        public AllwaysExecCommand ShowSynWindowsCommand => _ShowSynWindowsCommand ?? (_ShowSynWindowsCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ShowSynWindowsCommand;
+        public AllwaysExecCommand<object> ShowSynWindowsCommand =>
+            _ShowSynWindowsCommand ?? (_ShowSynWindowsCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                new SynonymVM()
+                CreateDialog(new SynonymVM()
                 {
                     Caption = Common.Res.LocusWindow_Synonym,
 
@@ -82,15 +86,16 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(this.Dialogs);
+                });
             }));
 
         /// <summary>
         /// Локус перемещается вверх по списку
         /// </summary>
         /// <returns></returns>
-        private AllwaysExecCommand _UpLocusCommand;
-        public AllwaysExecCommand UpLocusCommand => _UpLocusCommand ?? (_UpLocusCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _UpLocusCommand;
+        public AllwaysExecCommand<object> UpLocusCommand =>
+            _UpLocusCommand ?? (_UpLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 Locus old = _CurrentLocus;
@@ -105,8 +110,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Локус перемещается вниз по списку
         /// </summary>
-        private AllwaysExecCommand _DownLocusCommand;
-        public AllwaysExecCommand DownLocusCommand => _DownLocusCommand ?? (_DownLocusCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _DownLocusCommand;
+        public AllwaysExecCommand<object> DownLocusCommand =>
+            _DownLocusCommand ?? (_DownLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 Locus old = _CurrentLocus;
@@ -121,11 +127,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Создание нового локуса
         /// </summary>
-        private AllwaysExecCommand _AddLocusCommand;
-        public AllwaysExecCommand AddLocusCommand => _AddLocusCommand ?? (_AddLocusCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddLocusCommand;
+        public AllwaysExecCommand<object> AddLocusCommand =>
+            _AddLocusCommand ?? (_AddLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new LocusDialogVM
+                CreateDialog(new LocusDialogVM
                 {
                     Caption = Common.Res.LocusWindow_LocusAdd,
                     AllowCalculate = true,
@@ -167,11 +174,12 @@ namespace LiteGL.ViewModels
         /// Редактируется существующий локус
         /// </summary>
         /// <returns>Команда редактирования нового локуса</returns>
-        private AllwaysExecCommand _EditLocusCommand;
-        public AllwaysExecCommand EditLocusCommand => _EditLocusCommand ?? (_EditLocusCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _EditLocusCommand;
+        public AllwaysExecCommand<object> EditLocusCommand =>
+            _EditLocusCommand ?? (_EditLocusCommand = new AllwaysExecCommand<object>(
                 obj =>
                 {
-                    this.Dialogs.Add(new LocusDialogVM
+                    CreateDialog(new LocusDialogVM
                     {
                         Caption = Common.Res.LocusWindow_LocusEdit,
                         LocusName = _CurrentLocus.Name,
@@ -217,36 +225,31 @@ namespace LiteGL.ViewModels
         /// Удаление существующего локса
         /// </summary>
         /// <returns>Комнда для удаления локуса</returns>
-        private AllwaysExecCommand deleteLocusCommand;
-        public AllwaysExecCommand DeleteLocusCommand => deleteLocusCommand ?? (deleteLocusCommand = new AllwaysExecCommand(
-                obj =>
+        private AllwaysExecCommand<List<Locus>> deleteLocusCommand;
+        public AllwaysExecCommand<List<Locus>> DeleteLocusCommand =>
+            deleteLocusCommand ?? (deleteLocusCommand = new AllwaysExecCommand<List<Locus>>(
+                locus =>
                 {
-                    IList<Locus> locus = (obj as IList<Object>).Cast<Locus>().ToList();
                     int curPos = ViewLocuses.CurrentPosition;
 
-                    if (Common.Settings.EnableConfirmLocusDelete)
-                    {
-                        if (new MessageBoxVM
-                        {
-                            Caption = Common.Res.LocusWindow_LocusDelete,
-                            Message = locus.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, locus.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                    if (!Routine.Confirm(
+                        locus.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, locus.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteLocus, locus[0].Name),
-                            Buttons = MessageBoxButton.YesNo,
-                            Image = MessageBoxImage.Question
-                        }
-                            .Show(this.Dialogs) == MessageBoxResult.Yes)
+                        Common.Settings.EnableConfirmLocusDelete))
+                    {
 #if TRIAL
-                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
-                            LocusHandler.Item.Delete(locus);
+                        core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning);
 #endif
+                        return;
                     }
                     else
+                    {
 #if TRIAL
-                        new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
-                        LocusHandler.Item.Delete(locus);
+                        core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning);
 #endif
+                        LocusHandler.Item.Delete(locus);
+                    }
+
                     Common.Routing.SetListPosition(curPos, ViewLocuses);
 
                 }));
@@ -254,11 +257,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// К выбранному локусу добавляется новая аллель
         /// </summary>
-        private AllwaysExecCommand _AddAlleleCommand;
-        public AllwaysExecCommand AddAlleleCommand => _AddAlleleCommand ?? (_AddAlleleCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddAlleleCommand;
+        public AllwaysExecCommand<object> AddAlleleCommand =>
+            _AddAlleleCommand ?? (_AddAlleleCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new AlleleDialogVM
+                CreateDialog(new AlleleDialogVM
                 {
                     Caption = Common.Res.LocusWindow_AlleleAdd,
                     IsEnabled = false,
@@ -276,7 +280,7 @@ namespace LiteGL.ViewModels
                             };
 
 #if TRIAL
-                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                            core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning)
 #else
                             LocusHandler.Item.AddAllele(allele);
 #endif
@@ -299,13 +303,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается форма редактирования аллеля выбранного локуса
         /// </summary>
-        private AllwaysExecCommand _EditAlleleCommand;
-        public AllwaysExecCommand EditAlleleCommand => _EditAlleleCommand ?? (_EditAlleleCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<Allele> _EditAlleleCommand;
+        public AllwaysExecCommand<Allele> EditAlleleCommand =>
+            _EditAlleleCommand ?? (_EditAlleleCommand = new AllwaysExecCommand<Allele>(
+            allele =>
             {
-                Allele allele = obj as Allele;
-
-                this.Dialogs.Add(new AlleleDialogVM
+                CreateDialog(new AlleleDialogVM
                 {
                     Caption = Common.Res.LocusWindow_AlleleEdit,
                     AlleleName = allele.Name,
@@ -321,7 +324,7 @@ namespace LiteGL.ViewModels
                             string name = avm.AlleleName.Replace(',', '.');
                             double freq = Convert.ToDouble(avm.AlleleFreq.Replace('.', ','));
 #if TRIAL
-                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                            core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning)                            
 #else
                             try
                             {
@@ -333,7 +336,7 @@ namespace LiteGL.ViewModels
                             {
                                 if (e.Message.Contains("Unknown allele"))
                                 {
-                                    new MessageBoxVM { Message = Common.Res.LocusWindow_UA_ChangeFreq, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                                    core.Common.UserMessage.Send(Common.Res.LocusWindow_UA_ChangeFreq, MessageBoxImage.Warning);
                                     avm.AlleleFreq = allele.Freq.ToString();
                                 }
                             }
@@ -355,42 +358,36 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранная аллель удаляется из выбранного локуса
         /// </summary>
-        private AllwaysExecCommand _DeleteAlleleCommand;
-        public AllwaysExecCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<List<Allele>> _DeleteAlleleCommand;
+        public AllwaysExecCommand<List<Allele>> DeleteAlleleCommand =>
+            _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new AllwaysExecCommand<List<Allele>>(
+            allele =>
             {
-                IList<Allele> allele = (obj as IList<Object>).Cast<Allele>().ToList();
-
-                if (Common.Settings.EnableConfirmAlleleDelete)
-                {
-                    if (new MessageBoxVM
-                    {
-                        Caption = Common.Res.LocusWindow_AlleleDelete,
-                        Message = allele.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, allele.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                if (!Routine.Confirm(
+                    allele.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, allele.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteAllele, allele[0].Name),
-                        Buttons = MessageBoxButton.YesNo,
-                        Image = MessageBoxImage.Question
-                    }
-                        .Show(this.Dialogs) == MessageBoxResult.Yes)
+                        Common.Settings.EnableConfirmAlleleDelete
+                    ))
+                {
 #if TRIAL
-                        new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
-                        LocusHandler.Item.DeleteAllele(allele);
+                    core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning)   
 #endif
+                    return;
                 }
                 else
+                {
 #if TRIAL
-                    new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
-                    LocusHandler.Item.DeleteAllele(allele);
+                    core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning)   
 #endif
+                    LocusHandler.Item.DeleteAllele(allele);
+                }
             }));
 
         /// <summary>
         /// Вызов справки
         /// </summary>
-        private AllwaysExecCommand _HelpCommand;
-        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _HelpCommand;
+        public AllwaysExecCommand<object> HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Locus);

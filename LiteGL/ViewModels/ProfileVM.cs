@@ -18,7 +18,7 @@ using WarningException = LiteGL.CommonSet.WarningException;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class ProfileVM : BaseVM, IObserverLg<MessageInfo>
     {
 
         public ProfileVM(bool isModal = true) : base(isModal)
