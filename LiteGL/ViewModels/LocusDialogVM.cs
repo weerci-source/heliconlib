@@ -71,8 +71,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Задает возможность для локуса участововать в расчетах
         /// </summary>
-        private AllwaysExecCommand allowCalculateCommand;
-        public AllwaysExecCommand AllowCalculateCommand => allowCalculateCommand ?? (allowCalculateCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> allowCalculateCommand;
+        public AllwaysExecCommand<object> AllowCalculateCommand => 
+            allowCalculateCommand ?? (allowCalculateCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 AllowCalculate = (bool)obj;

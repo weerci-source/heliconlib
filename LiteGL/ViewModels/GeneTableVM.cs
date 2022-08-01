@@ -35,8 +35,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Составление отчета и вывод его в Excel
         /// </summary>
-        private AllwaysExecCommand _ToExcelCommand;
-        public AllwaysExecCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ToExcelCommand;
+        public ActionCommand<object> ToExcelCommand => 
+            _ToExcelCommand ?? (_ToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().GeneTableToExcel(_CheckedList.ToArray());
@@ -46,8 +47,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Составление отчета и вывод его в Excel
         /// </summary>
-        private AllwaysExecCommand _ToWordCommand;
-        public AllwaysExecCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ToWordCommand;
+        public ActionCommand<object> ToWordCommand => 
+            _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().GeneTableToWord(_CheckedList.ToArray());
@@ -57,12 +59,11 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Проверка возможности вывода данных в отчет
         /// </summary>
-        private AllwaysExecCommand _CheckItemCommand;
-        public AllwaysExecCommand CheckItemCommand => _CheckItemCommand ?? (_CheckItemCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<CheckedProfile> _CheckItemCommand;
+        public AllwaysExecCommand<CheckedProfile> CheckItemCommand => 
+            _CheckItemCommand ?? (_CheckItemCommand = new AllwaysExecCommand<CheckedProfile>(
+            cp =>
             {
-                CheckedProfile cp = (CheckedProfile)obj;
-
                 if (cp.IsChecked)
                     _CheckedList.Add(cp);
                 else
@@ -74,8 +75,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех генотипов устнавливает состояние выбран
         /// </summary>
-        private AllwaysExecCommand _CheckAllCommand;
-        public AllwaysExecCommand CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _CheckAllCommand;
+        public ActionCommand<object> CheckAllCommand => 
+            _CheckAllCommand ?? (_CheckAllCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = true);
@@ -86,8 +88,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех генотипов устанавливает состояние checkbox в false
         /// </summary>
-        private AllwaysExecCommand _UncheckAllCommand;
-        public AllwaysExecCommand UncheckAllCommand => _UncheckAllCommand ?? (_UncheckAllCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _UncheckAllCommand;
+        public ActionCommand<object> UncheckAllCommand => 
+            _UncheckAllCommand ?? (_UncheckAllCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = false);
@@ -99,18 +102,21 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранные генотипы становятся не выбранными и наоборот
         /// </summary>
-        private AllwaysExecCommand _ReverseCommand;
-        public AllwaysExecCommand ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ReverseCommand;
+        public ActionCommand<object> ReverseCommand => 
+            _ReverseCommand ?? (_ReverseCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
                 IsEnabled = Profiles.Any(n => n.IsChecked);
-            }, obj => Profiles.Count() > 0
+            }, 
+            obj => Profiles.Count() > 0
             ));
 
 
-        private AllwaysExecCommand _HelpCommand;
-        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _HelpCommand;
+        public AllwaysExecCommand<object> HelpCommand => 
+            _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Gen);

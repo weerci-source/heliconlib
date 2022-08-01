@@ -667,7 +667,7 @@ namespace LiteGL.ViewModels
 
 
         private AllwaysExecCommand<object> helpCommand;
-        public AllwaysExecCommand<object> HelpCommand => 
+        public AllwaysExecCommand<object> HelpCommand =>
             helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
@@ -683,34 +683,14 @@ namespace LiteGL.ViewModels
         #region Helper
         public bool CancelCloseProject()
         {
-            if (Project.IsChanged)
+            if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged))
             {
-                if (!Routine.Confirm())
-                {
-
-                }
-                MessageBoxResult dialogResult = new MessageBoxVM
-                {
-                    Caption = Common.Res.MainWindow_SaveProject,
-                    Message = Common.Res.MainWindow_SaveProjectDialog,
-                    Buttons = MessageBoxButton.YesNoCancel,
-                    Image = MessageBoxImage.Question
-                }.Show(Dialog);
-
-                switch (dialogResult)
-                {
-                    case MessageBoxResult.OK:
-                    case MessageBoxResult.Yes:
-                        AllwaysExecCommand rc = SaveProjectCommand;
-                        rc.Execute(null);
-                        return (bool)rc.Tag;
-                    case MessageBoxResult.Cancel:
-                        return true;
-                    default:
-                        break;
-                }
+                ActionCommand<object> rc = SaveProjectCommand;
+                SaveProjectCommand.Execute(null);
+                return (bool)rc.Tag;
             }
-            return false;
+            else
+                return true;
         }
 
         #endregion
@@ -981,7 +961,7 @@ namespace LiteGL.ViewModels
         private void editProfileFromFile(MessageInfo value)
         {
             if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
-                ComparerProfile.ShowMatchedProfile(Project.Profiles, this.Dialogs);
+                ComparerProfile.ShowMatchedProfile(Project.Profiles);
             ProjectProfileView.Refresh();
         }
         private void changeVisibleProfilies()

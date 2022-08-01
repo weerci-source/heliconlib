@@ -14,6 +14,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using core = LIteGL.Core;
 
 namespace LiteGL.CommonSet
 {
@@ -113,19 +114,19 @@ namespace LiteGL.CommonSet
         /// Проверяется возможность сохранения профиля в базе данных
         /// </summary>
         /// <returns>True, если профиль может быть сохранен</returns>
-        public bool AbilitySave(Profile profile, ObservableCollection<IDialogViewModel> dialogs)
+        public bool AbilitySave(Profile profile)
         {
             var list = profile.Locuses.Where(n => n.Id == 0);
             if (list.Count() > 0)
             {
-                MessageWrongLocus(profile, dialogs, list);
+                MessageWrongLocus(profile, list);
                 return false;
             }
 
             var locuses = profile.Locuses.Where(n=>n.Allelies.Count() == 0);
             if (locuses.Count() > 0)
             {
-                MessageEmptyLocuses(profile, dialogs, locuses);
+                MessageEmptyLocuses(profile, locuses);
                 return false;
             }
 
@@ -253,17 +254,19 @@ namespace LiteGL.CommonSet
             StringBuilder sb = new StringBuilder($"{Common.Res.ExceptionExistsAlleleForLocus}\r\n");
             foreach (Locus item in locuses)
                 sb.Append($"{Common.Res.MessageLocuses} {item.Name} {Common.Res.MessageAllelies} \r\n");
-            new MessageBoxVM { Message = sb.ToString(), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(dialogs);
+
+            core.Common.UserMessage.Send(sb.ToString(), MessageBoxImage.Warning);
         }
 
-        public void MessageWrongLocus(Profile profile, ObservableCollection<IDialogViewModel> dialogs, IEnumerable<Locus> locuses)
+        public void MessageWrongLocus(Profile profile, IEnumerable<Locus> locuses)
         {
             StringBuilder sb = new StringBuilder($"{Common.Res.WrongLocusError} {profile.Name}\r\n");
             foreach (Locus item in locuses)
                 sb.Append($"{Common.Res.MessageLocuses} {item.Name} {Common.Res.MessageAllelies} " +
                     $"{ item.Allelies.Where(n => n.Id == 0).Select(n => n.Name).Aggregate(String.Empty, (n, next) => n == String.Empty ? next : n + ", " + next)} " +
                     $"\r\n");
-            new MessageBoxVM { Message = sb.ToString(), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(dialogs);
+
+            core.Common.UserMessage.Send(sb.ToString(), MessageBoxImage.Warning);
         }
 
         public void MessageShow(string title, string message, MessageBoxImage image, ObservableCollection<IDialogViewModel> dialogs)
