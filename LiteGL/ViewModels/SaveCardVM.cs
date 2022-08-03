@@ -45,91 +45,84 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех карточек устнавливает состояние выбран
         /// </summary>
-        private AllwaysExecCommand _CheckAllCommand;
-        public AllwaysExecCommand CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> _CheckAllCommand;
+        public AllwaysExecCommand<string> CheckAllCommand => _CheckAllCommand ?? (_CheckAllCommand = new AllwaysExecCommand<string>(
+            s =>
             {
-                if (obj is string s)
+                switch (s)
                 {
-                    switch (s)
-                    {
-                        case "ikl":
-                            ProfilesIKL.ToList().ForEach(n => n.IsChecked = true);
-                            break;
-                        case "ik2":
-                            ProfilesIK2.ToList().ForEach(n => n.IsChecked = true);
-                            break;
-                        case "dnk":
-                            ProfilesDNK.ToList().ForEach(n => n.IsChecked = true);
-                            break;
-                    }
-                    IsEnabled = true;
+                    case "ikl":
+                        ProfilesIKL.ToList().ForEach(n => n.IsChecked = true);
+                        break;
+                    case "ik2":
+                        ProfilesIK2.ToList().ForEach(n => n.IsChecked = true);
+                        break;
+                    case "dnk":
+                        ProfilesDNK.ToList().ForEach(n => n.IsChecked = true);
+                        break;
                 }
+                IsEnabled = true;
+
             }
         ));
 
         /// <summary>
         /// Для всех карточек устанавливает состояние checkbox в false
         /// </summary>
-        private AllwaysExecCommand _UncheckAllCommand;
-        public AllwaysExecCommand UncheckAllCommand => _UncheckAllCommand ?? (_UncheckAllCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> _UncheckAllCommand;
+        public AllwaysExecCommand<string> UncheckAllCommand =>
+            _UncheckAllCommand ?? (_UncheckAllCommand = new AllwaysExecCommand<string>(
+            s =>
             {
-                if (obj is string s)
+                switch (s)
                 {
-                    switch (s)
-                    {
-                        case "ikl":
-                            ProfilesIKL.ToList().ForEach(n => n.IsChecked = false);
-                            break;
-                        case "ik2":
-                            ProfilesIK2.ToList().ForEach(n => n.IsChecked = false);
-                            break;
-                        case "dnk":
-                            ProfilesDNK.ToList().ForEach(n => n.IsChecked = false);
-                            break;
-                    }
-                    IsEnabled = CheckSelectedProfile();
+                    case "ikl":
+                        ProfilesIKL.ToList().ForEach(n => n.IsChecked = false);
+                        break;
+                    case "ik2":
+                        ProfilesIK2.ToList().ForEach(n => n.IsChecked = false);
+                        break;
+                    case "dnk":
+                        ProfilesDNK.ToList().ForEach(n => n.IsChecked = false);
+                        break;
                 }
+                IsEnabled = CheckSelectedProfile();
             }
         ));
 
         /// <summary>
         /// Выбранные карточки становятся не выбранными и наоборот
         /// </summary>
-        private AllwaysExecCommand _ReverseCommand;
-        public AllwaysExecCommand ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> _ReverseCommand;
+        public AllwaysExecCommand<string> ReverseCommand => _ReverseCommand ?? (_ReverseCommand = new AllwaysExecCommand<string>(
+            s =>
             {
-                if (obj is string s)
+
+                switch (s)
                 {
-                    switch (s)
-                    {
-                        case "ikl":
-                            ProfilesIKL.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
-                            break;
-                        case "ik2":
-                            ProfilesIK2.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
-                            break;
-                        case "dnk":
-                            ProfilesDNK.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
-                            break;
-                    }
-                    IsEnabled = CheckSelectedProfile();
+                    case "ikl":
+                        ProfilesIKL.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+                        break;
+                    case "ik2":
+                        ProfilesIK2.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+                        break;
+                    case "dnk":
+                        ProfilesDNK.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+                        break;
                 }
+                IsEnabled = CheckSelectedProfile();
+
             }));
 
         /// <summary>
         /// Обработка выбора (снятия выбора) одного из профилей
         /// </summary>
-        private AllwaysExecCommand _CheckProfileCommand;
-        public AllwaysExecCommand CheckProfileCommand => _CheckProfileCommand ?? (_CheckProfileCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> _CheckProfileCommand;
+        public AllwaysExecCommand<bool> CheckProfileCommand => _CheckProfileCommand ?? (_CheckProfileCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    IsEnabled = isChecked || CheckSelectedProfile();
-                }
+                IsEnabled = isChecked || CheckSelectedProfile();
+
             }
          ));
 

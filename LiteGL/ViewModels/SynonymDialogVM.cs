@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Linq;

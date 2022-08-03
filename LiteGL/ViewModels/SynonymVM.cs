@@ -13,6 +13,7 @@ using System.Windows.Data;
 using System.Windows.Forms;
 using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
+using LIteGL.Core.Ordinary;
 
 namespace LiteGL.ViewModels
 {
@@ -34,17 +35,17 @@ namespace LiteGL.ViewModels
         public bool IsEnabled { get; private set; }
 
         public Synonym CurrentSynonym => _SynonymView.CurrentItem as Synonym;
-        
+
         #region Commands
 
         /// <summary>
         /// Команда создания нового профиля
         /// </summary>
-        private AllwaysExecCommand _AddSynonymCommand;
-        public AllwaysExecCommand AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddSynonymCommand;
+        public AllwaysExecCommand<object> AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                new SynonymDialogVM()
+                CreateDialog(new SynonymDialogVM()
                 {
                     Caption = Common.Res.LocusWindow_Synonym,
 
@@ -73,17 +74,17 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(this.Dialogs);
+                });
             }));
 
         /// <summary>
         /// Команда редактирования профиля
         /// </summary>
-        private AllwaysExecCommand _EditSynonymCommand;
-        public AllwaysExecCommand EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _EditSynonymCommand;
+        public ActionCommand<object> EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new ActionCommand<object>(this,
             obj =>
             {
-                new SynonymDialogVM(new Synonym(CurrentSynonym))
+                CreateDialog(new SynonymDialogVM(new Synonym(CurrentSynonym))
                 {
                     Caption = Common.Res.LocusWindow_Synonym,
 
@@ -113,44 +114,37 @@ namespace LiteGL.ViewModels
                     {
                         sender.Close();
                     }
-                }.Show(this.Dialogs);
-            }, obj => CurrentSynonym != null));
+                });
+            },
+            obj => CurrentSynonym != null));
 
         /// <summary>
         /// Команда удаления профиля
         /// </summary>
-        private AllwaysExecCommand _DeleteSynonymCommand;
-        public AllwaysExecCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new AllwaysExecCommand(
-            obj =>
+        private ActionCommand<List<Synonym>> _DeleteSynonymCommand;
+        public ActionCommand<List<Synonym>> DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new ActionCommand<List<Synonym>>(this,
+            synonym =>
             {
-                IList<Synonym> synonym = (obj as IList<Object>).Cast<Synonym>().ToList();
                 int curPos = SynonymView.CurrentPosition;
 
-                if (Common.Settings.EnableConfirmSynonymDelete)
-                {
-                    if (new MessageBoxVM
-                    {
-                        Caption = Common.Res.LocusWindow_SynonymDelete,
-                        Message = synonym.Count > 1 ? String.Format(Common.Res.MessageDeleteSynonyms, synonym.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                if (!Routine.Confirm(
+                    synonym.Count > 1 ? String.Format(Common.Res.MessageDeleteSynonyms, synonym.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteSynonym, synonym[0].Name),
-                        Buttons = MessageBoxButton.YesNo,
-                        Image = MessageBoxImage.Question
-                    }
-                        .Show(this.Dialogs) == MessageBoxResult.Yes)
-                        LocusHandler.Item.DeleteSynonym(synonym);
-                }
+                    Common.Settings.EnableConfirmSynonymDelete))
+                    return;
                 else
                     LocusHandler.Item.DeleteSynonym(synonym);
 
                 Common.Routing.SetListPosition(curPos, SynonymView);
 
-            }, obj => CurrentSynonym != null));
+            },
+            obj => CurrentSynonym != null));
 
-        private AllwaysExecCommand _HelpCommand;
-        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _HelpCommand;
+        public AllwaysExecCommand<object> HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Synonym);
+                Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Synonym);
             }));
 
         #endregion

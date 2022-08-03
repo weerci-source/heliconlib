@@ -203,7 +203,7 @@ namespace LiteGL.ViewModels
                 var abyDataStr = myEncoding.GetBytes(sb.ToString());
                 Clipboard.SetDataObject(myEncoding.GetString(abyDataStr));
 
-                new MessageBoxVM { Message = string.Format(Common.Res.ProfileWindow_ProfileCopied, sb.ToString()), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Information }.Show(Dialogs);
+                new MessageBoxVM { Message = string.Format(Common.Res.ProfileWindow_ProfileCopied, sb.ToString()), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Information }.Show(Dialog);
             }));
 
         /// <summary>

@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using LiteGL.ViewModels;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -88,7 +89,7 @@ namespace LiteGL.View
             if (sender is CheckBox cb && DataContext is ProfileDialogVM pvm && cb.Tag is CheckedLocus locus)
             {
                 if (Common.Routing.MessageConfirm(Common.Settings.EnableConfirmLocusAllDelete, Common.Res.LocusWindow_LocusDelete,
-                        String.Format(Common.Res.MessageDeleteLocus, locus.Name), Common.Routing.Dialogs(App.Current.MainWindow)))
+                        String.Format(Common.Res.MessageDeleteLocus, locus.Name), (BaseVM)DataContext))
                 {
                     pvm.SelectLocusCommand.Execute(cb.Tag);
 
@@ -156,7 +157,7 @@ namespace LiteGL.View
                 ch.IsChecked = false;
             else if (lvAlleles.Items.CurrentItem is Locus l && DataContext is ProfileDialogVM pvm &&
                         Common.Routing.MessageConfirm(Common.Settings.EnableConfirmLocusAllDelete, Common.Res.LocusWindow_LocusDelete,
-                        String.Format(Common.Res.MessageDeleteLocus, l.Name), Common.Routing.Dialogs(App.Current.MainWindow))
+                        String.Format(Common.Res.MessageDeleteLocus, l.Name), (BaseVM)DataContext)
 )               pvm.DeleteUnexistLocus.Execute(l);
         }
 

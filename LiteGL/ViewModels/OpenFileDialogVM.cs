@@ -22,11 +22,8 @@ namespace LiteGL.ViewModels
 
         public bool Show(BaseVM dialog)
         {
-            if (dialog == null)
-                return false;
-
-            dialog = this;
-            return this.Result;
+            Dialog = dialog;
+            return Result;
         }
     }
 }

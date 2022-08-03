@@ -11,6 +11,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using LIteGL.Core.Ordinary;
 
 namespace LiteGL.ViewModels
 {
@@ -94,18 +95,18 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме выбора аллелей
         /// </summary>
-        private AllwaysExecCommand helpCommand;
-        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SelectAllele);
             }));
 
-        private AllwaysExecCommand _AddTempAllele;
-        public AllwaysExecCommand AddTempAllele => _AddTempAllele ?? (_AddTempAllele = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddTempAllele;
+        public AllwaysExecCommand<object> AddTempAllele => _AddTempAllele ?? (_AddTempAllele = new AllwaysExecCommand<object>(
             obj =>
             {
-                Dialogs.Add(new AlleleDialogVM
+                CreateDialog(new AlleleDialogVM
                 {
                     Caption = Common.Res.LocusWindow_AlleleAdd,
                     IsEnabled = false,
@@ -139,13 +140,11 @@ namespace LiteGL.ViewModels
                 });
             }));
 
-        private AllwaysExecCommand _EditTempAllele;
-        public AllwaysExecCommand EditTempAllele => _EditTempAllele ?? (_EditTempAllele = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<CheckedAllele> _EditTempAllele;
+        public AllwaysExecCommand<CheckedAllele> EditTempAllele => _EditTempAllele ?? (_EditTempAllele = new AllwaysExecCommand<CheckedAllele>(
+            allele =>
             {
-                CheckedAllele allele = obj as CheckedAllele;
-
-                this.Dialogs.Add(new AlleleDialogVM
+                CreateDialog(new AlleleDialogVM
                 {
                     Caption = Common.Res.LocusWindow_AlleleEdit,
                     AlleleName = allele.Name,
@@ -186,31 +185,20 @@ namespace LiteGL.ViewModels
                 });
             }));
 
-        private AllwaysExecCommand _DeleteTempAllele;
-        public AllwaysExecCommand DeleteTempAllele => _DeleteTempAllele ?? (_DeleteTempAllele = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<List<Allele>> _DeleteTempAllele;
+        public AllwaysExecCommand<List<Allele>> DeleteTempAllele => _DeleteTempAllele ?? (_DeleteTempAllele = new AllwaysExecCommand<List<Allele>>(
+            allele =>
             {
-                IList<Allele> allele = (obj as IList<Object>).Cast<Allele>().ToList();
                 LocusHandler.Item.DeleteTempAllele(allele);
             }));
 
-        private AllwaysExecCommand _DeleteAllTempAllele;
-        public AllwaysExecCommand DeleteAllTempAllele => _DeleteAllTempAllele ?? (_DeleteAllTempAllele = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _DeleteAllTempAllele;
+        public AllwaysExecCommand<object> DeleteAllTempAllele => _DeleteAllTempAllele ?? (_DeleteAllTempAllele = new AllwaysExecCommand<object>(
             obj =>
             {
-                if (Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed)
-                {
-                    if (new MessageBoxVM
-                    {
-                        Caption = Common.Res.LocusWindow_AlleleDelete,
-                        Message = Common.Res.SettingsWindows_DeleteAllTempAllele,
-                        Buttons = MessageBoxButton.YesNo,
-                        Image = MessageBoxImage.Question
-                    }
-                        .Show(this.Dialogs) == MessageBoxResult.Yes)
-                        LocusHandler.Item.DeleteAllTempAllele();
 
-                }
+                if (!Routine.Confirm(Common.Res.SettingsWindows_DeleteAllTempAllele, Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed))
+                    return;
                 else
                     LocusHandler.Item.DeleteAllTempAllele();
 

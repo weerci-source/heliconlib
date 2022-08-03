@@ -1,16 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using LIteGL.Core.MVVM;
+using System.Collections.Generic;
 using System.Windows;
 
 namespace LiteGL.ViewModels
 {
-    public class MessageBoxVM : IDialogViewModel
+    public class MessageBoxVM : BaseVM, IDialogViewModel
     {
-        private string _Caption = "";
-        public string Caption
-        {
-            get { return _Caption; }
-            set { _Caption = value; }
-        }
 
         private string _Message = "";
         public string Message
@@ -46,10 +41,10 @@ namespace LiteGL.ViewModels
             this.Caption = caption;
         }
 
-        public MessageBoxResult Show(IList<IDialogViewModel> collection)
+        public MessageBoxResult Show(BaseVM dialog)
         {
-            collection.Add(this);
-            return this.Result;
+            Dialog = dialog;
+            return Result;
         }
 
     }

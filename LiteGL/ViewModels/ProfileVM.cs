@@ -324,8 +324,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме экспертов/контролей
         /// </summary>
-        private AllwaysExecCommand helpCommand;
-        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.WorkWithBase);

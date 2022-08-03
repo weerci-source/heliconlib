@@ -1,9 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using LIteGL.Core.MVVM;
+using System.Collections.Generic;
 using System.Windows.Media;
 
 namespace LiteGL.ViewModels
 {
-    public class ColorBoxDialogVM : IDialogViewModel
+    public class ColorBoxDialogVM : BaseVM, IDialogViewModel
     {
         public bool Multiselect { get; set; }
         public bool ReadOnlyChecked { get; set; }
@@ -21,10 +22,10 @@ namespace LiteGL.ViewModels
         public bool ValidateNames { get; set; }
         public bool Result { get; set; }
 
-        public bool Show(IList<IDialogViewModel> collection)
+        public bool Show(BaseVM dialog)
         {
-            collection.Add(this);
-            return this.Result;
+            Dialog = dialog;
+            return Result;
         }
     }
 

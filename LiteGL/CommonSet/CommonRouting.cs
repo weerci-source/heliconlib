@@ -1,6 +1,7 @@
 ﻿using LiteGL.Data;
 using LiteGL.Model;
 using LiteGL.ViewModels;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -249,7 +250,7 @@ namespace LiteGL.CommonSet
             }
         }
 
-        public void MessageEmptyLocuses(Profile profile, ObservableCollection<IDialogViewModel> dialogs, IEnumerable<Locus> locuses)
+        public void MessageEmptyLocuses(Profile profile, IEnumerable<Locus> locuses)
         {
             StringBuilder sb = new StringBuilder($"{Common.Res.ExceptionExistsAlleleForLocus}\r\n");
             foreach (Locus item in locuses)
@@ -269,11 +270,6 @@ namespace LiteGL.CommonSet
             core.Common.UserMessage.Send(sb.ToString(), MessageBoxImage.Warning);
         }
 
-        public void MessageShow(string title, string message, MessageBoxImage image, ObservableCollection<IDialogViewModel> dialogs)
-        {
-            new MessageBoxVM { Message = message, Caption = title, Image = image }.Show(dialogs);
-        }
-
         public ObservableCollection<IDialogViewModel> Dialogs(Window window)
         {
             if (window.DataContext is BaseDialog dc)
@@ -290,7 +286,7 @@ namespace LiteGL.CommonSet
             return Application.Current == null ? null : (MainWindow)Application.Current.MainWindow;
         }
 
-        public bool MessageConfirm(bool confirm, string caption, string message, ObservableCollection<IDialogViewModel> dialogs)
+        public bool MessageConfirm(bool confirm, string caption, string message, BaseVM dialog)
         {
             return !confirm || new MessageBoxVM
             {
@@ -299,7 +295,7 @@ namespace LiteGL.CommonSet
                 Buttons = MessageBoxButton.YesNo,
                 Image = MessageBoxImage.Question
             }
-            .Show(dialogs) == MessageBoxResult.Yes;
+            .Show(dialog) == MessageBoxResult.Yes;
         }
 
         public IEnumerable<T> FindVisualChildren<T>(DependencyObject depObj) where T : DependencyObject

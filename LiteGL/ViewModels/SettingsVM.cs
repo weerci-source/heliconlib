@@ -14,6 +14,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using LIteGL.Core.Ordinary;
 
 namespace LiteGL.ViewModels
 {
@@ -63,85 +64,75 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения окна подтверждения удаления локуса
         /// </summary>
-        private AllwaysExecCommand comfirmDeleteLocusAllCommand;
-        public AllwaysExecCommand ComfirmDeleteLocusAllCommand => comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> comfirmDeleteLocusAllCommand;
+        public AllwaysExecCommand<bool> ComfirmDeleteLocusAllCommand =>
+            comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.EnableConfirmLocusAllDelete = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.EnableConfirmLocusAllDelete = isChecked;
+                Common.Settings.Save();
+
             }));
 
         /// <summary>
         /// Установка отображения окна подтверждения удаления аллели для всех пользователей
         /// </summary>
-        private AllwaysExecCommand comfirmDeleteAlleleAllCommand;
-        public AllwaysExecCommand ComfirmDeleteAlleleAllCommand => comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> comfirmDeleteAlleleAllCommand;
+        public AllwaysExecCommand<bool> ComfirmDeleteAlleleAllCommand =>
+            comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.EnableConfirmAlleleAllDelete = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.EnableConfirmAlleleAllDelete = isChecked;
+                Common.Settings.Save();
+
             }));
 
         /// <summary>
         /// Установка отображения окна подтверждения удаления локуса для всех пользователей
         /// </summary>
-        private AllwaysExecCommand comfirmDeleteLocusCommand;
-        public AllwaysExecCommand ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> comfirmDeleteLocusCommand;
+        public AllwaysExecCommand<bool> ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.EnableConfirmLocusDelete = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.EnableConfirmLocusDelete = isChecked;
+                Common.Settings.Save();
+
             }));
 
         /// <summary>
         /// Установка отображения окна подтверждения удаления аллели
         /// </summary>
-        private AllwaysExecCommand comfirmDeleteAlleleCommand;
-        public AllwaysExecCommand ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> comfirmDeleteAlleleCommand;
+        public AllwaysExecCommand<bool> ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.EnableConfirmAlleleDelete = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.EnableConfirmAlleleDelete = isChecked;
+                Common.Settings.Save();
+
             }));
 
         /// <summary>
         /// Установка отображения окна подтверждения удаления профиля
         /// </summary>
-        private AllwaysExecCommand comfirmDeleteProfileCommand;
-        public AllwaysExecCommand ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> comfirmDeleteProfileCommand;
+        public AllwaysExecCommand<bool> ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.EnableConfirmProfileDelete = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.EnableConfirmProfileDelete = isChecked;
+                Common.Settings.Save();
+
             }));
 
-        private AllwaysExecCommand comfirmDeleteSynonymCommand;
+        private AllwaysExecCommand<bool> comfirmDeleteSynonymCommand;
         /// <summary>
         /// Установка отображения окна подтверждения удаления синонима
         /// </summary>
-        public AllwaysExecCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new AllwaysExecCommand(
-            obj =>
+        public AllwaysExecCommand<bool> ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.EnableConfirmSynonymDelete = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.EnableConfirmSynonymDelete = isChecked;
+                Common.Settings.Save();
+
             }));
 
         #endregion
@@ -207,17 +198,16 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private AllwaysExecCommand loadColorBoxCommand;
-        public AllwaysExecCommand LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> loadColorBoxCommand;
+        public AllwaysExecCommand<string> LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new AllwaysExecCommand<string>(
+            name =>
             {
-                string name = obj as string;
                 var dlg = new ColorBoxDialogVM
                 {
                     Color = getSB(name)
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Dialog))
                 {
                     getSB(name).Color = dlg.Color.Color;
                     IsChanged = true;
@@ -251,8 +241,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private AllwaysExecCommand saveColorCommand;
-        public AllwaysExecCommand SaveColorCommand => saveColorCommand ?? (saveColorCommand = new AllwaysExecCommand(
+        private ActionCommand<object> saveColorCommand;
+        public ActionCommand<object> SaveColorCommand => saveColorCommand ?? (saveColorCommand = new ActionCommand<object>(this,
             obj =>
             {
                 // Color
@@ -268,14 +258,14 @@ namespace LiteGL.ViewModels
 
                 Common.Settings.Save();
                 IsChanged = false;
-            }, obj => IsChanged
-            ));
+            },
+            obj => IsChanged));
 
         /// <summary>
         /// Восстанавливаются установки цветов из класса Common.Settings
         /// </summary>
-        private AllwaysExecCommand cancelColorCommand;
-        public AllwaysExecCommand CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new AllwaysExecCommand(
+        private ActionCommand<object> cancelColorCommand;
+        public ActionCommand<object> CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new ActionCommand<object>(this,
             obj =>
             {
                 // Color
@@ -296,18 +286,13 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private AllwaysExecCommand restoreColorCommand;
-        public AllwaysExecCommand RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> restoreColorCommand;
+        public AllwaysExecCommand<object> RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                if (new MessageBoxVM
-                {
-                    Caption = Common.Res.MainWindow_Title,
-                    Message = String.Format(Common.Res.MessageRestoreColor),
-                    Buttons = MessageBoxButton.YesNo,
-                    Image = MessageBoxImage.Question
-                }
-                    .Show(this.Dialogs) == MessageBoxResult.Yes)
+                if (!Routine.Confirm(String.Format(Common.Res.MessageRestoreColor), true))
+                    return;
+                else
                 {
                     Common.Settings.RestoreColor();
                     Common.Settings.Save();
@@ -323,48 +308,38 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Установка отображения профиля типа Control на основной форме
         /// </summary>
-        private AllwaysExecCommand _SetVisibleControlCommand;
-        public AllwaysExecCommand SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> _SetVisibleControlCommand;
+        public AllwaysExecCommand<bool> SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleControl = isChecked;
-                    Common.Settings.Save();
-                    ProfileHandler.Item.ChangeVisibleProfilies();
-                }
-
+                Common.Settings.VisibleControl = isChecked;
+                Common.Settings.Save();
+                ProfileHandler.Item.ChangeVisibleProfilies();
             }));
 
         /// <summary>
         /// Установка отображения профиля типа Expert на основной форме
         /// </summary>
-        private AllwaysExecCommand _SetVisibleExpertCommand;
-        public AllwaysExecCommand SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> _SetVisibleExpertCommand;
+        public AllwaysExecCommand<bool> SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleExpert = isChecked;
-                    Common.Settings.Save();
-                    ProfileHandler.Item.ChangeVisibleProfilies();
-                }
+                Common.Settings.VisibleExpert = isChecked;
+                Common.Settings.Save();
+                ProfileHandler.Item.ChangeVisibleProfilies();
 
             }));
 
         /// <summary>
         /// Установка отображения профиля типа Profile на основной форме
         /// </summary>
-        private AllwaysExecCommand _SetVisibleProfileCommand;
-        public AllwaysExecCommand SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> _SetVisibleProfileCommand;
+        public AllwaysExecCommand<bool> SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleProfile = isChecked;
-                    Common.Settings.Save();
-                    ProfileHandler.Item.ChangeVisibleProfilies();
-                }
+                Common.Settings.VisibleProfile = isChecked;
+                Common.Settings.Save();
+                ProfileHandler.Item.ChangeVisibleProfilies();
 
             }));
 
@@ -381,144 +356,129 @@ namespace LiteGL.ViewModels
         private Lang _CurrentLang;
         public Lang CurrentLang { get => _CurrentLang; set { _CurrentLang = value; OnPropertyChanged("CurrentLang"); } }
 
-        private AllwaysExecCommand _SetPminCommand;
-        public AllwaysExecCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> _SetPminCommand;
+        public AllwaysExecCommand<bool> SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.Pmin = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.Pmin = isChecked;
+                Common.Settings.Save();
             }));
 
-        private AllwaysExecCommand _SetLang;
-        public AllwaysExecCommand SetLang => _SetLang ?? (_SetLang = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<Lang> _SetLang;
+        public AllwaysExecCommand<Lang> SetLang => _SetLang ?? (_SetLang = new AllwaysExecCommand<Lang>(
+            lg =>
             {
-                if (obj is Lang lg)
-                {
-                    CurrentLang = lg;
-                    Common.Settings.Lang = CurrentLang.Id;
-                    Common.Settings.Save();
-                    Common.Res.Load();
-                }
+                CurrentLang = lg;
+                Common.Settings.Lang = CurrentLang.Id;
+                Common.Settings.Save();
+                Common.Res.Load();
             }));
 
         /// <summary>
         /// Установка отображения меню
         /// </summary>
-        private AllwaysExecCommand _SetShowMenuCommand;
-        public AllwaysExecCommand SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<bool> _SetShowMenuCommand;
+        public AllwaysExecCommand<bool> SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleMenu = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.VisibleMenu = isChecked;
+                Common.Settings.Save();
             }));
 
+        private AllwaysExecCommand<bool> _SetShowToolBarCommand;
         /// <summary>
         /// Установка отображения панели инструментов
         /// </summary>
-        private AllwaysExecCommand _SetShowToolBarCommand;
-        public AllwaysExecCommand SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new AllwaysExecCommand(
-            obj =>
+        public AllwaysExecCommand<bool> SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleToolBar = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.VisibleToolBar = isChecked;
+                Common.Settings.Save();
             }));
 
+
+        private AllwaysExecCommand<bool> _SetShowStatusBarCommand;
         /// <summary>
         /// Установка отображения строки состояния
         /// </summary>
-        private AllwaysExecCommand _SetShowStatusBarCommand;
-        public AllwaysExecCommand SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new AllwaysExecCommand(
-            obj =>
+        public AllwaysExecCommand<bool> SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleStatusBar = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.VisibleStatusBar = isChecked;
+                Common.Settings.Save();
             }));
 
+
+        private AllwaysExecCommand<CheckBox> _SetVisibleButtonCommand;
         /// <summary>
         /// Отображение кнопок ToolBar
         /// </summary>
-        private AllwaysExecCommand _SetVisibleButtonCommand;
-        public AllwaysExecCommand SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new AllwaysExecCommand(
-            obj =>
+        public AllwaysExecCommand<CheckBox> SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new AllwaysExecCommand<CheckBox>(
+            cb =>
             {
-                if (obj is CheckBox cb)
+                switch (cb.Name)
                 {
-                    switch (cb.Name)
-                    {
-                        case "cbNewProject":
-                            Common.Settings.VisibleNewProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbLoadProject":
-                            Common.Settings.VisibleLoadProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbSaveProject":
-                            Common.Settings.VisibleSaveProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbOpenProfile":
-                            Common.Settings.VisibleOpenProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbLoadProfile":
-                            Common.Settings.VisibleLoadProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbAddProfile":
-                            Common.Settings.VisibleAddProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbEditProfile":
-                            Common.Settings.VisibleEditProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbDeleteProfile":
-                            Common.Settings.VisibleDeleteProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbGenTable":
-                            Common.Settings.VisibleGenTable = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbCompare":
-                            Common.Settings.VisibleCompare = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbCognation":
-                            Common.Settings.VisibleCognation = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbBlend":
-                            Common.Settings.VisibleBlend = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbSettings":
-                            Common.Settings.VisibleSettings = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbLocus":
-                            Common.Settings.VisibleLocus = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbExpert":
-                            Common.Settings.VisibleExpertButton = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbHelp":
-                            Common.Settings.VisibleHelp = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        default:
-                            break;
-                    }
-                    Common.Settings.Save();
+                    case "cbNewProject":
+                        Common.Settings.VisibleNewProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbLoadProject":
+                        Common.Settings.VisibleLoadProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbSaveProject":
+                        Common.Settings.VisibleSaveProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbOpenProfile":
+                        Common.Settings.VisibleOpenProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbLoadProfile":
+                        Common.Settings.VisibleLoadProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbAddProfile":
+                        Common.Settings.VisibleAddProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbEditProfile":
+                        Common.Settings.VisibleEditProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbDeleteProfile":
+                        Common.Settings.VisibleDeleteProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbGenTable":
+                        Common.Settings.VisibleGenTable = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbCompare":
+                        Common.Settings.VisibleCompare = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbCognation":
+                        Common.Settings.VisibleCognation = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbBlend":
+                        Common.Settings.VisibleBlend = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbSettings":
+                        Common.Settings.VisibleSettings = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbLocus":
+                        Common.Settings.VisibleLocus = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbExpert":
+                        Common.Settings.VisibleExpertButton = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbHelp":
+                        Common.Settings.VisibleHelp = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    default:
+                        break;
                 }
+                Common.Settings.Save();
+
             }));
 
         #endregion
 
         #region Import/Export
 
-        private AllwaysExecCommand _ImportExpert;
-        public AllwaysExecCommand ImportExpert => _ImportExpert ?? (_ImportExpert = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ImportExpert;
+        public AllwaysExecCommand<object> ImportExpert => _ImportExpert ?? (_ImportExpert = new AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -526,8 +486,8 @@ namespace LiteGL.ViewModels
 #endif
             }));
 
-        private AllwaysExecCommand _ExportExpert;
-        public AllwaysExecCommand ExportExpert => _ExportExpert ?? (_ExportExpert = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ExportExpert;
+        public AllwaysExecCommand<object> ExportExpert => _ExportExpert ?? (_ExportExpert = new AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -535,8 +495,8 @@ namespace LiteGL.ViewModels
 #endif
             }));
 
-        private AllwaysExecCommand _ImportLocusLibrary;
-        public AllwaysExecCommand ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ImportLocusLibrary;
+        public AllwaysExecCommand<object> ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -544,8 +504,8 @@ namespace LiteGL.ViewModels
 #endif
             }));
 
-        private AllwaysExecCommand _ExportLocusLibrary;
-        public AllwaysExecCommand ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ExportLocusLibrary;
+        public AllwaysExecCommand<object> ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -591,12 +551,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Именяется пароль пользователя, время сокрытия от пользователя функционала администратора и длина пароля
         /// </summary>
-        private AllwaysExecCommand _SavePasswordAdminCommand;
-        public AllwaysExecCommand SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _SavePasswordAdminCommand;
+        public AllwaysExecCommand<object> SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 ScPswd.SaveAdminPswd(NewAdminPswd);
-                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialog);
                 NewAdminPswd = string.Empty;
                 ConfirmAdminPswd = string.Empty;
             }));
@@ -604,15 +564,15 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Сбрасывается пароль администратора и привязка к диску
         /// </summary>
-        private AllwaysExecCommand _ClearAdminCommand;
-        public AllwaysExecCommand ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _ClearAdminCommand;
+        public AllwaysExecCommand<object> ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
                     ScPswd.Clear();
-                    new MessageBoxVM(Common.Res.SettingsWindows_ClearPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                    new MessageBoxVM(Common.Res.SettingsWindows_ClearPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialog);
                 }
                 finally
                 {
@@ -623,8 +583,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вкладка с настройками для администратора закрывается
         /// </summary>
-        private AllwaysExecCommand _CloseAdminCommand;
-        public AllwaysExecCommand CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _CloseAdminCommand;
+        public AllwaysExecCommand<object> CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 SCHandler.Item.ActivateAdmin(false);
@@ -651,8 +611,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Копирование данных из другой базы данных
         /// </summary>
-        private AllwaysExecCommand _CopyDbCommand;
-        public AllwaysExecCommand CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _CopyDbCommand;
+        public AllwaysExecCommand<object> CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -662,7 +622,7 @@ namespace LiteGL.ViewModels
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Dialog))
                 {
                     LoadFromDb loadFrom = new LoadFromDb(dlg.FileName);
                     List<GroupTable> groupTables = loadFrom.LoadGroup(TargetBase.otherDb);
@@ -683,11 +643,11 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
         /// </summary>
-        private AllwaysExecCommand _OpenLocusViewCommand;
-        public AllwaysExecCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _OpenLocusViewCommand;
+        public AllwaysExecCommand<object> OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new LocusVM());
+                CreateDialog(new LocusVM());
             }));
 
         /// <summary>
@@ -742,44 +702,40 @@ namespace LiteGL.ViewModels
             }
         }
 
-        private AllwaysExecCommand _SetTimeElapsed;
-        public AllwaysExecCommand SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> _SetTimeElapsed;
+        public AllwaysExecCommand<string> SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new AllwaysExecCommand<string>(
+            elapsed =>
             {
-                if (obj is string elapsed)
+                try
                 {
-                    try
-                    {
-                        Convert.ToInt32(elapsed);
-                        Common.Settings.Save();
-                        new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Dialogs);
-                    }
-                    catch (Exception err)
-                    {
-                        new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Dialogs);
-                    }
+                    Convert.ToInt32(elapsed);
+                    Common.Settings.Save();
+                    new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Dialog);
+                }
+                catch (Exception err)
+                {
+                    new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Dialog);
                 }
             }));
 
         /// <summary>
         /// Задается новый пароль для модератора
         /// </summary>
-        private AllwaysExecCommand _NewModeratorPswdCommand;
-        public AllwaysExecCommand SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _NewModeratorPswdCommand;
+        public AllwaysExecCommand<object> SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 ScPswd.SaveModeratorPswd(NewModeratorPswd);
-                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialogs);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialog);
                 NewModeratorPswd = string.Empty;
                 ConfirmModeratorPswd = string.Empty;
 
             }));
 
-        private AllwaysExecCommand _CheckModeratorCommand;
-        public AllwaysExecCommand CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<PasswordBox> _CheckModeratorCommand;
+        public AllwaysExecCommand<PasswordBox> CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new AllwaysExecCommand<PasswordBox>(
+            ps =>
             {
-                PasswordBox ps = obj as PasswordBox;
                 if (ps != null && ps.Password.Length > 0 && SC.Item.CheckModeratorPassword(ps.Password))
                     SCHandler.Item.ActivateModerator(true);
                 else
@@ -795,103 +751,101 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывает диалог выбора файла для загрузки шаблона отчета
         /// </summary>
-        private AllwaysExecCommand _LoadReportCommand;
-        public AllwaysExecCommand LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> _LoadReportCommand;
+        public AllwaysExecCommand<string> LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new AllwaysExecCommand<string>(
+            name =>
             {
                 string fileName;
-                if (obj is string name)
+                switch (name)
                 {
-                    switch (name)
-                    {
-                        case "btnLoadDirW":
-                            fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.direct), fileName);
-                            break;
-                        case "btnLoadDirE":
-                            fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.direct), fileName);
-                            break;
-                        case "btnLoadGeneW":
-                            fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.genetable), fileName);
-                            break;
-                        case "btnLoadGeneE":
-                            fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.genetable), fileName);
-                            break;
-                        case "btnLoad_CH_1S_PR_W":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.cognition_s), fileName);
-                            break;
-                        case "btnLoad_CH_1S_PR_E":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.cognition_s), fileName);
-                            break;
-                        case "btnLoad_2S_PR_W":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.cognition_ss), fileName);
-                            break;
-                        case "btnLoad_2S_PR_E":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.cognition_ss), fileName);
-                            break;
-                        case "btnLoad_1KN_1S_PR_W":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.cognition_ks), fileName);
-                            break;
-                        case "btnLoad_1KN_1S_PR_E":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.cognition_ks), fileName);
-                            break;
-                        case "btnLoad_BL_2_S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method1, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_ss), fileName);
-                            break;
-                        case "btnLoad_BL_KN_S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method2, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_ks), fileName);
-                            break;
-                        case "btnLoad_BL_S_U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method3, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_su), fileName);
-                            break;
-                        case "btnLoad_BL_3S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method4, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_sss), fileName);
-                            break;
-                        case "btnLoad_BL_K_2S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method5, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_kss), fileName);
-                            break;
-                        case "btnLoad_BL_K_S_U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method6, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_ksu), fileName);
-                            break;
-                        case "btnLoad_BL_S_2U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method7, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_suu), fileName);
-                            break;
-                        case "btnLoad_BL_2S_U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method8, Common.Settings.FILE_WORD);
-                            SaveWordToDb(Settings.ToWord(NC.blend_ssu), fileName);
-                            break;
-                        case "btnLoad_ikl":
-                            fileName = GetFileName(Common.Res.TemplateIKL, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.template_ikl), fileName);
-                            break;
-                        case "btnLoad_ik2":
-                            fileName = GetFileName(Common.Res.TemplateIK2, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.template_ik2), fileName);
-                            break;
-                        case "btnLoad_dnk":
-                            fileName = GetFileName(Common.Res.TemplateDNK, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(Settings.ToExcel(NC.template_dnk), fileName);
-                            break;
-                        default:
-                            break;
-                    }
+                    case "btnLoadDirW":
+                        fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.direct), fileName);
+                        break;
+                    case "btnLoadDirE":
+                        fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.direct), fileName);
+                        break;
+                    case "btnLoadGeneW":
+                        fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.genetable), fileName);
+                        break;
+                    case "btnLoadGeneE":
+                        fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.genetable), fileName);
+                        break;
+                    case "btnLoad_CH_1S_PR_W":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.cognition_s), fileName);
+                        break;
+                    case "btnLoad_CH_1S_PR_E":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.cognition_s), fileName);
+                        break;
+                    case "btnLoad_2S_PR_W":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.cognition_ss), fileName);
+                        break;
+                    case "btnLoad_2S_PR_E":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.cognition_ss), fileName);
+                        break;
+                    case "btnLoad_1KN_1S_PR_W":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.cognition_ks), fileName);
+                        break;
+                    case "btnLoad_1KN_1S_PR_E":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.cognition_ks), fileName);
+                        break;
+                    case "btnLoad_BL_2_S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method1, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_ss), fileName);
+                        break;
+                    case "btnLoad_BL_KN_S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method2, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_ks), fileName);
+                        break;
+                    case "btnLoad_BL_S_U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method3, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_su), fileName);
+                        break;
+                    case "btnLoad_BL_3S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method4, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_sss), fileName);
+                        break;
+                    case "btnLoad_BL_K_2S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method5, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_kss), fileName);
+                        break;
+                    case "btnLoad_BL_K_S_U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method6, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_ksu), fileName);
+                        break;
+                    case "btnLoad_BL_S_2U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method7, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_suu), fileName);
+                        break;
+                    case "btnLoad_BL_2S_U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method8, Common.Settings.FILE_WORD);
+                        SaveWordToDb(Settings.ToWord(NC.blend_ssu), fileName);
+                        break;
+                    case "btnLoad_ikl":
+                        fileName = GetFileName(Common.Res.TemplateIKL, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.template_ikl), fileName);
+                        break;
+                    case "btnLoad_ik2":
+                        fileName = GetFileName(Common.Res.TemplateIK2, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.template_ik2), fileName);
+                        break;
+                    case "btnLoad_dnk":
+                        fileName = GetFileName(Common.Res.TemplateDNK, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(Settings.ToExcel(NC.template_dnk), fileName);
+                        break;
+                    default:
+                        break;
                 }
+
             }));
         private string GetFileName(string title, string filter)
         {
@@ -902,7 +856,7 @@ namespace LiteGL.ViewModels
                 Multiselect = false
             };
 
-            if (dlg.Show(this.Dialogs))
+            if (dlg.Show(Dialog))
                 return dlg.FileName;
             else
                 return String.Empty;
@@ -936,82 +890,81 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Загружает документ шаблона для просмотра
         /// </summary>
-        private AllwaysExecCommand _ShowReportCommand;
-        public AllwaysExecCommand ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<string> _ShowReportCommand;
+        public AllwaysExecCommand<string> ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new AllwaysExecCommand<string>(
+            name =>
             {
                 System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
                 try
                 {
-                    if (obj is string name)
-                        switch (name)
-                        {
-                            case "btnShowDirW":
-                                new ReportTemplates().ShowWordReport(NC.direct);
-                                break;
-                            case "btnShowDirE":
-                                new ReportTemplates().ShowExcelReport(NC.direct);
-                                break;
-                            case "btnShowGeneW":
-                                new ReportTemplates().ShowWordReport(NC.genetable);
-                                break;
-                            case "btnShowGeneE":
-                                new ReportTemplates().ShowExcelReport(NC.genetable);
-                                break;
-                            case "btnShow_CH_1S_PR_W":
-                                new ReportTemplates().ShowWordReport(NC.cognition_s);
-                                break;
-                            case "btnShow_CH_1S_PR_E":
-                                new ReportTemplates().ShowExcelReport(NC.cognition_s);
-                                break;
-                            case "btnShow_2S_PR_W":
-                                new ReportTemplates().ShowWordReport(NC.cognition_ss);
-                                break;
-                            case "btnShow_2S_PR_E":
-                                new ReportTemplates().ShowExcelReport(NC.cognition_ss);
-                                break;
-                            case "btnShow_1KN_1S_PR_W":
-                                new ReportTemplates().ShowWordReport(NC.cognition_ks);
-                                break;
-                            case "btnShow_1KN_1S_PR_E":
-                                new ReportTemplates().ShowExcelReport(NC.cognition_ks);
-                                break;
-                            case "btnShow_BL_2_S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ss);
-                                break;
-                            case "btnShow_BL_KN_S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ks);
-                                break;
-                            case "btnShow_BL_S_U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_su);
-                                break;
-                            case "btnShow_BL_3S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_sss);
-                                break;
-                            case "btnShow_BL_K_2S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_kss);
-                                break;
-                            case "btnShow_BL_K_S_U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ksu);
-                                break;
-                            case "btnShow_BL_S_2U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_suu);
-                                break;
-                            case "btnShow_BL_2S_U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ssu);
-                                break;
-                            case "btnShow_ikl":
-                                new ReportTemplates().ShowExcelReport(NC.template_ikl);
-                                break;
-                            case "btnShow_ik2":
-                                new ReportTemplates().ShowExcelReport(NC.template_ik2);
-                                break;
-                            case "btnShow_dnk":
-                                new ReportTemplates().ShowExcelReport(NC.template_dnk);
-                                break;
-                            default:
-                                break;
-                        }
+                    switch (name)
+                    {
+                        case "btnShowDirW":
+                            new ReportTemplates().ShowWordReport(NC.direct);
+                            break;
+                        case "btnShowDirE":
+                            new ReportTemplates().ShowExcelReport(NC.direct);
+                            break;
+                        case "btnShowGeneW":
+                            new ReportTemplates().ShowWordReport(NC.genetable);
+                            break;
+                        case "btnShowGeneE":
+                            new ReportTemplates().ShowExcelReport(NC.genetable);
+                            break;
+                        case "btnShow_CH_1S_PR_W":
+                            new ReportTemplates().ShowWordReport(NC.cognition_s);
+                            break;
+                        case "btnShow_CH_1S_PR_E":
+                            new ReportTemplates().ShowExcelReport(NC.cognition_s);
+                            break;
+                        case "btnShow_2S_PR_W":
+                            new ReportTemplates().ShowWordReport(NC.cognition_ss);
+                            break;
+                        case "btnShow_2S_PR_E":
+                            new ReportTemplates().ShowExcelReport(NC.cognition_ss);
+                            break;
+                        case "btnShow_1KN_1S_PR_W":
+                            new ReportTemplates().ShowWordReport(NC.cognition_ks);
+                            break;
+                        case "btnShow_1KN_1S_PR_E":
+                            new ReportTemplates().ShowExcelReport(NC.cognition_ks);
+                            break;
+                        case "btnShow_BL_2_S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ss);
+                            break;
+                        case "btnShow_BL_KN_S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ks);
+                            break;
+                        case "btnShow_BL_S_U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_su);
+                            break;
+                        case "btnShow_BL_3S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_sss);
+                            break;
+                        case "btnShow_BL_K_2S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_kss);
+                            break;
+                        case "btnShow_BL_K_S_U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ksu);
+                            break;
+                        case "btnShow_BL_S_2U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_suu);
+                            break;
+                        case "btnShow_BL_2S_U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ssu);
+                            break;
+                        case "btnShow_ikl":
+                            new ReportTemplates().ShowExcelReport(NC.template_ikl);
+                            break;
+                        case "btnShow_ik2":
+                            new ReportTemplates().ShowExcelReport(NC.template_ik2);
+                            break;
+                        case "btnShow_dnk":
+                            new ReportTemplates().ShowExcelReport(NC.template_dnk);
+                            break;
+                        default:
+                            break;
+                    }
                 }
                 finally
                 {
@@ -1021,31 +974,29 @@ namespace LiteGL.ViewModels
 
         #endregion
 
-        private AllwaysExecCommand _HelpCommand;
-        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<TabControl> _HelpCommand;
+        public AllwaysExecCommand<TabControl> HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<TabControl>(
+            tc =>
             {
-                if (obj is TabControl tc)
+                switch (tc.SelectedIndex)
                 {
-                    switch (tc.SelectedIndex)
-                    {
-                        case 0:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsInterface);
-                            break;
-                        case 1:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsReports);
-                            break;
-                        case 2:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsExport);
-                            break;
-                        case 3:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsModerator);
-                            break;
-                        default:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Settings);
-                            break;
-                    }
+                    case 0:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsInterface);
+                        break;
+                    case 1:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsReports);
+                        break;
+                    case 2:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsExport);
+                        break;
+                    case 3:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsModerator);
+                        break;
+                    default:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Settings);
+                        break;
                 }
+
             }));
 
         #region Observer
@@ -1081,7 +1032,8 @@ namespace LiteGL.ViewModels
                     AdminVisible = Visibility.Collapsed;
                     CurrIndex = 0;
                     return;
-                } else
+                }
+                else
                     AdminVisible = activeAdminInterfase ? Visibility.Visible : Visibility.Collapsed;
 
             }

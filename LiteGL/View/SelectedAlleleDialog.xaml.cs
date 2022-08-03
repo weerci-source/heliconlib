@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Model;
 using LiteGL.ViewModels;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -48,7 +49,7 @@ namespace LiteGL.View
                 }
 
                 if (Common.Routing.MessageConfirm(Common.Settings.EnableConfirmAlleleAllDelete, Common.Res.LocusWindow_AlleleDelete,
-                        String.Format(Common.Res.MessageDeleteAllele, cb.Content), Common.Routing.Dialogs(App.Current.MainWindow)))
+                        String.Format(Common.Res.MessageDeleteAllele, cb.Content), (BaseVM)DataContext))
                 { 
                     svm.IsChecked = false;
                     svm.IsEnabled = true;
