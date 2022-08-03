@@ -396,110 +396,98 @@ namespace Settings
         /// <summary>
         /// Установка отображения панели инструментов
         /// </summary>
-        private mvvm.AllwaysExecCommand<object> _SetShowToolBarCommand;
-        public mvvm.AllwaysExecCommand<object> SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<bool> _SetShowToolBarCommand;
+        public mvvm.AllwaysExecCommand<bool> SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new mvvm.AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleToolBar = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.VisibleToolBar = isChecked;
+                Common.Settings.Save();
             }));
 
         /// <summary>
         /// Установка отображения строки состояния
         /// </summary>
-        private mvvm.AllwaysExecCommand<object> _SetShowStatusBarCommand;
-        public mvvm.AllwaysExecCommand<object> SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<bool> _SetShowStatusBarCommand;
+        public mvvm.AllwaysExecCommand<bool> SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new mvvm.AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.VisibleStatusBar = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.VisibleStatusBar = isChecked;
+                Common.Settings.Save();
             }));
 
         /// <summary>
         /// Отображение кнопок ToolBar
         /// </summary>
-        private mvvm.AllwaysExecCommand<object> _SetVisibleButtonCommand;
-        public mvvm.AllwaysExecCommand<object> SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<CheckBox> _SetVisibleButtonCommand;
+        public mvvm.AllwaysExecCommand<CheckBox> SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new mvvm.AllwaysExecCommand<CheckBox>(
+            cb =>
             {
-                if (obj is CheckBox cb)
+                switch (cb.Name)
                 {
-                    switch (cb.Name)
-                    {
-                        case "cbNewProject":
-                            Common.Settings.VisibleNewProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbLoadProject":
-                            Common.Settings.VisibleLoadProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbSaveProject":
-                            Common.Settings.VisibleSaveProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbOpenProfile":
-                            Common.Settings.VisibleOpenProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbLoadProfile":
-                            Common.Settings.VisibleLoadProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbAddProfile":
-                            Common.Settings.VisibleAddProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbEditProfile":
-                            Common.Settings.VisibleEditProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbDeleteProfile":
-                            Common.Settings.VisibleDeleteProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbGenTable":
-                            Common.Settings.VisibleGenTable = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbCompare":
-                            Common.Settings.VisibleCompare = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbCognation":
-                            Common.Settings.VisibleCognation = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbBlend":
-                            Common.Settings.VisibleBlend = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbSettings":
-                            Common.Settings.VisibleSettings = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbLocus":
-                            Common.Settings.VisibleLocus = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbExpert":
-                            Common.Settings.VisibleExpertButton = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        case "cbHelp":
-                            Common.Settings.VisibleHelp = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
-                            break;
-                        default:
-                            break;
-                    }
-                    Common.Settings.Save();
+                    case "cbNewProject":
+                        Common.Settings.VisibleNewProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbLoadProject":
+                        Common.Settings.VisibleLoadProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbSaveProject":
+                        Common.Settings.VisibleSaveProject = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbOpenProfile":
+                        Common.Settings.VisibleOpenProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbLoadProfile":
+                        Common.Settings.VisibleLoadProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbAddProfile":
+                        Common.Settings.VisibleAddProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbEditProfile":
+                        Common.Settings.VisibleEditProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbDeleteProfile":
+                        Common.Settings.VisibleDeleteProfile = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbGenTable":
+                        Common.Settings.VisibleGenTable = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbCompare":
+                        Common.Settings.VisibleCompare = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbCognation":
+                        Common.Settings.VisibleCognation = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbBlend":
+                        Common.Settings.VisibleBlend = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbSettings":
+                        Common.Settings.VisibleSettings = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbLocus":
+                        Common.Settings.VisibleLocus = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbExpert":
+                        Common.Settings.VisibleExpertButton = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    case "cbHelp":
+                        Common.Settings.VisibleHelp = Common.Routing.BoolToCollapsed((bool)cb.IsChecked);
+                        break;
+                    default:
+                        break;
                 }
+                Common.Settings.Save();
             }));
 
         #endregion
 
         #region Calculation
 
-        private mvvm.AllwaysExecCommand<object> _SetPminCommand;
-        public mvvm.AllwaysExecCommand<object> SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<bool> _SetPminCommand;
+        public mvvm.AllwaysExecCommand<bool> SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.AllwaysExecCommand<bool>(
+            isChecked =>
             {
-                if (obj is bool isChecked)
-                {
-                    Common.Settings.Pmin = isChecked;
-                    Common.Settings.Save();
-                }
+                Common.Settings.Pmin = isChecked;
+                Common.Settings.Save();
             }));
 
         /// <summary>
@@ -511,16 +499,13 @@ namespace Settings
         private Tuple<int, string> _CurrentViewResult;
         public Tuple<int, string> CurrentViewResult { get => _CurrentViewResult; set { _CurrentViewResult = value; OnPropertyChanged("CurrentViewResult"); } }
 
-        private mvvm.AllwaysExecCommand<object> _SetViewResult;
-        public mvvm.AllwaysExecCommand<object> SetViewResult => _SetViewResult ?? (_SetViewResult = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<Tuple<int, string>> _SetViewResult;
+        public mvvm.AllwaysExecCommand<Tuple<int, string>> SetViewResult => _SetViewResult ?? (_SetViewResult = new mvvm.AllwaysExecCommand<Tuple<int, string>>(
+            vr =>
             {
-                if (obj is Tuple<int, string> vr)
-                {
-                    CurrentViewResult = vr;
-                    Common.Settings.ViewResult = CurrentViewResult.Item1;
-                    Common.Settings.Save();
-                }
+                CurrentViewResult = vr;
+                Common.Settings.ViewResult = CurrentViewResult.Item1;
+                Common.Settings.Save();
             }));
 
         private List<Tuple<int, string>> _ViewCalcAvg;
@@ -538,50 +523,38 @@ namespace Settings
         private Population _CurrentPopulation;
         public Population CurrentPopulation { get => _CurrentPopulation; set { _CurrentPopulation = value; OnPropertyChanged("CurrentPopulation"); } }
 
-        private mvvm.AllwaysExecCommand<object> _SetCalcAvg;
-        public mvvm.AllwaysExecCommand<object> SetCalcAvg => _SetCalcAvg ?? (_SetCalcAvg = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<Tuple<int, string>> _SetCalcAvg;
+        public mvvm.AllwaysExecCommand<Tuple<int, string>> SetCalcAvg => _SetCalcAvg ?? (_SetCalcAvg = new mvvm.AllwaysExecCommand<Tuple<int, string>>(
+            ca =>
             {
-                if (obj is Tuple<int, string> ca)
-                {
-                    CurrentCalcAvg = ca;
-                    Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
-                    Common.Settings.Save();
-                }
+                CurrentCalcAvg = ca;
+                Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
+                Common.Settings.Save();
             }));
 
-        private mvvm.AllwaysExecCommand<object> _SetPopulation;
-        public mvvm.AllwaysExecCommand<object> SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.AllwaysExecCommand(
-           obj =>
+        private mvvm.AllwaysExecCommand<Population> _SetPopulation;
+        public mvvm.AllwaysExecCommand<Population> SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.AllwaysExecCommand<Population>(
+           p =>
            {
-               if (obj is Population p)
-               {
-                   //CurrentPopulation = p;
-                   //Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
-                   //Common.Settings.Save();
-               }
+               CurrentPopulation = p;
+               Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
+               Common.Settings.Save();
            }));
 
-        private mvvm.AllwaysExecCommand<object> _SetMutationCount;
-        public mvvm.AllwaysExecCommand<object> SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<int> _SetMutationCount;
+        public mvvm.AllwaysExecCommand<int> SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.AllwaysExecCommand<int>(
+            mc =>
             {
-                if (obj is int mc)
-                {
-                    Common.Settings.MutationCount = mc;
-                    Common.Settings.Save();
-                }
+                Common.Settings.MutationCount = mc;
+                Common.Settings.Save();
             }));
 
-        private mvvm.AllwaysExecCommand<object> _SetDecimalPlaceCount;
-        public mvvm.AllwaysExecCommand<object> SetDecimalPlaceCount => _SetDecimalPlaceCount ?? (_SetDecimalPlaceCount = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<int> _SetDecimalPlaceCount;
+        public mvvm.AllwaysExecCommand<int> SetDecimalPlaceCount => _SetDecimalPlaceCount ?? (_SetDecimalPlaceCount = new mvvm.AllwaysExecCommand<int>(
+            dpc =>
             {
-                if (obj is int dpc)
-                {
-                    Common.Settings.DecimalPlaceCount = dpc;
-                    Common.Settings.Save();
-                }
+                Common.Settings.DecimalPlaceCount = dpc;
+                Common.Settings.Save();
             }));
 
 
@@ -590,7 +563,7 @@ namespace Settings
         #region Import/Export
 
         private mvvm.AllwaysExecCommand<object> _ImportExpert;
-        public mvvm.AllwaysExecCommand<object> ImportExpert => _ImportExpert ?? (_ImportExpert = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> ImportExpert => _ImportExpert ?? (_ImportExpert = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -599,7 +572,7 @@ namespace Settings
             }));
 
         private mvvm.AllwaysExecCommand<object> _ExportExpert;
-        public mvvm.AllwaysExecCommand<object> ExportExpert => _ExportExpert ?? (_ExportExpert = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> ExportExpert => _ExportExpert ?? (_ExportExpert = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -608,7 +581,7 @@ namespace Settings
             }));
 
         private mvvm.AllwaysExecCommand<object> _ImportLocusLibrary;
-        public mvvm.AllwaysExecCommand<object> ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -617,7 +590,7 @@ namespace Settings
             }));
 
         private mvvm.AllwaysExecCommand<object> _ExportLocusLibrary;
-        public mvvm.AllwaysExecCommand<object> ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
 #if TRIAL
@@ -664,12 +637,12 @@ namespace Settings
         /// Именяется пароль пользователя, время сокрытия от пользователя функционала администратора и длина пароля
         /// </summary>
         private mvvm.AllwaysExecCommand<object> _SavePasswordAdminCommand;
-        public mvvm.AllwaysExecCommand<object> SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
                 ScPswd.SaveAdminPswd(NewAdminPswd);
                 new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }
-                .Show(Common.Routing.GetMainVM().Dialogs);
+                .Show(Dialog);
                 NewAdminPswd = string.Empty;
                 ConfirmAdminPswd = string.Empty;
             }));
@@ -678,7 +651,7 @@ namespace Settings
         /// Сбрасывается пароль администратора и привязка к диску
         /// </summary>
         private mvvm.AllwaysExecCommand<object> _ClearAdminCommand;
-        public mvvm.AllwaysExecCommand<object> ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
                 Mouse.OverrideCursor = Cursors.Wait;
@@ -686,7 +659,7 @@ namespace Settings
                 {
                     ScPswd.Clear();
                     new MessageBoxVM(Common.Res.SettingsWindows_ClearPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }
-                    .Show(Common.Routing.GetMainVM().Dialogs);
+                    .Show(Dialog);
                 }
                 finally
                 {
@@ -698,7 +671,7 @@ namespace Settings
         /// Вкладка с настройками для администратора закрывается
         /// </summary>
         private mvvm.AllwaysExecCommand<object> _CloseAdminCommand;
-        public mvvm.AllwaysExecCommand<object> CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
                 SCHandler.Item.ActivateAdmin(false);
@@ -726,7 +699,7 @@ namespace Settings
         /// Копирование данных из другой базы данных
         /// </summary>
         private mvvm.AllwaysExecCommand<object> _CopyDbCommand;
-        public mvvm.AllwaysExecCommand<object> CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -736,7 +709,7 @@ namespace Settings
                     Multiselect = false
                 };
 
-                if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
+                if (dlg.Show(Dialog))
                 {
                     LoadFromDb loadFrom = new LoadFromDb(dlg.FileName);
                     List<GroupTable> groupTables = loadFrom.LoadGroup(TargetBase.otherDb);
@@ -758,7 +731,7 @@ namespace Settings
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
         /// </summary>
         private mvvm.AllwaysExecCommand<object> _OpenLocusViewCommand;
-        public mvvm.AllwaysExecCommand<object> OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
                 Common.Routing.StartPluggin("LocusMenu");// GetMainVM().Dialogs.Add(new LocusVM());
@@ -816,22 +789,19 @@ namespace Settings
             }
         }
 
-        private mvvm.AllwaysExecCommand<object> _SetTimeElapsed;
-        public mvvm.AllwaysExecCommand<object> SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<string> _SetTimeElapsed;
+        public mvvm.AllwaysExecCommand<string> SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new mvvm.AllwaysExecCommand<string>(
+            elapsed =>
             {
-                if (obj is string elapsed)
+                try
                 {
-                    try
-                    {
-                        Convert.ToInt32(elapsed);
-                        Common.Settings.Save();
-                        new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Common.Routing.GetMainVM().Dialogs);
-                    }
-                    catch (Exception err)
-                    {
-                        new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Common.Routing.GetMainVM().Dialogs);
-                    }
+                    Convert.ToInt32(elapsed);
+                    Common.Settings.Save();
+                    new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Common.Routing.GetMainVM().Dialogs);
+                }
+                catch (Exception err)
+                {
+                    new MessageBoxVM(err.Message, Common.Res.ModeratorUser) { Image = MessageBoxImage.Error }.Show(Dialog);
                 }
             }));
 
@@ -839,7 +809,7 @@ namespace Settings
         /// Задается новый пароль для модератора
         /// </summary>
         private mvvm.AllwaysExecCommand<object> _NewModeratorPswdCommand;
-        public mvvm.AllwaysExecCommand<object> SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new mvvm.AllwaysExecCommand(
+        public mvvm.AllwaysExecCommand<object> SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
                 ScPswd.SaveModeratorPswd(NewModeratorPswd);

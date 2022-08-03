@@ -39,7 +39,7 @@ namespace HelLocus.MVVM
         /// Add new synonym
         /// </summary>
         private AllwaysExecCommand<object> _AddSynonymCommand;
-        public AllwaysExecCommand<object> AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand(
+        public AllwaysExecCommand<object> AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 CreateDialog(new SynonymDialogVM()
@@ -89,69 +89,67 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Edit synonym
         /// </summary>
-        private AllwaysExecCommand<object> _EditSynonymCommand;
-        public AllwaysExecCommand<object> EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new AllwaysExecCommand(
-            obj =>
+        private ActionCommand<Synonym> _EditSynonymCommand;
+        public ActionCommand<Synonym> EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new ActionCommand<Synonym>(this,
+            synonym =>
             {
-                if (obj is Synonym synonym)
+                CreateDialog(new SynonymDialogVM(synonym)
                 {
-                    CreateDialog(new SynonymDialogVM(synonym)
+                    Caption = PluggersRes.synonym_edit,
+                    DialogType = DialogType.Modal,
+                    OnOk = (sender) =>
                     {
-                        Caption = PluggersRes.synonym_edit,
-                        DialogType = DialogType.Modal,
-                        OnOk = (sender) =>
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                        try
                         {
-                            Mouse.OverrideCursor = Cursors.Arrow;
-                            try
-                            {
 
                                 // copying the object in case the method UpdateDb throws an exception
-                                Synonym copySynonym = synonym.ShallowCopy;
-                                Locus currentLocus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus;
+                            Synonym copySynonym = synonym.ShallowCopy;
+                            Locus currentLocus = ((SynonymDialogVM)sender).ViewLocuses.CurrentItem as Locus;
 
-                                copySynonym.LocusName = currentLocus.Name;
-                                copySynonym.Name = ((SynonymDialogVM)sender).Name;
-                                copySynonym.LocusId = currentLocus.Id;
+                            copySynonym.LocusName = currentLocus.Name;
+                            copySynonym.Name = ((SynonymDialogVM)sender).Name;
+                            copySynonym.LocusId = currentLocus.Id;
 
-                                LocusHandler.Item.EditSynonym(copySynonym);
+                            LocusHandler.Item.EditSynonym(copySynonym);
 
-                                synonym.LocusName = copySynonym.LocusName;
-                                synonym.Name = copySynonym.Name;
-                                synonym.LocusId = copySynonym.LocusId;
+                            synonym.LocusName = copySynonym.LocusName;
+                            synonym.Name = copySynonym.Name;
+                            synonym.LocusId = copySynonym.LocusId;
 
                                 // Update view
-                                ViewSynonym.Refresh();
-                                InteractionMsg = new InteractionMsg { Name = "EditSynonymCommand" };
+                            ViewSynonym.Refresh();
+                            InteractionMsg = new InteractionMsg { Name = "EditSynonymCommand" };
 
-                                this.Close();
-                            }
-                            catch (Exception ex)
-                            {
-                                if (ex.Message.Contains("UNIQUE"))
-                                {
-                                    LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
-                                }
-                                else
-                                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                            }
-                            finally
-                            {
-                                Mouse.OverrideCursor = Cursors.Arrow;
-                            }
-                        },
-                        OnCancel = (sender) =>
-                        {
                             this.Close();
                         }
-                    });
-                }
-            }, obj => ViewSynonym.Count > 0));
+                        catch (Exception ex)
+                        {
+                            if (ex.Message.Contains("UNIQUE"))
+                            {
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                            }
+                            else
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        }
+                        finally
+                        {
+                            Mouse.OverrideCursor = Cursors.Arrow;
+                        }
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        this.Close();
+                    }
+                });
+            },
+            obj => ViewSynonym.Count > 0));
 
         /// <summary>
         /// Delete synonym
         /// </summary>
-        private AllwaysExecCommand<object> _DeleteSynonymCommand;
-        public AllwaysExecCommand<object> DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _DeleteSynonymCommand;
+        public ActionCommand<object> DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new ActionCommand<object>(this,
             obj =>
             {
                 if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete))
@@ -178,7 +176,8 @@ namespace HelLocus.MVVM
                 {
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
-            }, obj => ViewSynonym.Count > 0));
+            }, 
+            obj => ViewSynonym.Count > 0));
 
         #endregion
 
