@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,7 @@ using System.Windows.Forms;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileFromFile3VM : CustomDialogVM
+    public class ProfileFromFile3VM : BaseVM
     {
         #region Constructor && Properties
 
@@ -27,7 +28,7 @@ namespace LiteGL.ViewModels
             get => _ProfilesIKL;
             set { _ProfilesIKL = value; OnPropertyChanged("ProfilesIKL"); }
         }
-        
+
         private ObservableCollection<CheckedProfile> _ProfilesIK2;
         public ObservableCollection<CheckedProfile> ProfilesIK2
         {
@@ -60,71 +61,68 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        private RelayCommand revertCommand;
-        public RelayCommand RevertCommand => revertCommand ?? (revertCommand = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<string> revertCommand;
+        public AllwaysExecCommand<string> RevertCommand =>
+            revertCommand ?? (revertCommand = new AllwaysExecCommand<string>(
+            s =>
             {
-                if (obj is string s)
+                switch (s)
                 {
-                    switch (s)
-                    {
-                        case "IK2":
-                            ProfilesIK2.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
-                            break;
-                        case "DNA":
-                            ProfilesDNA.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
-                            break;
-                        case "IKL":
-                            ProfilesIKL.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
-                            break;
-                    }
-                    IsEnabled = _ProfilesIK2.Union(_ProfilesDNA).Union(ProfilesIKL).Any(n => n.IsChecked);
+                    case "IK2":
+                        ProfilesIK2.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+                        break;
+                    case "DNA":
+                        ProfilesDNA.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+                        break;
+                    case "IKL":
+                        ProfilesIKL.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+                        break;
                 }
+                IsEnabled = _ProfilesIK2.Union(_ProfilesDNA).Union(ProfilesIKL).Any(n => n.IsChecked);
+
             }));
 
-        private RelayCommand deSelectAllCommand;
-        public RelayCommand DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new RelayCommand(
-            obj =>
+        private ActionCommand<string> deSelectAllCommand;
+        public ActionCommand<string> DeSelectAllCommand =>
+            deSelectAllCommand ?? (deSelectAllCommand = new ActionCommand<string>(this,
+            s =>
             {
-                if (obj is string s)
+                switch (s)
                 {
-                    switch (s)
-                    {
-                        case "DNA":
-                            ProfilesDNA.ToList().ForEach(n => n.IsChecked = false);
-                            break;
-                        case "IK2":
-                            ProfilesIK2.ToList().ForEach(n => n.IsChecked = false);
-                            break;
-                        case "IKL":
-                            ProfilesIKL.ToList().ForEach(n => n.IsChecked = false);
-                            break;
-                    }
+                    case "DNA":
+                        ProfilesDNA.ToList().ForEach(n => n.IsChecked = false);
+                        break;
+                    case "IK2":
+                        ProfilesIK2.ToList().ForEach(n => n.IsChecked = false);
+                        break;
+                    case "IKL":
+                        ProfilesIKL.ToList().ForEach(n => n.IsChecked = false);
+                        break;
                 }
+
                 IsEnabled = false;
             },
             obj => ProfilesDNA.Union(ProfilesIK2).Union(ProfilesIKL).Any(n => n.IsChecked)
         ));
 
-        private RelayCommand selectAllCommand;
-        public RelayCommand SelectAllCommand => selectAllCommand ?? (selectAllCommand = new RelayCommand(
-            obj =>
+        private ActionCommand<string> selectAllCommand;
+        public ActionCommand<string> SelectAllCommand =>
+            selectAllCommand ?? (selectAllCommand = new ActionCommand<string>(this,
+            s =>
             {
-                if (obj is string s)
+                switch (s)
                 {
-                    switch (s)
-                    {
-                        case "DNA":
-                            ProfilesDNA.ToList().ForEach(n => n.IsChecked = true);
-                            break;
-                        case "IKL":
-                            ProfilesIKL.ToList().ForEach(n => n.IsChecked = true);
-                            break;
-                        case "IK2":
-                            ProfilesIK2.ToList().ForEach(n => n.IsChecked = true);
-                            break;
-                    }
+                    case "DNA":
+                        ProfilesDNA.ToList().ForEach(n => n.IsChecked = true);
+                        break;
+                    case "IKL":
+                        ProfilesIKL.ToList().ForEach(n => n.IsChecked = true);
+                        break;
+                    case "IK2":
+                        ProfilesIK2.ToList().ForEach(n => n.IsChecked = true);
+                        break;
                 }
+
                 IsEnabled = true;
             },
             obj => ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => !n.IsChecked)
@@ -133,8 +131,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Изменяет доступность кнопки OK на IsEnabled = true, если есть выбранные профили
         /// </summary>
-        private RelayCommand selectLocusCommand;
-        public RelayCommand SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new RelayCommand(
+        private AllwaysExecCommand<object> selectLocusCommand;
+        public AllwaysExecCommand<object> SelectLocusCommand => 
+            selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 IsEnabled = ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => n.IsChecked);
@@ -143,8 +142,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме загрузки профилей из файла
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => 
+            helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile3m);

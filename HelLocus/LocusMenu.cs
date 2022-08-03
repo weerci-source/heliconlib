@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using LiteGL.Model;
 using System;
@@ -16,10 +16,10 @@ namespace HelLocus
     {
         public string Name { get; } = "miAdmin";
 
-        public static RelayCommand RunPlugin = new RelayCommand(obj =>
+        public static AllwaysExecCommand RunPlugin = new AllwaysExecCommand(obj =>
         {
             BaseControl uc = new HelLocuses();
-            HLibCore.PlugWindow.Create(uc).ShowDialog();
+            LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
         });
 
         private Menu _Menu;

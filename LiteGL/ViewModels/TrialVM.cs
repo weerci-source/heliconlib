@@ -1,9 +1,9 @@
-﻿using System;
+﻿using LIteGL.Core.MVVM;
 
 namespace LiteGL.ViewModels
 {
-    public class TrialVM : CustomDialogVM
+    public class TrialVM : BaseVM
     {
-        
+
     }
 }

@@ -1,8 +1,9 @@
-﻿using System;
+﻿using LIteGL.Core.MVVM;
+using System;
 
 namespace LiteGL.ViewModels
 {
-    public class AlleleDialogVM : CustomDialogVM
+    public class AlleleDialogVM : BaseVM
     {
         #region Properties
 

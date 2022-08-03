@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.Model;
@@ -14,10 +15,11 @@ using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
 using MessageBox = System.Windows.MessageBox;
 using WarningException = LiteGL.CommonSet.WarningException;
+using LIteGL.Core.Ordinary;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class ProfileVM : BaseVM, IObserverLg<MessageInfo>
     {
 
         public ProfileVM(bool isModal = true) : base(isModal)
@@ -52,56 +54,56 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        private RelayCommand _ImportCommand;
-        public RelayCommand ImportCommand => _ImportCommand ?? (_ImportCommand = new RelayCommand(
-    obj =>
-    {
-        var dlg = new OpenFileDialogVM
-        {
-            Title = Common.Res.OpenGenotypeFile_Title,
-            Filter = "Experts files (*.exp)|*.exp|All files (*.*)|*.*",
-            Multiselect = false
-        };
-
-        if (dlg.Show(this.Dialogs))
-        {
-            ProfileStore ps = ProfileStore.Load(dlg.FileName);
-
-            this.Dialogs.Add(new ProfileFromFileVM(ps.Profiles)
-            {
-                Caption = Common.Res.ProfileFromFileWindow_Title,
-
-                OnOk = (sender) =>
-                {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        if (sender is ProfileFromFileVM pvm)
-                            ProfileHandler.Item.ImprotExpertFromFile(Profile.CheckAndRenameControlExperts(_Profiles, pvm.Profiles.Where(n => n.IsChecked)));
-
-                        sender.Close();
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
-                },
-
-                OnCancel = (sender) =>
-                {
-                    sender.Close();
-                }
-            });
-        }
-    }));
-
-
-        private RelayCommand _ExportCommand;
-        public RelayCommand ExportCommand => _ExportCommand ?? (_ExportCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _ImportCommand;
+        public AllwaysExecCommand<object> ImportCommand => 
+            _ImportCommand ?? (_ImportCommand = new AllwaysExecCommand<object>(
             obj =>
             {
+                var dlg = new OpenFileDialogVM
+                {
+                    Title = Common.Res.OpenGenotypeFile_Title,
+                    Filter = "Experts files (*.exp)|*.exp|All files (*.*)|*.*",
+                    Multiselect = false
+                };
 
-                this.Dialogs.Add(new ProfileFromFileVM(_Profiles)
+                if (dlg.Show(Dialog))
+                {
+                    ProfileStore ps = ProfileStore.Load(dlg.FileName);
+
+                    CreateDialog(new ProfileFromFileVM(ps.Profiles)
+                    {
+                        Caption = Common.Res.ProfileFromFileWindow_Title,
+
+                        OnOk = (sender) =>
+                        {
+                            Mouse.OverrideCursor = Cursors.Wait;
+                            try
+                            {
+                                if (sender is ProfileFromFileVM pvm)
+                                    ProfileHandler.Item.ImprotExpertFromFile(Profile.CheckAndRenameControlExperts(_Profiles, pvm.Profiles.Where(n => n.IsChecked)));
+
+                                sender.Close();
+                            }
+                            finally
+                            {
+                                Mouse.OverrideCursor = Cursors.Arrow;
+                            }
+                        },
+
+                        OnCancel = (sender) =>
+                        {
+                            sender.Close();
+                        }
+                    });
+                }
+            }));
+
+        private AllwaysExecCommand<object> _ExportCommand;
+        public AllwaysExecCommand<object> ExportCommand => 
+            _ExportCommand ?? (_ExportCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                CreateDialog(new ProfileFromFileVM(_Profiles)
                 {
                     Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -120,9 +122,8 @@ namespace LiteGL.ViewModels
                                     FileName = $"exp_{DateTime.Now:dd.MM.yyyy}"
                                 };
 
-                                if (dlg.Show(this.Dialogs))
+                                if (dlg.Show(Dialog))
                                 {
-
                                     ProfileStore.Save(new ProfileStore
                                     {
                                         Name = dlg.FileName,
@@ -150,8 +151,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Загрузка профилией из файла
         /// </summary>
-        private RelayCommand _LoadProfileCommand;
-        public RelayCommand LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _LoadProfileCommand;
+        public AllwaysExecCommand<object> LoadProfileCommand => 
+            _LoadProfileCommand ?? (_LoadProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -161,9 +163,9 @@ namespace LiteGL.ViewModels
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialogs))
+                if (dlg.Show(Dialog))
                 {
-                    this.Dialogs.Add(new ProfileFromFileVM(dlg.FileName)
+                    CreateDialog(new ProfileFromFileVM(dlg.FileName)
                     {
                         Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -194,11 +196,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Добавление нового профиля
         /// </summary>
-        private RelayCommand _AddProfileCommand;
-        public RelayCommand AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _AddProfileCommand;
+        public AllwaysExecCommand<object> AddProfileCommand => 
+            _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                this.Dialogs.Add(new ProfileDialogVM
+                CreateDialog(new ProfileDialogVM
                 {
                     Caption = Common.Res.ProfileWindow_AddProfile,
                     IsEnabled = false,
@@ -217,7 +220,7 @@ namespace LiteGL.ViewModels
                                     TypeId = profileDialog.SelectedProfileType.Id
                                 };
 
-                                if (!Common.Routing.AbilitySave(profile, Dialogs))
+                                if (!Common.Routing.AbilitySave(profile))
                                     return;
 
 
@@ -241,11 +244,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Редкатирование существующего профиля
         /// </summary>
-        private RelayCommand _EditProfileCommand;
-        public RelayCommand EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new RelayCommand(
+        private ActionCommand<object> _EditProfileCommand;
+        public ActionCommand<object> EditProfileCommand => 
+            _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
             obj =>
             {
-                this.Dialogs.Add(new ProfileDialogVM(ViewProfiles.CurrentItem as Profile)
+                CreateDialog(new ProfileDialogVM(ViewProfiles.CurrentItem as Profile)
                 {
                     Caption = Common.Res.ProfileWindow_EditProfile,
                     IsEnabled = false,
@@ -265,14 +269,14 @@ namespace LiteGL.ViewModels
                             };
 
 
-                            if (!Common.Routing.AbilitySave(p, Dialogs))
+                            if (!Common.Routing.AbilitySave(p))
                                 return;
 
                             // Если это профиль вязытый из файла, то его нужно сохранить в базе данных
                             if ((ViewProfiles.CurrentItem as Profile).TypeId == ProfileType.ID_FROM_FILE)
                             {
                                 // Проверяем возможность сохранения профиля
-                                if (!Common.Routing.AbilitySave(p, Dialogs))
+                                if (!Common.Routing.AbilitySave(p))
                                     return;
 
                                 ProfileHandler.Item.Add(p);
@@ -296,39 +300,32 @@ namespace LiteGL.ViewModels
                         sender.Close();
                     }
                 });
-            }, obj => ViewProfiles.CurrentItem != null));
+            }, 
+            obj => ViewProfiles.CurrentItem != null));
 
         /// <summary>
         /// Удаление существующего локуса
         /// </summary>
-        private RelayCommand _DeleteProfileCommand;
-        public RelayCommand DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<List<Profile>> _DeleteProfileCommand;
+        public AllwaysExecCommand<List<Profile>> DeleteProfileCommand => 
+            _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<List<Profile>>(
+            profile =>
             {
-                IList<Profile> profile = (obj as IList<Object>).Cast<Profile>().ToList();
-
-                if (Common.Settings.EnableConfirmProfileDelete)
-                {
-                    if (new MessageBoxVM
-                    {
-                        Caption = Common.Res.ProfileWindow_DeleteProfile,
-                        Message = profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                if (!Routine.Confirm(
+                    profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
-                        Buttons = MessageBoxButton.YesNo,
-                        Image = MessageBoxImage.Question
-                    }
-                        .Show(this.Dialogs) == MessageBoxResult.Yes)
-                        ProfileHandler.Item.Delete(profile);
-                }
+                    Common.Settings.EnableConfirmProfileDelete))
+                    return;
                 else
                     ProfileHandler.Item.Delete(profile);
+                
             }));
 
         /// <summary>
         /// Получение справки о форме экспертов/контролей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand helpCommand;
+        public AllwaysExecCommand HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.WorkWithBase);

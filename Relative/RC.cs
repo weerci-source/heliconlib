@@ -1,4 +1,4 @@
-﻿using hc = HLibCore.Extensions;
+﻿using hc = LIteGL.Core.Extensions;
 using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;

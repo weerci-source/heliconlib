@@ -270,7 +270,7 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static void Run()
         {
-            new DispatcherTimer(Common.Settings.TIMER_INTERVAL, DispatcherPriority.Background, TimerTick, Dispatcher.CurrentDispatcher).Start();
+            //new DispatcherTimer(Common.Settings.TIMER_INTERVAL, DispatcherPriority.Background, TimerTick, Dispatcher.CurrentDispatcher).Start();
         }
 
         private static void TimerTick(object sender, EventArgs e)

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 
-namespace HLibCore.Ordinary
+namespace LIteGL.Core.Ordinary
 {
     public class TopOnOther
     {

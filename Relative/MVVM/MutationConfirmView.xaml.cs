@@ -1,4 +1,4 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 using LiteGL.Compute;
 
 namespace Relative.MVVM

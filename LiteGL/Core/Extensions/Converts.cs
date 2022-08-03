@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Data;
 
-namespace HLibCore.Extensions
+namespace LIteGL.Core.Extensions
 {
     public static class Converters
     {

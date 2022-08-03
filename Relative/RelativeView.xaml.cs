@@ -1,4 +1,4 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 using LiteGL;
 using LiteGL.CommonSet;
 using LiteGL.Compute;

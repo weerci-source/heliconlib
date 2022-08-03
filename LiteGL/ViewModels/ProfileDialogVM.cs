@@ -1,6 +1,8 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
+using LIteGL.Core.MVVM;
+using LIteGL.Core.Ordinary;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,7 +16,7 @@ using Cursors = System.Windows.Input.Cursors;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileDialogVM : CustomDialogVM
+    public class ProfileDialogVM : BaseVM
     {
         #region Constructor
 
@@ -149,17 +151,20 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывает форму выбора нового аллеля, для добавления в локус
         /// </summary>
-        private RelayCommand addAlleleCommand;
-        public RelayCommand AddAlleleCommand => addAlleleCommand ?? (addAlleleCommand = new RelayCommand(
+        private ActionCommand<object> addAlleleCommand;
+        public ActionCommand<object> AddAlleleCommand =>
+            addAlleleCommand ?? (addAlleleCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Locus locus = _CurrentProfileLocus;
                 InnterAddAlllele(locus);
 
-            }, obj => _CurrentProfileLocus == null ? false : _CurrentProfileLocus.Id != 0));
+            },
+            obj => _CurrentProfileLocus == null ? false : _CurrentProfileLocus.Id != 0));
+
         private void InnterAddAlllele(Locus locus)
         {
-            this.Dialogs.Add(new SelectAlleleDialogVM(locus, _WithHandleAddAllele)
+            CreateDialog(new SelectAlleleDialogVM(locus, _WithHandleAddAllele)
             {
                 Caption = Common.Res.SelectAlleleDialog_Title,
 
@@ -200,86 +205,79 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Очищается список аллелей локуса
         /// </summary>
-        private RelayCommand _DeleteAlleleCommand;
-        public RelayCommand DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new RelayCommand(
+        private ActionCommand<object> _DeleteAlleleCommand;
+        public ActionCommand<object> DeleteAlleleCommand =>
+            _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Locus locus = _CurrentProfileLocus;
 
-                if (Common.Settings.EnableConfirmLocusDelete)
-                {
-                    if (new MessageBoxVM
-                    {
-                        Caption = Common.Res.LocusWindow_LocusDelete,
-                        Message = string.Format(Common.Res.MessageDeleteAlleleFromLocus, locus.Name),
-                        Buttons = MessageBoxButton.YesNo,
-                        Image = MessageBoxImage.Question
-                    }
-                        .Show(this.Dialogs) == MessageBoxResult.Yes)
-                        locus.Allelies.Clear();
-                }
+                if (!Routine.Confirm(string.Format(Common.Res.MessageDeleteAlleleFromLocus, locus.Name),
+                    Common.Settings.EnableConfirmLocusDelete))
+                    return;
                 else
+                {
                     locus.Allelies.Clear();
-
-                IsEnabled = AllowSave();
-
-            }, obj => _CurrentProfileLocus == null ? false : _CurrentProfileLocus.Id != 0 && _CurrentProfileLocus.Allelies.Count() > 0));
+                    IsEnabled = AllowSave();
+                }
+            },
+            obj => _CurrentProfileLocus == null ? false : _CurrentProfileLocus.Id != 0 && _CurrentProfileLocus.Allelies.Count() > 0));
 
         /// <summary>
         /// Выбор или снятие выбора локуса
         /// </summary>
-        private RelayCommand _SelectLocusCommand;
-        public RelayCommand SelectLocusCommand => _SelectLocusCommand ?? (_SelectLocusCommand = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<CheckedLocus> _SelectLocusCommand;
+        public AllwaysExecCommand<CheckedLocus> SelectLocusCommand =>
+            _SelectLocusCommand ?? (_SelectLocusCommand = new AllwaysExecCommand<CheckedLocus>(
+            locus =>
             {
-                CheckedLocus locus = obj as CheckedLocus;
                 if (locus.IsChecked)
                 {
                     Profile.Locuses.Add(new Locus(locus, false));
                     IsEnabled = AllowSave();
                 }
                 else
-                    deleteLocus(Profile.Locuses.Where(n => n.Id == locus.Id).First()); 
+                    deleteLocus(Profile.Locuses.Where(n => n.Id == locus.Id).First());
 
             }));
 
         /// <summary>
         /// Удаляется локус не существующий в базе данных
         /// </summary>
-        private RelayCommand _DeleteUnexistLocus;
-        public RelayCommand DeleteUnexistLocus => _DeleteUnexistLocus ?? (_DeleteUnexistLocus = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<Locus> _DeleteUnexistLocus;
+        public AllwaysExecCommand<Locus> DeleteUnexistLocus =>
+            _DeleteUnexistLocus ?? (_DeleteUnexistLocus = new AllwaysExecCommand<Locus>(
+            locus =>
             {
-                if (obj is Locus l)
-                    deleteLocus(l);
+                deleteLocus(locus);
             }));
 
         /// <summary>
         /// Возникает при двойном клике на выбранном checklocus, локус выбирается в список выбранных (если не выбран)
         /// и открывется форма выбора аллелей локуса
         /// </summary>
-        private RelayCommand _DoubleAddAlleleCommand;
-        public RelayCommand DoubleAddAlleleCommand => _DoubleAddAlleleCommand ?? (_DoubleAddAlleleCommand = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<CheckedLocus> _DoubleAddAlleleCommand;
+        public AllwaysExecCommand<CheckedLocus> DoubleAddAlleleCommand =>
+            _DoubleAddAlleleCommand ?? (_DoubleAddAlleleCommand = new AllwaysExecCommand<CheckedLocus>(
+            locus =>
             {
-                if (obj is CheckedLocus locus)
-                {
-                    if (!locus.IsChecked)
-                        locus.IsChecked = true;
+                if (!locus.IsChecked)
+                    locus.IsChecked = true;
 
-                    ProfileLocuses.MoveCurrentTo(Profile.Locuses.Where(n => n.Id == locus.Id).FirstOrDefault());
-                    InnterAddAlllele(_CurrentProfileLocus);
-                }
+                ProfileLocuses.MoveCurrentTo(Profile.Locuses.Where(n => n.Id == locus.Id).FirstOrDefault());
+                InnterAddAlllele(_CurrentProfileLocus);
+
             }));
 
         /// <summary>
         /// Получение справки о форме экспертов/контролей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => 
+            helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.ProfileWork);
+                Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.ProfileWork);
             }));
 
         #endregion

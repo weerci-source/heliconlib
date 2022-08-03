@@ -1,7 +1,7 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 using System.Windows;
 
-namespace HLibCore.MVVM
+namespace LIteGL.Core.MVVM
 {
     public static class DialogBehavior
     {

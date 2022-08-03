@@ -1,4 +1,4 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using Settings.Converters;
 using System.Diagnostics;

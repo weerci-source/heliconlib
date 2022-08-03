@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using LIteGL.Core.MVVM;
+using System.Collections.Generic;
 
 namespace LiteGL.ViewModels
 {
-    public class OpenFileDialogVM : IDialogViewModel
+    public class OpenFileDialogVM : BaseVM, IDialogViewModel
     {
         public bool Multiselect { get; set; }
         public bool ReadOnlyChecked { get; set; }
@@ -19,9 +20,12 @@ namespace LiteGL.ViewModels
         public bool ValidateNames { get; set; }
         public bool Result { get; set; }
 
-        public bool Show(IList<IDialogViewModel> collection)
+        public bool Show(BaseVM dialog)
         {
-            collection.Add(this);
+            if (dialog == null)
+                return false;
+
+            dialog = this;
             return this.Result;
         }
     }

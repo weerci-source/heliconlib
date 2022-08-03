@@ -1,6 +1,6 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Observer;
-using HLibCore.Ordinary;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Observer;
+using LIteGL.Core.Ordinary;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
@@ -38,8 +38,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Add new synonym
         /// </summary>
-        private RelayCommand _AddSynonymCommand;
-        public RelayCommand AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new RelayCommand(
+        private AllwaysExecCommand _AddSynonymCommand;
+        public AllwaysExecCommand AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 CreateDialog(new SynonymDialogVM()
@@ -68,10 +68,10 @@ namespace HelLocus.MVVM
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                HLibCore.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -89,8 +89,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Edit synonym
         /// </summary>
-        private RelayCommand _EditSynonymCommand;
-        public RelayCommand EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new RelayCommand(
+        private AllwaysExecCommand _EditSynonymCommand;
+        public AllwaysExecCommand EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is Synonym synonym)
@@ -129,10 +129,10 @@ namespace HelLocus.MVVM
                             {
                                 if (ex.Message.Contains("UNIQUE"))
                                 {
-                                    HLibCore.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                    LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_synonym_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                                 }
                                 else
-                                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                             }
                             finally
                             {
@@ -150,8 +150,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Delete synonym
         /// </summary>
-        private RelayCommand _DeleteSynonymCommand;
-        public RelayCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new RelayCommand(
+        private AllwaysExecCommand _DeleteSynonymCommand;
+        public AllwaysExecCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete))
@@ -172,7 +172,7 @@ namespace HelLocus.MVVM
                 }
                 catch (Exception ex)
                 {
-                    HLibCore.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {

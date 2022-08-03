@@ -1,4 +1,4 @@
-﻿using HLibCore.Observer;
+﻿using LIteGL.Core.Observer;
 using LiteGL.CommonSet;
 using LiteGL.Converters;
 using LiteGL.Data;
@@ -79,7 +79,7 @@ namespace LiteGL.Model
                 while (r.Read())
                     population.Id = Convert.ToInt32(r[0]);
             }
-            HLibCore.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
+            LIteGL.Core.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
             return population.Id;
         }
 
@@ -101,7 +101,7 @@ namespace LiteGL.Model
                 cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
                 result = cmd.ExecuteNonQuery();
             }
-            HLibCore.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.EditPopulation, obj = population });
+            LIteGL.Core.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.EditPopulation, obj = population });
             return result;
         }
 
@@ -129,7 +129,7 @@ namespace LiteGL.Model
                 }
                 ft.Commit();
             }
-            HLibCore.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.DeletePopulation, obj = populations });
+            LIteGL.Core.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.DeletePopulation, obj = populations });
             return result;
 
         }

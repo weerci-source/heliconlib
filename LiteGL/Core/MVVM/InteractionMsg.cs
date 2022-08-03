@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HLibCore.MVVM
+namespace LIteGL.Core.MVVM
 {
     /// <summary>
     /// A class for passing messages from view model to view

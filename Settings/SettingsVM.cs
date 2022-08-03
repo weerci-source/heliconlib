@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using hco = HLibCore.Observer;
+﻿using LIteGL.Core.MVVM;
+using hco = LIteGL.Core.Observer;
 using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
@@ -15,7 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using cs = LiteGL.CommonSet;
-using mvvm = HLibCore.MVVM;
+using mvvm = LIteGL.Core.MVVM;
 using System.Collections.ObjectModel;
 
 namespace Settings
@@ -79,8 +79,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения окна подтверждения удаления локуса
         /// </summary>
-        private mvvm.RelayCommand comfirmDeleteLocusAllCommand;
-        public mvvm.RelayCommand ComfirmDeleteLocusAllCommand => comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand comfirmDeleteLocusAllCommand;
+        public mvvm.AllwaysExecCommand ComfirmDeleteLocusAllCommand => comfirmDeleteLocusAllCommand ?? (comfirmDeleteLocusAllCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -93,8 +93,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения окна подтверждения удаления аллели для всех пользователей
         /// </summary>
-        private mvvm.RelayCommand comfirmDeleteAlleleAllCommand;
-        public mvvm.RelayCommand ComfirmDeleteAlleleAllCommand => comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand comfirmDeleteAlleleAllCommand;
+        public mvvm.AllwaysExecCommand ComfirmDeleteAlleleAllCommand => comfirmDeleteAlleleAllCommand ?? (comfirmDeleteAlleleAllCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -107,8 +107,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения окна подтверждения удаления локуса для всех пользователей
         /// </summary>
-        private mvvm.RelayCommand comfirmDeleteLocusCommand;
-        public mvvm.RelayCommand ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand comfirmDeleteLocusCommand;
+        public mvvm.AllwaysExecCommand ComfirmDeleteLocusCommand => comfirmDeleteLocusCommand ?? (comfirmDeleteLocusCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -121,8 +121,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения окна подтверждения удаления аллели
         /// </summary>
-        private mvvm.RelayCommand comfirmDeleteAlleleCommand;
-        public mvvm.RelayCommand ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand comfirmDeleteAlleleCommand;
+        public mvvm.AllwaysExecCommand ComfirmDeleteAlleleCommand => comfirmDeleteAlleleCommand ?? (comfirmDeleteAlleleCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -135,8 +135,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения окна подтверждения удаления профиля
         /// </summary>
-        private mvvm.RelayCommand comfirmDeleteProfileCommand;
-        public mvvm.RelayCommand ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand comfirmDeleteProfileCommand;
+        public mvvm.AllwaysExecCommand ComfirmDeleteProfileCommand => comfirmDeleteProfileCommand ?? (comfirmDeleteProfileCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -146,11 +146,11 @@ namespace Settings
                 }
             }));
 
-        private mvvm.RelayCommand comfirmDeleteSynonymCommand;
+        private mvvm.AllwaysExecCommand comfirmDeleteSynonymCommand;
         /// <summary>
         /// Установка отображения окна подтверждения удаления синонима
         /// </summary>
-        public mvvm.RelayCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new mvvm.RelayCommand(
+        public mvvm.AllwaysExecCommand ComfirmDeleteSynonymCommand => comfirmDeleteSynonymCommand ?? (comfirmDeleteSynonymCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -221,8 +221,8 @@ namespace Settings
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private mvvm.RelayCommand loadColorBoxCommand;
-        public mvvm.RelayCommand LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand loadColorBoxCommand;
+        public mvvm.AllwaysExecCommand LoadColorBoxCommand => loadColorBoxCommand ?? (loadColorBoxCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 string name = obj as string;
@@ -265,8 +265,8 @@ namespace Settings
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private mvvm.RelayCommand saveColorCommand;
-        public mvvm.RelayCommand SaveColorCommand => saveColorCommand ?? (saveColorCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand saveColorCommand;
+        public mvvm.AllwaysExecCommand SaveColorCommand => saveColorCommand ?? (saveColorCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 // Color
@@ -288,8 +288,8 @@ namespace Settings
         /// <summary>
         /// Восстанавливаются установки цветов из класса Common.Settings
         /// </summary>
-        private mvvm.RelayCommand cancelColorCommand;
-        public mvvm.RelayCommand CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand cancelColorCommand;
+        public mvvm.AllwaysExecCommand CancelColorCommand => cancelColorCommand ?? (cancelColorCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 // Color
@@ -310,8 +310,8 @@ namespace Settings
         /// <summary>
         /// Вызывается окно выбора цвета для элемента
         /// </summary>
-        private mvvm.RelayCommand restoreColorCommand;
-        public mvvm.RelayCommand RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand restoreColorCommand;
+        public mvvm.AllwaysExecCommand RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (new MessageBoxVM
@@ -337,8 +337,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения профиля типа Control на основной форме
         /// </summary>
-        private mvvm.RelayCommand _SetVisibleControlCommand;
-        public mvvm.RelayCommand SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetVisibleControlCommand;
+        public mvvm.AllwaysExecCommand SetVisibleControlCommand => _SetVisibleControlCommand ?? (_SetVisibleControlCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -353,8 +353,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения профиля типа Expert на основной форме
         /// </summary>
-        private mvvm.RelayCommand _SetVisibleExpertCommand;
-        public mvvm.RelayCommand SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetVisibleExpertCommand;
+        public mvvm.AllwaysExecCommand SetVisibleExpertCommand => _SetVisibleExpertCommand ?? (_SetVisibleExpertCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -369,8 +369,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения профиля типа Profile на основной форме
         /// </summary>
-        private mvvm.RelayCommand _SetVisibleProfileCommand;
-        public mvvm.RelayCommand SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetVisibleProfileCommand;
+        public mvvm.AllwaysExecCommand SetVisibleProfileCommand => _SetVisibleProfileCommand ?? (_SetVisibleProfileCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -395,8 +395,8 @@ namespace Settings
         private Lang _CurrentLang;
         public Lang CurrentLang { get => _CurrentLang; set { _CurrentLang = value; OnPropertyChanged("CurrentLang"); } }
 
-        private mvvm.RelayCommand _SetLang;
-        public mvvm.RelayCommand SetLang => _SetLang ?? (_SetLang = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetLang;
+        public mvvm.AllwaysExecCommand SetLang => _SetLang ?? (_SetLang = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is Lang lg)
@@ -411,8 +411,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения меню
         /// </summary>
-        private mvvm.RelayCommand _SetShowMenuCommand;
-        public mvvm.RelayCommand SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetShowMenuCommand;
+        public mvvm.AllwaysExecCommand SetShowMenuCommand => _SetShowMenuCommand ?? (_SetShowMenuCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -425,8 +425,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения панели инструментов
         /// </summary>
-        private mvvm.RelayCommand _SetShowToolBarCommand;
-        public mvvm.RelayCommand SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetShowToolBarCommand;
+        public mvvm.AllwaysExecCommand SetShowToolBarCommand => _SetShowToolBarCommand ?? (_SetShowToolBarCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -439,8 +439,8 @@ namespace Settings
         /// <summary>
         /// Установка отображения строки состояния
         /// </summary>
-        private mvvm.RelayCommand _SetShowStatusBarCommand;
-        public mvvm.RelayCommand SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetShowStatusBarCommand;
+        public mvvm.AllwaysExecCommand SetShowStatusBarCommand => _SetShowStatusBarCommand ?? (_SetShowStatusBarCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -453,8 +453,8 @@ namespace Settings
         /// <summary>
         /// Отображение кнопок ToolBar
         /// </summary>
-        private mvvm.RelayCommand _SetVisibleButtonCommand;
-        public mvvm.RelayCommand SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetVisibleButtonCommand;
+        public mvvm.AllwaysExecCommand SetVisibleButtonCommand => _SetVisibleButtonCommand ?? (_SetVisibleButtonCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is CheckBox cb)
@@ -520,8 +520,8 @@ namespace Settings
 
         #region Calculation
 
-        private mvvm.RelayCommand _SetPminCommand;
-        public mvvm.RelayCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetPminCommand;
+        public mvvm.AllwaysExecCommand SetPminCommand => _SetPminCommand ?? (_SetPminCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is bool isChecked)
@@ -540,8 +540,8 @@ namespace Settings
         private Tuple<int, string> _CurrentViewResult;
         public Tuple<int, string> CurrentViewResult { get => _CurrentViewResult; set { _CurrentViewResult = value; OnPropertyChanged("CurrentViewResult"); } }
 
-        private mvvm.RelayCommand _SetViewResult;
-        public mvvm.RelayCommand SetViewResult => _SetViewResult ?? (_SetViewResult = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetViewResult;
+        public mvvm.AllwaysExecCommand SetViewResult => _SetViewResult ?? (_SetViewResult = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is Tuple<int, string> vr)
@@ -567,8 +567,8 @@ namespace Settings
         private Population _CurrentPopulation;
         public Population CurrentPopulation { get => _CurrentPopulation; set { _CurrentPopulation = value; OnPropertyChanged("CurrentPopulation"); } }
 
-        private mvvm.RelayCommand _SetCalcAvg;
-        public mvvm.RelayCommand SetCalcAvg => _SetCalcAvg ?? (_SetCalcAvg = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetCalcAvg;
+        public mvvm.AllwaysExecCommand SetCalcAvg => _SetCalcAvg ?? (_SetCalcAvg = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is Tuple<int, string> ca)
@@ -579,8 +579,8 @@ namespace Settings
                 }
             }));
 
-        private mvvm.RelayCommand _SetPopulation;
-        public mvvm.RelayCommand SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetPopulation;
+        public mvvm.AllwaysExecCommand SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.AllwaysExecCommand(
            obj =>
            {
                if (obj is Population p)
@@ -591,8 +591,8 @@ namespace Settings
                }
            }));
 
-        private mvvm.RelayCommand _SetMutationCount;
-        public mvvm.RelayCommand SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetMutationCount;
+        public mvvm.AllwaysExecCommand SetMutationCount => _SetMutationCount ?? (_SetMutationCount = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is int mc)
@@ -602,8 +602,8 @@ namespace Settings
                 }
             }));
 
-        private mvvm.RelayCommand _SetDecimalPlaceCount;
-        public mvvm.RelayCommand SetDecimalPlaceCount => _SetDecimalPlaceCount ?? (_SetDecimalPlaceCount = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetDecimalPlaceCount;
+        public mvvm.AllwaysExecCommand SetDecimalPlaceCount => _SetDecimalPlaceCount ?? (_SetDecimalPlaceCount = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is int dpc)
@@ -618,8 +618,8 @@ namespace Settings
 
         #region Import/Export
 
-        private mvvm.RelayCommand _ImportExpert;
-        public mvvm.RelayCommand ImportExpert => _ImportExpert ?? (_ImportExpert = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _ImportExpert;
+        public mvvm.AllwaysExecCommand ImportExpert => _ImportExpert ?? (_ImportExpert = new mvvm.AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -627,8 +627,8 @@ namespace Settings
 #endif
             }));
 
-        private mvvm.RelayCommand _ExportExpert;
-        public mvvm.RelayCommand ExportExpert => _ExportExpert ?? (_ExportExpert = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _ExportExpert;
+        public mvvm.AllwaysExecCommand ExportExpert => _ExportExpert ?? (_ExportExpert = new mvvm.AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -636,8 +636,8 @@ namespace Settings
 #endif
             }));
 
-        private mvvm.RelayCommand _ImportLocusLibrary;
-        public mvvm.RelayCommand ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _ImportLocusLibrary;
+        public mvvm.AllwaysExecCommand ImportLocusLibrary => _ImportLocusLibrary ?? (_ImportLocusLibrary = new mvvm.AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -645,8 +645,8 @@ namespace Settings
 #endif
             }));
 
-        private mvvm.RelayCommand _ExportLocusLibrary;
-        public mvvm.RelayCommand ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _ExportLocusLibrary;
+        public mvvm.AllwaysExecCommand ExportLocusLibrary => _ExportLocusLibrary ?? (_ExportLocusLibrary = new mvvm.AllwaysExecCommand(
             obj =>
             {
 #if TRIAL
@@ -692,8 +692,8 @@ namespace Settings
         /// <summary>
         /// Именяется пароль пользователя, время сокрытия от пользователя функционала администратора и длина пароля
         /// </summary>
-        private mvvm.RelayCommand _SavePasswordAdminCommand;
-        public mvvm.RelayCommand SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SavePasswordAdminCommand;
+        public mvvm.AllwaysExecCommand SavePasswordAdminCommand => _SavePasswordAdminCommand ?? (_SavePasswordAdminCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 ScPswd.SaveAdminPswd(NewAdminPswd);
@@ -706,8 +706,8 @@ namespace Settings
         /// <summary>
         /// Сбрасывается пароль администратора и привязка к диску
         /// </summary>
-        private mvvm.RelayCommand _ClearAdminCommand;
-        public mvvm.RelayCommand ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _ClearAdminCommand;
+        public mvvm.AllwaysExecCommand ClearAdminCommand => _ClearAdminCommand ?? (_ClearAdminCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 Mouse.OverrideCursor = Cursors.Wait;
@@ -726,8 +726,8 @@ namespace Settings
         /// <summary>
         /// Вкладка с настройками для администратора закрывается
         /// </summary>
-        private mvvm.RelayCommand _CloseAdminCommand;
-        public mvvm.RelayCommand CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _CloseAdminCommand;
+        public mvvm.AllwaysExecCommand CloseAdminCommand => _CloseAdminCommand ?? (_CloseAdminCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 SCHandler.Item.ActivateAdmin(false);
@@ -754,8 +754,8 @@ namespace Settings
         /// <summary>
         /// Копирование данных из другой базы данных
         /// </summary>
-        private mvvm.RelayCommand _CopyDbCommand;
-        public mvvm.RelayCommand CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _CopyDbCommand;
+        public mvvm.AllwaysExecCommand CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 var dlg = new OpenFileDialogVM
@@ -786,8 +786,8 @@ namespace Settings
         /// <summary>
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
         /// </summary>
-        private mvvm.RelayCommand _OpenLocusViewCommand;
-        public mvvm.RelayCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _OpenLocusViewCommand;
+        public mvvm.AllwaysExecCommand OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 Common.Routing.StartPluggin("LocusMenu");// GetMainVM().Dialogs.Add(new LocusVM());
@@ -845,8 +845,8 @@ namespace Settings
             }
         }
 
-        private mvvm.RelayCommand _SetTimeElapsed;
-        public mvvm.RelayCommand SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _SetTimeElapsed;
+        public mvvm.AllwaysExecCommand SetTimeElapsed => _SetTimeElapsed ?? (_SetTimeElapsed = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is string elapsed)
@@ -867,8 +867,8 @@ namespace Settings
         /// <summary>
         /// Задается новый пароль для модератора
         /// </summary>
-        private mvvm.RelayCommand _NewModeratorPswdCommand;
-        public mvvm.RelayCommand SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _NewModeratorPswdCommand;
+        public mvvm.AllwaysExecCommand SaveModeratorPswdCommand => _NewModeratorPswdCommand ?? (_NewModeratorPswdCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 ScPswd.SaveModeratorPswd(NewModeratorPswd);
@@ -878,8 +878,8 @@ namespace Settings
 
             }));
 
-        private mvvm.RelayCommand _CheckModeratorCommand;
-        public mvvm.RelayCommand CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _CheckModeratorCommand;
+        public mvvm.AllwaysExecCommand CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 PasswordBox ps = obj as PasswordBox;
@@ -904,8 +904,8 @@ namespace Settings
         /// <summary>
         /// Вызывает диалог выбора файла для загрузки шаблона отчета
         /// </summary>
-        private mvvm.RelayCommand _LoadReportCommand;
-        public mvvm.RelayCommand LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _LoadReportCommand;
+        public mvvm.AllwaysExecCommand LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 string fileName;
@@ -1177,8 +1177,8 @@ namespace Settings
         /// <summary>
         /// Загружает документ шаблона для просмотра
         /// </summary>
-        private mvvm.RelayCommand _ShowReportCommand;
-        public mvvm.RelayCommand ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _ShowReportCommand;
+        public mvvm.AllwaysExecCommand ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
@@ -1431,8 +1431,8 @@ namespace Settings
 
         #endregion
 
-        private mvvm.RelayCommand _HelpCommand;
-        public mvvm.RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new mvvm.RelayCommand(
+        private mvvm.AllwaysExecCommand _HelpCommand;
+        public mvvm.AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new mvvm.AllwaysExecCommand(
             obj =>
             {
                 if (obj is TabControl tc)

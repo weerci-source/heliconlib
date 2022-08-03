@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Model;
 using LiteGL.Research;
 using MegaC.Reports;
@@ -13,7 +14,7 @@ using System.Windows.Input;
 namespace LiteGL.ViewModels
 {
 
-    public class BlendVME : CustomDialogVM
+    public class BlendVME : BaseVM
     {
         private readonly List<Profile> _Profiles;
         public BlendVME(IEnumerable<Profile> profiles)
@@ -22,7 +23,7 @@ namespace LiteGL.ViewModels
 
             // Очищаем предыдущие расчеты            
             GridBlend.Items.Clear();
-            
+
             PresenterView = new ListCollectionView(GridBlend.Items);
 
             BlendView = _Profiles;
@@ -132,88 +133,86 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Возникает при выборе типа расчета
         /// </summary>
-        private RelayCommand _SelectMethod;
-        public RelayCommand SelectMethod => _SelectMethod ?? (_SelectMethod = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<RadioButton> _SelectMethod;
+        public AllwaysExecCommand<RadioButton> SelectMethod => _SelectMethod ?? (_SelectMethod = new AllwaysExecCommand<RadioButton>(
+            rb =>
             {
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    if (obj is RadioButton rb)
+                    switch (rb.Name)
                     {
-                        switch (rb.Name)
-                        {
-                            case "rbP1P2":
-                                BlendResearch = NC.blend_ss;
-                                IsSecondEnabled = true;
-                                SecondPersonV = true;
-                                IsThirdEnabled = false;
-                                ThirdPersonV = false;
-                                CurrentThird = null;
-                                ChangePerson();
-                                break;
-                            case "rbKnownP1":
-                                BlendResearch = NC.blend_ks;
-                                IsSecondEnabled = true;
-                                SecondPersonV = true;
-                                IsThirdEnabled = false;
-                                ThirdPersonV = false;
-                                CurrentThird = null;
-                                ChangePerson();
-                                break;
-                            case "rbP1Unknown":
-                                BlendResearch = NC.blend_su;
-                                IsSecondEnabled = false;
-                                SecondPersonV = false;
-                                IsThirdEnabled = false;
-                                ThirdPersonV = false;
-                                CurrentSecond = null;
-                                CurrentThird = null;
-                                ChangePerson();
-                                break;
-                            case "rbP1P2P3":
-                                BlendResearch = NC.blend_sss;
-                                IsSecondEnabled = true;
-                                SecondPersonV = true;
-                                IsThirdEnabled = true;
-                                ThirdPersonV = true;
-                                break;
-                            case "rbKnownP1P":
-                                BlendResearch = NC.blend_kss;
-                                IsSecondEnabled = true;
-                                SecondPersonV = true;
-                                IsThirdEnabled = true;
-                                ThirdPersonV = true;
-                                break;
-                            case "rpKnownP1Unknown":
-                                BlendResearch = NC.blend_ksu;
-                                IsSecondEnabled = true;
-                                SecondPersonV = true;
-                                IsThirdEnabled = false;
-                                ThirdPersonV = false;
-                                CurrentThird = null;
-                                break;
-                            case "rpP1UnknownUnknown":
-                                BlendResearch = NC.blend_suu;
-                                IsSecondEnabled = false;
-                                SecondPersonV = false;
-                                IsThirdEnabled = false;
-                                ThirdPersonV = false;
-                                CurrentSecond = null;
-                                CurrentThird = null;
-                                break;
-                            case "rpP1P1Unknown":
-                                BlendResearch = NC.blend_ssu;
-                                IsSecondEnabled = true;
-                                SecondPersonV = true;
-                                IsThirdEnabled = false;
-                                ThirdPersonV = false;
-                                CurrentThird = null;
-                                break;
-                            default:
-                                break;
-                        }
+                        case "rbP1P2":
+                            BlendResearch = NC.blend_ss;
+                            IsSecondEnabled = true;
+                            SecondPersonV = true;
+                            IsThirdEnabled = false;
+                            ThirdPersonV = false;
+                            CurrentThird = null;
+                            ChangePerson();
+                            break;
+                        case "rbKnownP1":
+                            BlendResearch = NC.blend_ks;
+                            IsSecondEnabled = true;
+                            SecondPersonV = true;
+                            IsThirdEnabled = false;
+                            ThirdPersonV = false;
+                            CurrentThird = null;
+                            ChangePerson();
+                            break;
+                        case "rbP1Unknown":
+                            BlendResearch = NC.blend_su;
+                            IsSecondEnabled = false;
+                            SecondPersonV = false;
+                            IsThirdEnabled = false;
+                            ThirdPersonV = false;
+                            CurrentSecond = null;
+                            CurrentThird = null;
+                            ChangePerson();
+                            break;
+                        case "rbP1P2P3":
+                            BlendResearch = NC.blend_sss;
+                            IsSecondEnabled = true;
+                            SecondPersonV = true;
+                            IsThirdEnabled = true;
+                            ThirdPersonV = true;
+                            break;
+                        case "rbKnownP1P":
+                            BlendResearch = NC.blend_kss;
+                            IsSecondEnabled = true;
+                            SecondPersonV = true;
+                            IsThirdEnabled = true;
+                            ThirdPersonV = true;
+                            break;
+                        case "rpKnownP1Unknown":
+                            BlendResearch = NC.blend_ksu;
+                            IsSecondEnabled = true;
+                            SecondPersonV = true;
+                            IsThirdEnabled = false;
+                            ThirdPersonV = false;
+                            CurrentThird = null;
+                            break;
+                        case "rpP1UnknownUnknown":
+                            BlendResearch = NC.blend_suu;
+                            IsSecondEnabled = false;
+                            SecondPersonV = false;
+                            IsThirdEnabled = false;
+                            ThirdPersonV = false;
+                            CurrentSecond = null;
+                            CurrentThird = null;
+                            break;
+                        case "rpP1P1Unknown":
+                            BlendResearch = NC.blend_ssu;
+                            IsSecondEnabled = true;
+                            SecondPersonV = true;
+                            IsThirdEnabled = false;
+                            ThirdPersonV = false;
+                            CurrentThird = null;
+                            break;
+                        default:
+                            break;
                     }
+
                     BlendPresenter.ReasonClear();
 
                     BlendPresenter.Build(BlendResearch, CurrentBlend, CurrentFirst, CurrentSecond, CurrentThird);
@@ -229,46 +228,44 @@ namespace LiteGL.ViewModels
                 }
             }));
 
+        private AllwaysExecCommand<ComboBox> _SelectPerson;
         /// <summary>
         /// Возникает при выборе лица
         /// </summary>
-        private RelayCommand _SelectPerson;
-        public RelayCommand SelectPerson => _SelectPerson ?? (_SelectPerson = new RelayCommand(
-            obj =>
+        public AllwaysExecCommand<ComboBox> SelectPerson => _SelectPerson ?? (_SelectPerson = new AllwaysExecCommand<ComboBox>(
+            cmb =>
             {
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-
-                    if (obj is ComboBox cmb && cmb.SelectedItem is Profile profile)
+                    switch (cmb.Name)
                     {
-                        switch (cmb.Name)
-                        {
-                            case "cbBlend":
-                                SelectedBlend(profile);
-                                break;
-                            case "cbFirst":
-                                CurrentFirst = profile;
-                                break;
-                            case "cbSecond":
-                                CurrentSecond = profile;
-                                break;
-                            case "cbThird":
-                                CurrentThird = profile;
-                                break;
-                            default:
-                                break;
-                        }
-                        ChangePerson();
-                        BlendPresenter.ReasonClear();
-                        CheckEnableMethod(CurrentBlend);
-
-                        BlendPresenter.Build(BlendResearch, CurrentBlend, CurrentFirst, CurrentSecond, CurrentThird);
-                        ShowReasonVisibility = BlendPresenter.ShowReason ? Visibility.Visible : Visibility.Hidden;
-                        ShowReasonText = BlendPresenter.Reason;
-
-                        GridBlend.Refresh(PresenterView);
+                        case "cbBlend":
+                            SelectedBlend((Profile)cmb.SelectedItem);
+                            break;
+                        case "cbFirst":
+                            CurrentFirst = (Profile)cmb.SelectedItem;
+                            break;
+                        case "cbSecond":
+                            CurrentSecond = (Profile)cmb.SelectedItem;
+                            break;
+                        case "cbThird":
+                            CurrentThird = (Profile)cmb.SelectedItem;
+                            break;
+                        default:
+                            break;
                     }
+
+                    ChangePerson();
+                    BlendPresenter.ReasonClear();
+                    CheckEnableMethod(CurrentBlend);
+
+                    BlendPresenter.Build(BlendResearch, CurrentBlend, CurrentFirst, CurrentSecond, CurrentThird);
+                    ShowReasonVisibility = BlendPresenter.ShowReason ? Visibility.Visible : Visibility.Hidden;
+                    ShowReasonText = BlendPresenter.Reason;
+
+                    GridBlend.Refresh(PresenterView);
+
                 }
                 finally
                 {
@@ -280,8 +277,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вывод отчета в Excel
         /// </summary>
-        private RelayCommand _ToExcelCommand;
-        public RelayCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new RelayCommand(
+        private ActionCommand<object> _ToExcelCommand;
+        public ActionCommand<object> ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().RecognationToExcel(CognationPresenter.Presenter, CognationPresenter.Method);
@@ -290,8 +287,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выгрузка отчета в Word
         /// </summary>
-        private RelayCommand _ToWordCommand;
-        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+        private ActionCommand<object> _ToWordCommand;
+        public ActionCommand<object> ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().BlendToWord(BlendPresenter.Presenter, BlendPresenter.Method);
@@ -300,8 +297,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме расчета смесей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Blend);

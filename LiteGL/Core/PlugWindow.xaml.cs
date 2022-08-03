@@ -1,13 +1,13 @@
-﻿using HLibCore.Extensions;
-using HLibCore.MVVM;
-using HLibCore.Win;
+﻿using LIteGL.Core.Extensions;
+using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using LiteGL.CommonSet;
 using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace HLibCore
+namespace LIteGL.Core
 {
     /// <summary>
     /// Логика взаимодействия для PlugWindow.xaml

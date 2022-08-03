@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Model;
 using LiteGL.Research;
 using MegaC.Reports;
@@ -12,7 +13,7 @@ using System.Windows.Forms;
 
 namespace LiteGL.ViewModels
 {
-    public class CognationVM : CustomDialogVM
+    public class CognationVM : BaseVM
     {
         public List<Profile> _Profiles;
         public CognationVM(IEnumerable<Profile> profiles)
@@ -151,14 +152,13 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        private RelayCommand _OpenCompareProfileCommand;
-        public RelayCommand OpenCompareProfileCommand => _OpenCompareProfileCommand ?? (_OpenCompareProfileCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _OpenCompareProfileCommand;
+        public AllwaysExecCommand<object> OpenCompareProfileCommand => _OpenCompareProfileCommand ?? (_OpenCompareProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 List<Profile> list = new List<Profile>()
                 {
                     CurrentChild ?? CurrentChild,
-
                 };
                 if (CurrentChild == null)
                     list.Add(CurrentChild);
@@ -173,14 +173,14 @@ namespace LiteGL.ViewModels
                     Profiles = new ObservableCollection<Profile>(list)
                 };
                 compareVM.SelectProfile(list);
-                Dialogs.Add(compareVM);
+                Dialog = compareVM;
             }));
 
         /// <summary>
         /// Первый родитель помечается как известный или как предполагаемый
         /// </summary>
-        private RelayCommand _CheckKnown;
-        public RelayCommand CheckKnown => _CheckKnown ?? (_CheckKnown = new RelayCommand(
+        private AllwaysExecCommand<object> _CheckKnown;
+        public AllwaysExecCommand<object> CheckKnown => _CheckKnown ?? (_CheckKnown = new AllwaysExecCommand<object>(
             obj =>
             {
                 IsKnown = (bool)obj;
@@ -193,8 +193,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается при выборе профиля из списка профилей ребенка
         /// </summary>
-        private RelayCommand _SelectedChild;
-        public RelayCommand SelectedChild => _SelectedChild ?? (_SelectedChild = new RelayCommand(
+        private AllwaysExecCommand<object> _SelectedChild;
+        public AllwaysExecCommand<object> SelectedChild => _SelectedChild ?? (_SelectedChild = new AllwaysExecCommand<object>(
             obj =>
             {
                 CurrentChild = (Profile)obj;
@@ -213,8 +213,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается при выборе профиля из списка профилей первого родителя
         /// </summary>
-        private RelayCommand _SelectedFirstParent;
-        public RelayCommand SelectedFirstParent => _SelectedFirstParent ?? (_SelectedFirstParent = new RelayCommand(
+        private AllwaysExecCommand<object> _SelectedFirstParent;
+        public AllwaysExecCommand<object> SelectedFirstParent => _SelectedFirstParent ?? (_SelectedFirstParent = new AllwaysExecCommand<object>(
             obj =>
             {
                 CurrentFirstParent = (Profile)obj;
@@ -233,8 +233,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вызывается при выборе профиля из списка профилей первого родителя
         /// </summary>
-        private RelayCommand _SelectedSecondParent;
-        public RelayCommand SelectedSecondParent => _SelectedSecondParent ?? (_SelectedSecondParent = new RelayCommand(
+        private AllwaysExecCommand<object> _SelectedSecondParent;
+        public AllwaysExecCommand<object> SelectedSecondParent => _SelectedSecondParent ?? (_SelectedSecondParent = new AllwaysExecCommand<object>(
             obj =>
             {
                 CurrentSecondParent = (Profile)obj;
@@ -252,8 +252,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление первого выбранного родителя
         /// </summary>
-        private RelayCommand _ClearFirstParentCommand;
-        public RelayCommand ClearFirstParentCommand => _ClearFirstParentCommand ?? (_ClearFirstParentCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _ClearFirstParentCommand;
+        public AllwaysExecCommand<object> ClearFirstParentCommand => _ClearFirstParentCommand ?? (_ClearFirstParentCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 CurrentFirstParent = null;
@@ -268,8 +268,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление второго выбранного родителя
         /// </summary>
-        private RelayCommand _ClearSecondParentCommand;
-        public RelayCommand ClearSecondParentCommand => _ClearSecondParentCommand ?? (_ClearSecondParentCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _ClearSecondParentCommand;
+        public AllwaysExecCommand<object> ClearSecondParentCommand => _ClearSecondParentCommand ?? (_ClearSecondParentCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 CurrentSecondParent = null;
@@ -283,8 +283,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Вывод отчета в Excel
         /// </summary>
-        private RelayCommand _ToExcelCommand;
-        public RelayCommand ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new RelayCommand(
+        private ActionCommand<object> _ToExcelCommand;
+        public ActionCommand<object> ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().RecognationToExcel(CognationPresenter.Presenter, CognationPresenter.Method);
@@ -293,8 +293,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выгрузка отчета в Word
         /// </summary>
-        private RelayCommand _ToWordCommand;
-        public RelayCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new RelayCommand(
+        private ActionCommand<object> _ToWordCommand;
+        public ActionCommand<object> ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().RecognationToWord(CognationPresenter.Presenter, CognationPresenter.Method);
@@ -303,11 +303,11 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме расчета смесей
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Cognation);
+                Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Cognation);
             }));
 
         #endregion

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace HLibCore.Observer
+namespace LIteGL.Core.Observer
 {
     internal class Unsubscriber<MessageInfo> : IDisposable
     {

@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Handlers;
 using LiteGL.Model;
 using System;
@@ -12,7 +13,7 @@ using static LiteGL.Handlers.BuilderComparer;
 
 namespace LiteGL.ViewModels
 {
-    public class CompareVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class CompareVM : BaseVM, IObserverLg<MessageInfo>
     {
         public CompareVM(bool isModal = true) : base(isModal)
         {
@@ -164,9 +165,8 @@ namespace LiteGL.ViewModels
                     break;
             }
         }
-        private bool getVisible(object obj)
+        private bool getVisible(ComboBox cmb)
         {
-            ComboBox cmb = obj as ComboBox;
             if (cmb == null)
                 return false;
 
@@ -197,11 +197,10 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        private RelayCommand clearCommand;
-        public RelayCommand ClearCommand => clearCommand ?? (clearCommand = new RelayCommand(
-            obj =>
+        private ActionCommand<ComboBox> clearCommand;
+        public ActionCommand<ComboBox> ClearCommand => clearCommand ?? (clearCommand = new ActionCommand<ComboBox>(this,
+            cmb =>
             {
-                ComboBox cmb = obj as ComboBox;
                 switch (cmb.Name)
                 {
                     case "cmbOne":
@@ -225,21 +224,21 @@ namespace LiteGL.ViewModels
                     default:
                         break;
                 }
-            }, obj => getVisible(obj)
+            }, cmb => getVisible(cmb)
             ));
 
-        private RelayCommand invertEqual;
-        public RelayCommand InvertEqual => invertEqual ?? (invertEqual = new RelayCommand(
-            obj =>
+        private AllwaysExecCommand<bool> invertEqual;
+        public AllwaysExecCommand<bool> InvertEqual => invertEqual ?? (invertEqual = new AllwaysExecCommand<bool>(
+            flag =>
             {
-                ColoredEqual = (bool)obj;
+                ColoredEqual = flag;
             }));
 
         /// <summary>
         /// Получение справки по форме сравнения
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Compare);

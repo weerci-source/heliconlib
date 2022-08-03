@@ -272,7 +272,6 @@
     <Compile Include="Compute\Fields.cs" />
     <Compile Include="Compute\IComputeMethod.cs" />
     <Compile Include="Compute\InteractionBehavior.cs" />
-    <Compile Include="Compute\InteractionMsg.cs" />
     <Compile Include="Compute\Options.cs" />
     <Compile Include="Compute\ResultFormula.cs" />
     <Compile Include="Converters\LinqExtensions.cs" />
@@ -376,7 +375,6 @@
     <Compile Include="ViewModels\CognationVM.cs" />
     <Compile Include="ViewModels\ColorBoxDialogVM.cs" />
     <Compile Include="ViewModels\CompareVM.cs" />
-    <Compile Include="ViewModels\CustomDialogVM.cs" />
     <Compile Include="ViewModels\DialogBehavior.cs" />
     <Compile Include="ViewModels\GeneTableVM.cs" />
     <Compile Include="ViewModels\IDialogBoxPresenter.cs" />
@@ -393,7 +391,6 @@
     <Compile Include="ViewModels\ProfileFromFile3VM.cs" />
     <Compile Include="ViewModels\ProfileFromFileVM.cs" />
     <Compile Include="ViewModels\ProfileVM.cs" />
-    <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\SaveCardVM.cs" />
     <Compile Include="ViewModels\SaveFileDialogVM.cs" />
     <Compile Include="ViewModels\SelectAlleleDialogVM.cs" />

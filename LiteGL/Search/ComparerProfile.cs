@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
+using core = LIteGL.Core;
 
 namespace LiteGL.Search
 {
@@ -96,14 +97,14 @@ namespace LiteGL.Search
         /// <summary>
         /// Отображается сообщение о найденных совпадениях
         /// </summary>
-        public static void ShowMatchedProfile(IEnumerable<ComparerProfile> comparerProfile, ObservableCollection<IDialogViewModel> dialogs = null)
+        public static void ShowMatchedProfile(IEnumerable<ComparerProfile> comparerProfile)
         {
             StringBuilder sb = new StringBuilder($"Найдены совпадающие профили:\r\n");
             foreach (var item in comparerProfile)
                 if (item.EqualPrifiles.Count() > 0)
                     sb.Append($"{ item.Name} => { item.EqualPrifiles.Select(n => n.Name).Aggregate((n, next) => n + ", " + next)}\r\n");
 
-            new MessageBoxVM(sb.ToString(), Common.Res.GeneTable_Title) { Image = System.Windows.MessageBoxImage.Warning }.Show(dialogs);
+            core.Common.UserMessage.Send(sb.ToString(), System.Windows.MessageBoxImage.Warning);
         }
 
     }

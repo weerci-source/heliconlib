@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace LiteGL.ViewModels
 {
-    public class SynonymDialogVM : CustomDialogVM
+    public class SynonymDialogVM : BaseVM
     {
         private readonly Synonym _Synonym;
         public SynonymDialogVM(Synonym synonym = null, bool isModal = true) : base(isModal)

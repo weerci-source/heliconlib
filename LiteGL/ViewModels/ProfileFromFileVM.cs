@@ -1,7 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
-using System.Collections;
+using LIteGL.Core.MVVM;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -10,7 +10,7 @@ using System.Windows.Input;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileFromFileVM : CustomDialogVM
+    public class ProfileFromFileVM : BaseVM
     {
         public ProfileFromFileVM(string fileName)
         {
@@ -87,8 +87,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Выбранные профили становятся не выбранными и наоборот
         /// </summary>
-        private RelayCommand revertCommand;
-        public RelayCommand RevertCommand => revertCommand ?? (revertCommand = new RelayCommand(
+        private ActionCommand<object> revertCommand;
+        public ActionCommand<object> RevertCommand => revertCommand ?? (revertCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
@@ -99,8 +99,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех профилей устанавливает состояние checkbox в false
         /// </summary>
-        private RelayCommand deSelectAllCommand;
-        public RelayCommand DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new RelayCommand(
+        private ActionCommand<object> deSelectAllCommand;
+        public ActionCommand<object> DeSelectAllCommand => deSelectAllCommand ?? (deSelectAllCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = false);
@@ -112,8 +112,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Для всех профилей устанавливает состояние checkbox в true
         /// </summary>
-        private RelayCommand selectAllCommand;
-        public RelayCommand SelectAllCommand => selectAllCommand ?? (selectAllCommand = new RelayCommand(
+        private ActionCommand<object> selectAllCommand;
+        public ActionCommand<object> SelectAllCommand => selectAllCommand ?? (selectAllCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = true);
@@ -125,8 +125,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Изменяет доступность кнопки OK на IsEnabled = true, если есть выбранные профили
         /// </summary>
-        private RelayCommand selectLocusCommand;
-        public RelayCommand SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new RelayCommand(
+        private AllwaysExecCommand<object> selectLocusCommand;
+        public AllwaysExecCommand<object> SelectLocusCommand => selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 IsEnabled = _Profiles.Any(n => n.IsChecked);
@@ -135,8 +135,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Получение справки о форме загрузки профилей из файла
         /// </summary>
-        private RelayCommand helpCommand;
-        public RelayCommand HelpCommand => helpCommand ?? (helpCommand = new RelayCommand(
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile);

@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Ordinary;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Ordinary;
 using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 
-namespace HLibCore.Win
+namespace LIteGL.Core.Win
 {
     /// <summary>
     /// The base window for all application windows. 

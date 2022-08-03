@@ -1,5 +1,5 @@
-﻿using HLibCore.MVVM;
-using HLibCore.Win;
+﻿using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -10,14 +10,14 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using LiteGL.CommonSet;
 
-namespace HLibCore.Ordinary
+namespace LIteGL.Core.Ordinary
 {
     /// <summary>
     /// The class displays messages for the user and handles application errors by writing them to the log
     /// </summary>
     public class UserMessage : BaseNotify
     {
-        private DispatcherTimer _DispatcherTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+        //private readonly DispatcherTimer _DispatcherTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
         #region Properties
 
@@ -99,9 +99,9 @@ namespace HLibCore.Ordinary
             if (inLoc)
                 File.AppendAllText("LiteGL.log", $"{DateTime.Now.ToString("G")} {text}\r\n{desc}\r\n\r\n");
 
-            _DispatcherTimer.Interval = LiteGL.CommonSet.Common.Settings.TIME_CLOSE_MESSAGE;
-            _DispatcherTimer.Tick += (sender, e) => Clear();
-            _DispatcherTimer.Start();
+            //_DispatcherTimer.Interval = LiteGL.CommonSet.Common.Settings.TIME_CLOSE_MESSAGE;
+            //_DispatcherTimer.Tick += (sender, e) => Clear();
+            //_DispatcherTimer.Start();
 
             Application.Current?.MainWindow.SetValue(MessageBehavior.MessageReceivedProperty, true);
         }
@@ -123,7 +123,7 @@ namespace HLibCore.Ordinary
         /// </summary>
         public void Clear()
         {
-            _DispatcherTimer.Stop();
+            //_DispatcherTimer.Stop();
             Application.Current?.MainWindow.SetValue(MessageBehavior.MessageReceivedProperty, false);
         }
 

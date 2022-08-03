@@ -1,6 +1,6 @@
-﻿using HLibCore.Win;
+﻿using LIteGL.Core.Win;
 
-namespace HLibCore
+namespace LIteGL.Core
 {
     /// <summary>
     /// Логика взаимодействия для MessageView.xaml

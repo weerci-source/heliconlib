@@ -1,8 +1,9 @@
-﻿using System;
+﻿using LIteGL.Core.MVVM;
+using System;
 
 namespace LiteGL.ViewModels
 {
-    public class LocusDialogVM : CustomDialogVM
+    public class LocusDialogVM : BaseVM
     {
         #region Properties
 
@@ -70,8 +71,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Задает возможность для локуса участововать в расчетах
         /// </summary>
-        private RelayCommand allowCalculateCommand;
-        public RelayCommand AllowCalculateCommand => allowCalculateCommand ?? (allowCalculateCommand = new RelayCommand(
+        private AllwaysExecCommand<object> allowCalculateCommand;
+        public AllwaysExecCommand<object> AllowCalculateCommand => 
+            allowCalculateCommand ?? (allowCalculateCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 AllowCalculate = (bool)obj;

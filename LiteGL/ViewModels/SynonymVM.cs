@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LIteGL.Core.MVVM;
+using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.Model;
@@ -15,7 +16,7 @@ using Cursors = System.Windows.Input.Cursors;
 
 namespace LiteGL.ViewModels
 {
-    public class SynonymVM : CustomDialogVM, IObserverLg<MessageInfo>
+    public class SynonymVM : BaseVM, IObserverLg<MessageInfo>
     {
         private readonly List<Synonym> _Synonyms = Fb.Locus.LoadSynonym();
 
@@ -39,8 +40,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда создания нового профиля
         /// </summary>
-        private RelayCommand _AddSynonymCommand;
-        public RelayCommand AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new RelayCommand(
+        private AllwaysExecCommand _AddSynonymCommand;
+        public AllwaysExecCommand AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 new SynonymDialogVM()
@@ -78,8 +79,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда редактирования профиля
         /// </summary>
-        private RelayCommand _EditSynonymCommand;
-        public RelayCommand EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new RelayCommand(
+        private AllwaysExecCommand _EditSynonymCommand;
+        public AllwaysExecCommand EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 new SynonymDialogVM(new Synonym(CurrentSynonym))
@@ -118,8 +119,8 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Команда удаления профиля
         /// </summary>
-        private RelayCommand _DeleteSynonymCommand;
-        public RelayCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new RelayCommand(
+        private AllwaysExecCommand _DeleteSynonymCommand;
+        public AllwaysExecCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 IList<Synonym> synonym = (obj as IList<Object>).Cast<Synonym>().ToList();
@@ -145,8 +146,8 @@ namespace LiteGL.ViewModels
 
             }, obj => CurrentSynonym != null));
 
-        private RelayCommand _HelpCommand;
-        public RelayCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new RelayCommand(
+        private AllwaysExecCommand _HelpCommand;
+        public AllwaysExecCommand HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand(
             obj =>
             {
                 System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Synonym);
