@@ -3,6 +3,7 @@ using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using LIteGL.Core.MVVM;
 
 namespace LiteGL.Handlers
 {
@@ -37,6 +38,8 @@ namespace LiteGL.Handlers
                 try
                 {
                     _Observers[i].OnNext(messageInfo);
+                    if (_Observers[i] is BaseVM vm)
+                        vm.RefreshCommand();
                 }
 #pragma warning disable CS0168 // Переменная объявлена, но не используется
                 catch (Exception e)

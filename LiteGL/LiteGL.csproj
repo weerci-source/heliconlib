@@ -288,6 +288,7 @@
     <Compile Include="Core\MVVM\DialogBehavior.cs" />
     <Compile Include="Core\MVVM\InteractionBehavior.cs" />
     <Compile Include="Core\MVVM\InteractionMsg.cs" />
+    <Compile Include="Core\MVVM\IRaise.cs" />
     <Compile Include="Core\MVVM\KeyboardFocus.cs" />
     <Compile Include="Core\MVVM\MessageBehavior.cs" />
     <Compile Include="Core\MVVM\RelayCommand.cs" />

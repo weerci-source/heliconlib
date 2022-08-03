@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LIteGL.Core.MVVM;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -62,6 +63,8 @@ namespace LIteGL.Core.Observer
                 try
                 {
                     _Observers[i].OnNext(messageInfo);
+                    if (_Observers[i] is BaseVM vm)
+                        vm.RefreshCommand();
                 }
                 catch (Exception e)
                 {

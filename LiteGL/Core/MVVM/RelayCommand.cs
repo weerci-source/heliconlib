@@ -35,7 +35,7 @@ namespace LIteGL.Core.MVVM
 
     }
 
-    public class ActionCommand<T> : ICommand, IDisposable
+    public class ActionCommand<T> : ICommand, IDisposable, IRaise
     {
         public event EventHandler CanExecuteChanged;
         public object Tag { get; set; }
@@ -46,8 +46,13 @@ namespace LIteGL.Core.MVVM
 
         public ActionCommand(BaseVM baseVM, Action<T> execute, Func<T, bool> canExecute)
         {
+            if (execute == null)
+                return;
+
             _BaseVM = baseVM;
-            _BaseVM.Commands.Add(this as ActionCommand<object>);
+            _BaseVM.Commands.Add(this);
+            Debug.WriteLine($"In {_BaseVM.GetType().Name} added action {this.GetType().Name}");
+            
             _execute = execute;
             _canExecute = canExecute;
         }
@@ -62,14 +67,15 @@ namespace LIteGL.Core.MVVM
             _execute((T)parameter);
         }
 
-        public void RaiseCanExecuteChanged()
-        {
-            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
-        }
-
         public void Dispose()
         {
             _BaseVM.Commands.Remove(this as ActionCommand<object>);
+            Debug.WriteLine($"From {_BaseVM.GetType().Name} removed action {this.GetType().Name}");
+        }
+
+        public void RaiseCanExecuteChanged()
+        {
+            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 

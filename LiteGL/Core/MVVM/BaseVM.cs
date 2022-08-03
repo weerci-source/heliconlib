@@ -2,6 +2,7 @@
 using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LIteGL.Core.MVVM
 {
@@ -79,7 +80,10 @@ namespace LIteGL.Core.MVVM
         /// This method is implemented by the class in response to the received Sys Message Info message
         /// </summary>
         /// <param name="value"></param>
-        public virtual void OnNext(SysMessageInfo value) { }
+        public virtual void OnNext(SysMessageInfo value)
+        {
+
+        }
 
         #endregion
 
@@ -102,10 +106,10 @@ namespace LIteGL.Core.MVVM
 
         #region Command
 
-        public List<ActionCommand<object>> Commands = new List<ActionCommand<object>>();
+        public List<IRaise> Commands = new List<IRaise>();
         public void RefreshCommand()
         {
-            foreach (ActionCommand<object> item in Commands)
+            foreach (IRaise item in Commands)
                 item.RaiseCanExecuteChanged();
         }
 
