@@ -797,7 +797,7 @@ namespace Settings
                 {
                     Convert.ToInt32(elapsed);
                     Common.Settings.Save();
-                    new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Common.Routing.GetMainVM().Dialogs);
+                    new MessageBoxVM(Common.Res.SettingsWindow_ElapsedSet, Common.Res.MainWindow_Settings) { Image = MessageBoxImage.Information }.Show(Dialog);
                 }
                 catch (Exception err)
                 {
@@ -813,17 +813,16 @@ namespace Settings
             obj =>
             {
                 ScPswd.SaveModeratorPswd(NewModeratorPswd);
-                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Common.Routing.GetMainVM().Dialogs);
+                new MessageBoxVM(Common.Res.SettingsWindows_NewPswdMessage, Common.Res.SettingsWindows_NewPswd) { Image = System.Windows.MessageBoxImage.Warning }.Show(Dialog);
                 NewModeratorPswd = string.Empty;
                 ConfirmModeratorPswd = string.Empty;
 
             }));
 
-        private mvvm.AllwaysExecCommand<object> _CheckModeratorCommand;
-        public mvvm.AllwaysExecCommand<object> CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<PasswordBox> _CheckModeratorCommand;
+        public mvvm.AllwaysExecCommand<PasswordBox> CheckModeratorCommand => _CheckModeratorCommand ?? (_CheckModeratorCommand = new mvvm.AllwaysExecCommand<PasswordBox>(
+            ps =>
             {
-                PasswordBox ps = obj as PasswordBox;
                 if (ps != null && ps.Password.Length > 0 && SC.Item.CheckModeratorPassword(ps.Password))
                     SCHandler.Item.ActivateModerator(true);
                 else
@@ -845,485 +844,481 @@ namespace Settings
         /// <summary>
         /// Вызывает диалог выбора файла для загрузки шаблона отчета
         /// </summary>
-        private mvvm.AllwaysExecCommand<object> _LoadReportCommand;
-        public mvvm.AllwaysExecCommand<object> LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<string> _LoadReportCommand;
+        public mvvm.AllwaysExecCommand<string> LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new mvvm.AllwaysExecCommand<string>(
+            name =>
             {
                 string fileName;
-                if (obj is string name)
+                switch (name)
                 {
-                    switch (name)
-                    {
-                        #region Report for 1.3.x version
-                        case "btnLoadPP_E":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_d_pp, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(PluggersRes.settings_temp_relative_d_pp, fileName);
-                            break;
-                        case "btnLoadDirLRW":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_d_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_d_lr, fileName);
-                            break;
-                        case "btnLoadDNA":
-                            fileName = GetFileName(PluggersRes.settings_temp_card_dna, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(PluggersRes.settings_temp_card_dna, fileName);
-                            break;
-                        case "btnLoadIK2":
-                            fileName = GetFileName(PluggersRes.settings_temp_card_ik2, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(PluggersRes.settings_temp_card_ik2, fileName);
-                            break;
-                        case "btnLoadIKL":
-                            fileName = GetFileName(PluggersRes.settings_temp_card_ikl, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(PluggersRes.settings_temp_card_ikl, fileName);
-                            break;
-                        case "btnLoadAAU_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_aau_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_aau_lr, fileName);
-                            break;
-                        case "btnLoadAUU_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_auu_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_auu_lr, fileName);
-                            break;
-                        case "btnLoadKAU_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_kau_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_kau_lr, fileName);
-                            break;
-                        case "btnLoadKAA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_kaa_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_kaa_p, fileName);
-                            break;
-                        case "btnLoadAAA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_aaa_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_aaa_p, fileName);
-                            break;
-                        case "btnLoadAU_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_au_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_au_lr, fileName);
-                            break;
-                        case "btnLoadKA_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_ka_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_ka_lr, fileName);
-                            break;
-                        case "btnLoadKA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_ka_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_ka_p, fileName);
-                            break;
-                        case "btnLoadAA_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_aa_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_aa_lr, fileName);
-                            break;
-                        case "btnLoadAA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_blend_aa_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_blend_aa_p, fileName);
-                            break;
-                        case "btnLoadCAS_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cas_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cas_lr, fileName);
-                            break;
-                        case "btnLoadCSS_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_css_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_css_lr, fileName);
-                            break;
-                        case "btnLoadCS_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cs_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cs_lr, fileName);
-                            break;
-                        case "btnLoadCPP_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cpp_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cpp_lr, fileName);
-                            break;
-                        case "btnLoadCAPP_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_capp_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_capp_lr, fileName);
-                            break;
-                        case "btnLoadCAP_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cap_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cap_lr, fileName);
-                            break;
-                        case "btnLoadCP_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cp_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cp_lr, fileName);
-                            break;
-                        case "btnLoadCKPA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_ckpa_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_ckpa_p, fileName);
-                            break;
-                        case "btnLoadCPA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cpa_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cpa_p, fileName);
-                            break;
-                        case "btnLoadCCCKA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cccka_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cccka_p, fileName);
-                            break;
-                        case "btnLoadCCKA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_ccka_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_ccka_p, fileName);
-                            break;
-                        case "btnLoadCKA_MUT_K_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cka_mut_k_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cka_mut_k_lr, fileName);
-                            break;
-                        case "btnLoadCKA_MUT_A_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cka_mut_a_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cka_mut_a_lr, fileName);
-                            break;
-                        case "btnLoadCAA_MUT_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_caa_mut_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_caa_mut_lr, fileName);
-                            break;
-                        case "btnLoadCAA_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_caa_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_caa_lr, fileName);
-                            break;
-                        case "btnLoadCAA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_caa_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_caa_p, fileName);
-                            break;
-                        case "btnLoadCCCA_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_ccca_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_ccca_lr, fileName);
-                            break;
-                        case "btnLoadCCA_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_cca_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_cca_lr, fileName);
-                            break;
-                        case "btnLoadCA_MUT_LR":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_ca_mut_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_ca_mut_lr, fileName);
-                            break;
-                        case "btnLoadCA_P":
-                            fileName = GetFileName(PluggersRes.settings_temp_relative_ca_p, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.settings_temp_relative_ca_p, fileName);
-                            break;
-                        case "btnLoadCA_LR":
-                            fileName = GetFileName(PluggersRes.report_ca_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_ca_lr, fileName);
-                            break;
-                        case "btnLoad_CA_MUT":
-                            fileName = GetFileName(PluggersRes.report_ca_mutation, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_ca_mutation, fileName);
-                            break;
-                        case "btnLoad_CAA_MUT":
-                            fileName = GetFileName(PluggersRes.report_caa_mut, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_caa_mut, fileName);
-                            break;
-                        case "btnLoad_CKA_MUT":
-                            fileName = GetFileName(PluggersRes.report_cka_mut, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_cka_mut, fileName);
-                            break;
-                        case "btnLoad_CKA_MUT1":
-                            fileName = GetFileName(PluggersRes.report_cka_mut1, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_cka_mut1, fileName);
-                            break;
-                        case "btnLoad_CCA_LR":
-                            fileName = GetFileName(PluggersRes.report_cca_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_cca_lr, fileName);
-                            break;
-                        case "btnLoad_CCCA_LR":
-                            fileName = GetFileName(PluggersRes.report_ccca_lr, Common.Settings.FILE_WORD);
-                            SaveWordToDb(PluggersRes.report_ccca_lr, fileName);
-                            break;
+                    #region Report for 1.3.x version
+                    case "btnLoadPP_E":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_d_pp, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(PluggersRes.settings_temp_relative_d_pp, fileName);
+                        break;
+                    case "btnLoadDirLRW":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_d_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_d_lr, fileName);
+                        break;
+                    case "btnLoadDNA":
+                        fileName = GetFileName(PluggersRes.settings_temp_card_dna, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(PluggersRes.settings_temp_card_dna, fileName);
+                        break;
+                    case "btnLoadIK2":
+                        fileName = GetFileName(PluggersRes.settings_temp_card_ik2, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(PluggersRes.settings_temp_card_ik2, fileName);
+                        break;
+                    case "btnLoadIKL":
+                        fileName = GetFileName(PluggersRes.settings_temp_card_ikl, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(PluggersRes.settings_temp_card_ikl, fileName);
+                        break;
+                    case "btnLoadAAU_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_aau_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_aau_lr, fileName);
+                        break;
+                    case "btnLoadAUU_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_auu_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_auu_lr, fileName);
+                        break;
+                    case "btnLoadKAU_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_kau_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_kau_lr, fileName);
+                        break;
+                    case "btnLoadKAA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_kaa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_kaa_p, fileName);
+                        break;
+                    case "btnLoadAAA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_aaa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_aaa_p, fileName);
+                        break;
+                    case "btnLoadAU_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_au_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_au_lr, fileName);
+                        break;
+                    case "btnLoadKA_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_ka_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_ka_lr, fileName);
+                        break;
+                    case "btnLoadKA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_ka_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_ka_p, fileName);
+                        break;
+                    case "btnLoadAA_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_aa_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_aa_lr, fileName);
+                        break;
+                    case "btnLoadAA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_aa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_aa_p, fileName);
+                        break;
+                    case "btnLoadCAS_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cas_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cas_lr, fileName);
+                        break;
+                    case "btnLoadCSS_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_css_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_css_lr, fileName);
+                        break;
+                    case "btnLoadCS_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cs_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cs_lr, fileName);
+                        break;
+                    case "btnLoadCPP_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cpp_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cpp_lr, fileName);
+                        break;
+                    case "btnLoadCAPP_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_capp_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_capp_lr, fileName);
+                        break;
+                    case "btnLoadCAP_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cap_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cap_lr, fileName);
+                        break;
+                    case "btnLoadCP_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cp_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cp_lr, fileName);
+                        break;
+                    case "btnLoadCKPA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_ckpa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_ckpa_p, fileName);
+                        break;
+                    case "btnLoadCPA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cpa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cpa_p, fileName);
+                        break;
+                    case "btnLoadCCCKA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cccka_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cccka_p, fileName);
+                        break;
+                    case "btnLoadCCKA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_ccka_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_ccka_p, fileName);
+                        break;
+                    case "btnLoadCKA_MUT_K_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cka_mut_k_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cka_mut_k_lr, fileName);
+                        break;
+                    case "btnLoadCKA_MUT_A_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cka_mut_a_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cka_mut_a_lr, fileName);
+                        break;
+                    case "btnLoadCAA_MUT_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_caa_mut_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_caa_mut_lr, fileName);
+                        break;
+                    case "btnLoadCAA_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_caa_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_caa_lr, fileName);
+                        break;
+                    case "btnLoadCAA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_caa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_caa_p, fileName);
+                        break;
+                    case "btnLoadCCCA_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_ccca_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_ccca_lr, fileName);
+                        break;
+                    case "btnLoadCCA_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cca_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cca_lr, fileName);
+                        break;
+                    case "btnLoadCA_MUT_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_ca_mut_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_ca_mut_lr, fileName);
+                        break;
+                    case "btnLoadCA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_ca_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_ca_p, fileName);
+                        break;
+                    case "btnLoadCA_LR":
+                        fileName = GetFileName(PluggersRes.report_ca_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_ca_lr, fileName);
+                        break;
+                    case "btnLoad_CA_MUT":
+                        fileName = GetFileName(PluggersRes.report_ca_mutation, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_ca_mutation, fileName);
+                        break;
+                    case "btnLoad_CAA_MUT":
+                        fileName = GetFileName(PluggersRes.report_caa_mut, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_caa_mut, fileName);
+                        break;
+                    case "btnLoad_CKA_MUT":
+                        fileName = GetFileName(PluggersRes.report_cka_mut, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_cka_mut, fileName);
+                        break;
+                    case "btnLoad_CKA_MUT1":
+                        fileName = GetFileName(PluggersRes.report_cka_mut1, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_cka_mut1, fileName);
+                        break;
+                    case "btnLoad_CCA_LR":
+                        fileName = GetFileName(PluggersRes.report_cca_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_cca_lr, fileName);
+                        break;
+                    case "btnLoad_CCCA_LR":
+                        fileName = GetFileName(PluggersRes.report_ccca_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.report_ccca_lr, fileName);
+                        break;
 
-                        #endregion
+                    #endregion
 
-                        case "btnLoadDirW":
-                            fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.direct), fileName);
-                            break;
-                        case "btnLoadDirE":
-                            fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.direct), fileName);
-                            break;
-                        case "btnLoadGeneW":
-                            fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.genetable), fileName);
-                            break;
-                        case "btnLoadGeneE":
-                            fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.genetable), fileName);
-                            break;
-                        case "btnLoad_CH_1S_PR_W":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.cognition_s), fileName);
-                            break;
-                        case "btnLoad_CH_1S_PR_E":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_s), fileName);
-                            break;
-                        case "btnLoad_2S_PR_W":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.cognition_ss), fileName);
-                            break;
-                        case "btnLoad_2S_PR_E":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_ss), fileName);
-                            break;
-                        case "btnLoad_1KN_1S_PR_W":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.cognition_ks), fileName);
-                            break;
-                        case "btnLoad_1KN_1S_PR_E":
-                            fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_ks), fileName);
-                            break;
-                        case "btnLoad_BL_2_S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method1, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ss), fileName);
-                            break;
-                        case "btnLoad_BL_KN_S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method2, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ks), fileName);
-                            break;
-                        case "btnLoad_BL_S_U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method3, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_su), fileName);
-                            break;
-                        case "btnLoad_BL_3S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method4, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_sss), fileName);
-                            break;
-                        case "btnLoad_BL_K_2S_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method5, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_kss), fileName);
-                            break;
-                        case "btnLoad_BL_K_S_U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method6, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ksu), fileName);
-                            break;
-                        case "btnLoad_BL_S_2U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method7, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_suu), fileName);
-                            break;
-                        case "btnLoad_BL_2S_U_W":
-                            fileName = GetFileName(Common.Res.BlendWindow_Method8, Common.Settings.FILE_WORD);
-                            SaveWordToDb(cs.Settings.ToWord(NC.blend_ssu), fileName);
-                            break;
-                        case "btnLoad_ikl":
-                            fileName = GetFileName(Common.Res.TemplateIKL, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.template_ikl), fileName);
-                            break;
-                        case "btnLoad_ik2":
-                            fileName = GetFileName(Common.Res.TemplateIK2, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.template_ik2), fileName);
-                            break;
-                        case "btnLoad_dnk":
-                            fileName = GetFileName(Common.Res.TemplateDNK, Common.Settings.FILE_EXCEL);
-                            SaveExcelToDb(cs.Settings.ToExcel(NC.template_dnk), fileName);
-                            break;
-                        default:
-                            break;
-                    }
+                    case "btnLoadDirW":
+                        fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.direct), fileName);
+                        break;
+                    case "btnLoadDirE":
+                        fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.direct), fileName);
+                        break;
+                    case "btnLoadGeneW":
+                        fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.genetable), fileName);
+                        break;
+                    case "btnLoadGeneE":
+                        fileName = GetFileName(Common.Res.GeneTable_Title, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.genetable), fileName);
+                        break;
+                    case "btnLoad_CH_1S_PR_W":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.cognition_s), fileName);
+                        break;
+                    case "btnLoad_CH_1S_PR_E":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneParent, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_s), fileName);
+                        break;
+                    case "btnLoad_2S_PR_W":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.cognition_ss), fileName);
+                        break;
+                    case "btnLoad_2S_PR_E":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodTwoTwoProspective, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_ss), fileName);
+                        break;
+                    case "btnLoad_1KN_1S_PR_W":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.cognition_ks), fileName);
+                        break;
+                    case "btnLoad_1KN_1S_PR_E":
+                        fileName = GetFileName(Common.Res.CognationPresenter_MethodOneKnownPresumed, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.cognition_ks), fileName);
+                        break;
+                    case "btnLoad_BL_2_S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method1, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_ss), fileName);
+                        break;
+                    case "btnLoad_BL_KN_S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method2, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_ks), fileName);
+                        break;
+                    case "btnLoad_BL_S_U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method3, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_su), fileName);
+                        break;
+                    case "btnLoad_BL_3S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method4, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_sss), fileName);
+                        break;
+                    case "btnLoad_BL_K_2S_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method5, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_kss), fileName);
+                        break;
+                    case "btnLoad_BL_K_S_U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method6, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_ksu), fileName);
+                        break;
+                    case "btnLoad_BL_S_2U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method7, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_suu), fileName);
+                        break;
+                    case "btnLoad_BL_2S_U_W":
+                        fileName = GetFileName(Common.Res.BlendWindow_Method8, Common.Settings.FILE_WORD);
+                        SaveWordToDb(cs.Settings.ToWord(NC.blend_ssu), fileName);
+                        break;
+                    case "btnLoad_ikl":
+                        fileName = GetFileName(Common.Res.TemplateIKL, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.template_ikl), fileName);
+                        break;
+                    case "btnLoad_ik2":
+                        fileName = GetFileName(Common.Res.TemplateIK2, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.template_ik2), fileName);
+                        break;
+                    case "btnLoad_dnk":
+                        fileName = GetFileName(Common.Res.TemplateDNK, Common.Settings.FILE_EXCEL);
+                        SaveExcelToDb(cs.Settings.ToExcel(NC.template_dnk), fileName);
+                        break;
+                    default:
+                        break;
                 }
             }));
         /// <summary>
         /// Загружает документ шаблона для просмотра
         /// </summary>
-        private mvvm.AllwaysExecCommand<object> _ShowReportCommand;
-        public mvvm.AllwaysExecCommand<object> ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<string> _ShowReportCommand;
+        public mvvm.AllwaysExecCommand<string> ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new mvvm.AllwaysExecCommand<string>(
+            name =>
             {
                 System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
                 try
                 {
-                    if (obj is string name)
-                        switch (name)
-                        {
-                            #region Report fo 1.3.x version
-                            case "btnShowPP_E":
-                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_relative_d_pp);
-                                break;
-                            case "btnShowDirLRW":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_d_lr);
-                                break;
-                            case "btnShowDNA":
-                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_dna);
-                                break;
-                            case "btnShowIK2":
-                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_ik2);
-                                break;
-                            case "btnShowIKL":
-                                new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_ikl);
-                                break;
-                            case "btnShowAAU_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aau_lr);
-                                break;
-                            case "btnShowAUU_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_auu_lr);
-                                break;
-                            case "btnShowKAU_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kau_lr);
-                                break;
-                            case "btnShowKAA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kaa_p);
-                                break;
-                            case "btnShowAAA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aaa_p);
-                                break;
-                            case "btnShowAU_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_au_lr);
-                                break;
-                            case "btnShowKA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_ka_lr);
-                                break;
-                            case "btnShowKA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_ka_p);
-                                break;
-                            case "btnShowAA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_lr);
-                                break;
-                            case "btnShowAA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_p);
-                                break;
-                            case "btnShowCAS_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cas_lr);
-                                break;
-                            case "btnShowCSS_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_css_lr);
-                                break;
-                            case "btnShowCS_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cs_lr);
-                                break;
-                            case "btnShowCPP_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cpp_lr);
-                                break;
-                            case "btnShowCAPP_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_capp_lr);
-                                break;
-                            case "btnShowCAP_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cap_lr);
-                                break;
-                            case "btnShowCKA_P_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cp_lr);
-                                break;
-                            case "btnShowCKPA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ckpa_p);
-                                break;
-                            case "btnShowCPA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cpa_p);
-                                break;
-                            case "btnShowCCCKA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cccka_p);
-                                break;
-                            case "btnShowCCKA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccka_p);
-                                break;
-                            case "btnShowCKA_MUT_K_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cka_mut_k_lr);
-                                break;
-                            case "btnShowCKA_MUT_A_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cka_mut_a_lr);
-                                break;
-                            case "btnShowCAA_MUT_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_mut_lr);
-                                break;
-                            case "btnShowCAA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_lr);
-                                break;
-                            case "btnShowCAA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_p);
-                                break;
-                            case "btnShowCCCA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccca_lr);
-                                break;
-                            case "btnShowCCA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cca_lr);
-                                break;
-                            case "btnShowCA_MUT_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_mut_lr);
-                                break;
-                            case "btnShowCA_P":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_p);
-                                break;
-                            case "btnShowCA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_lr);
-                                break;
-                            case "btnShow_CA_MUT":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_mutation);
-                                break;
-                            case "btnShow_CAA_MUT":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_caa_mut);
-                                break;
-                            case "btnShow_CKA_MUT":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_cka_mut);
-                                break;
-                            case "btnShow_CKA_MUT1":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_cka_mut1);
-                                break;
-                            case "btnShow_CCA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_cca_lr);
-                                break;
-                            case "btnShow_CCCA_LR":
-                                new ReportTemplates().ShowWordReportEx(PluggersRes.report_ccca_lr);
-                                break;
+                    switch (name)
+                    {
+                        #region Report fo 1.3.x version
+                        case "btnShowPP_E":
+                            new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_relative_d_pp);
+                            break;
+                        case "btnShowDirLRW":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_d_lr);
+                            break;
+                        case "btnShowDNA":
+                            new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_dna);
+                            break;
+                        case "btnShowIK2":
+                            new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_ik2);
+                            break;
+                        case "btnShowIKL":
+                            new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_card_ikl);
+                            break;
+                        case "btnShowAAU_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aau_lr);
+                            break;
+                        case "btnShowAUU_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_auu_lr);
+                            break;
+                        case "btnShowKAU_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kau_lr);
+                            break;
+                        case "btnShowKAA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kaa_p);
+                            break;
+                        case "btnShowAAA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aaa_p);
+                            break;
+                        case "btnShowAU_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_au_lr);
+                            break;
+                        case "btnShowKA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_ka_lr);
+                            break;
+                        case "btnShowKA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_ka_p);
+                            break;
+                        case "btnShowAA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_lr);
+                            break;
+                        case "btnShowAA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_aa_p);
+                            break;
+                        case "btnShowCAS_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cas_lr);
+                            break;
+                        case "btnShowCSS_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_css_lr);
+                            break;
+                        case "btnShowCS_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cs_lr);
+                            break;
+                        case "btnShowCPP_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cpp_lr);
+                            break;
+                        case "btnShowCAPP_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_capp_lr);
+                            break;
+                        case "btnShowCAP_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cap_lr);
+                            break;
+                        case "btnShowCKA_P_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cp_lr);
+                            break;
+                        case "btnShowCKPA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ckpa_p);
+                            break;
+                        case "btnShowCPA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cpa_p);
+                            break;
+                        case "btnShowCCCKA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cccka_p);
+                            break;
+                        case "btnShowCCKA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccka_p);
+                            break;
+                        case "btnShowCKA_MUT_K_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cka_mut_k_lr);
+                            break;
+                        case "btnShowCKA_MUT_A_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cka_mut_a_lr);
+                            break;
+                        case "btnShowCAA_MUT_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_mut_lr);
+                            break;
+                        case "btnShowCAA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_lr);
+                            break;
+                        case "btnShowCAA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_p);
+                            break;
+                        case "btnShowCCCA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccca_lr);
+                            break;
+                        case "btnShowCCA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cca_lr);
+                            break;
+                        case "btnShowCA_MUT_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_mut_lr);
+                            break;
+                        case "btnShowCA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_p);
+                            break;
+                        case "btnShowCA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_lr);
+                            break;
+                        case "btnShow_CA_MUT":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_ca_mutation);
+                            break;
+                        case "btnShow_CAA_MUT":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_caa_mut);
+                            break;
+                        case "btnShow_CKA_MUT":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_cka_mut);
+                            break;
+                        case "btnShow_CKA_MUT1":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_cka_mut1);
+                            break;
+                        case "btnShow_CCA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_cca_lr);
+                            break;
+                        case "btnShow_CCCA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.report_ccca_lr);
+                            break;
 
-                            #endregion
+                        #endregion
 
-                            case "btnShowDirW":
-                                new ReportTemplates().ShowWordReport(NC.direct);
-                                break;
-                            case "btnShowDirE":
-                                new ReportTemplates().ShowExcelReport(NC.direct);
-                                break;
-                            case "btnShowGeneW":
-                                new ReportTemplates().ShowWordReport(NC.genetable);
-                                break;
-                            case "btnShowGeneE":
-                                new ReportTemplates().ShowExcelReport(NC.genetable);
-                                break;
-                            case "btnShow_CH_1S_PR_W":
-                                new ReportTemplates().ShowWordReport(NC.cognition_s);
-                                break;
-                            case "btnShow_CH_1S_PR_E":
-                                new ReportTemplates().ShowExcelReport(NC.cognition_s);
-                                break;
-                            case "btnShow_2S_PR_W":
-                                new ReportTemplates().ShowWordReport(NC.cognition_ss);
-                                break;
-                            case "btnShow_2S_PR_E":
-                                new ReportTemplates().ShowExcelReport(NC.cognition_ss);
-                                break;
-                            case "btnShow_1KN_1S_PR_W":
-                                new ReportTemplates().ShowWordReport(NC.cognition_ks);
-                                break;
-                            case "btnShow_1KN_1S_PR_E":
-                                new ReportTemplates().ShowExcelReport(NC.cognition_ks);
-                                break;
-                            case "btnShow_BL_2_S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ss);
-                                break;
-                            case "btnShow_BL_KN_S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ks);
-                                break;
-                            case "btnShow_BL_S_U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_su);
-                                break;
-                            case "btnShow_BL_3S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_sss);
-                                break;
-                            case "btnShow_BL_K_2S_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_kss);
-                                break;
-                            case "btnShow_BL_K_S_U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ksu);
-                                break;
-                            case "btnShow_BL_S_2U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_suu);
-                                break;
-                            case "btnShow_BL_2S_U_W":
-                                new ReportTemplates().ShowWordReport(NC.blend_ssu);
-                                break;
-                            case "btnShow_ikl":
-                                new ReportTemplates().ShowExcelReport(NC.template_ikl);
-                                break;
-                            case "btnShow_ik2":
-                                new ReportTemplates().ShowExcelReport(NC.template_ik2);
-                                break;
-                            case "btnShow_dnk":
-                                new ReportTemplates().ShowExcelReport(NC.template_dnk);
-                                break;
-                            default:
-                                break;
-                        }
+                        case "btnShowDirW":
+                            new ReportTemplates().ShowWordReport(NC.direct);
+                            break;
+                        case "btnShowDirE":
+                            new ReportTemplates().ShowExcelReport(NC.direct);
+                            break;
+                        case "btnShowGeneW":
+                            new ReportTemplates().ShowWordReport(NC.genetable);
+                            break;
+                        case "btnShowGeneE":
+                            new ReportTemplates().ShowExcelReport(NC.genetable);
+                            break;
+                        case "btnShow_CH_1S_PR_W":
+                            new ReportTemplates().ShowWordReport(NC.cognition_s);
+                            break;
+                        case "btnShow_CH_1S_PR_E":
+                            new ReportTemplates().ShowExcelReport(NC.cognition_s);
+                            break;
+                        case "btnShow_2S_PR_W":
+                            new ReportTemplates().ShowWordReport(NC.cognition_ss);
+                            break;
+                        case "btnShow_2S_PR_E":
+                            new ReportTemplates().ShowExcelReport(NC.cognition_ss);
+                            break;
+                        case "btnShow_1KN_1S_PR_W":
+                            new ReportTemplates().ShowWordReport(NC.cognition_ks);
+                            break;
+                        case "btnShow_1KN_1S_PR_E":
+                            new ReportTemplates().ShowExcelReport(NC.cognition_ks);
+                            break;
+                        case "btnShow_BL_2_S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ss);
+                            break;
+                        case "btnShow_BL_KN_S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ks);
+                            break;
+                        case "btnShow_BL_S_U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_su);
+                            break;
+                        case "btnShow_BL_3S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_sss);
+                            break;
+                        case "btnShow_BL_K_2S_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_kss);
+                            break;
+                        case "btnShow_BL_K_S_U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ksu);
+                            break;
+                        case "btnShow_BL_S_2U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_suu);
+                            break;
+                        case "btnShow_BL_2S_U_W":
+                            new ReportTemplates().ShowWordReport(NC.blend_ssu);
+                            break;
+                        case "btnShow_ikl":
+                            new ReportTemplates().ShowExcelReport(NC.template_ikl);
+                            break;
+                        case "btnShow_ik2":
+                            new ReportTemplates().ShowExcelReport(NC.template_ik2);
+                            break;
+                        case "btnShow_dnk":
+                            new ReportTemplates().ShowExcelReport(NC.template_dnk);
+                            break;
+                        default:
+                            break;
+                    }
                 }
                 finally
                 {
@@ -1339,7 +1334,7 @@ namespace Settings
                 Multiselect = false
             };
 
-            if (dlg.Show(Common.Routing.GetMainVM().Dialogs))
+            if (dlg.Show(Dialog))
                 return dlg.FileName;
             else
                 return String.Empty;
@@ -1372,30 +1367,27 @@ namespace Settings
 
         #endregion
 
-        private mvvm.AllwaysExecCommand<object> _HelpCommand;
-        public mvvm.AllwaysExecCommand<object> HelpCommand => _HelpCommand ?? (_HelpCommand = new mvvm.AllwaysExecCommand(
-            obj =>
+        private mvvm.AllwaysExecCommand<TabControl> _HelpCommand;
+        public mvvm.AllwaysExecCommand<TabControl> HelpCommand => _HelpCommand ?? (_HelpCommand = new mvvm.AllwaysExecCommand<TabControl>(
+            tc =>
             {
-                if (obj is TabControl tc)
+                switch (tc.SelectedIndex)
                 {
-                    switch (tc.SelectedIndex)
-                    {
-                        case 0:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsInterface);
-                            break;
-                        case 1:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsReports);
-                            break;
-                        case 2:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsExport);
-                            break;
-                        case 3:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsModerator);
-                            break;
-                        default:
-                            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Settings);
-                            break;
-                    }
+                    case 0:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsInterface);
+                        break;
+                    case 1:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsReports);
+                        break;
+                    case 2:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsExport);
+                        break;
+                    case 3:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SettingsModerator);
+                        break;
+                    default:
+                        System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.Settings);
+                        break;
                 }
             }));
 
