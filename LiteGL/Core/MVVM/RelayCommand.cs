@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Windows;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace LIteGL.Core.MVVM
@@ -35,14 +37,16 @@ namespace LIteGL.Core.MVVM
 
     }
 
-    public class ActionCommand<T> : ICommand, IDisposable, IRaise
+    public class ActionCommand<T> : FrameworkContentElement, ICommand, IDisposable, IRaise
     {
+
         public event EventHandler CanExecuteChanged;
         public object Tag { get; set; }
 
         private readonly Func<T, bool> _canExecute;
         private readonly Action<T> _execute;
         private readonly BaseVM _BaseVM;
+
 
         public ActionCommand(BaseVM baseVM, Action<T> execute, Func<T, bool> canExecute)
         {
@@ -52,7 +56,7 @@ namespace LIteGL.Core.MVVM
             _BaseVM = baseVM;
             _BaseVM.Commands.Add(this);
             Debug.WriteLine($"In {_BaseVM.GetType().Name} added action {this.GetType().Name}");
-            
+
             _execute = execute;
             _canExecute = canExecute;
         }

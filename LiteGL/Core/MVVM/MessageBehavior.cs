@@ -1,10 +1,4 @@
-﻿using LIteGL.Core.Win;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 
 namespace LIteGL.Core.MVVM
 {
@@ -23,7 +17,7 @@ namespace LIteGL.Core.MVVM
             else
                 Common.UserMessage.ShowCurrentMessages();
         }
-        
+
         public static void SetMessageReceived(DependencyObject source, bool value)
         {
             source.SetValue(MessageReceivedProperty, value);

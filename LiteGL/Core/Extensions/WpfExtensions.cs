@@ -1,4 +1,5 @@
 ﻿using LiteGL.Model;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -73,6 +74,32 @@ namespace LIteGL.Core.Extensions
         }
         #endregion
 
+        #region CanAction property 
+
+        public static readonly DependencyProperty CanActionProperty = DependencyProperty.RegisterAttached(
+            "CanAction",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new PropertyMetadata(false, OnCanActionChange)
+        );
+
+        public static void SetCanAction(UIElement element, bool value)
+        {
+            element.SetValue(CanActionProperty, value);
+        }
+        public static bool GetCanAction(UIElement element)
+        {
+            return (bool)element.GetValue(CanActionProperty);
+        }
+
+        private static void OnCanActionChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is IRaise r)
+                r.RaiseCanExecuteChanged();
+        }
+
+        #endregion
+
         #region Is min or max button
         /// <summary>
         /// Is min or max button
@@ -103,7 +130,7 @@ namespace LIteGL.Core.Extensions
             typeof(WpfExtensions),
             new FrameworkPropertyMetadata(800)
             );
-        
+
         public static void SetWithParent(UIElement element, int value)
         {
             element.SetValue(WithParentProperty, value);

@@ -1,9 +1,7 @@
-﻿using LIteGL.Core.MVVM;
-using LIteGL.Core.Observer;
-using LIteGL.Core.Ordinary;
-using LiteGL.CommonSet;
-using LiteGL.Data;
+﻿using LiteGL.CommonSet;
 using LiteGL.Model;
+using LIteGL.Core.MVVM;
+using LIteGL.Core.Ordinary;
 using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;

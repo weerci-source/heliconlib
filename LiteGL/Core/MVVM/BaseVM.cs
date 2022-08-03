@@ -3,6 +3,7 @@ using LiteGL.CommonSet;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using LiteGL.Converters;
 
 namespace LIteGL.Core.MVVM
 {
@@ -21,6 +22,7 @@ namespace LIteGL.Core.MVVM
                     else
                         Close();
                 }, o => IsEnabled);
+            //OkCommand.SetValue(Extensions.WpfExtensions.CanActionProperty, IsEnabled);
 
             CancelCommand = new AllwaysExecCommand<BaseVM>(o =>
                 {
@@ -64,7 +66,16 @@ namespace LIteGL.Core.MVVM
         /// Sets the availability of the Ok button
         /// </summary>
         private bool isEnabled = false;
-        public bool IsEnabled { get => isEnabled; set { isEnabled = value; OnPropertyChanged("IsEnabled"); } }
+        public bool IsEnabled
+        {
+            get => isEnabled;
+            set
+            {
+                isEnabled = value;
+                OkCommand.SetValue(Extensions.WpfExtensions.CanActionProperty, value);
+                OnPropertyChanged("IsEnabled");
+            }
+        }
 
         #endregion
 
@@ -94,8 +105,8 @@ namespace LIteGL.Core.MVVM
         public Action<BaseVM> OnCloseRequest { get; set; }
         public Action<BaseVM> OnExecute { get; set; }
 
-        public ActionCommand<BaseVM> OkCommand;
-        public AllwaysExecCommand<BaseVM> CancelCommand;
+        public ActionCommand<BaseVM> OkCommand { get; private set; }
+        public AllwaysExecCommand<BaseVM> CancelCommand { get; private set; }
 
         public void Close()
         {

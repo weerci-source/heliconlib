@@ -6,7 +6,7 @@
                  xmlns:ext="clr-namespace:LIteGL.Core.Extensions;assembly=LiteGL"
                  xmlns:mvvm="clr-namespace:LIteGL.Core.MVVM;assembly=LiteGL"
                  xmlns:Win="clr-namespace:LIteGL.Core.Win;assembly=LiteGL"
-                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
+                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" xmlns:mvvm1="clr-namespace:HelLocus.MVVM" d:DataContext="{d:DesignInstance Type=mvvm1:EditLocusDialogVM}"
                  mc:Ignorable="d"
                  ext:WpfExtensions.WithParent="290"
                  Help="locus_id.html"
@@ -103,7 +103,7 @@
         </Grid>
         <Border Style="{StaticResource BorderCommon}" Panel.ZIndex="-1"/>
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Grid.Row="1" >
-            <Button IsDefault="True" Content="{x:Static cs:PluggersRes.button_ok}" IsEnabled="{Binding IsEnabled}" Command="{Binding OkCommand}" Style="{StaticResource ButtonDialog}"/>
+            <Button IsDefault="True" Content="{x:Static cs:PluggersRes.button_ok}" Command="{Binding OkCommand}" Style="{StaticResource ButtonDialog}"/>
             <Button IsCancel ="True"  Content="{x:Static cs:PluggersRes.button_cancel}" Command="{Binding CancelCommand}" Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>
