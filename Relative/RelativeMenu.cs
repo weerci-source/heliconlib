@@ -46,11 +46,13 @@ namespace Relative
             }
         }
 
-        private AllwaysExecCommand _Command =>  new AllwaysExecCommand(obj =>
+        private ActionCommand<object> _Command =>  new ActionCommand<object>(null, 
+            obj =>
             {
                 BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);
                 LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
-            }, obj => Common.Routing.GetMainVM().ProjectNotEmpty);
+            }, 
+            obj => Common.Routing.GetMainVM().ProjectNotEmpty);
 
 
 

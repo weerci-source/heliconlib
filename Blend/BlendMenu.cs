@@ -48,11 +48,13 @@ namespace Blend
             }
         }
 
-        private AllwaysExecCommand _Command => new AllwaysExecCommand(obj =>
-        {
-            BaseControl uc = new BlendView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().BlendPluggs);
-            LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
-        }, obj => Common.Routing.GetMainVM().ProjectNotEmpty);
+        private ActionCommand<object> _Command => new ActionCommand<object>(null,
+            obj =>
+            {
+                BaseControl uc = new BlendView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().BlendPluggs);
+                LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
+            }, 
+            obj => Common.Routing.GetMainVM().ProjectNotEmpty);
 
         private Button _Button;
         public Button Button

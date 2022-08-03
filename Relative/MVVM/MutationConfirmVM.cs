@@ -30,11 +30,11 @@ namespace Relative.MVVM
         /// </summary>
         public bool IsMutation { get; set; } = true;
 
-        private AllwaysExecCommand _IsMutationCommand;
-        public AllwaysExecCommand IsMutationCommand => _IsMutationCommand ?? (_IsMutationCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<Int32> _IsMutationCommand;
+        public AllwaysExecCommand<Int32> IsMutationCommand => _IsMutationCommand ?? (_IsMutationCommand = new AllwaysExecCommand<Int32>(
+            i =>
             {
-                IsMutation = Convert.ToInt32(obj) == 1;
+                IsMutation = i == 1;
             }));
     }
 }

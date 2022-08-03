@@ -38,8 +38,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Add new synonym
         /// </summary>
-        private AllwaysExecCommand _AddSynonymCommand;
-        public AllwaysExecCommand AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddSynonymCommand;
+        public AllwaysExecCommand<object> AddSynonymCommand => _AddSynonymCommand ?? (_AddSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 CreateDialog(new SynonymDialogVM()
@@ -89,8 +89,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Edit synonym
         /// </summary>
-        private AllwaysExecCommand _EditSynonymCommand;
-        public AllwaysExecCommand EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _EditSynonymCommand;
+        public AllwaysExecCommand<object> EditSynonymCommand => _EditSynonymCommand ?? (_EditSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (obj is Synonym synonym)
@@ -150,8 +150,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Delete synonym
         /// </summary>
-        private AllwaysExecCommand _DeleteSynonymCommand;
-        public AllwaysExecCommand DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _DeleteSynonymCommand;
+        public AllwaysExecCommand<object> DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new AllwaysExecCommand(
             obj =>
             {
                 if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete))

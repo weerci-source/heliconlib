@@ -33,8 +33,8 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Add new population
         /// </summary>
-        private AllwaysExecCommand _AddPopulationCommand;
-        public AllwaysExecCommand AddPopulationCommand => _AddPopulationCommand ?? (_AddPopulationCommand = new AllwaysExecCommand(
+        private AllwaysExecCommand<object> _AddPopulationCommand;
+        public AllwaysExecCommand<object> AddPopulationCommand => _AddPopulationCommand ?? (_AddPopulationCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 CreateDialog(new PopulationDialogVM()
@@ -76,67 +76,61 @@ namespace HelLocus.MVVM
         /// <summary>
         /// Edit population
         /// </summary>
-        private AllwaysExecCommand _EditPopulationCommand;
-        public AllwaysExecCommand EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<Population> _EditPopulationCommand;
+        public AllwaysExecCommand<Population> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new AllwaysExecCommand<Population>(
+            population =>
             {
-                if (obj is Population population)
+                CreateDialog(new PopulationDialogVM(population)
                 {
-                    CreateDialog(new PopulationDialogVM(population)
+                    Caption = PluggersRes.population_edit,
+                    DialogType = DialogType.Modal,
+                    OnOk = (sender) =>
                     {
-                        Caption = PluggersRes.population_edit,
-                        DialogType = DialogType.Modal,
-                        OnOk = (sender) =>
+                        Mouse.OverrideCursor = Cursors.Arrow;
+                        try
+                        {
+                            population.Name = ((PopulationDialogVM)sender).Name;
+                            Population.UpdateDb(population);
+
+                            sender.Close();
+                        }
+                        catch (Exception ex)
+                        {
+                            LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        }
+                        finally
                         {
                             Mouse.OverrideCursor = Cursors.Arrow;
-                            try
-                            {
-                                population.Name = ((PopulationDialogVM)sender).Name;
-                                Population.UpdateDb(population);
-
-                                sender.Close();
-                            }
-                            catch (Exception ex)
-                            {
-                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                            }
-                            finally
-                            {
-                                Mouse.OverrideCursor = Cursors.Arrow;
-                            }
-
-                            this.Close();
-                        },
-                        OnCancel = (sender) =>
-                        {
-                            this.Close();
                         }
-                    });
-                }
+
+                        this.Close();
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        this.Close();
+                    }
+                });
             }));
 
         /// <summary>
         /// Delete population
         /// </summary>
-        private AllwaysExecCommand _DeletePopulationCommand;
-        public AllwaysExecCommand DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<IEnumerable<Population>> _DeletePopulationCommand;
+        public AllwaysExecCommand<IEnumerable<Population>> DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new AllwaysExecCommand<IEnumerable<Population>>(
+            popilations =>
             {
-                if (obj is IEnumerable<Population> popilations)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        Population.DeleteDb(popilations.ToList());
-                    }
-                    catch (Exception ex)
-                    {
-                        LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                    Population.DeleteDb(popilations.ToList());
+                }
+                catch (Exception ex)
+                {
+                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
                 }
             }));
 

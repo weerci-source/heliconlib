@@ -16,7 +16,7 @@ namespace HelLocus
     {
         public string Name { get; } = "miAdmin";
 
-        public static AllwaysExecCommand RunPlugin = new AllwaysExecCommand(obj =>
+        public static AllwaysExecCommand<object> RunPlugin = new AllwaysExecCommand<object>(obj =>
         {
             BaseControl uc = new HelLocuses();
             LIteGL.Core.PlugWindow.Create(uc).ShowDialog();

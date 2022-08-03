@@ -34,7 +34,7 @@ namespace Settings
                     Header = Common.Res.MainWindow_Settings,
                     Name = "miSettings",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/SettingsPng.png")) },
-                    Command = new AllwaysExecCommand(obj =>
+                    Command = new AllwaysExecCommand<object>(obj =>
                     {
                         BaseControl uc = new Settings();
                         LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
@@ -59,7 +59,7 @@ namespace Settings
                 {
                     Name = "btnSettings",
                     ToolTip = Common.Res.MainWindow_Settings,
-                    Command = new AllwaysExecCommand(obj =>
+                    Command = new AllwaysExecCommand<object>(obj =>
                     {
                         BaseControl uc = new Settings();
                         LIteGL.Core.PlugWindow.Create(uc).ShowDialog();

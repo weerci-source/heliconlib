@@ -18,13 +18,13 @@ namespace Relative
         public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
 
-        public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)   
+        public RelativeVM(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)
         {
             ProfileList = new LinkList<Profile>(profiles);
             foreach (IComputeMethod item in computeMethods)
                 item.Profiles.ToList().ForEach(n => n.Profile = null);
 
-            Parents = computeMethods.Where(n=>getMethod(n.Type, 1)).OrderBy(n => n.Ord);
+            Parents = computeMethods.Where(n => getMethod(n.Type, 1)).OrderBy(n => n.Ord);
             Progenitors = computeMethods.Where(n => getMethod(n.Type, 2)).OrderBy(n => n.Ord);
             Siblings = computeMethods.Where(n => getMethod(n.Type, 3)).OrderBy(n => n.Ord);
             CurrentMethod = Parents.ElementAt(0);
@@ -32,7 +32,7 @@ namespace Relative
             AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
         }
 
-        
+
         #region Properties
 
         public IComputeMethod CurrentMethod { get; set; }
@@ -60,8 +60,8 @@ namespace Relative
 
         #region Command
 
-        private AllwaysExecCommand _CompareCommand;
-        public AllwaysExecCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _CompareCommand;
+        public ActionCommand<object> CompareCommand => _CompareCommand ?? (_CompareCommand = new ActionCommand<object>(this,
             obj =>
             {
                 List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
@@ -71,35 +71,34 @@ namespace Relative
                     Profiles = new ObservableCollection<Profile>(profiles)
                 };
                 compareVM.SelectProfile(profiles);
-                Common.Routing.GetMainVM().Dialogs.Add(compareVM);
-            }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
+                CreateDialog(compareVM);
+            },
+            obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
-        private AllwaysExecCommand _ToWordCommand;
-        public AllwaysExecCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ToWordCommand;
+        public ActionCommand<object> ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
             obj =>
             {
                 ComputeReports.Relative(ComputeTable, CurrentMethod);
-            }, obj => ComputeTable.Items.Count > 0));
+            },
+            obj => ComputeTable.Items.Count > 0));
 
-        private AllwaysExecCommand _SelectMethodCommand;
-        public AllwaysExecCommand SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<IComputeMethod> _SelectMethodCommand;
+        public AllwaysExecCommand<IComputeMethod> SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new AllwaysExecCommand<IComputeMethod>(
+            cm =>
             {
-                if (obj is IComputeMethod cm)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
-                        CurrentMethod = cm;
-                        OnPropertyChanged("CurrentMethod");
-                        _SetMethod();
-                        _Compute();
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                    InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
+                    CurrentMethod = cm;
+                    OnPropertyChanged("CurrentMethod");
+                    _SetMethod();
+                    _Compute();
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
                 }
             }));
 
@@ -109,45 +108,39 @@ namespace Relative
                 CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
         }
 
-        private AllwaysExecCommand _SelectProfileCommand;
-        public AllwaysExecCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<Tuple<int, Profile, Profile>> _SelectProfileCommand;
+        public AllwaysExecCommand<Tuple<int, Profile, Profile>> SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new AllwaysExecCommand<Tuple<int, Profile, Profile>>(
+            t =>
             {
-                if (obj is Tuple<int, Profile, Profile> t)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                        CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
-                        _Compute();
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                    ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
+                    CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
+                    _Compute();
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
                 }
             }));
 
-        private AllwaysExecCommand _SelectOptionCommand;
-        public AllwaysExecCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<ComputeOptionType> _SelectOptionCommand;
+        public AllwaysExecCommand<ComputeOptionType> SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new AllwaysExecCommand<ComputeOptionType>(
+            cot =>
             {
-                if (obj is ComputeOptionType cot)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        ComputeCommon.SetOptions(CurrentMethod, cot);
-                        OnPropertyChanged("CurrentMethod");
+                    ComputeCommon.SetOptions(CurrentMethod, cot);
+                    OnPropertyChanged("CurrentMethod");
 
-                        AsyncCompute.Start();
+                    AsyncCompute.Start();
 
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
                 }
             }));
 

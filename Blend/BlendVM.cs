@@ -48,47 +48,47 @@ namespace Blend
 
         #region Commands
 
-        private AllwaysExecCommand _CompareCommand;
-        public AllwaysExecCommand CompareCommand => _CompareCommand ?? (_CompareCommand = new AllwaysExecCommand(
-          obj =>
-          {
-              List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
-              vm.CompareVM compareVM = new vm.CompareVM(false)
-              {
-                  Caption = Common.Res.MainWindow_Compare,
-                  Profiles = new ObservableCollection<Profile>(profiles)
-              };
-              compareVM.SelectProfile(profiles);
-              Common.Routing.GetMainVM().Dialogs.Add(compareVM);
-          }, obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
+        private ActionCommand<object> _CompareCommand;
+        public ActionCommand<object> CompareCommand => _CompareCommand ?? (_CompareCommand = new ActionCommand<object>(this,
+            obj =>
+            {
+                List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
+                vm.CompareVM compareVM = new vm.CompareVM(false)
+                {
+                    Caption = Common.Res.MainWindow_Compare,
+                    Profiles = new ObservableCollection<Profile>(profiles)
+                };
+                compareVM.SelectProfile(profiles);
+                CreateDialog(compareVM);
+            },
+            obj => ProfileList.Currents.Where(n => n != null).Count() > 0));
 
-        private AllwaysExecCommand _ToWordCommand;
-        public AllwaysExecCommand ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new AllwaysExecCommand(
+        private ActionCommand<object> _ToWordCommand;
+        public ActionCommand<object> ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
             obj =>
             {
                 ComputeReports.Blend(ComputeTable, CurrentMethod);
-            }, obj => ComputeTable.Items.Count > 0));
+            },
+            obj => ComputeTable.Items.Count > 0));
 
-        private AllwaysExecCommand _SelectMethodCommand;
-        public AllwaysExecCommand SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<IComputeMethod> _SelectMethodCommand;
+        public AllwaysExecCommand<IComputeMethod> SelectMethodCommand => _SelectMethodCommand ?? (_SelectMethodCommand = new AllwaysExecCommand<IComputeMethod>(
+            cm =>
             {
-                if (obj is IComputeMethod cm)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
-                        CurrentMethod = cm;
-                        OnPropertyChanged("CurrentMethod");
-                        _SetMethod();
-                        CurrentMethod.Compute(ComputeTable);
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                    InteractionMsg = new InteractionMsg { Name = "ChangeMethod", obj1 = cm };
+                    CurrentMethod = cm;
+                    OnPropertyChanged("CurrentMethod");
+                    _SetMethod();
+                    CurrentMethod.Compute(ComputeTable);
                 }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
+
             }));
 
         private void _SetMethod()
@@ -97,48 +97,42 @@ namespace Blend
                 CurrentMethod.Profiles[i].Profile = ProfileList.Currents[i];
         }
 
-        private AllwaysExecCommand _SelectOptionCommand;
-        public AllwaysExecCommand SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<ComputeOptionType> _SelectOptionCommand;
+        public AllwaysExecCommand<ComputeOptionType> SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new AllwaysExecCommand<ComputeOptionType>(
+            cot =>
             {
-                if (obj is ComputeOptionType cot)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        ComputeCommon.SetOptions(CurrentMethod, cot);
-                        OnPropertyChanged("CurrentMethod");
+                    ComputeCommon.SetOptions(CurrentMethod, cot);
+                    OnPropertyChanged("CurrentMethod");
 
-                        AsyncCompute.Start();
+                    AsyncCompute.Start();
 
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
                 }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
+
             }));
 
 
-        private AllwaysExecCommand _SelectProfileCommand;
-        public AllwaysExecCommand SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new AllwaysExecCommand(
-            obj =>
+        private AllwaysExecCommand<Tuple<int, Profile, Profile>> _SelectProfileCommand;
+        public AllwaysExecCommand<Tuple<int, Profile, Profile>> SelectProfileCommand => _SelectProfileCommand ?? (_SelectProfileCommand = new AllwaysExecCommand<Tuple<int, Profile, Profile>>(
+            t =>
             {
-                if (obj is Tuple<int, Profile, Profile> t)
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
                 {
-                    Mouse.OverrideCursor = Cursors.Wait;
-                    try
-                    {
-                        ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
-                        _SetProfile(t.Item1, t.Item3);
-                        CurrentMethod.Compute(ComputeTable);
-                    }
-                    finally
-                    {
-                        Mouse.OverrideCursor = Cursors.Arrow;
-                    }
+                    ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
+                    _SetProfile(t.Item1, t.Item3);
+                    CurrentMethod.Compute(ComputeTable);
                 }
-
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
             }));
 
         private void _SetProfile(int idx, Profile cp)
