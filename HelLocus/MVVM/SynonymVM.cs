@@ -62,7 +62,7 @@ namespace HelLocus.MVVM
                             ViewSynonym.MoveCurrentTo(synonym);
                             InteractionMsg = new InteractionMsg { Name = "AddSynonymCommand" };
 
-                            this.Close();
+                            this.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -81,10 +81,10 @@ namespace HelLocus.MVVM
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
-            }));
+            }, this));
 
         /// <summary>
         /// Edit synonym
@@ -121,7 +121,7 @@ namespace HelLocus.MVVM
                             ViewSynonym.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditSynonymCommand" };
 
-                            this.Close();
+                            this.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -139,7 +139,7 @@ namespace HelLocus.MVVM
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
             },

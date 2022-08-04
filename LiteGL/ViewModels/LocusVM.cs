@@ -84,7 +84,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -155,7 +155,7 @@ namespace LiteGL.ViewModels
                             LocusHandler.Item.Add(locus);
 #endif
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -165,7 +165,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -206,7 +206,7 @@ namespace LiteGL.ViewModels
                                     Ord = _CurrentLocus.Ord
                                 });
 #endif
-                                sender.Close();
+                                sender.CloseDialog();
                             }
                             finally
                             {
@@ -216,7 +216,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                     });
                 }));
@@ -284,7 +284,7 @@ namespace LiteGL.ViewModels
 #else
                             LocusHandler.Item.AddAllele(allele);
 #endif
-                            sender.Close();
+                            sender.CloseDialog();
 
                         }
                         finally
@@ -295,7 +295,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -329,7 +329,7 @@ namespace LiteGL.ViewModels
                             try
                             {
                                 LocusHandler.Item.EditAllele(new Allele { Id = allele.Id, Name = name, Freq = freq, LocusId = allele.LocusId });
-                                sender.Close();
+                                sender.CloseDialog();
 
                             }
                             catch (Exception e)
@@ -350,7 +350,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));

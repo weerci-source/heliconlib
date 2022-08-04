@@ -14,6 +14,7 @@ namespace HelLocus
     {
         private readonly FixList locusFl, alleleFl;
 
+
         public HelLocuses()
         {
             InitializeComponent();
@@ -95,6 +96,12 @@ namespace HelLocus
                 default:
                     break;
             }
+        }
+
+        private void BaseControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is HelLocusVM hlvm)
+                hlvm.RefreshCommand();
         }
 
         private void lvLocuses_KeyUp(object sender, System.Windows.Input.KeyEventArgs e)

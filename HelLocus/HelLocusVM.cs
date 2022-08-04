@@ -71,7 +71,8 @@ namespace HelLocus
             {
                 MoveLocus(1);
                 InteractionMsg = new InteractionMsg { Name = "MoveDownLocusCommand" };
-            }, obj => ViewLocuses.Count > 0 && ViewLocuses.CurrentPosition < ViewLocuses.Count - 1));
+            }, 
+            obj => ViewLocuses.Count > 0 && ViewLocuses.CurrentPosition < ViewLocuses.Count - 1));
 
         private void MoveLocus(object obj)
         {
@@ -146,7 +147,7 @@ namespace HelLocus
                             InteractionMsg = new InteractionMsg { Name = "AddLocusCommand" };
 #endif
 
-                            this.Close();
+                            this.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -164,7 +165,7 @@ namespace HelLocus
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
             }));
@@ -228,7 +229,7 @@ namespace HelLocus
                             ViewLocuses.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditLocusCommand" };
 
-                            this.Close();
+                            this.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -246,7 +247,7 @@ namespace HelLocus
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        CloseDialog();
                     }
                 });
             }, locus => ViewLocuses.Count > 0));
@@ -254,19 +255,21 @@ namespace HelLocus
         /// <summary>
         /// Delete locuses
         /// </summary>
-        private ActionCommand<List<Locus>> _DeleteLocusCommand;
-        public ActionCommand<List<Locus>> DeleteLocusCommand => _DeleteLocusCommand ?? (_DeleteLocusCommand = new ActionCommand<List<Locus>>(this,
-            list =>
+        private ActionCommand<System.Collections.IList> _DeleteLocusCommand;
+        public ActionCommand<System.Collections.IList> DeleteLocusCommand => _DeleteLocusCommand ?? (_DeleteLocusCommand = new ActionCommand<System.Collections.IList>(this,
+            obj =>
             {
                 if (!Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmLocusAllDelete))
                     return;
 
+                List<Locus> locuses = obj.Cast<Locus>().ToList();
+
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    LocusHandler.Item.Delete(list);
+                    LocusHandler.Item.Delete(locuses);
 
-                    foreach (Locus item in list)
+                    foreach (Locus item in locuses)
                         ViewLocuses.Remove(item);
 
                     InteractionMsg = new InteractionMsg { Name = "DeleteLocusCommand" };
@@ -349,7 +352,7 @@ namespace HelLocus
                                 Name = ((AlleleDialogVM)sender).Name.Replace(',', '.'),
                                 Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','))
                             };
-
+                            LocusHandler.Item.AddAllele(allele);
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
@@ -359,7 +362,6 @@ namespace HelLocus
                             ViewAllelies.MoveCurrentTo(allele);
                             InteractionMsg = new InteractionMsg { Name = "AddAlleleCommand" };
 
-                            LocusHandler.Item.AddAllele(allele);
                             SysMessage.Get.Start(new SysMessageInfo
                             {
                                 MessageType = LIteGL.Core.Observer.MessageType.AddAllele,
@@ -368,7 +370,7 @@ namespace HelLocus
 
 #endif
 
-                            this.Close();
+                            this.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -386,7 +388,7 @@ namespace HelLocus
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
 
@@ -413,31 +415,30 @@ namespace HelLocus
 
                             copyAllele.Name = ((AlleleDialogVM)sender).Name;
                             copyAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
+                            LocusHandler.Item.EditAllele(copyAllele);
 
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
                             allele.Name = copyAllele.Name;
                             allele.Freq = copyAllele.Freq;
-
-                                // Update view
+                            // Update view
                             ViewAllelies.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
 
-                            LocusHandler.Item.EditAllele(copyAllele);
                             SysMessage.Get.Start(new SysMessageInfo
                             {
                                 MessageType = LIteGL.Core.Observer.MessageType.EditAllele,
                                 obj = allele,
                             });
 #endif
-                            this.Close();
+                            this.CloseDialog();
                         }
                         catch (Exception ex)
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning);
                             }
                             else
                                 LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
@@ -450,7 +451,7 @@ namespace HelLocus
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
 
@@ -459,14 +460,14 @@ namespace HelLocus
         /// <summary>
         /// Delete locuses
         /// </summary>
-        private ActionCommand<Locus> _DeleteAlleleCommand;
-        public ActionCommand<Locus> DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new ActionCommand<Locus>(this,
+        private ActionCommand<System.Collections.IList> _DeleteAlleleCommand;
+        public ActionCommand<System.Collections.IList> DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new ActionCommand<System.Collections.IList>(this,
             obj =>
             {
                 if (!Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleAllDelete))
                     return;
 
-                IList<Allele> allelies = (obj as IList<Object>).Cast<Allele>().ToList();
+                List<Allele> allelies = obj.Cast<Allele>().ToList();
 
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
@@ -475,7 +476,7 @@ namespace HelLocus
                         new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
                     // Update view
-                    foreach (Allele item in allelies.ToList())
+                    foreach (Allele item in allelies)
                         ViewAllelies.Remove(item);
                     InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 

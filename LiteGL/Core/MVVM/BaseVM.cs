@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using LiteGL.Converters;
+using System.Threading.Tasks;
+using System.Windows;
 
 namespace LIteGL.Core.MVVM
 {
@@ -15,22 +17,9 @@ namespace LIteGL.Core.MVVM
             if (IsObserver = isObserver)
                 SysMessage.Get.Subscribe(this);
 
-            OkCommand = new ActionCommand<BaseVM>(this, o =>
-                {
-                    if (OnOk != null)
-                        OnOk(this);
-                    else
-                        Close();
-                }, o => IsEnabled);
-            //OkCommand.SetValue(Extensions.WpfExtensions.CanActionProperty, IsEnabled);
+            OkCommand = new ActionCommand<BaseVM>(this, obj => OnOk?.Invoke(this), obj => IsEnabled);
 
-            CancelCommand = new AllwaysExecCommand<BaseVM>(o =>
-                {
-                    if (OnCancel != null)
-                        OnCancel(this);
-                    else
-                        Close();
-                });
+            CancelCommand = new AllwaysExecCommand<BaseVM>(obj => OnCancel?.Invoke(this));
         }
 
         #region Properties
@@ -72,8 +61,8 @@ namespace LIteGL.Core.MVVM
             set
             {
                 isEnabled = value;
-                OkCommand.SetValue(Extensions.WpfExtensions.CanActionProperty, value);
                 OnPropertyChanged("IsEnabled");
+                OkCommand.RaiseCanExecuteChanged();
             }
         }
 
@@ -108,7 +97,7 @@ namespace LIteGL.Core.MVVM
         public ActionCommand<BaseVM> OkCommand { get; private set; }
         public AllwaysExecCommand<BaseVM> CancelCommand { get; private set; }
 
-        public void Close()
+        public void CloseDialog()
         {
             Dialog = null;
         }
@@ -118,10 +107,30 @@ namespace LIteGL.Core.MVVM
         #region Command
 
         public List<IRaise> Commands = new List<IRaise>();
-        public void RefreshCommand()
+        public async void RefreshCommand()
         {
-            foreach (IRaise item in Commands)
-                item.RaiseCanExecuteChanged();
+            await Task.Run(() =>
+            {
+                foreach (IRaise item in Commands)
+                {
+                    try
+                    {
+                        Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            item.RaiseCanExecuteChanged();
+                        });
+                    }
+                    catch (Exception e)
+                    {
+                        Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
+                        });
+
+                        continue;
+                    }
+                }
+            });
         }
 
         #endregion

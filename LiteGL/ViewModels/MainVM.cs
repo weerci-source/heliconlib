@@ -130,12 +130,12 @@ namespace LiteGL.ViewModels
                                         pvm.ProfilesIKL.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesDNA.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>());
-                                    sender.Close();
+                                    sender.CloseDialog();
 
                                     core.Common.UserMessage.Send(Common.Res.MainWindows_ExprotIsDone, MessageBoxImage.Information);
                                 }
                                 else
-                                    sender.Close();
+                                    sender.CloseDialog();
                             }
                         }
                         finally
@@ -145,7 +145,7 @@ namespace LiteGL.ViewModels
                     },
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, obj => ProjectNotEmpty));
@@ -180,13 +180,13 @@ namespace LiteGL.ViewModels
                                 if (dlg.Show(Dialog))
                                 {
                                     MarkerReport.ToGeneMarkerFile(pvm.Profiles.Where(n => n.IsChecked).Cast<Profile>().ToList(), dlg.FileName);
-                                    sender.Close();
+                                    sender.CloseDialog();
 
                                     core.Common.UserMessage.Send(Common.Res.MainWindows_ExprotIsDone, MessageBoxImage.Information);
 
                                 }
                                 else
-                                    sender.Close();
+                                    sender.CloseDialog();
                             }
                         }
                         finally
@@ -196,7 +196,7 @@ namespace LiteGL.ViewModels
                     },
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, obj => ProjectNotEmpty));
@@ -215,7 +215,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, obj => ProjectNotEmpty));
@@ -234,7 +234,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, obj => ProjectNotEmpty));
@@ -253,7 +253,7 @@ namespace LiteGL.ViewModels
 
                     OnOk = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, obj => ProjectNotEmpty));
@@ -415,7 +415,7 @@ namespace LiteGL.ViewModels
                                     ComparerProfile.ShowMatchedProfile(Project.Profiles);
 
                             }
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -425,7 +425,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -456,7 +456,7 @@ namespace LiteGL.ViewModels
 
                             ProfileHandler.Item.EditProfileFromFile(_CurrentProjectProfile);
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -466,7 +466,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, obj => _CurrentProjectProfile != null));
@@ -546,7 +546,7 @@ namespace LiteGL.ViewModels
                                 if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
                                     ComparerProfile.ShowMatchedProfile(Project.Profiles);
 
-                                sender.Close();
+                                sender.CloseDialog();
 
                             }
                             finally
@@ -557,7 +557,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                     });
                 }

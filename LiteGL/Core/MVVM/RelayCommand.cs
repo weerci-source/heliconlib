@@ -1,20 +1,28 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Windows;
-using System.Windows.Data;
 using System.Windows.Input;
 
 namespace LIteGL.Core.MVVM
 {
-    public class AllwaysExecCommand<T> : ICommand
+    public class AllwaysExecCommand<T> : ICommand, IRaise
     {
         public event EventHandler CanExecuteChanged;
 
         private readonly Action<T> _execute;
+        private readonly BaseVM _BaseVM;
 
-
-        public AllwaysExecCommand(Action<T> execute)
+        public AllwaysExecCommand(Action<T> execute, BaseVM baseVM = null)
         {
+            if (execute == null)
+                return;
+
+            if (baseVM != null)
+            {
+                _BaseVM = baseVM;
+                _BaseVM.Commands.Add(this);
+                Debug.WriteLine($"Added action {execute.GetType().Name}");
+            }
+
             _execute = execute;
         }
 
@@ -26,6 +34,8 @@ namespace LIteGL.Core.MVVM
         public void Execute(object parameter)
         {
             _execute((T)parameter);
+            if (_BaseVM != null)
+                _BaseVM.RefreshCommand();
         }
 
         public void RaiseCanExecuteChanged()
@@ -37,7 +47,7 @@ namespace LIteGL.Core.MVVM
 
     }
 
-    public class ActionCommand<T> : FrameworkContentElement, ICommand, IDisposable, IRaise
+    public class ActionCommand<T> : ICommand, IRaise
     {
 
         public event EventHandler CanExecuteChanged;
@@ -48,14 +58,17 @@ namespace LIteGL.Core.MVVM
         private readonly BaseVM _BaseVM;
 
 
-        public ActionCommand(BaseVM baseVM, Action<T> execute, Func<T, bool> canExecute)
+        public ActionCommand(BaseVM baseVM, Action<T> execute = null, Func<T, bool> canExecute = null)
         {
             if (execute == null)
                 return;
 
-            _BaseVM = baseVM;
-            _BaseVM.Commands.Add(this);
-            Debug.WriteLine($"In {_BaseVM.GetType().Name} added action {this.GetType().Name}");
+            if (baseVM != null)
+            {
+                _BaseVM = baseVM;
+                _BaseVM.Commands.Add(this);
+                Debug.WriteLine($"Added action {execute.GetType().Name}");
+            }
 
             _execute = execute;
             _canExecute = canExecute;
@@ -69,12 +82,8 @@ namespace LIteGL.Core.MVVM
         public void Execute(object parameter)
         {
             _execute((T)parameter);
-        }
-
-        public void Dispose()
-        {
-            _BaseVM.Commands.Remove(this as ActionCommand<object>);
-            Debug.WriteLine($"From {_BaseVM.GetType().Name} removed action {this.GetType().Name}");
+            if (_BaseVM != null)
+                _BaseVM.RefreshCommand();
         }
 
         public void RaiseCanExecuteChanged()

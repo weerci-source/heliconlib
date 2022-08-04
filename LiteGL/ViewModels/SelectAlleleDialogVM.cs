@@ -124,7 +124,7 @@ namespace LiteGL.ViewModels
                             };
                             LocusHandler.Item.AddTempAllele(allele);
 
-                            sender.Close();
+                            sender.CloseDialog();
 
                         }
                         finally
@@ -135,7 +135,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -170,7 +170,7 @@ namespace LiteGL.ViewModels
                                 Ord = allele.Ord
                             });
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -180,7 +180,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));

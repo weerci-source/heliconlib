@@ -220,11 +220,11 @@ namespace Relative
                             OnPropertyChanged("ComputeTable");
 
                         }
-                        this.Close();
+                        this.CloseDialog();
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
             }

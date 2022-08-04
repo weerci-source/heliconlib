@@ -17,7 +17,7 @@ namespace LIteGL.Core.Ordinary
     /// </summary>
     public class UserMessage : BaseNotify
     {
-        //private readonly DispatcherTimer _DispatcherTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
+        private readonly DispatcherTimer _DispatcherTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
         #region Properties
 
@@ -99,9 +99,9 @@ namespace LIteGL.Core.Ordinary
             if (inLoc)
                 File.AppendAllText("LiteGL.log", $"{DateTime.Now.ToString("G")} {text}\r\n{desc}\r\n\r\n");
 
-            //_DispatcherTimer.Interval = LiteGL.CommonSet.Common.Settings.TIME_CLOSE_MESSAGE;
-            //_DispatcherTimer.Tick += (sender, e) => Clear();
-            //_DispatcherTimer.Start();
+            _DispatcherTimer.Interval = LiteGL.CommonSet.Common.Settings.TIME_CLOSE_MESSAGE;
+            _DispatcherTimer.Tick += (sender, e) => Clear();
+            _DispatcherTimer.Start();
 
             Application.Current?.MainWindow.SetValue(MessageBehavior.MessageReceivedProperty, true);
         }
@@ -123,7 +123,7 @@ namespace LIteGL.Core.Ordinary
         /// </summary>
         public void Clear()
         {
-            //_DispatcherTimer.Stop();
+            _DispatcherTimer.Stop();
             Application.Current?.MainWindow.SetValue(MessageBehavior.MessageReceivedProperty, false);
         }
 

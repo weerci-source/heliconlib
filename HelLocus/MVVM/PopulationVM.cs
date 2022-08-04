@@ -53,7 +53,7 @@ namespace HelLocus.MVVM
 
                             Population.InsertDb(population);
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -64,11 +64,11 @@ namespace HelLocus.MVVM
                             Mouse.OverrideCursor = Cursors.Arrow;
                         }
 
-                        this.Close();
+                        this.CloseDialog();
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
             }));
@@ -92,7 +92,7 @@ namespace HelLocus.MVVM
                             population.Name = ((PopulationDialogVM)sender).Name;
                             Population.UpdateDb(population);
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -103,11 +103,11 @@ namespace HelLocus.MVVM
                             Mouse.OverrideCursor = Cursors.Arrow;
                         }
 
-                        this.Close();
+                        this.CloseDialog();
                     },
                     OnCancel = (sender) =>
                     {
-                        this.Close();
+                        this.CloseDialog();
                     }
                 });
             }));

@@ -82,7 +82,7 @@ namespace LiteGL.ViewModels
                                 if (sender is ProfileFromFileVM pvm)
                                     ProfileHandler.Item.ImprotExpertFromFile(Profile.CheckAndRenameControlExperts(_Profiles, pvm.Profiles.Where(n => n.IsChecked)));
 
-                                sender.Close();
+                                sender.CloseDialog();
                             }
                             finally
                             {
@@ -92,7 +92,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                     });
                 }
@@ -133,7 +133,7 @@ namespace LiteGL.ViewModels
                                     Caption = $"{Common.Res.MainWindow_Title}";
                                 }
                             }
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -143,7 +143,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -177,7 +177,7 @@ namespace LiteGL.ViewModels
                                 if (sender is ProfileFromFileVM pvm)
                                     ProfileHandler.Item.AddProfileFromFile(pvm.Profiles.Where(n => n.IsChecked));
 
-                                sender.Close();
+                                sender.CloseDialog();
                             }
                             finally
                             {
@@ -187,7 +187,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                     });
                 }
@@ -226,7 +226,7 @@ namespace LiteGL.ViewModels
 
                                 ProfileHandler.Item.Add(profile);
                             }
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -236,7 +236,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -287,7 +287,7 @@ namespace LiteGL.ViewModels
                                 ProfileHandler.Item.Edit(p);
                             }
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -297,7 +297,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }, 

@@ -7,7 +7,7 @@
                  xmlns:ext="clr-namespace:LIteGL.Core.Extensions;assembly=LiteGL"
                  xmlns:dialog="clr-namespace:LIteGL.Core.MVVM;assembly=LiteGL"
                  xmlns:Win="clr-namespace:LIteGL.Core.Win;assembly=LiteGL"
-                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
+                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" d:DataContext="{d:DesignInstance Type=mvvm:SynonymVM}"
                  Background="White"
                  Help="synonim_id.html"
                  dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"

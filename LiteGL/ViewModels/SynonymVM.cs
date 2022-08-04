@@ -62,7 +62,7 @@ namespace LiteGL.ViewModels
                                 SynonymView.MoveCurrentTo(SynonymView.Cast<Synonym>().Where(n => n.Id == s.Id).FirstOrDefault());
                             }
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -72,7 +72,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));
@@ -102,7 +102,7 @@ namespace LiteGL.ViewModels
                                 LocusHandler.Item.EditSynonym(CurrentSynonym);
                             }
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -112,7 +112,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             },

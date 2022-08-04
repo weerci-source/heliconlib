@@ -187,7 +187,7 @@ namespace LiteGL.ViewModels
 
                         IsEnabled = AllowSave();
 
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                     finally
                     {
@@ -197,7 +197,7 @@ namespace LiteGL.ViewModels
 
                 OnCancel = (sender) =>
                 {
-                    sender.Close();
+                    sender.CloseDialog();
                 }
             });
         }

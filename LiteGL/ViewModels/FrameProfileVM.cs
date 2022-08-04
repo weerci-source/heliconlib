@@ -71,7 +71,7 @@ namespace LiteGL.ViewModels
                                         Union(locuses, new LocusNameComparer()).Union(emptyLocuses, new LocusNameComparer()));
                                 }
 
-                                sender.Close();
+                                sender.CloseDialog();
                             }
                             finally
                             {
@@ -81,7 +81,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                     });
                 }
@@ -154,7 +154,7 @@ namespace LiteGL.ViewModels
 
                             ProfileHandler.Item.EditProfileFromFile(Profile);
 
-                            sender.Close();
+                            sender.CloseDialog();
                         }
                         finally
                         {
@@ -164,7 +164,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.Close();
+                        sender.CloseDialog();
                     }
                 });
             }));

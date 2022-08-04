@@ -11,6 +11,7 @@
                  dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
                  dialog:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
                  Help="locus_id.html"
+                 Loaded="BaseControl_Loaded"
                  ext:WpfExtensions.WithParent="700"
                  ext:WpfExtensions.HeightParent="520"
                  mc:Ignorable="d"
