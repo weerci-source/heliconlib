@@ -63,24 +63,7 @@ namespace LiteGL.ViewModels
             get => _Profiles;
             set { _Profiles = value; OnPropertyChanged("Profiles"); }
         }
-
-        /// <summary>
-        /// Задает доступность кнопки Ok
-        /// </summary>
-        private bool isEnabled;
-        public bool IsEnabled
-        {
-            get => isEnabled;
-            set
-            {
-                if (isEnabled != value)
-                {
-                    isEnabled = value;
-                    OnPropertyChanged("IsEnabled");
-                }
-            }
-        }
-
+        
         #endregion
 
         #region Command
@@ -139,7 +122,7 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile);
+                Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile);
             }));
 
         #endregion

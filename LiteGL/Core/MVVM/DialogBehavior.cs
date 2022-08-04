@@ -15,6 +15,7 @@ namespace LIteGL.Core.MVVM
             new PropertyMetadata(null, OnDialogViewModelsChange));
 
         private static PlugWindow _DialogWnd;
+        private static Window _DialogWindow;
 
         private static void CloseDialog()
         {
@@ -22,7 +23,16 @@ namespace LIteGL.Core.MVVM
             {
                 _DialogWnd.DataContext = null;
                 _DialogWnd.Close();
+                return;
             }
+
+            if (_DialogWindow != null)
+            {
+                _DialogWindow.DataContext = null;
+                _DialogWindow.Close();
+                return;
+            }
+
         }
 
         private static void OnDialogViewModelsChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -54,7 +64,8 @@ namespace LIteGL.Core.MVVM
                     childWin.DataContext = bvmWin;
                     childWin.Owner = parentWindow;
                     childWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                    childWin.ShowDialog();
+                    _DialogWindow = childWin;
+                    _DialogWindow.ShowDialog();
                     return;
                 }
             }

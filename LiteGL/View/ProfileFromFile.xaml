@@ -1,12 +1,17 @@
 ﻿<Window x:Class="LiteGL.View.ProfileFromFile"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
-        xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+        xmlns:cmn="clr-namespace:LiteGL.CommonSet" 
+        xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+        d:DataContext="{d:DesignInstance Type=viewmodels:ProfileFromFileVM}"
         mc:Ignorable="d"
-        Title="{Binding Caption}" Height="300" Width="300" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" >
+        Title="{Binding Caption}" 
+        Height="300" 
+        Width="300" 
+        ShowInTaskbar="False" 
+        ResizeMode="NoResize" >
     <Grid d:IsLocked="True">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -49,7 +54,7 @@
             </ListBox.ItemTemplate>
         </ListBox>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Grid.ColumnSpan="2" HorizontalAlignment="Right" d:IsLocked="True">
-            <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+            <Button IsDefault="True" Command="{Binding OkCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
             <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
         </StackPanel>
     </Grid>

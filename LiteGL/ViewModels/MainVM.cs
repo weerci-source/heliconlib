@@ -542,7 +542,7 @@ namespace LiteGL.ViewModels
                                 if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
                                     ComparerProfile.ShowMatchedProfile(Project.Profiles);
 
-                                sender.CloseDialog();
+                                CloseDialog();
 
                             }
                             finally
@@ -553,7 +553,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.CloseDialog();
+                            this.CloseDialog();
                         }
                     });
                 }
