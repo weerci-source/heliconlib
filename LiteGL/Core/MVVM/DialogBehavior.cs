@@ -1,4 +1,6 @@
-﻿using LIteGL.Core.Win;
+﻿using LiteGL.ViewModels;
+using LIteGL.Core.Win;
+using System;
 using System.Windows;
 
 namespace LIteGL.Core.MVVM
@@ -30,6 +32,19 @@ namespace LIteGL.Core.MVVM
                 return;
             }
 
+            if (d is Window parentControl0 && e.NewValue is IDialogViewModel dm)
+            {
+                var resource = Application.Current.TryFindResource(dm.GetType());
+                if (resource == null)
+                    return;
+
+                if (IsAssignableToGenericType(resource.GetType(), typeof(IDialogBoxPresenter<>)))
+                {
+                    resource.GetType().GetMethod("Show").Invoke(resource, new object[] { dm });
+                    return;
+                }
+            }
+
             if (d is BaseControl parentControl && e.NewValue is BaseVM bvm)
             {
                 var resource = parentControl.TryFindResource(bvm.GetType());
@@ -53,6 +68,25 @@ namespace LIteGL.Core.MVVM
             return (BaseVM)source.GetValue(DialogViewModelsProperty);
         }
 
+        // courtesy James Fraumeni/StackOverflow: http://stackoverflow.com/questions/74616/how-to-detect-if-type-is-another-generic-type/1075059#1075059
+        private static bool IsAssignableToGenericType(Type givenType, Type genericType)
+        {
+            var interfaceTypes = givenType.GetInterfaces();
+
+            foreach (var it in interfaceTypes)
+            {
+                if (it.IsGenericType && it.GetGenericTypeDefinition() == genericType)
+                    return true;
+            }
+
+            if (givenType.IsGenericType && givenType.GetGenericTypeDefinition() == genericType)
+                return true;
+
+            Type baseType = givenType.BaseType;
+            if (baseType == null) return false;
+
+            return IsAssignableToGenericType(baseType, genericType);
+        }
     }
 
 }

@@ -616,25 +616,31 @@ namespace LiteGL.ViewModels
         /// Команда загрузки проекта из файла
         /// </summary>
         private AllwaysExecCommand<object> loadProjectCommand;
-        public AllwaysExecCommand<object> LoadProjectCommand =>
-            loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                CreateDialog(new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
-                    Multiselect = false
-                };
+                    Multiselect = false,
+                    DialogType = DialogType.Modal,
+                });
+                //var dlg = new OpenFileDialogVM
+                //{
+                //    Title = Common.Res.OpenGenotypeFile_Title,
+                //    Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
+                //    Multiselect = false
+                //};
 
-                if (dlg.Show(Dialog))
-                {
-                    NewProjectCommand.Execute(null);
-                    Project.LoadFromFile(dlg.FileName);
-                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {dlg.FileName}\"";
+                //if (dlg.Show(this))
+                //{
+                //    NewProjectCommand.Execute(null);
+                //    Project.LoadFromFile(dlg.FileName);
+                //    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {dlg.FileName}\"";
 
-                    ProjectProfileView.Refresh();
-                }
+                //    ProjectProfileView.Refresh();
+                //}
             }));
 
         /// <summary>
@@ -683,14 +689,17 @@ namespace LiteGL.ViewModels
         #region Helper
         public bool CancelCloseProject()
         {
+            if (!Project.IsChanged)
+                return false;
+
             if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged))
             {
                 ActionCommand<object> rc = SaveProjectCommand;
                 SaveProjectCommand.Execute(null);
                 return (bool)rc.Tag;
             }
-            else
-                return true;
+
+            return true;
         }
 
         #endregion

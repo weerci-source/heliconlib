@@ -46,6 +46,7 @@ namespace LiteGL.ViewModels
 
         private static void OnDialogViewModelsChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
+ 
             if (!(d is Window parent))
                 return;
 

@@ -30,7 +30,7 @@ namespace LIteGL.Core.Ordinary
         /// <summary>
         /// Displays list of error and message of application
         /// </summary>
-        public static AllwaysExecCommand<object> UserMessagesShowCommand =>  _UserMessagesShowCommand ?? ( 
+        public static AllwaysExecCommand<object> UserMessagesShowCommand => _UserMessagesShowCommand ?? (
             _UserMessagesShowCommand = new AllwaysExecCommand<object>(
             obj =>
             {
@@ -74,11 +74,9 @@ namespace LIteGL.Core.Ordinary
 
         public static bool Confirm(string text, bool confirm)
         {
-            if (!confirm || Application.Current == null)
-                return true;
-
             return MessageBox.Show(text, Application.Current.MainWindow.Name, MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK;
         }
+
 
         /// <summary>
         /// Если в настройках управляющие символы, то они преобразуются в char

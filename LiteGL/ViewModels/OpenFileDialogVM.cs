@@ -20,10 +20,10 @@ namespace LiteGL.ViewModels
         public bool ValidateNames { get; set; }
         public bool Result { get; set; }
 
-        public bool Show(BaseVM dialog)
+        public bool Show(BaseVM bv)
         {
-            Dialog = dialog;
-            return Result;
+            bv.Dialog = this;
+            return this.Result;
         }
     }
 }
