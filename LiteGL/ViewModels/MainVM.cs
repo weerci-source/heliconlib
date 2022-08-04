@@ -243,8 +243,7 @@ namespace LiteGL.ViewModels
         /// Открывается форма таблицы генотипов
         /// </summary>
         private ActionCommand<object> _OpenGeneTableCommand;
-        public ActionCommand<object> OpenGeneTableCommand =>
-            _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new ActionCommand<object>(null,
             obj =>
             {
                 CreateDialog(new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
@@ -256,14 +255,14 @@ namespace LiteGL.ViewModels
                         sender.CloseDialog();
                     }
                 });
-            }, obj => ProjectNotEmpty));
+            }, 
+            obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма сравнения
         /// </summary>
         private ActionCommand<object> _OpenCompareCommand;
-        public ActionCommand<object> OpenCompareCommand =>
-            _OpenCompareCommand ?? (_OpenCompareCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new ActionCommand<object>(null,
             obj =>
             {
                 CreateDialog(new CompareVM(false)
@@ -271,7 +270,8 @@ namespace LiteGL.ViewModels
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 });
-            }, obj => ProjectNotEmpty));
+            }, 
+            obj => ProjectNotEmpty));
 
         /// <summary>
         /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
@@ -358,8 +358,7 @@ namespace LiteGL.ViewModels
         /// Открывается окно mdi с локусами выбранного профиля
         /// </summary>
         private ActionCommand<object> _OpenProjectProfileForm;
-        public ActionCommand<object> OpenProjectProfileForm =>
-            _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new ActionCommand<object>(this,
+        public ActionCommand<object> OpenProjectProfileForm => _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new ActionCommand<object>(null,
             obj =>
             {
                 Profile profile = _CurrentProjectProfile;
@@ -374,7 +373,8 @@ namespace LiteGL.ViewModels
                     Profile = profile
                 });
 
-            }, obj => _CurrentProjectProfile != null));
+            }, 
+            obj => _CurrentProjectProfile != null));
 
         #region Add, edit, delete profile from file
 
@@ -382,8 +382,7 @@ namespace LiteGL.ViewModels
         /// Добавление нового профиля
         /// </summary>
         private AllwaysExecCommand<object> _AddProfileCommand;
-        public AllwaysExecCommand<object> AddProfileCommand =>
-            _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> AddProfileCommand => _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 CreateDialog(new ProfileDialogVM(null, PROFILE_TYPE_WINDOW.handle)
@@ -428,14 +427,13 @@ namespace LiteGL.ViewModels
                         sender.CloseDialog();
                     }
                 });
-            }));
+            }, this));
 
         /// <summary>
         /// Редкатирование существующего профиля
         /// </summary>
         private ActionCommand<object> _EditProfileCommand;
-        public ActionCommand<object> EditProfileCommand =>
-            _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(null,
             obj =>
             {
                 CreateDialog(new ProfileDialogVM(_CurrentProjectProfile, PROFILE_TYPE_WINDOW.fromFile)
@@ -474,12 +472,12 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление существующего профиля
         /// </summary>
-        private AllwaysExecCommand<object> _DeleteProfileCommand;
-        public AllwaysExecCommand<object> DeleteProfileCommand =>
-            _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<object>(
+        private AllwaysExecCommand<System.Collections.IList> _DeleteProfileCommand;
+        public AllwaysExecCommand<System.Collections.IList> DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<System.Collections.IList>(
             obj =>
             {
-                IList<ComparerProfile> profile = (obj as IList<Object>).Cast<ComparerProfile>().ToList();
+                List<ComparerProfile> profile = obj.Cast<ComparerProfile>().ToList();
+
                 int curPos = ProjectProfileView.CurrentPosition;
 
                 if (!Routine.Confirm(
@@ -491,8 +489,7 @@ namespace LiteGL.ViewModels
                     innerProfileDelete(profile);
 
                 Common.Routing.SetListPosition(curPos, ProjectProfileView);
-
-            }));
+            }, this));
         private void innerProfileDelete(IList<ComparerProfile> profiles)
         {
             if (profiles.Count > 0)
@@ -508,20 +505,19 @@ namespace LiteGL.ViewModels
         /// Профили загружаются из файла
         /// </summary>
         private AllwaysExecCommand<object> loadProfileCommand;
-        public AllwaysExecCommand<object> LoadProfileCommand =>
-            loadProfileCommand ?? (loadProfileCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> LoadProfileCommand => loadProfileCommand ?? (loadProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                OpenFileDialogVM dlg = new OpenFileDialogVM
+                Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = Common.Routing.GetFilterForFiles(FileStruct.GetFileExt()),
                     Multiselect = false
                 };
 
-                if (dlg.Show(Dialog))
+                if (Dialog is OpenFileDialogVM ofd && ofd.Result == true)
                 {
-                    CreateDialog(new ProfileFromFileVM(dlg.FileName)
+                    CreateDialog(new ProfileFromFileVM(ofd.FileName)
                     {
                         Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -561,14 +557,14 @@ namespace LiteGL.ViewModels
                         }
                     });
                 }
-            }));
+
+            }, this));
 
         /// <summary>
         /// Команда создания нового проекта
         /// </summary>
         private AllwaysExecCommand<object> newProjectCommand;
-        public AllwaysExecCommand<object> NewProjectCommand =>
-            newProjectCommand ?? (newProjectCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> NewProjectCommand => newProjectCommand ?? (newProjectCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 // Проверяем сохранность изменений проекта
@@ -589,7 +585,7 @@ namespace LiteGL.ViewModels
 
                 ProjectProfileView.Refresh();
 
-            }));
+            }, this));
 
         /// <summary>
         /// Команда открытия формы сравнения для совпавших профилей
@@ -619,30 +615,28 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<object> LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
                     Multiselect = false,
                     DialogType = DialogType.Modal,
                 };
-                CreateDialog(dlg);
-                if (dlg.Result == true)
+                if (Dialog is OpenFileDialogVM ofd && ofd.Result == true)
                 {
                     NewProjectCommand.Execute(null);
-                    Project.LoadFromFile(dlg.FileName);
-                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {dlg.FileName}\"";
+                    Project.LoadFromFile(ofd.FileName);
+                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {ofd.FileName}\"";
 
                     ProjectProfileView.Refresh();
                 }
-            }));
+            }, this));
 
         /// <summary>
         /// Команда сохранения проекта
         /// </summary>
         private ActionCommand<object> saveProjectCommand;
-        public ActionCommand<object> SaveProjectCommand =>
-            saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(null,
             obj =>
             {
                 saveProjectCommand.Tag = true;

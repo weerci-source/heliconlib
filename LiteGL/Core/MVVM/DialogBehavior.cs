@@ -2,6 +2,7 @@
 using LIteGL.Core.Win;
 using System;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace LIteGL.Core.MVVM
 {
@@ -40,19 +41,33 @@ namespace LIteGL.Core.MVVM
 
                 if (IsAssignableToGenericType(resource.GetType(), typeof(IDialogBoxPresenter<>)))
                 {
-                    var v = resource.GetType().GetMethod("Show").Invoke(resource, new object[] { dm });
+                    resource.GetType().GetMethod("Show").Invoke(resource, new object[] { dm });
                     return;
                 }
             }
 
-            if (d is BaseControl parentControl && e.NewValue is BaseVM bvm)
+            if (d is Window parentWindow && e.NewValue is BaseVM bvmWin)
             {
-                var resource = parentControl.TryFindResource(bvm.GetType());
+                var resource = parentWindow.TryFindResource(bvmWin.GetType());
+                if (resource is Window childWin)
+                {
+                    childWin.DataContext = bvmWin;
+                    childWin.Owner = parentWindow;
+                    childWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    childWin.ShowDialog();
+                    return;
+                }
+            }
+
+            if (d is BaseControl parentControl && e.NewValue is BaseVM bvmCtrl)
+            {
+                var resource = parentControl.TryFindResource(bvmCtrl.GetType());
                 if (resource is BaseControl childControl)
                 {
-                    childControl.DataContext = bvm;
+                    childControl.DataContext = bvmCtrl;
                     _DialogWnd = PlugWindow.Create(childControl);
                     _DialogWnd.ShowDialog();
+                    return;
                 }
             }
 

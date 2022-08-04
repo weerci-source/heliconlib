@@ -8,7 +8,9 @@
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:cmp="clr-namespace:LiteGL.Compute"
         xmlns:cnv="clr-namespace:LiteGL.Converters"
-        xmlns:mdi="clr-namespace:LiteGL.mdi" d:DataContext="{d:DesignInstance Type=dlgs:MainVM}"
+        xmlns:mdi="clr-namespace:LiteGL.mdi" 
+        xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+        d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
@@ -405,18 +407,12 @@
                 </Button>
                 <Separator x:Name="spAction" Style="{StaticResource groupActionsVisible}"/>
                 <Button 
-                    x:Name="btnCognation" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Cognation}" 
-                    Command="{Binding OpenCognationCommand}"
-                    Style="{StaticResource btnCognationVisible}">
-                    <Image Source="img/CognationPng.png" />
+                    x:Name="btnCognation">
+                    <d:Image Source="img/CognationPng.png" />
                 </Button>
                 <Button 
-                    x:Name="btnBlend" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Mix}" 
-                    Command="{Binding OpenBlendCommand}"
-                    Style="{StaticResource btnBlendVisible}">
-                    <Image Source="img/MixPng.png" />
+                    x:Name="btnBlend" >
+                    <d:Image Source="img/MixPng.png" />
                 </Button>
                 <Separator x:Name="spResearch" Style="{StaticResource groupResearchVisible}"/>
                 <Button 

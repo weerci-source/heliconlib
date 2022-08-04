@@ -46,14 +46,13 @@ namespace Relative
             }
         }
 
-        private ActionCommand<object> _Command =>  new ActionCommand<object>(Common.Routing.GetMainVM(), 
+        private ActionCommand<object> _Command =>  new ActionCommand<object>(null, 
             obj =>
             {
                 BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);
                 LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
             }, 
             obj => Common.Routing.GetMainVM().ProjectNotEmpty);
-
 
 
         private Button _Button;

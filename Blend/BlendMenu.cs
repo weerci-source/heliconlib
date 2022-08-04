@@ -48,7 +48,7 @@ namespace Blend
             }
         }
 
-        private ActionCommand<object> _Command => new ActionCommand<object>(Common.Routing.GetMainVM(),
+        private ActionCommand<object> _Command => new ActionCommand<object>(null,
             obj =>
             {
                 BaseControl uc = new BlendView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().BlendPluggs);
