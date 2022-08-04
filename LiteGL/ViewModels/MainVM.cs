@@ -619,28 +619,22 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<object> LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                CreateDialog(new OpenFileDialogVM
+                var dlg = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
                     Multiselect = false,
                     DialogType = DialogType.Modal,
-                });
-                //var dlg = new OpenFileDialogVM
-                //{
-                //    Title = Common.Res.OpenGenotypeFile_Title,
-                //    Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
-                //    Multiselect = false
-                //};
+                };
+                CreateDialog(dlg);
+                if (dlg.Result == true)
+                {
+                    NewProjectCommand.Execute(null);
+                    Project.LoadFromFile(dlg.FileName);
+                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {dlg.FileName}\"";
 
-                //if (dlg.Show(this))
-                //{
-                //    NewProjectCommand.Execute(null);
-                //    Project.LoadFromFile(dlg.FileName);
-                //    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {dlg.FileName}\"";
-
-                //    ProjectProfileView.Refresh();
-                //}
+                    ProjectProfileView.Refresh();
+                }
             }));
 
         /// <summary>

@@ -40,7 +40,7 @@ namespace LIteGL.Core.MVVM
 
                 if (IsAssignableToGenericType(resource.GetType(), typeof(IDialogBoxPresenter<>)))
                 {
-                    resource.GetType().GetMethod("Show").Invoke(resource, new object[] { dm });
+                    var v = resource.GetType().GetMethod("Show").Invoke(resource, new object[] { dm });
                     return;
                 }
             }
