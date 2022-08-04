@@ -14,7 +14,6 @@ namespace HelLocus
     {
         private readonly FixList locusFl, alleleFl;
 
-
         public HelLocuses()
         {
             InitializeComponent();
@@ -98,7 +97,13 @@ namespace HelLocus
             }
         }
 
-        private void BaseControl_Loaded(object sender, RoutedEventArgs e)
+        private void lvLocuses_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is HelLocusVM hlvm)
+                hlvm.RefreshCommand();
+        }
+
+        private void lvAllelies_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (DataContext is HelLocusVM hlvm)
                 hlvm.RefreshCommand();

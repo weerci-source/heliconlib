@@ -11,7 +11,6 @@
                  dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
                  dialog:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
                  Help="locus_id.html"
-                 Loaded="BaseControl_Loaded"
                  ext:WpfExtensions.WithParent="700"
                  ext:WpfExtensions.HeightParent="520"
                  mc:Ignorable="d"
@@ -133,6 +132,7 @@
             ItemsSource="{Binding ViewAllelies}"
             ItemContainerStyle="{StaticResource AlleleItemDoubleClick}" 
             KeyUp="lvLocuses_KeyUp"
+            SelectionChanged="lvAllelies_SelectionChanged"
             IsSynchronizedWithCurrentItem="True" 
             SelectedIndex="0" >
             <ListView.View>
@@ -177,6 +177,7 @@
             ItemsSource="{Binding ViewLocuses, Mode=TwoWay}" 
             ItemContainerStyle="{StaticResource LocusItemDoubleClick}" 
             KeyUp="lvLocuses_KeyUp"
+            SelectionChanged="lvLocuses_SelectionChanged"
             IsSynchronizedWithCurrentItem="True" 
             SelectedIndex="0" Grid.RowSpan="2">
             <ListView.View>
