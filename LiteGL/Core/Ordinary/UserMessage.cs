@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using LiteGL.CommonSet;
+using System.Threading.Tasks;
 
 namespace LIteGL.Core.Ordinary
 {
@@ -78,6 +79,27 @@ namespace LIteGL.Core.Ordinary
             SendMessage(iHandle, WM_SYSCOMMAND, SC_CLOSE, 0);
         }
 
+        public async void SendAsync(string text, MessageBoxImage messageType, string desc = "", bool inLoc = false)
+        {
+            await Task.Run(() =>
+            {
+                try
+                {
+                    Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        Send(text, messageType, desc, inLoc);
+                    });
+                }
+                catch (Exception e)
+                {
+                    Application.Current.Dispatcher.InvokeAsync(() =>
+                    {
+                        Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
+                    });
+                }
+            });
+        }
+
         /// <summary>
         /// Generates a message
         /// </summary>
@@ -89,7 +111,8 @@ namespace LIteGL.Core.Ordinary
         {
             Text = text;
             MessageImage = messageType;
-            Msgs.Insert(0, new UserMessageInfo { 
+            Msgs.Insert(0, new UserMessageInfo
+            {
                 Text = text,
                 Stack = desc,
                 TypeMessage = messageType,
@@ -182,7 +205,7 @@ namespace LIteGL.Core.Ordinary
         /// Stack of error
         /// </summary>
         public string Stack { get; set; } = String.Empty;
-        
+
         /// <summary>
         /// True - if the error was saved in the log
         /// </summary>

@@ -653,9 +653,10 @@ namespace LiteGL.ViewModels
                 if (Dialog is SaveFileDialogVM sfd && sfd.Result == true)
                 {
                     Project.SaveToFile(sfd.FileName);
+                    core.Common.UserMessage.SendAsync(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
+
                     saveProjectCommand.Tag = false;
                     Caption = $"{Common.Res.MainWindow_Title} 'Проект: {sfd.FileName}'";
-                    core.Common.UserMessage.Send(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
                 }
 
             },
