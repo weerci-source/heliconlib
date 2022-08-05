@@ -102,6 +102,11 @@ namespace LIteGL.Core.MVVM
             Dialog = null;
         }
 
+        public void CreateDialog(BaseVM bvm)
+        {
+            Dialog = bvm;
+        }
+
         #endregion
 
         #region Command
@@ -135,10 +140,6 @@ namespace LIteGL.Core.MVVM
 
         #endregion
 
-        public void CreateDialog(BaseVM bvm)
-        {
-            Dialog = bvm;
-        }
     }
 
     public enum DialogType { Resize, Modal, Message }

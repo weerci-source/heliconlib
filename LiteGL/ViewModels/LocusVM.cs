@@ -84,7 +84,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -155,7 +155,7 @@ namespace LiteGL.ViewModels
                             LocusHandler.Item.Add(locus);
 #endif
 
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                         finally
                         {
@@ -165,7 +165,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -206,7 +206,7 @@ namespace LiteGL.ViewModels
                                     Ord = _CurrentLocus.Ord
                                 });
 #endif
-                                sender.CloseDialog();
+                                CloseDialog();
                             }
                             finally
                             {
@@ -216,7 +216,7 @@ namespace LiteGL.ViewModels
 
                         OnCancel = (sender) =>
                         {
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                     });
                 }));
@@ -235,7 +235,7 @@ namespace LiteGL.ViewModels
                     if (Routine.Confirm(
                         locus.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, locus.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteLocus, locus[0].Name),
-                        Common.Settings.EnableConfirmLocusDelete) == ConfirmResult.None)
+                        Common.Settings.EnableConfirmLocusDelete) == ConfirmResult.No)
                     {
 #if TRIAL
                         core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning);
@@ -284,7 +284,7 @@ namespace LiteGL.ViewModels
 #else
                             LocusHandler.Item.AddAllele(allele);
 #endif
-                            sender.CloseDialog();
+                            CloseDialog();
 
                         }
                         finally
@@ -295,7 +295,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -329,7 +329,7 @@ namespace LiteGL.ViewModels
                             try
                             {
                                 LocusHandler.Item.EditAllele(new Allele { Id = allele.Id, Name = name, Freq = freq, LocusId = allele.LocusId });
-                                sender.CloseDialog();
+                                CloseDialog();
 
                             }
                             catch (Exception e)
@@ -350,7 +350,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -367,7 +367,7 @@ namespace LiteGL.ViewModels
                     allele.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, allele.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteAllele, allele[0].Name),
                         Common.Settings.EnableConfirmAlleleDelete
-                    ) == ConfirmResult.None)
+                    ) == ConfirmResult.No)
                 {
 #if TRIAL
                     core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning)   

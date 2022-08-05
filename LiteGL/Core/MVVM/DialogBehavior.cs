@@ -23,18 +23,15 @@ namespace LIteGL.Core.MVVM
             {
                 _DialogWnd.DataContext = null;
                 _DialogWnd.Close();
-                return;
             }
 
             if (_DialogWindow != null)
             {
                 _DialogWindow.DataContext = null;
                 _DialogWindow.Close();
-                return;
             }
 
         }
-
         private static void OnDialogViewModelsChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (e.NewValue == null)

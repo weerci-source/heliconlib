@@ -187,7 +187,7 @@ namespace LiteGL.ViewModels
 
                         IsEnabled = AllowSave();
 
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                     finally
                     {
@@ -197,7 +197,7 @@ namespace LiteGL.ViewModels
 
                 OnCancel = (sender) =>
                 {
-                    sender.CloseDialog();
+                    CloseDialog();
                 }
             });
         }
@@ -213,7 +213,7 @@ namespace LiteGL.ViewModels
                 Locus locus = _CurrentProfileLocus;
 
                 if (Routine.Confirm(string.Format(Common.Res.MessageDeleteAlleleFromLocus, locus.Name),
-                    Common.Settings.EnableConfirmLocusDelete) == ConfirmResult.None)
+                    Common.Settings.EnableConfirmLocusDelete) == ConfirmResult.No)
                     return;
                 else
                 {

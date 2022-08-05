@@ -53,7 +53,7 @@ namespace HelLocus.MVVM
 
                             Population.InsertDb(population);
 
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                         catch (Exception ex)
                         {
@@ -92,7 +92,7 @@ namespace HelLocus.MVVM
                             population.Name = ((PopulationDialogVM)sender).Name;
                             Population.UpdateDb(population);
 
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                         catch (Exception ex)
                         {

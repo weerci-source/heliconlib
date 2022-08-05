@@ -6,8 +6,8 @@
         xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
-        dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
+        xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+        dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
         Title="{Binding Caption}" Height="300" Width="300" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" >
     <Window.Resources>
         <cmn:TempAlleleConverter x:Key="tempAllele" IdValue="0"/>

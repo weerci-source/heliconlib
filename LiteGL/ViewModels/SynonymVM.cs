@@ -32,8 +32,6 @@ namespace LiteGL.ViewModels
 
         }
 
-        public bool IsEnabled { get; private set; }
-
         public Synonym CurrentSynonym => _SynonymView.CurrentItem as Synonym;
 
         #region Commands
@@ -62,7 +60,7 @@ namespace LiteGL.ViewModels
                                 SynonymView.MoveCurrentTo(SynonymView.Cast<Synonym>().Where(n => n.Id == s.Id).FirstOrDefault());
                             }
 
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                         finally
                         {
@@ -72,7 +70,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -102,7 +100,7 @@ namespace LiteGL.ViewModels
                                 LocusHandler.Item.EditSynonym(CurrentSynonym);
                             }
 
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                         finally
                         {
@@ -112,7 +110,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             },
@@ -130,7 +128,7 @@ namespace LiteGL.ViewModels
                 if (Routine.Confirm(
                     synonym.Count > 1 ? String.Format(Common.Res.MessageDeleteSynonyms, synonym.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteSynonym, synonym[0].Name),
-                    Common.Settings.EnableConfirmSynonymDelete) == ConfirmResult.None)
+                    Common.Settings.EnableConfirmSynonymDelete) == ConfirmResult.No)
                     return;
                 else
                     LocusHandler.Item.DeleteSynonym(synonym);

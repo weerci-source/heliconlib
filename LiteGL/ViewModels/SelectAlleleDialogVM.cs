@@ -124,7 +124,7 @@ namespace LiteGL.ViewModels
                             };
                             LocusHandler.Item.AddTempAllele(allele);
 
-                            sender.CloseDialog();
+                            CloseDialog();
 
                         }
                         finally
@@ -135,7 +135,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -170,7 +170,7 @@ namespace LiteGL.ViewModels
                                 Ord = allele.Ord
                             });
 
-                            sender.CloseDialog();
+                            CloseDialog();
                         }
                         finally
                         {
@@ -180,7 +180,7 @@ namespace LiteGL.ViewModels
 
                     OnCancel = (sender) =>
                     {
-                        sender.CloseDialog();
+                        CloseDialog();
                     }
                 });
             }));
@@ -197,7 +197,7 @@ namespace LiteGL.ViewModels
             obj =>
             {
 
-                if (Routine.Confirm(Common.Res.SettingsWindows_DeleteAllTempAllele, Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed) == ConfirmResult.None)
+                if (Routine.Confirm(Common.Res.SettingsWindows_DeleteAllTempAllele, Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed) == ConfirmResult.No)
                     return;
                 else
                     LocusHandler.Item.DeleteAllTempAllele();
