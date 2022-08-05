@@ -84,12 +84,6 @@ namespace LiteGL.ViewModels
             }
         }
 
-        /// <summary>
-        /// Задает видимость кнопки Ok
-        /// </summary>
-        private bool _IsEnabled = false;
-        public bool IsEnabled { get => _IsEnabled; set { _IsEnabled = value; OnPropertyChanged("IsEnabled"); } }
-
         private bool AllowSave => Allelies.Any(n => n.IsChecked == true);
 
         /// <summary>

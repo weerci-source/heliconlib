@@ -81,8 +81,6 @@ namespace LiteGL.ViewModels
         private PROFILE_TYPE_WINDOW _TypeWindow;
         public PROFILE_TYPE_WINDOW TypeWindow { get => _TypeWindow; set { _TypeWindow = value; OnPropertyChanged("TypeWindow"); } }
 
-
-
         /// <summary>
         /// Определяет, будет ли форма иметь возможность ручного ввода аллели
         /// </summary>
@@ -124,12 +122,6 @@ namespace LiteGL.ViewModels
                 OnPropertyChanged("SelectedProfileType");
             }
         }
-
-        /// <summary>
-        /// Устанавливает видимость кнопки Ok
-        /// </summary>
-        private bool _IsEnabled;
-        public bool IsEnabled { get => _IsEnabled; set { _IsEnabled = value; OnPropertyChanged("IsEnabled"); } }
 
         private bool AllowSave()
         {

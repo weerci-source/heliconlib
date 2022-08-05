@@ -1,6 +1,8 @@
 ﻿using LiteGL.ViewModels;
 using LIteGL.Core.Win;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -14,29 +16,18 @@ namespace LIteGL.Core.MVVM
             typeof(DialogBehavior),
             new PropertyMetadata(null, OnDialogViewModelsChange));
 
-        private static PlugWindow _DialogWnd;
-        private static Window _DialogWindow;
+        private static List<Window> _Windows = new List<Window>();
 
-        private static void CloseDialog()
+        private static void CloseWindow()
         {
-            if (_DialogWnd != null)
-            {
-                _DialogWnd.DataContext = null;
-                _DialogWnd.Close();
-            }
-
-            if (_DialogWindow != null)
-            {
-                _DialogWindow.DataContext = null;
-                _DialogWindow.Close();
-            }
-
+            _Windows.Last().Close();
+            _Windows.Remove(_Windows.Last());
         }
         private static void OnDialogViewModelsChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (e.NewValue == null)
             {
-                CloseDialog();
+                CloseWindow();
                 return;
             }
 
@@ -61,8 +52,8 @@ namespace LIteGL.Core.MVVM
                     childWin.DataContext = bvmWin;
                     childWin.Owner = parentWindow;
                     childWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
-                    _DialogWindow = childWin;
-                    _DialogWindow.ShowDialog();
+                    _Windows.Add(childWin);
+                    childWin.ShowDialog();
                     return;
                 }
             }
@@ -73,8 +64,8 @@ namespace LIteGL.Core.MVVM
                 if (resource is BaseControl childControl)
                 {
                     childControl.DataContext = bvmCtrl;
-                    _DialogWnd = PlugWindow.Create(childControl);
-                    _DialogWnd.ShowDialog();
+                    _Windows.Add(PlugWindow.Create(childControl));
+                    _Windows.Last().ShowDialog();
                     return;
                 }
             }

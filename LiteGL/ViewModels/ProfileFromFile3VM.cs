@@ -43,20 +43,7 @@ namespace LiteGL.ViewModels
             set { _ProfilesDNA = value; OnPropertyChanged("ProfilesDNA"); }
         }
 
-        private bool isEnabled;
-        public bool IsEnabled
-        {
-            get => isEnabled;
-            set
-            {
-                if (isEnabled != value)
-                {
-                    isEnabled = value;
-                    OnPropertyChanged("IsEnabled");
-                }
-            }
-        }
-
+       
         #endregion
 
         #region Command
