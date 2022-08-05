@@ -153,10 +153,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -235,10 +235,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -277,7 +277,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {
@@ -376,10 +376,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_allele_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
-                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -438,10 +438,10 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                LIteGL.Core.Common.UserMessage.Send(PluggersRes.message_allele_unique, MessageBoxImage.Warning);
+                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_allele_unique, MessageBoxImage.Warning);
                             }
                             else
-                                LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                                LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                         }
                         finally
                         {
@@ -492,7 +492,7 @@ namespace HelLocus
                 }
                 catch (Exception ex)
                 {
-                    LIteGL.Core.Common.UserMessage.Send(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
                 }
                 finally
                 {

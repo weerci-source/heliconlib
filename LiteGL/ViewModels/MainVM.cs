@@ -653,10 +653,9 @@ namespace LiteGL.ViewModels
                 if (Dialog is SaveFileDialogVM sfd && sfd.Result == true)
                 {
                     Project.SaveToFile(sfd.FileName);
-                    core.Common.UserMessage.SendAsync(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
-
                     saveProjectCommand.Tag = false;
                     Caption = $"{Common.Res.MainWindow_Title} 'Проект: {sfd.FileName}'";
+                    core.Common.UserMessage.Send(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
                 }
 
             },
@@ -680,12 +679,9 @@ namespace LiteGL.ViewModels
         #region Helper
         public bool CancelCloseProject()
         {
-            if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged) == ConfirmResult.None)
-                throw new EmptyException();
-
-            ActionCommand<object> rc = SaveProjectCommand;
-            SaveProjectCommand.Execute(null);
-            return true;
+            if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged) == ConfirmResult.Yes)
+                SaveProjectCommand.Execute(null);
+            return false;
         }
 
         #endregion
