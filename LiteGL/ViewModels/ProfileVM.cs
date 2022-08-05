@@ -311,10 +311,10 @@ namespace LiteGL.ViewModels
             _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<List<Profile>>(
             profile =>
             {
-                if (!Routine.Confirm(
+                if (Routine.Confirm(
                     profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
-                    Common.Settings.EnableConfirmProfileDelete))
+                    Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.None)
                     return;
                 else
                     ProfileHandler.Item.Delete(profile);

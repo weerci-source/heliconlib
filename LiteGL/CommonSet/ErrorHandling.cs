@@ -12,6 +12,8 @@ namespace LiteGL.CommonSet
         {
             switch (e.GetType().Name)
             {
+                case "EmptyException":
+                    break;
                 case "SQLiteException":
                     FSQLiteExceptionMessage(e as SQLiteException);
                     break;
@@ -184,4 +186,5 @@ namespace LiteGL.CommonSet
         public string Text { get; }
     }
 
+    public class EmptyException : Exception { }
 }

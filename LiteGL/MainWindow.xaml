@@ -215,6 +215,7 @@
             <Border Grid.Column="2" Grid.RowSpan="3" Style="{StaticResource BorderForWindow}" Margin="1,3,3,2"/>
             <ListView x:Name="lvProjectProfileView" ItemsSource="{Binding ProjectProfileView}" BorderThickness="0" 
                   Margin="5,5,2,3"  IsSynchronizedWithCurrentItem="True" KeyUp="lvProjectProfileView_KeyUp"
+                  SelectionChanged="lv_SelectionChanged"
                   ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
                 <ListView.View>
                     <GridView>
@@ -303,6 +304,7 @@
                 </ListView.ContextMenu>
             </ListView>
             <ListView x:Name="lvProfiles" Grid.Row="2" ItemsSource="{Binding ProfileView}" BorderThickness="0" SelectionMode="Single"
+                  SelectionChanged="lv_SelectionChanged"
                   Margin="5,3,3,4"  IsSynchronizedWithCurrentItem="True" ItemContainerStyle="{StaticResource ProfileFFDoubleEvent}">
                 <ListView.View>
                     <GridView>

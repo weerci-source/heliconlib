@@ -243,7 +243,7 @@ namespace LiteGL.ViewModels
         /// Открывается форма таблицы генотипов
         /// </summary>
         private ActionCommand<object> _OpenGeneTableCommand;
-        public ActionCommand<object> OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new ActionCommand<object>(null,
+        public ActionCommand<object> OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
@@ -255,14 +255,14 @@ namespace LiteGL.ViewModels
                         sender.CloseDialog();
                     }
                 });
-            }, 
+            },
             obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма сравнения
         /// </summary>
         private ActionCommand<object> _OpenCompareCommand;
-        public ActionCommand<object> OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new ActionCommand<object>(null,
+        public ActionCommand<object> OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new CompareVM(false)
@@ -270,7 +270,7 @@ namespace LiteGL.ViewModels
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 });
-            }, 
+            },
             obj => ProjectNotEmpty));
 
         /// <summary>
@@ -358,7 +358,7 @@ namespace LiteGL.ViewModels
         /// Открывается окно mdi с локусами выбранного профиля
         /// </summary>
         private ActionCommand<object> _OpenProjectProfileForm;
-        public ActionCommand<object> OpenProjectProfileForm => _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new ActionCommand<object>(null,
+        public ActionCommand<object> OpenProjectProfileForm => _OpenProjectProfileForm ?? (_OpenProjectProfileForm = new ActionCommand<object>(this,
             obj =>
             {
                 Profile profile = _CurrentProjectProfile;
@@ -373,7 +373,7 @@ namespace LiteGL.ViewModels
                     Profile = profile
                 });
 
-            }, 
+            },
             obj => _CurrentProjectProfile != null));
 
         #region Add, edit, delete profile from file
@@ -433,7 +433,7 @@ namespace LiteGL.ViewModels
         /// Редкатирование существующего профиля
         /// </summary>
         private ActionCommand<object> _EditProfileCommand;
-        public ActionCommand<object> EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(null,
+        public ActionCommand<object> EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new ProfileDialogVM(_CurrentProjectProfile, PROFILE_TYPE_WINDOW.fromFile)
@@ -480,10 +480,10 @@ namespace LiteGL.ViewModels
 
                 int curPos = ProjectProfileView.CurrentPosition;
 
-                if (!Routine.Confirm(
+                if (Routine.Confirm(
                     profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
-                    Common.Settings.EnableConfirmProfileDelete))
+                    Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.None)
                     return;
                 else
                     innerProfileDelete(profile);
@@ -568,8 +568,8 @@ namespace LiteGL.ViewModels
             obj =>
             {
                 // Проверяем сохранность изменений проекта
-                if (CancelCloseProject())
-                    return;
+                if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged) == ConfirmResult.Yes)
+                    SaveProjectCommand.Execute(null);
 
                 // Очищаем список проектов
                 Project.Clear();
@@ -584,6 +584,8 @@ namespace LiteGL.ViewModels
                 Project.SetChange(false);
 
                 ProjectProfileView.Refresh();
+
+
 
             }, this));
 
@@ -636,28 +638,28 @@ namespace LiteGL.ViewModels
         /// Команда сохранения проекта
         /// </summary>
         private ActionCommand<object> saveProjectCommand;
-        public ActionCommand<object> SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(null,
+        public ActionCommand<object> SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(this,
             obj =>
             {
                 saveProjectCommand.Tag = true;
 
-                var dlg = new SaveFileDialogVM
+                Dialog = new SaveFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
                     Multiselect = false
                 };
 
-                if (dlg.Show(Dialog))
+                if (Dialog is SaveFileDialogVM sfd && sfd.Result == true)
                 {
-
-                    Project.SaveToFile(dlg.FileName);
-
+                    Project.SaveToFile(sfd.FileName);
                     saveProjectCommand.Tag = false;
-                    Caption = $"{Common.Res.MainWindow_Title} 'Проект: {dlg.FileName}'";
+                    Caption = $"{Common.Res.MainWindow_Title} 'Проект: {sfd.FileName}'";
+                    core.Common.UserMessage.Send(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
                 }
 
-            }, obj => Project.Count > 0 && Project.IsChanged));
+            },
+            obj => Project.Count > 0 && Project.IsChanged));
 
 
         private AllwaysExecCommand<object> helpCommand;
@@ -677,16 +679,11 @@ namespace LiteGL.ViewModels
         #region Helper
         public bool CancelCloseProject()
         {
-            if (!Project.IsChanged)
-                return false;
+            if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged) == ConfirmResult.None)
+                throw new EmptyException();
 
-            if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged))
-            {
-                ActionCommand<object> rc = SaveProjectCommand;
-                SaveProjectCommand.Execute(null);
-                return (bool)rc.Tag;
-            }
-
+            ActionCommand<object> rc = SaveProjectCommand;
+            SaveProjectCommand.Execute(null);
             return true;
         }
 

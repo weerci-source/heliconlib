@@ -127,10 +127,10 @@ namespace LiteGL.ViewModels
             {
                 int curPos = SynonymView.CurrentPosition;
 
-                if (!Routine.Confirm(
+                if (Routine.Confirm(
                     synonym.Count > 1 ? String.Format(Common.Res.MessageDeleteSynonyms, synonym.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteSynonym, synonym[0].Name),
-                    Common.Settings.EnableConfirmSynonymDelete))
+                    Common.Settings.EnableConfirmSynonymDelete) == ConfirmResult.None)
                     return;
                 else
                     LocusHandler.Item.DeleteSynonym(synonym);

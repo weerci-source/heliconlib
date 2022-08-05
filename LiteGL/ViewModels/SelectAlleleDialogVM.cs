@@ -197,7 +197,7 @@ namespace LiteGL.ViewModels
             obj =>
             {
 
-                if (!Routine.Confirm(Common.Res.SettingsWindows_DeleteAllTempAllele, Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed))
+                if (Routine.Confirm(Common.Res.SettingsWindows_DeleteAllTempAllele, Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed) == ConfirmResult.None)
                     return;
                 else
                     LocusHandler.Item.DeleteAllTempAllele();

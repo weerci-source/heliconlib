@@ -212,8 +212,8 @@ namespace LiteGL.ViewModels
             {
                 Locus locus = _CurrentProfileLocus;
 
-                if (!Routine.Confirm(string.Format(Common.Res.MessageDeleteAlleleFromLocus, locus.Name),
-                    Common.Settings.EnableConfirmLocusDelete))
+                if (Routine.Confirm(string.Format(Common.Res.MessageDeleteAlleleFromLocus, locus.Name),
+                    Common.Settings.EnableConfirmLocusDelete) == ConfirmResult.None)
                     return;
                 else
                 {

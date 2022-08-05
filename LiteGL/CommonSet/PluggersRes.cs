@@ -1129,5 +1129,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_alleged_sibling_name { get; set; } = "Предполагаемый брат (сестра)";
 
+        /// <summary>
+        /// The project is saved by the path: \"{0}\", Проект сохранен по пути: \"{0}\"
+        /// </summary>
+        public static string project_is_saved { get; set; } = "Проект сохранен по пути: \"{0}\"";
+
     }
 }

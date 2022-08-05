@@ -232,10 +232,10 @@ namespace LiteGL.ViewModels
                 {
                     int curPos = ViewLocuses.CurrentPosition;
 
-                    if (!Routine.Confirm(
+                    if (Routine.Confirm(
                         locus.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, locus.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                             : String.Format(Common.Res.MessageDeleteLocus, locus[0].Name),
-                        Common.Settings.EnableConfirmLocusDelete))
+                        Common.Settings.EnableConfirmLocusDelete) == ConfirmResult.None)
                     {
 #if TRIAL
                         core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning);
@@ -363,11 +363,11 @@ namespace LiteGL.ViewModels
             _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new AllwaysExecCommand<List<Allele>>(
             allele =>
             {
-                if (!Routine.Confirm(
+                if (Routine.Confirm(
                     allele.Count > 1 ? String.Format(Common.Res.MessageDeleteAlleles, allele.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteAllele, allele[0].Name),
                         Common.Settings.EnableConfirmAlleleDelete
-                    ))
+                    ) == ConfirmResult.None)
                 {
 #if TRIAL
                     core.Common.UserMessage.Send(Common.Res.TrialWindow_DontSave, MessageBoxImage.Warning)   

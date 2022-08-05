@@ -290,7 +290,7 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<object> RestoreColorCommand => restoreColorCommand ?? (restoreColorCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                if (!Routine.Confirm(String.Format(Common.Res.MessageRestoreColor), true))
+                if (Routine.Confirm(String.Format(Common.Res.MessageRestoreColor), true) == ConfirmResult.None)
                     return;
                 else
                 {

@@ -152,7 +152,7 @@ namespace HelLocus.MVVM
         public ActionCommand<object> DeleteSynonymCommand => _DeleteSynonymCommand ?? (_DeleteSynonymCommand = new ActionCommand<object>(this,
             obj =>
             {
-                if (!Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete))
+                if (Routine.Confirm(PluggersRes.confirm_synonym_delete, Common.Settings.EnableConfirmSynonymDelete) == ConfirmResult.None)
                     return;
 
                 IList<Synonym> synonyms = (obj as IList<Object>).Cast<Synonym>().ToList();

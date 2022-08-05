@@ -163,5 +163,12 @@ namespace LiteGL
 
         }
 
+        private void lv_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is MainVM mvm)
+            {
+                mvm.RefreshCommand();
+            }
+        }
     }
 }

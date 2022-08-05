@@ -259,7 +259,7 @@ namespace HelLocus
         public ActionCommand<System.Collections.IList> DeleteLocusCommand => _DeleteLocusCommand ?? (_DeleteLocusCommand = new ActionCommand<System.Collections.IList>(this,
             obj =>
             {
-                if (!Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmLocusAllDelete))
+                if (Routine.Confirm(PluggersRes.confirm_locus_delete, Common.Settings.EnableConfirmLocusAllDelete) == ConfirmResult.None)
                     return;
 
                 List<Locus> locuses = obj.Cast<Locus>().ToList();
@@ -464,7 +464,7 @@ namespace HelLocus
         public ActionCommand<System.Collections.IList> DeleteAlleleCommand => _DeleteAlleleCommand ?? (_DeleteAlleleCommand = new ActionCommand<System.Collections.IList>(this,
             obj =>
             {
-                if (!Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleAllDelete))
+                if (Routine.Confirm(PluggersRes.confirm_allele_delete, Common.Settings.EnableConfirmAlleleAllDelete) == ConfirmResult.None)
                     return;
 
                 List<Allele> allelies = obj.Cast<Allele>().ToList();

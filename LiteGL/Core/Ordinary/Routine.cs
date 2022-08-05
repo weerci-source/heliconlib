@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -72,11 +73,21 @@ namespace LIteGL.Core.Ordinary
             return result;
         }
 
-        public static bool Confirm(string text, bool confirm)
-        {
-            return MessageBox.Show(text, Application.Current.MainWindow.Name, MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK;
-        }
+        public static string AppName => Path.GetFileNameWithoutExtension(Application.ResourceAssembly.Location);
 
+        /// <summary>
+        /// Возвращает true - для выполнения логики программы, false - если происходит прерывание
+        /// </summary>
+        /// <param name="text"></param>
+        /// <param name="confirm"></param>
+        /// <returns></returns>
+        public static ConfirmResult Confirm(string text, bool confirm)
+        {
+            if (!confirm)
+                return ConfirmResult.None;
+
+            return MessageBox.Show(Application.Current.MainWindow, text, AppName, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes ? ConfirmResult.Yes : ConfirmResult.No;
+        }
 
         /// <summary>
         /// Если в настройках управляющие символы, то они преобразуются в char
@@ -107,5 +118,23 @@ namespace LIteGL.Core.Ordinary
 
         #endregion
 
+    }
+
+    /// <summary>
+    /// Результат запроса на получение подтверждения от пользователя
+    /// </summary>
+    public enum ConfirmResult { 
+        /// <summary>
+        /// Выполнение программы не нуждается в согласовании с пользователем
+        /// </summary>
+        None,
+        /// <summary>
+        /// Пользователь дал согласие на выполнение программы
+        /// </summary>
+        Yes, 
+        /// <summary>
+        /// Пользователь запретил дальнейшее выполнение программы
+        /// </summary>
+        No 
     }
 }
