@@ -11,7 +11,10 @@ namespace LIteGL.Core.MVVM
 {
     public class BaseVM : BaseNotify, IObserverHL<SysMessageInfo>
     {
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="isObserver">True - если форма будет получать уведомления о событиях в системе</param>
         public BaseVM(bool isObserver = false)
         {
             if (IsObserver = isObserver)

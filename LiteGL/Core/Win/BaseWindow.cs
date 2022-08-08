@@ -18,6 +18,7 @@ namespace LIteGL.Core.Win
     /// Contains code for processing tasks: 
     /// 1. Show a message to the user 
     /// 2. Automatic unsubscription from messages when window closed
+    /// 3. Remove registration in observers of dialog windows from DialogBeheviors
     /// </summary>
     public class BaseWindow : Window
     {
@@ -33,6 +34,7 @@ namespace LIteGL.Core.Win
             if (!e.Cancel)
                 Common.SysMessage.Dispose(this.DataContext as BaseVM);
 
+            DialogBehavior.RemoveDialog();
         }
 
         #region Show message or error

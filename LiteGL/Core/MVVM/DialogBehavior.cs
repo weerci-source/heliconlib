@@ -18,16 +18,17 @@ namespace LIteGL.Core.MVVM
 
         private static List<Window> _Windows = new List<Window>();
 
-        private static void CloseWindow()
+        public static void RemoveDialog()
         {
-            _Windows.Last().Close();
-            _Windows.Remove(_Windows.Last());
+            if (_Windows.Count > 0)
+                _Windows.Remove(_Windows.Last());
         }
+
         private static void OnDialogViewModelsChange(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (e.NewValue == null)
             {
-                CloseWindow();
+                _Windows.Last().Close();
                 return;
             }
 
@@ -69,7 +70,6 @@ namespace LIteGL.Core.MVVM
                     return;
                 }
             }
-
         }
 
         public static void SetDialogViewModels(DependencyObject source, BaseVM value)

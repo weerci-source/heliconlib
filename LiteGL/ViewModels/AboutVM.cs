@@ -12,7 +12,7 @@ namespace LiteGL.ViewModels
 {
     public class AboutVM : BaseVM
     {
-        public AboutVM()
+        public AboutVM() : base()
         {
             AssemblyTitle = getAssemblyTitle();
             AssemblyVersion = getAssemblyVersion();

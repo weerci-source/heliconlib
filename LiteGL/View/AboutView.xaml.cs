@@ -1,4 +1,5 @@
 ﻿using LiteGL.ViewModels;
+using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -19,7 +20,7 @@ namespace LiteGL.View
     /// <summary>
     /// Логика взаимодействия для AboutView.xaml
     /// </summary>
-    public partial class AboutView : Window
+    public partial class AboutView : BaseWindow
     {
         public AboutView()
         {

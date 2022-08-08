@@ -330,7 +330,7 @@ namespace LiteGL.ViewModels
             _OpenAboutBoxCommand ?? (_OpenAboutBoxCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                CreateDialog(new AboutVM());
+                CreateDialog(new AboutVM() { OnCancel = (o) => CloseDialog() });
             }));
 
         #endregion
