@@ -381,8 +381,6 @@
     <Compile Include="ViewModels\IDialogBoxPresenter.cs" />
     <Compile Include="ViewModels\IDialogViewModel.cs" />
     <Compile Include="ViewModels\IUserDialogViewModel.cs" />
-    <Compile Include="ViewModels\LocusDialogVM.cs" />
-    <Compile Include="ViewModels\LocusVM.cs" />
     <Compile Include="ViewModels\MainVM.cs" />
     <Compile Include="ViewModels\FrameProfileVM.cs" />
     <Compile Include="ViewModels\MessageBoxVM.cs" />
@@ -405,27 +403,12 @@
     <Compile Include="View\AdminPswdView.xaml.cs">
       <DependentUpon>AdminPswdView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="View\AlleleDialogView.xaml.cs">
-      <DependentUpon>AlleleDialogView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\BlendVE.xaml.cs">
-      <DependentUpon>BlendVE.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\CognationView.xaml.cs">
-      <DependentUpon>CognationView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="View\ColorDialogPresenter.cs" />
     <Compile Include="View\CompareView.xaml.cs">
       <DependentUpon>CompareView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\GeneTableView.xaml.cs">
       <DependentUpon>GeneTableView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\LocusDialog.xaml.cs">
-      <DependentUpon>LocusDialog.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\LocusView.xaml.cs">
-      <DependentUpon>LocusView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\MessageBoxView.cs" />
     <Compile Include="View\OpenFileDialogPresenter.cs" />
@@ -451,12 +434,6 @@
     </Compile>
     <Compile Include="View\SettingsAddView.xaml.cs">
       <DependentUpon>SettingsAddView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\SynonymDialogView.xaml.cs">
-      <DependentUpon>SynonymDialogView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\SynonymView.xaml.cs">
-      <DependentUpon>SynonymView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TrialView.xaml.cs">
       <DependentUpon>TrialView.xaml</DependentUpon>
@@ -518,31 +495,11 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="View\AlleleDialogView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\BlendVE.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="View\CognationView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="View\CompareView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\GeneTableView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\LocusDialog.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\LocusView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -571,14 +528,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SettingsAddView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\SynonymDialogView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\SynonymView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

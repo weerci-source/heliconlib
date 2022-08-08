@@ -1,4 +1,5 @@
 ﻿using LiteGL.ViewModels;
+using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,7 +19,7 @@ namespace LiteGL.View
     /// <summary>
     /// Логика взаимодействия для SaveCardView.xaml
     /// </summary>
-    public partial class SaveCardView : Window
+    public partial class SaveCardView : BaseWindow
     {
         public SaveCardView()
         {

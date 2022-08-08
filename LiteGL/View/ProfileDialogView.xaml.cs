@@ -2,6 +2,7 @@
 using LiteGL.Model;
 using LiteGL.ViewModels;
 using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +16,7 @@ namespace LiteGL.View
     /// <summary>
     /// Interaction logic for ProfileDialogView.xaml
     /// </summary>
-    public partial class ProfileDialogView : Window
+    public partial class ProfileDialogView : BaseWindow
     {
         private readonly FixList _LocusesFixList;
 

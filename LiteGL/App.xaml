@@ -17,19 +17,12 @@
                 <ResourceDictionary Source="/Compute/ComputeStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
-            <view:LocusDialog x:Key="{x:Type vm:LocusDialogVM}" x:Shared="False" />
-            <view:AlleleDialogView x:Key="{x:Type vm:AlleleDialogVM}" x:Shared="False" />
-            <view:LocusView x:Key="{x:Type vm:LocusVM}" x:Shared="False" />
-            <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
-            <view:CognationView x:Key="{x:Type vm:CognationVM}" x:Shared="False" />
             <view:SaveCardView x:Key="{x:Type vm:SaveCardVM}" x:Shared="False" />
-            <view:BlendVE x:Key="{x:Type vm:BlendVME}" x:Shared="False" />
+            <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
             <view:CompareView x:Key="{x:Type vm:CompareVM}" x:Shared="False" />
             <view:ProfileView x:Key="{x:Type vm:ProfileVM}" x:Shared="False" />
             <view:SettingsAddView x:Key="{x:Type vm:SettingsVM}" x:Shared="False"/>
             <view:ProfileDialogView x:Key="{x:Type vm:ProfileDialogVM}" x:Shared="False" />
-            <view:SynonymDialogView x:Key="{x:Type vm:SynonymDialogVM}" x:Shared="False" />
-            <view:SynonymView x:Key="{x:Type vm:SynonymVM}" x:Shared="False" />
             <view:MessageBoxView x:Key="{x:Type vm:MessageBoxVM}" />
             <view:SelectedAlleleDialog x:Key="{x:Type vm:SelectAlleleDialogVM}" x:Shared="False" />
             <view:ColorDialogPresenter x:Key="{x:Type vm:ColorBoxDialogVM}"/>

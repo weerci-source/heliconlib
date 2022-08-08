@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LIteGL.Core.Win;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,7 +18,7 @@ namespace LiteGL.View
     /// <summary>
     /// Логика взаимодействия для TrialView.xaml
     /// </summary>
-    public partial class TrialView : Window
+    public partial class TrialView : BaseWindow
     {
         public TrialView()
         {

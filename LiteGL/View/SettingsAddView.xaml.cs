@@ -1,6 +1,7 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Handlers;
 using LiteGL.ViewModels;
+using LIteGL.Core.Win;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -10,7 +11,7 @@ namespace LiteGL.View
     /// <summary>
     /// Логика взаимодействия для SettingsAddView.xaml
     /// </summary>
-    public partial class SettingsAddView : Window
+    public partial class SettingsAddView : BaseWindow
     {
 
         public SettingsAddView()

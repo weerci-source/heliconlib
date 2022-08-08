@@ -11,7 +11,7 @@ namespace LiteGL.ViewModels
 {
     public class GeneTableVM : BaseVM
     {
-        public GeneTableVM(IEnumerable<Profile> profiles, bool isModal = true) : base(isModal)
+        public GeneTableVM(IEnumerable<Profile> profiles) : base()
         {
             _Profiles = new ObservableCollection<CheckedProfile>(profiles.Select(n => new CheckedProfile(n)));
         }

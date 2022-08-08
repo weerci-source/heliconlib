@@ -1,5 +1,6 @@
-﻿<Window
+﻿<win:BaseWindow
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:win="clr-namespace:LIteGL.Core.Win"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:local1="clr-namespace:LiteGL.Frames"
@@ -138,4 +139,4 @@
             <TextBlock Text="{Binding ColorLegend_WrongLocusAllele, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center" d:IsLocked="True"/>
         </StackPanel>
     </Grid>
-</Window>
+</win:BaseWindow>

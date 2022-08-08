@@ -1,4 +1,5 @@
-﻿<Window x:Class="LiteGL.View.SelectedAlleleDialog"
+﻿<win:BaseWindow x:Class="LiteGL.View.SelectedAlleleDialog"
+        xmlns:win="clr-namespace:LIteGL.Core.Win"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -94,4 +95,4 @@
             <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>
-</Window>
+</win:BaseWindow>

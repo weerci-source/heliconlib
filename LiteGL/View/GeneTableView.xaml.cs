@@ -1,5 +1,6 @@
 ﻿using LiteGL.Model;
 using LiteGL.ViewModels;
+using LIteGL.Core.Win;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -8,7 +9,7 @@ namespace LiteGL.View
     /// <summary>
     /// Interaction logic for GeneTable.xaml
     /// </summary>
-    public partial class GeneTableView : Window
+    public partial class GeneTableView : BaseWindow
     {
         public GeneTableView()
         {

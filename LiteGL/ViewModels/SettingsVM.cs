@@ -647,7 +647,7 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<object> OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                CreateDialog(new LocusVM());
+                //CreateDialog(new LocusVM());
             }));
 
         /// <summary>

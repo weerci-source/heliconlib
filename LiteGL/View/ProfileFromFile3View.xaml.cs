@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LIteGL.Core.Win;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,7 +18,7 @@ namespace LiteGL.View
     /// <summary>
     /// Логика взаимодействия для ProfileFromFile3View.xaml
     /// </summary>
-    public partial class ProfileFromFile3View : Window
+    public partial class ProfileFromFile3View : BaseWindow
     {
         public ProfileFromFile3View()
         {

@@ -1,4 +1,5 @@
-﻿<Window x:Class="LiteGL.View.SaveCardView"
+﻿<win:BaseWindow x:Class="LiteGL.View.SaveCardView"
+        xmlns:win="clr-namespace:LIteGL.Core.Win"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -6,7 +7,8 @@
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:local="clr-namespace:LiteGL.View"
         mc:Ignorable="d"
-        Title="{Binding Caption}" Height="350" Width="380" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize">
+        Title="{Binding Caption}" 
+        Height="350" Width="380" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize">
     <Grid >
         <Grid.RowDefinitions>
             <RowDefinition Height="20"/>
@@ -141,4 +143,4 @@
             </StackPanel>
         </Grid>
     </Grid>
-</Window>
+</win:BaseWindow>

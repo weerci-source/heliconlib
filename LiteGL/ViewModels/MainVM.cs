@@ -246,11 +246,11 @@ namespace LiteGL.ViewModels
         public ActionCommand<object> OpenGeneTableCommand => _OpenGeneTableCommand ?? (_OpenGeneTableCommand = new ActionCommand<object>(this,
             obj =>
             {
-                CreateDialog(new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()), true)
+                CreateDialog(new GeneTableVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
                 {
                     Caption = Common.Res.GeneTable_Title,
 
-                    OnOk = (sender) =>
+                    OnOk = OnCancel = (sender) =>
                     {
                         CloseDialog();
                     }
@@ -268,21 +268,11 @@ namespace LiteGL.ViewModels
                 CreateDialog(new CompareVM(false)
                 {
                     Caption = Common.Res.MainWindow_Compare,
-                    Profiles = new ObservableCollection<Profile>(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                    Profiles = new ObservableCollection<Profile>(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>())),
+                    OnCancel = (o) => CloseDialog()
                 });
             },
             obj => ProjectNotEmpty));
-
-        /// <summary>
-        /// Команда запускает новое диалоговое окно для редактирования локусов, аллелей и их частот
-        /// </summary>
-        private AllwaysExecCommand<object> _OpenLocusViewCommand;
-        public AllwaysExecCommand<object> OpenLocusViewCommand =>
-            _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                CreateDialog(new LocusVM());
-            }));
 
         /// <summary>
         /// Команда открывает форму настроек программы

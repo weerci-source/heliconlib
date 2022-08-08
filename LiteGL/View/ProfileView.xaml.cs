@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.ViewModels;
+using LIteGL.Core.Win;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -9,7 +10,7 @@ namespace LiteGL.View
     /// <summary>
     /// Interaction logic for ProfileView.xaml
     /// </summary>
-    public partial class ProfileView : Window
+    public partial class ProfileView : BaseWindow
     {
         private readonly FixList _ProfileFixList;
 
