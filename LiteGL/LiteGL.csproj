@@ -306,6 +306,7 @@
     </Compile>
     <Compile Include="Core\Win\BaseControl.cs" />
     <Compile Include="Core\Win\BaseWindow.cs" />
+    <Compile Include="Core\Win\FrameControl.cs" />
     <Compile Include="Core\Win\HelWindowStyle.cs" />
     <Compile Include="Data\Fb.cs" />
     <Compile Include="Data\FbDictionary.cs" />

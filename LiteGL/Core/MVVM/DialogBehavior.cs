@@ -1,4 +1,6 @@
-﻿using LiteGL.ViewModels;
+﻿using LiteGL.CommonSet;
+using LiteGL.ViewModels;
+using LIteGL.Core.Ordinary;
 using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
@@ -32,7 +34,8 @@ namespace LIteGL.Core.MVVM
                 return;
             }
 
-            if (d is Window parentControl0 && e.NewValue is IDialogViewModel dm)
+            // Условие для стандратных диалогов Windows (OpenFile, OpenFolder и т.д.)
+            if (e.NewValue is IDialogViewModel dm)
             {
                 var resource = Application.Current.TryFindResource(dm.GetType());
                 if (resource == null)
@@ -45,13 +48,14 @@ namespace LIteGL.Core.MVVM
                 }
             }
 
-            if (d is Window parentWindow && e.NewValue is BaseVM bvmWin)
+            // Условие для mdi окон, которые являются фреймами
+            if (d is FrameControl frameControl && e.NewValue is BaseVM bvmF)
             {
-                var resource = parentWindow.TryFindResource(bvmWin.GetType());
+                var resource = frameControl.TryFindResource(bvmF.GetType());
                 if (resource is Window childWin)
                 {
-                    childWin.DataContext = bvmWin;
-                    childWin.Owner = parentWindow;
+                    childWin.DataContext = bvmF;
+                    childWin.Owner = CommonRouting.Get.GetMainWindow();
                     childWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
                     _Windows.Add(childWin);
                     childWin.ShowDialog();
@@ -59,6 +63,8 @@ namespace LIteGL.Core.MVVM
                 }
             }
 
+            // Условие для пользовательских интерфейсов, которые являются плагинами и должны встраивать свой интерфейс в окно, 
+            // проедоставляемое основным приложением (хостом) для плагина
             if (d is BaseControl parentControl && e.NewValue is BaseVM bvmCtrl)
             {
                 var resource = parentControl.TryFindResource(bvmCtrl.GetType());
@@ -70,6 +76,22 @@ namespace LIteGL.Core.MVVM
                     return;
                 }
             }
+
+            if (d is Window parentWindow && e.NewValue is BaseVM bvmWin)
+            {
+                var resource = parentWindow.TryFindResource(bvmWin.GetType());
+                if (resource is Window childWin )
+                {
+                    childWin.DataContext = bvmWin;
+                    childWin.Owner = parentWindow;
+                    childWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    _Windows.Add(childWin);
+                    childWin.ShowDialog();
+                    return;
+                }
+            }
+
+            
         }
 
         public static void SetDialogViewModels(DependencyObject source, BaseVM value)

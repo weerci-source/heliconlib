@@ -113,7 +113,7 @@ namespace LiteGL.ViewModels
             obj =>
             {
                 IsEnabled = _Profiles.Any(n => n.IsChecked);
-            }));
+            }, this));
 
         /// <summary>
         /// Получение справки о форме загрузки профилей из файла

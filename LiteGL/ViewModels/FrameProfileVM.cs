@@ -42,16 +42,16 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<object> LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = Common.Routing.GetFilterForFiles(FileStruct.GetFileExt()),
                     Multiselect = false
                 };
 
-                if (dlg.Show(this.Dialog))
+                if (Dialog is OpenFileDialogVM ofd && ofd.Result == true)
                 {
-                    CreateDialog(new ProfileFromFileVM(dlg.FileName)
+                    CreateDialog(new ProfileFromFileVM(ofd.FileName)
                     {
                         Caption = Common.Res.ProfileFromFileWindow_Title,
 

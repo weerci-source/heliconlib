@@ -13,38 +13,38 @@
         Width="300" 
         ShowInTaskbar="False" 
         ResizeMode="NoResize" >
-    <Grid d:IsLocked="True">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="20*"/>
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
-        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" d:IsLocked="True"/>
-        <ToolBar Style="{DynamicResource ToolBarStyleResearch}" d:IsLocked="True">
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}"/>
+        <ToolBar Style="{DynamicResource ToolBarStyleResearch}">
             <ToolBar.Resources>
                 <Style TargetType="{x:Type ToolBarPanel}">
                     <Setter Property="Orientation" Value="Vertical"/>
                 </Style>
             </ToolBar.Resources>
-            <DockPanel Height="22" d:IsLocked="True">
+            <DockPanel Height="22">
                 <DockPanel.Resources>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
                 </DockPanel.Resources>
-                <Button x:Name="btnSelectAll" Command="{Binding SelectAllCommand}" ToolTip="Выбрать все" d:IsLocked="True" >
-                    <Image Source="/LiteGL;component/img/Chec16.png" d:IsLocked="True"/>
+                <Button x:Name="btnSelectAll" Command="{Binding SelectAllCommand}" ToolTip="Выбрать все" >
+                    <Image Source="/LiteGL;component/img/Chec16.png"/>
                 </Button>
-                <Button x:Name="btnDeSelectAll" Command="{Binding DeSelectAllCommand}" ToolTip="Очистить все" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/UnCheck16.png" d:IsLocked="True"/>
+                <Button x:Name="btnDeSelectAll" Command="{Binding DeSelectAllCommand}" ToolTip="Очистить все">
+                    <Image Source="/LiteGL;component/img/UnCheck16.png"/>
                 </Button>
-                <Button x:Name="btnRevert" Command="{Binding RevertCommand}" ToolTip="Инвертировать выбор" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform" d:IsLocked="True"/>
+                <Button x:Name="btnRevert" Command="{Binding RevertCommand}" ToolTip="Инвертировать выбор">
+                    <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
                 </Button>
-                <Button HorizontalAlignment="Right" Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" Margin="0,0,-10,0" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/HelpPng.png" d:IsLocked="True" />
+                <Button HorizontalAlignment="Right" Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" Margin="0,0,-10,0">
+                    <Image Source="/LiteGL;component/img/HelpPng.png" />
                 </Button>
             </DockPanel>
         </ToolBar>
-        <ListBox Grid.Row="1" ItemsSource="{Binding Profiles}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" d:IsLocked="True" >
+        <ListBox Grid.Row="1" ItemsSource="{Binding Profiles}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <CheckBox IsChecked="{Binding IsChecked}" 
@@ -54,9 +54,9 @@
                 </DataTemplate>
             </ListBox.ItemTemplate>
         </ListBox>
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Grid.ColumnSpan="2" HorizontalAlignment="Right" d:IsLocked="True">
-            <Button IsDefault="True" Command="{Binding OkCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
-            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}" d:IsLocked="True"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Grid.ColumnSpan="2" HorizontalAlignment="Right">
+            <Button IsDefault="True" Command="{Binding OkCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Ok }" Style="{StaticResource ButtonDialog}"/>
+            <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Source={x:Static cmn:Common.Res}, Path=Button_Cancel}" Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>
 </win:BaseWindow>

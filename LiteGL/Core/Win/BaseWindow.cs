@@ -22,6 +22,19 @@ namespace LIteGL.Core.Win
     /// </summary>
     public class BaseWindow : Window
     {
+        protected BaseWindow()
+        {
+            Loaded += BaseWindow_Loaded;
+        }
+
+        private void BaseWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is BaseVM bvm)
+            {
+                bvm.RefreshCommand();
+            }
+        }
+
         /// <summary>
         /// String for call help system
         /// </summary>
@@ -38,7 +51,6 @@ namespace LIteGL.Core.Win
         }
 
         #region Show message or error
-
 
         /// <summary>
         /// Name of current application
