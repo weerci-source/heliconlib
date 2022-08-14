@@ -46,7 +46,7 @@ namespace Relative
             }
         }
 
-        private ActionCommand<object> _Command =>  new ActionCommand<object>(null, 
+        private ActionCommand<object> _Command =>  new ActionCommand<object>(Common.Routing.GetMainVM(), 
             obj =>
             {
                 BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);

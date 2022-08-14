@@ -351,7 +351,7 @@ namespace LiteGL.mdi
         /// <param name="mdiChild">The MDI child.</param>
         internal static void Focus(MdiChild mdiChild)
         {
-            if (mdiChild == null)
+            if (mdiChild == null || mdiChild.Container == null)
                 return;
 
             mdiChild.Container._buttons.Child = mdiChild.Buttons;

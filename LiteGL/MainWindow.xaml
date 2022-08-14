@@ -1,16 +1,19 @@
-﻿<Window x:Class="LiteGL.MainWindow"
+﻿<win:BaseWindow x:Class="LiteGL.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+        xmlns:win="clr-namespace:LIteGL.Core.Win"
         dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
         xmlns:cmp="clr-namespace:LiteGL.Compute"
         xmlns:cnv="clr-namespace:LiteGL.Converters"
         xmlns:mdi="clr-namespace:LiteGL.mdi" 
+        xmlns:stl="clr-namespace:LIteGL.Core.Win"
         xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
+        Style="{stl:}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
@@ -213,10 +216,15 @@
             <Border Style="{StaticResource BorderForWindow}" Margin="3,3,0,2"/>
             <Border Grid.Row="2" Style="{StaticResource BorderForWindow}" Margin="3,2,1,2"/>
             <Border Grid.Column="2" Grid.RowSpan="3" Style="{StaticResource BorderForWindow}" Margin="1,3,3,2"/>
-            <ListView x:Name="lvProjectProfileView" ItemsSource="{Binding ProjectProfileView}" BorderThickness="0" 
-                  Margin="5,5,2,3"  IsSynchronizedWithCurrentItem="True" KeyUp="lvProjectProfileView_KeyUp"
-                  SelectionChanged="lv_SelectionChanged"
-                  ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
+            <ListView 
+                x:Name="lvProjectProfileView" 
+                ItemsSource="{Binding ProjectProfileView}" 
+                BorderThickness="0" 
+                Margin="5,5,2,3"  
+                IsSynchronizedWithCurrentItem="True" 
+                KeyUp="lvProjectProfileView_KeyUp"
+                SelectionChanged="lv_SelectionChanged"
+                ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
                 <ListView.View>
                     <GridView>
                         <GridViewColumn x:Name="gvc" Width="150">
@@ -498,4 +506,4 @@
             </StatusBarItem>
         </StatusBar>
     </Grid>
-</Window>
+</win:BaseWindow>
