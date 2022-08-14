@@ -6,6 +6,7 @@ using System;
 using System.ComponentModel.Composition;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows;
 
 namespace Settings
 {
@@ -65,6 +66,7 @@ namespace Settings
                         LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
                     }),
                     Content = image,
+                    Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };
 
                 return _Button;

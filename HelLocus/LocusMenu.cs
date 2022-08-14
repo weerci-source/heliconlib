@@ -8,6 +8,8 @@ using System.Linq;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using System.Windows;
+using System.Resources;
 
 namespace HelLocus
 {
@@ -66,6 +68,7 @@ namespace HelLocus
                     ToolTip = Common.Res.MainWindow_Locuses,
                     Command = RunPlugin,
                     Content = image,
+                    Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };
 
                 return _Button;

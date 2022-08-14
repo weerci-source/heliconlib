@@ -72,6 +72,7 @@ namespace Relative
                     ToolTip = Common.Res.MainWindow_Cognation,
                     Command = _Command,
                     Content = image,
+                    Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };
 
                 return _Button;

@@ -73,6 +73,7 @@ namespace Blend
                     ToolTip = Common.Res.MainWindow_Mix,
                     Command = _Command,
                     Content = image,
+                    Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };
 
                 return _Button;

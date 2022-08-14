@@ -126,17 +126,6 @@ namespace LiteGL.ViewModels
                 IsEnabled = ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => n.IsChecked);
             }));
 
-        /// <summary>
-        /// Получение справки о форме загрузки профилей из файла
-        /// </summary>
-        private AllwaysExecCommand<object> helpCommand;
-        public AllwaysExecCommand<object> HelpCommand => 
-            helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile3m);
-            }));
-
         #endregion
     }
 }
