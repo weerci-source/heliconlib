@@ -2,6 +2,7 @@
 using LiteGL.Compute;
 using LiteGL.Handlers;
 using LiteGL.ViewModels;
+using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,7 +20,7 @@ namespace LiteGL
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : BaseWindow
     {
         private readonly FixList profileFl;
         private CompositionContainer _container;

@@ -13,7 +13,6 @@
         xmlns:stl="clr-namespace:LIteGL.Core.Win"
         xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
-        Style="{stl:}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
         Icon="retort_ss.ico"
