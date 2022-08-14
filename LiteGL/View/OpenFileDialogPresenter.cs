@@ -17,7 +17,9 @@ namespace LiteGL.View
                 InitialDirectory = vm.InitialDirectory,
                 RestoreDirectory = vm.RestoreDirectory,
                 Title = vm.Title,
-                ValidateNames = vm.ValidateNames
+                ValidateNames = vm.ValidateNames,
+                
+                
             };
 
             var result = dlg.ShowDialog();

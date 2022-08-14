@@ -4,8 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ext="clr-namespace:LIteGL.Core.Extensions"
     xmlns:res="clr-namespace:LIteGL.Core.Ordinary"
-    xmlns:cs="clr-namespace:LiteGL.CommonSet"
-    >
+    xmlns:cs="clr-namespace:LiteGL.CommonSet">
 
     <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="White" />
     <SolidColorBrush x:Key="VS2012WindowBorderBrush" Color="DarkGray" />
@@ -97,7 +96,7 @@
                                 x:Name="PART_Border" 
                                 Width="Auto" 
                                 Height="Auto" 
-                                Background="#EFEFF2" 
+                                Background="White" 
                                 BorderBrush="{StaticResource VS2012WindowBorderBrush}"
                                 BorderThickness="1" 
                                 Padding="0">
@@ -265,7 +264,7 @@
         <Setter Property="AllowsTransparency" Value="true" />
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="ResizeMode" Value="NoResize" />
-        <Setter Property="WindowStyle" Value="None" />
+        <Setter Property="ShowInTaskbar" Value="False"/>        
         <Setter Property="WindowChrome.WindowChrome">
             <Setter.Value>
                 <WindowChrome
@@ -296,7 +295,7 @@
                                 x:Name="PART_Border" 
                                 Width="Auto" 
                                 Height="Auto" 
-                                Background="#EFEFF2" 
+                                Background="White" 
                                 BorderBrush="{StaticResource VS2012WindowBorderBrush}"
                                 BorderThickness="1" 
                                 Padding="0">

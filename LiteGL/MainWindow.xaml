@@ -1,4 +1,5 @@
-﻿<win:BaseWindow x:Class="LiteGL.MainWindow"
+﻿<win:BaseWindow 
+    x:Class="LiteGL.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -13,9 +14,11 @@
         xmlns:stl="clr-namespace:LIteGL.Core.Win"
         xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
+        Help="main_form_id.html"            
+        WindowStyle="None"
+        Style="{DynamicResource HelWindowStyle}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
-        Icon="retort_ss.ico"
         Title="{Binding Caption}" Height="680" Width="940" WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Command="{Binding NewProjectCommand}" Key="N" Modifiers="Control"/>
@@ -199,6 +202,137 @@
                     Command="{Binding OpenAboutBoxCommand}"/>
             </MenuItem>
         </Menu>
+        <DockPanel 
+            Grid.Row="1"
+            x:Name="dpActions"
+            Style="{StaticResource DockPanelHel}" Margin="2 0">
+            <Button 
+                    x:Name="btnNewProject" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
+                    Command="{Binding NewProjectCommand}" 
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/NewProjectPng.png" />
+            </Button>
+            <Button 
+                    x:Name="btnLoadProject" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" 
+                    Command="{Binding LoadProjectCommand}" 
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/OpenProjectPng.png" />
+            </Button>
+            <Button 
+                    x:Name="btnSaveProject" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" 
+                    Command="{Binding SaveProjectCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/SaveProjectPng.png" />
+            </Button>
+            <Separator x:Name="spProject" Style="{StaticResource groupProjectVisible}"/>
+            <Button 
+                    x:Name="btnOpenProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" 
+                    Command="{Binding OpenProjectProfileForm}" 
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/OpenFolder_16x.png"/>
+            </Button>
+            <Button 
+                    x:Name="btnLoadProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" 
+                    Command="{Binding LoadProfileCommand}" 
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/Down_16.png" />
+            </Button>
+            <Button 
+                    x:Name="btnAddProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" 
+                    Command="{Binding AddProfileCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/Add_16.png" />
+            </Button>
+            <Button 
+                x:Name="btnEditProfile" 
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" 
+                Command="{Binding EditProfileCommand}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/Edit_16.png" />
+            </Button>
+            <Button 
+                    x:Name="btnDeleteProfile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" 
+                    Click="MenuItem_Click" 
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                IsEnabled="{Binding IsSelectedProfile}">
+                <Image Source="img/Delete_16.png" />
+            </Button>
+            <Separator x:Name="spProfile" Style="{StaticResource groupProfileVisible}"/>
+            <Button 
+                    x:Name="btnGenTable" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" 
+                    Command="{Binding OpenGeneTableCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/TableOfGenoTypePng.png" />
+            </Button>
+            <Button 
+                    x:Name="btnCompare" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" 
+                    Command="{Binding OpenCompareCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/CompareProfilePng.png" />
+            </Button>
+            <Separator 
+                x:Name="spAction"
+                Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+            <Button 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                x:Name="btnCognation">
+                <d:Image Source="img/CognationPng.png" />
+            </Button>
+            <Button 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                    x:Name="btnBlend" >
+                <d:Image Source="img/MixPng.png" />
+            </Button>
+            <Separator x:Name="spResearch" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+            <Button 
+                x:Name="btnLocus" 
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                Command="{Binding OpenLocusViewCommand}"
+                Visibility="{Binding LocusVisible}">
+                <Image Source="img/LocusesPng.png" />
+            </Button>
+            <Button 
+                    x:Name="btnExpert" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" 
+                    Command="{Binding ShowExpertWindowCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/ExpertPng.png" />
+            </Button>
+            <Separator x:Name="spAdmin" Style="{StaticResource groupAdminVisible}" />
+            <Button 
+                    x:Name="btnSettings"
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" 
+                    Command="{Binding ShowSettingsWindowCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/SettingsPng.png" />
+            </Button>
+            <Separator x:Name="spExport" Style="{StaticResource groupExportVisible}" />
+            <Button 
+                    x:Name="btnExportToFile" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardExportToFile}" 
+                    Command="{Binding ExportToFileCommand}"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/exportToFile.png" />
+            </Button>
+            <Button 
+                    x:Name="btnExportToCard" 
+                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" 
+                    Command="{Binding ExportToExcelCommand}"
+                HorizontalAlignment="Left"
+                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="img/ExportToExcel.png" />
+            </Button>
+        </DockPanel>
         <Grid Grid.Row="2" >
             <Grid.RowDefinitions>
                 <RowDefinition />
@@ -330,148 +464,7 @@
             </ListView>
             <mdi:MdiContainer x:Name="mdiPanel" Grid.Column="2" Grid.RowSpan="3"  Margin="4" Background="White"/>
         </Grid>
-        <ToolBar Grid.Row="1" Style="{DynamicResource ToolBarStyleResearch}" >
-            <ToolBar.Resources>
-                <Style TargetType="{x:Type ToolBarPanel}">
-                    <Setter Property="Orientation" Value="Vertical"/>
-                </Style>
-            </ToolBar.Resources>
-            <DockPanel 
-                x:Name="dpActions"
-                Height="22">
-                <DockPanel.Resources>
-                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                </DockPanel.Resources>
-                <Button 
-                    x:Name="btnNewProject" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
-                    Command="{Binding NewProjectCommand}" 
-                    Style="{StaticResource btnNewProjectVisible}">
-                    <Image Source="img/NewProjectPng.png" />
-                </Button>
-                <Button 
-                    x:Name="btnLoadProject" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_LoadProfject}" 
-                    Command="{Binding LoadProjectCommand}" 
-                    Style="{StaticResource btnLoadProjectVisible}">
-                    <Image Source="img/OpenProjectPng.png" />
-                </Button>
-                <Button 
-                    x:Name="btnSaveProject" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_SaveProject}" 
-                    Command="{Binding SaveProjectCommand}"
-                    Style="{StaticResource btnSaveProjectVisible}">
-                    <Image Source="img/SaveProjectPng.png" />
-                </Button>
-                <Separator x:Name="spProject" Style="{StaticResource groupProjectVisible}"/>
-                <Button 
-                    x:Name="btnOpenProfile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=Open_Profile}" 
-                    Command="{Binding OpenProjectProfileForm}" 
-                    Style="{StaticResource btnOpenProfileVisible}">
-                    <Image Source="img/OpenFolder_16x.png"/>
-                </Button>
-                <Button 
-                    x:Name="btnLoadProfile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" 
-                    Command="{Binding LoadProfileCommand}" 
-                    Style="{StaticResource btnLoadProfileVisible}">
-                    <Image Source="img/Down_16.png" />
-                </Button>
-                <Button 
-                    x:Name="btnAddProfile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_AddProfile}" 
-                    Command="{Binding AddProfileCommand}"
-                    Style="{StaticResource btnAddProfileVisible}">
-                    <Image Source="img/Add_16.png" />
-                </Button>
-                <Button 
-                    x:Name="btnEditProfile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" 
-                    Command="{Binding EditProfileCommand}"
-                    Style="{StaticResource btnEditProfileVisible}">
-                    <Image Source="img/Edit_16.png" />
-                </Button>
-                <Button 
-                    x:Name="btnDeleteProfile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DeleteProfile}" 
-                    Click="MenuItem_Click" 
-                    Style="{StaticResource btnDeleteProfileVisible}" IsEnabled="{Binding IsSelectedProfile}">
-                    <Image Source="img/Delete_16.png" />
-                </Button>
-                <Separator x:Name="spProfile" Style="{StaticResource groupProfileVisible}"/>
-                <Button 
-                    x:Name="btnGenTable" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_TableOfGene}" 
-                    Command="{Binding OpenGeneTableCommand}"
-                    Style="{StaticResource btnGenTableVisible}">
-                    <Image Source="img/TableOfGenoTypePng.png" />
-                </Button>
-                <Button 
-                    x:Name="btnCompare" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Compare}" 
-                    Command="{Binding OpenCompareCommand}"
-                    Style="{StaticResource btnCompareVisible}">
-                    <Image Source="img/CompareProfilePng.png" />
-                </Button>
-                <Separator x:Name="spAction" Style="{StaticResource groupActionsVisible}"/>
-                <Button 
-                    x:Name="btnCognation">
-                    <d:Image Source="img/CognationPng.png" />
-                </Button>
-                <Button 
-                    x:Name="btnBlend" >
-                    <d:Image Source="img/MixPng.png" />
-                </Button>
-                <Separator x:Name="spResearch" Style="{StaticResource groupResearchVisible}"/>
-                <Button 
-                    x:Name="btnLocus" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Locuses}" 
-                    Command="{Binding OpenLocusViewCommand}"
-                    Visibility="{Binding LocusVisible}">
-                    <Image Source="img/LocusesPng.png" />
-                </Button>
-                <Button 
-                    x:Name="btnExpert" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Experts}" 
-                    Command="{Binding ShowExpertWindowCommand}"
-                    Style="{StaticResource btnExpertButtonVisible}">
-                    <Image Source="img/ExpertPng.png" />
-                </Button>
-                <Separator x:Name="spAdmin" Style="{StaticResource groupAdminVisible}" />
-                <Button 
-                    x:Name="btnSettings"
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Settings}" 
-                    Command="{Binding ShowSettingsWindowCommand}"
-                    Style="{StaticResource btnSettingsVisible}">
-                    <Image Source="img/SettingsPng.png" />
-                </Button>
-                <Separator x:Name="spExport" Style="{StaticResource groupExportVisible}" />
-                <Button 
-                    x:Name="btnExportToFile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardExportToFile}" 
-                    Command="{Binding ExportToFileCommand}"
-                    Style="{StaticResource btnSettingsVisible}">
-                    <Image Source="img/exportToFile.png" />
-                </Button>
-                <Button 
-                    x:Name="btnExportToCard" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" 
-                    Command="{Binding ExportToExcelCommand}"
-                    Style="{StaticResource btnSettingsVisible}">
-                    <Image Source="img/ExportToExcel.png" />
-                </Button>
-                <Button 
-                    x:Name="btnHelp"
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" 
-                    HorizontalAlignment="Right" 
-                    Margin="0,0,-10,0"
-                    Command="{Binding HelpCommand}"
-                    Style="{StaticResource btnHelpVisible}" VerticalAlignment="Bottom">
-                    <Image Source="img/HelpPng.png" />
-                </Button>
-            </DockPanel>
-        </ToolBar>
+        
         <StatusBar Grid.Row="3" Style="{StaticResource StatusBarVisible}">
             <StatusBarItem>
                 <DockPanel Width="auto">

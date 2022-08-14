@@ -47,7 +47,8 @@
             <RowDefinition Height="407*"/>
         </Grid.RowDefinitions>
         <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
-        <DockPanel Style="{StaticResource DockPanelHel}" Grid.ColumnSpan="2" Margin="2,0,0,0">
+        <DockPanel 
+            Style="{StaticResource DockPanelHel}" Grid.ColumnSpan="2" Margin="2,0,0,0">
             <Button 
                 Command="{Binding MoveUpLocusCommand}" 
                 ToolTip="{x:Static cs:PluggersRes.locus_up}" 
@@ -97,7 +98,8 @@
             <Button 
                 Command="{Binding UploadExcelCommand}"
                 ToolTip="{x:Static cs:PluggersRes.locus_excel}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" HorizontalAlignment="Left">
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                HorizontalAlignment="Left">
                 <Image Source="/LiteGL;Component/img/Excel_16.png"/>
             </Button>
         </DockPanel>

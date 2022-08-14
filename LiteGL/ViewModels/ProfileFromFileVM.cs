@@ -115,16 +115,6 @@ namespace LiteGL.ViewModels
                 IsEnabled = _Profiles.Any(n => n.IsChecked);
             }, this));
 
-        /// <summary>
-        /// Получение справки о форме загрузки профилей из файла
-        /// </summary>
-        private AllwaysExecCommand<object> helpCommand;
-        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.SelectProfile);
-            }));
-
         #endregion
 
     }

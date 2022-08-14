@@ -28,33 +28,31 @@ namespace LiteGL.ViewModels
             set { _Profiles = value; OnPropertyChanged("Profiles"); }
         }
 
-        public bool IsEnabled { get; private set; }
-
         #region Command
 
         /// <summary>
         /// Составление отчета и вывод его в Excel
         /// </summary>
         private ActionCommand<object> _ToExcelCommand;
-        public ActionCommand<object> ToExcelCommand => 
-            _ToExcelCommand ?? (_ToExcelCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().GeneTableToExcel(_CheckedList.ToArray());
                 OkCommand.Execute(null);
-            }, obj => IsEnabled));
+            }, 
+            obj => Profiles.Any(n => n.IsChecked)));
 
         /// <summary>
         /// Составление отчета и вывод его в Excel
         /// </summary>
         private ActionCommand<object> _ToWordCommand;
-        public ActionCommand<object> ToWordCommand => 
-            _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
             obj =>
             {
                 new ReportTemplates().GeneTableToWord(_CheckedList.ToArray());
                 OkCommand.Execute(null);
-            }, obj => IsEnabled));
+            }, 
+            obj => Profiles.Any(n => n.IsChecked)));
 
         /// <summary>
         /// Проверка возможности вывода данных в отчет
@@ -70,7 +68,7 @@ namespace LiteGL.ViewModels
                     _CheckedList.Remove(cp);
 
                 IsEnabled = Profiles.Any(n => n.IsChecked);
-            }));
+            }, this));
 
         /// <summary>
         /// Для всех генотипов устнавливает состояние выбран
@@ -82,8 +80,9 @@ namespace LiteGL.ViewModels
             {
                 Profiles.ToList().ForEach(n => n.IsChecked = true);
                 IsEnabled = true;
-            }, obj => Profiles.Any(n => !n.IsChecked)
-            ));
+            }, 
+            obj => Profiles.Any(n => !n.IsChecked)
+         ));
 
         /// <summary>
         /// Для всех генотипов устанавливает состояние checkbox в false
@@ -112,15 +111,6 @@ namespace LiteGL.ViewModels
             }, 
             obj => Profiles.Count() > 0
             ));
-
-
-        private AllwaysExecCommand<object> _HelpCommand;
-        public AllwaysExecCommand<object> HelpCommand => 
-            _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Gen);
-            }));
 
 
         #endregion

@@ -1134,5 +1134,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string project_is_saved { get; set; } = "Проект сохранен по пути: \"{0}\"";
 
+        /// <summary>
+        /// Select all, Выбрать все
+        /// </summary>
+        public static string gene_select_all { get; set; } = "Выбрать все";
+
+        /// <summary>
+        /// Clear all, Очистить все
+        /// </summary>
+        public static string gene_clear_all { get; set; } = "Очистить все";
+
+        /// <summary>
+        /// Invert selection, Инвертировать выбор
+        /// </summary>
+        public static string gene_invert_selection { get; set; } = "Инвертировать выбор";
+
     }
 }
