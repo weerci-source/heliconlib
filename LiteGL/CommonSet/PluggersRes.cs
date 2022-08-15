@@ -1149,5 +1149,105 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string gene_invert_selection { get; set; } = "Инвертировать выбор";
 
+        /// <summary>
+        /// File, Файл
+        /// </summary>
+        public static string main_menu_file { get; set; } = "Файл";
+
+        /// <summary>
+        /// New project, Новый проект
+        /// </summary>
+        public static string main_menu_new_project { get; set; } = "Новый проект";
+
+        /// <summary>
+        /// Load project, Загрузить проект
+        /// </summary>
+        public static string main_menu_load_project { get; set; } = "Загрузить проект";
+
+        /// <summary>
+        /// Save project, Сохранить проект
+        /// </summary>
+        public static string main_menu_save_project { get; set; } = "Сохранить проект";
+
+        /// <summary>
+        /// Close project, Закрыть проект
+        /// </summary>
+        public static string main_menu_close_project { get; set; } = "Закрыть проект";
+
+        /// <summary>
+        /// Actions, Действия
+        /// </summary>
+        public static string main_menu_actions { get; set; } = "Действия";
+
+        /// <summary>
+        /// Table of genotypes, Таблица генотипов
+        /// </summary>
+        public static string main_menu_actions_gene_table { get; set; } = "Таблица генотипов";
+
+        /// <summary>
+        /// Compare, Сравнить
+        /// </summary>
+        public static string main_menu_actions_compare { get; set; } = "Сравнить";
+
+        /// <summary>
+        /// Export of profiles, Экспорт профилей
+        /// </summary>
+        public static string main_menu_actions_export_profile { get; set; } = "Экспорт профилей";
+
+        /// <summary>
+        /// Export of cards, Экспорт кароточек
+        /// </summary>
+        public static string main_menu_actions_export_cards { get; set; } = "Экспорт кароточек";
+
+        /// <summary>
+        /// Calculations, Расчеты
+        /// </summary>
+        public static string main_menu_counting { get; set; } = "Расчеты";
+
+        /// <summary>
+        /// Kinship, Родство
+        /// </summary>
+        public static string main_menu_counting_kinship { get; set; } = "Родство";
+
+        /// <summary>
+        /// Mixture, Смесь
+        /// </summary>
+        public static string main_menu_counting_mixture { get; set; } = "Смесь";
+
+        /// <summary>
+        /// Administration, Администрирование
+        /// </summary>
+        public static string main_menu_administrations { get; set; } = "Администрирование";
+
+        /// <summary>
+        /// Locuses, Локусы
+        /// </summary>
+        public static string main_menu_administrations_locuses { get; set; } = "Локусы";
+
+        /// <summary>
+        /// Controls/Experts, Контроли/Эксперты
+        /// </summary>
+        public static string main_menu_administrations_control_expert { get; set; } = "Контроли/Эксперты";
+
+        /// <summary>
+        /// Settings, Настройки
+        /// </summary>
+        public static string main_menu_administrations_settings { get; set; } = "Настройки";
+
+        /// <summary>
+        /// Help, Помощь
+        /// </summary>
+        public static string main_menu_help { get; set; } = "Помощь";
+
+        /// <summary>
+        /// Viewing Help, Просмотр справвки
+        /// </summary>
+        public static string main_menu_help_look { get; set; } = "Просмотр справвки";
+
+        /// <summary>
+        /// About, О программе
+        /// </summary>
+        public static string main_menu_help_about { get; set; } = "О программе";
+
     }
 }

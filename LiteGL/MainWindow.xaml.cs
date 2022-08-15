@@ -75,8 +75,8 @@ namespace LiteGL
                     foreach (IHelMenu plug in _HelMenu)
                     {
                         Pluggers.HelMenus.Add(plug);
-                        MenuBuilder.MixMenu(mainMenu, plug);
-                        MenuBuilder.MixButton(dpActions, plug);
+                        //MenuBuilder.MixMenu(mainMenu, plug);
+                        //MenuBuilder.MixButton(dpActions, plug);
                     }
                 }
             }

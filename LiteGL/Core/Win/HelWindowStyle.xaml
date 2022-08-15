@@ -60,6 +60,386 @@
             </Setter.Value>
         </Setter>
     </Style>
+    
+    <Style x:Key="HelWindowMenuItemStyle" TargetType="{x:Type MenuItem}">
+        <Setter Property="Padding" Value="5 4"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    
+    <Style x:Key="MySeparatorStyle" TargetType="{x:Type Separator}">
+        <Setter Property="Background" Value="LightGray"/>
+        <Setter Property="Margin" Value="4 0 "/>
+        <Setter Property="Focusable" Value="false"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Border 
+                        BorderBrush="{TemplateBinding BorderBrush}" 
+                        BorderThickness="{TemplateBinding BorderThickness}" 
+                        Background="{TemplateBinding Background}" 
+                        Height="1" 
+                        SnapsToDevicePixels="true"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <Style x:Key="HelMainWindowStyle" TargetType="{x:Type Window}">
+        <Setter Property="WindowStyle" Value="None" />
+        <Setter Property="AllowsTransparency" Value="true" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ResizeMode" Value="CanResize" />
+        <Setter Property="WindowChrome.WindowChrome">
+            <Setter.Value>
+                <WindowChrome
+                    NonClientFrameEdges="None"
+                    GlassFrameThickness="0"
+                    ResizeBorderThickness="7"
+                    CaptionHeight="32"
+                />
+            </Setter.Value>
+        </Setter>
+        <EventSetter Event="Loaded" Handler="WindowLoaded" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Window}">
+                    <!--
+                    7 is a magic number. By default Windows fits a maximized window with Margin
+                    7 7 7 7 to fill entire screen (WPF .Net 4.5). Larger numbers produce a gap
+                    between maximized window and screen edges; smaller numbers show parts of
+                    the window outside of the current monitor on multi-display computers.
+                    -->
+                    <Border 
+                        x:Name="PART_Container" 
+                        Padding="7 7 7 5">
+                        <Grid 
+                            TextOptions.TextRenderingMode="ClearType" 
+                            TextOptions.TextFormattingMode="Display">
+                            <Border 
+                                x:Name="PART_Border" 
+                                Width="Auto" 
+                                Height="Auto" 
+                                Background="White" 
+                                BorderBrush="{StaticResource VS2012WindowBorderBrush}"
+                                BorderThickness="1" 
+                                Padding="0">
+                                <DockPanel 
+                                    HorizontalAlignment="Stretch" 
+                                    Background="Transparent" 
+                                    VerticalAlignment="Stretch">
+                                    <Border 
+                                        x:Name="TitleBar" 
+                                        DockPanel.Dock="Top" 
+                                        Background="{StaticResource TitleBarBackgroundBrush}" 
+                                        BorderThickness="0" >
+                                        <Grid Height="32" x:Name="grid">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="32"/>
+                                                <ColumnDefinition />
+                                                <ColumnDefinition Width="34"/>
+                                                <ColumnDefinition Width="34"/>
+                                                <ColumnDefinition Width="34"/>
+                                                <ColumnDefinition Width="34"/>
+                                                <ColumnDefinition Width="34"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Image 
+                                                x:Name="Icon" 
+                                                Source="../../img/Main.png" 
+                                                HorizontalAlignment="Right" 
+                                                Margin="4,2" 
+                                                Height="26"
+                                                Width="18"
+                                                Stretch="Fill"
+                                                MouseUp="IconMouseUp"
+                                                MouseLeftButtonDown="IconMouseLeftButtonDown"
+                                                WindowChrome.IsHitTestVisibleInChrome="True"/>
+                                            <StackPanel 
+                                                Grid.Column="1" 
+                                                Orientation="Horizontal">
+                                                <Menu 
+                                                    VerticalAlignment="Center" 
+                                                    Margin="10 0" 
+                                                    WindowChrome.IsHitTestVisibleInChrome="True">
+                                                    <MenuItem 
+                                                        x:Name="miNewProject"
+                                                        Style="{StaticResource HelWindowMenuItemStyle}"
+                                                        Header="{x:Static cs:PluggersRes.main_menu_file}">
+                                                        <MenuItem 
+                                                            Command="{Binding NewProjectCommand}"                     
+                                                            Header="{x:Static cs:PluggersRes.main_menu_new_project}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            InputGestureText="Ctrl+N">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/NewProjectPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            Command="{Binding LoadProjectCommand}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Header="{x:Static cs:PluggersRes.main_menu_load_project}" 
+                                                            InputGestureText="Ctrl+O">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/OpenProjectPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            Command="{Binding SaveProjectCommand}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Header="{x:Static cs:PluggersRes.main_menu_save_project}" 
+                                                            InputGestureText="Ctrl+S">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/SaveProjectPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <Separator Style="{StaticResource MySeparatorStyle}"/>
+                                                        <MenuItem
+                                                            Command="{Binding CloseMainWindowCommand}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Header="{x:Static cs:PluggersRes.main_menu_close_project}" 
+                                                            InputGestureText="Alt+F4">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/CloseApplicationPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                    </MenuItem>
+                                                    <MenuItem
+                                                        Header="{x:Static cs:PluggersRes.main_menu_actions}"
+                                                        Style="{StaticResource HelWindowMenuItemStyle}">
+                                                        <MenuItem
+                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_gene_table}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding OpenGeneTableCommand}" InputGestureText="Ctrl+G">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/TableOfGenoTypePng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_compare}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding OpenCompareCommand}" InputGestureText="Ctrl+F">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/CompareProfilePng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <Separator Style="{StaticResource MySeparatorStyle}"/>
+                                                        <MenuItem
+                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_export_profile}"
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding ExportToFileCommand}" >
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/exportToFile.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_export_cards}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding ExportToExcelCommand}" >
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/ExportToExcel.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                    </MenuItem>
+                                                    <MenuItem 
+                                                        Header="{x:Static cs:PluggersRes.main_menu_counting}"
+                                                        Style="{StaticResource HelWindowMenuItemStyle}">
+                                                        <MenuItem
+                                                            Command="{Binding OpenCognationVMCommand}" 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_counting_kinship}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            InputGestureText="Ctrl+R">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/CognationPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <MenuItem
+                                                            Command="{Binding OpenBlendCommand}" 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_counting_mixture}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            InputGestureText="Ctrl+B">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/MixPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                    </MenuItem>
+                                                    <MenuItem
+                                                        Header="{x:Static cs:PluggersRes.main_menu_administrations}"
+                                                        Style="{StaticResource HelWindowMenuItemStyle}">
+                                                        <MenuItem 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_administrations_locuses}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding OpenLocusViewCommand}">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/LocusesPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <MenuItem 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_administrations_control_expert}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding ShowExpertWindowCommand}">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/ExpertPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <Separator Style="{StaticResource MySeparatorStyle}"/>
+                                                        <MenuItem 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_administrations_settings}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding ShowSettingsWindowCommand}" 
+                                                            InputGestureText="Ctrl+I">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/SettingsPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                    </MenuItem>
+                                                    <MenuItem 
+                                                        Header="{x:Static cs:PluggersRes.main_menu_help}"
+                                                        Style="{StaticResource HelWindowMenuItemStyle}">
+                                                        <MenuItem 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_help_look}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding HelpCommand}" 
+                                                            CommandParameter="about">
+                                                            <MenuItem.Icon>
+                                                                <Image Source="../../img/HelpPng.png"/>
+                                                            </MenuItem.Icon>
+                                                        </MenuItem>
+                                                        <Separator Style="{StaticResource MySeparatorStyle}"/>
+                                                        <MenuItem 
+                                                            Header="{x:Static cs:PluggersRes.main_menu_help_about}" 
+                                                            Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Command="{Binding OpenAboutBoxCommand}"/>
+                                                    </MenuItem>
+                                                </Menu>
+                                                <TextBlock 
+                                                    x:Name="Caption" 
+                                                    HorizontalAlignment="Left" 
+                                                    VerticalAlignment="Center" 
+                                                    Margin="14,0,0,0"
+                                                    FontFamily="Segoe UI" 
+                                                    FontSize="12" 
+                                                    Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                            </StackPanel>
+
+                                            <Button 
+                                                x:Name="UserMessageButton" 
+                                                Grid.Column="2" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_error_wnd_caption}"
+                                                Style="{StaticResource HelWindowStyleTitleBarButton}" 
+                                                Click="UserMessageClick"
+                                                WindowChrome.IsHitTestVisibleInChrome="True">
+                                                <Image 
+                                                    Source="../../img/wnd_message.ico" 
+                                                    Height="18"
+                                                    Width="18"
+                                                    Stretch="Fill"/>
+                                            </Button>
+                                            <Button 
+                                                x:Name="HelpButton" 
+                                                Grid.Column="3" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                                Click="HelpClick"
+                                                Style="{StaticResource HelWindowStyleTitleBarButton}"
+                                                WindowChrome.IsHitTestVisibleInChrome="True">
+                                                <Image 
+                                                    Source="../../img/Help_32x.png" 
+                                                    Height="16"
+                                                    Width="16"
+                                                    Stretch="Fill"/>
+                                            </Button>
+                                            <Button 
+                                                x:Name="MinButton" 
+                                                Grid.Column="4" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_min}" 
+                                                Click="MinButtonClick"
+                                                Style="{StaticResource HelWindowStyleTitleBarButton}"
+                                                WindowChrome.IsHitTestVisibleInChrome="True"
+                                                ext:WpfExtensions.IsMinMaxButton="True">
+                                                <Grid 
+                                                    MaxHeight="9" 
+                                                    MaxWidth="9">
+                                                    <Path 
+                                                        Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" 
+                                                        Stretch="None"
+                                                        RenderOptions.EdgeMode="Aliased" 
+                                                        Data="M0,8 H8 M0,7 H8 M0,6 H8"/>
+                                                </Grid>
+                                            </Button>
+                                            <Button 
+                                                x:Name="MaxButton" 
+                                                Grid.Column="5" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_max}"
+                                                Click="MaxButtonClick" 
+                                                Style="{StaticResource HelWindowStyleTitleBarButton}"
+                                                WindowChrome.IsHitTestVisibleInChrome="True"
+                                                ext:WpfExtensions.IsMinMaxButton="True">
+                                                <Grid 
+                                                    MaxHeight="9" 
+                                                    MaxWidth="9">
+                                                    <Path
+                                                        x:Name="PART_MaxButton_Path"
+                                                        Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}"
+                                                        Stretch="None"
+                                                        RenderOptions.EdgeMode="Aliased"
+                                                        Data="M0,0 H8 V8 H0 V0 M0,1 H8 M0,2 H8"/>
+                                                </Grid>
+                                            </Button>
+                                            <Button 
+                                                x:Name="CloseButton" 
+                                                Grid.Column="6" 
+                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
+                                                Click="CloseButtonClick"
+                                                Style="{StaticResource HelWindowStyleTitleBarButton}" 
+                                                WindowChrome.IsHitTestVisibleInChrome="True"
+                                                ext:WpfExtensions.IsCloseButton="True">
+                                                <Grid 
+                                                    MaxHeight="9" 
+                                                    MaxWidth="9">
+                                                    <Path 
+                                                        Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" 
+                                                        Stretch="None" 
+                                                        Data="M0,0 L8,8 M0,8 L8,0"/>
+                                                </Grid>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                    <ContentPresenter />
+                                </DockPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="WindowState" Value="Maximized">
+                            <Setter TargetName="PART_MaxButton_Path" Property="Data" Value="M0,3 H5 V8 H0 V3 M0,4 H5 M3,0 H8 V5 H7 M3,1 H8"/>
+                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static cs:PluggersRes.win_normal}"/>
+                        </Trigger>
+                        <Trigger Property="WindowState" Value="Normal">
+                            <Setter TargetName="PART_Border" Property="Effect">
+                                <Setter.Value>
+                                    <DropShadowEffect Color="black" BlurRadius="7" ShadowDepth="2" Direction="315"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsActive" Value="False">
+                            <Setter TargetName="PART_Border" Property="BorderBrush" Value="{StaticResource VS2012WindowBorderBrushInactive}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Resources>
+            <Style TargetType="{x:Type StatusBar}">
+                <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForeground}" />
+                <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrush}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                        <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForegroundInactive}" />
+                        <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrushInactive}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Style.Resources>
+    </Style>
 
     <Style x:Key="HelWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
@@ -258,13 +638,13 @@
             </Style>
         </Style.Resources>
     </Style>
-    
+
     <Style x:Key="HelDialogWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="ResizeMode" Value="NoResize" />
-        <Setter Property="ShowInTaskbar" Value="False"/>        
+        <Setter Property="ShowInTaskbar" Value="False"/>
         <Setter Property="WindowChrome.WindowChrome">
             <Setter.Value>
                 <WindowChrome
@@ -414,7 +794,7 @@
             </Style>
         </Style.Resources>
     </Style>
-    
+
     <Style x:Key="HelMessageWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
@@ -559,7 +939,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="VerticalAlignment" Value="Stretch"/>
     </Style>
-    
+
     <Style x:Key="ButtonDialog" TargetType="Button">
         <Setter Property="MinWidth" Value="70"/>
         <Setter Property="Height" Value="25"/>
