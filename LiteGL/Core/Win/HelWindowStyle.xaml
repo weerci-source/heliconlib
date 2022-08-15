@@ -158,6 +158,7 @@
                                                 Grid.Column="1" 
                                                 Orientation="Horizontal">
                                                 <Menu 
+                                                    x:Name="mainMenu"
                                                     VerticalAlignment="Center" 
                                                     Margin="10 0" 
                                                     WindowChrome.IsHitTestVisibleInChrome="True">

@@ -1249,5 +1249,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string main_menu_help_about { get; set; } = "О программе";
 
+        /// <summary>
+        /// From file, Из файла
+        /// </summary>
+        public static string main_status_bar_from_file { get; set; } = "Из файла";
+
     }
 }
