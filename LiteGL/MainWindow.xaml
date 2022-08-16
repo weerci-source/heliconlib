@@ -12,6 +12,7 @@
         xmlns:cnv="clr-namespace:LiteGL.Converters"
         xmlns:mdi="clr-namespace:LiteGL.mdi" 
         xmlns:stl="clr-namespace:LIteGL.Core.Win"
+        xmlns:ord="clr-namespace:LIteGL.Core.Ordinary"
         xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
         Help="main_form_id.html"            
@@ -19,14 +20,15 @@
         Style="{DynamicResource HelMainWindowStyle}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
-        Title="{Binding Caption}" Height="680" Width="940" WindowStartupLocation="CenterScreen">
+        Title="{x:Static ord:Routine.AppName}" 
+        Height="680" Width="940" WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Command="{Binding NewProjectCommand}" Key="N" Modifiers="Control"/>
         <KeyBinding Command="{Binding LoadProjectCommand}" Key="O" Modifiers="Control"/>
         <KeyBinding Command="{Binding SaveProjectCommand}" Key="S" Modifiers="Control"/>
         <KeyBinding Command="{Binding CloseMainWindowCommand}" Key="F4" Modifiers="Alt"/>
         <KeyBinding Command="{Binding ShowSettingsWindowCommand}" Key="I" Modifiers="Ctrl"/>
-        <KeyBinding Command="{Binding OpenCognationCommand}" Key="R" Modifiers="Ctrl"/>
+        <KeyBinding Command="{Binding OpenCognationVMCommand}" Key="R" Modifiers="Ctrl"/>
         <KeyBinding Command="{Binding OpenBlendCommand}" Key="B" Modifiers="Ctrl"/>
         <KeyBinding Command="{Binding OpenGeneTableCommand}" Key="G" Modifiers="Ctrl"/>
         <KeyBinding Command="{Binding OpenCompareCommand}" Key="F" Modifiers="Ctrl"/>

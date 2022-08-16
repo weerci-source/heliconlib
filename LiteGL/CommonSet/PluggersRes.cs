@@ -1269,5 +1269,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_plugg_settings_not_found { get; set; } = "Не подключена подсистема расчета установки настроек. ";
 
+        /// <summary>
+        /// The subsystem for creating and editing locuses not connected., Не подключена подсистема создания и редактирования локусов. 
+        /// </summary>
+        public static string error_plugg_locus_not_found { get; set; } = "Не подключена подсистема создания и редактирования локусов. ";
+
     }
 }

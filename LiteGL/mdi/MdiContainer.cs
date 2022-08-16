@@ -170,7 +170,8 @@ namespace LiteGL.mdi
             {
                 Content = _windowCanvas = new Canvas(),
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                
             };
             gr.Children.Add(sv);
             Grid.SetRow(sv, 1);

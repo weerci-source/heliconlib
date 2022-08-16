@@ -7,6 +7,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:cmn="clr-namespace:LiteGL.CommonSet"
     xmlns:local1="clr-namespace:LiteGL.Frames"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:CompareVM}"
     Help="compare_id.html"
     mc:Ignorable="d"
     Title="{Binding Caption}" 
@@ -25,6 +26,9 @@
         </Style>
     </Window.Resources>
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden">
+        <ScrollViewer.Resources>
+            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+        </ScrollViewer.Resources>
         <Grid x:Name="CompareViewGrid">
             <Grid.RowDefinitions>
                 <RowDefinition Height="30"/>

@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ext="clr-namespace:LIteGL.Core.Extensions"
     xmlns:res="clr-namespace:LIteGL.Core.Ordinary"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:cs="clr-namespace:LiteGL.CommonSet">
 
     <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="White" />
@@ -298,7 +299,7 @@
                                                         <MenuItem 
                                                             Header="{x:Static cs:PluggersRes.main_menu_help_look}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
-                                                            Command="{Binding HelpCommand}" 
+                                                            
                                                             CommandParameter="about">
                                                             <MenuItem.Icon>
                                                                 <Image Source="../../img/HelpPng.png"/>
@@ -982,7 +983,11 @@
                        Stretch="Fill"
                        Source="/LiteGL;component/img/exclamation.png" 
                        />
-                <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                    <ScrollViewer.Resources>
+                        <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+                    </ScrollViewer.Resources>
+                </ScrollViewer>
             </DockPanel>
         </Border>
         <ControlTemplate.Triggers>

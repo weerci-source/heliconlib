@@ -5,6 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
         mc:Ignorable="d"
         xmlns:dlgs="clr-namespace:LiteGL.ViewModels" d:DataContext="{d:DesignInstance Type=dlgs:SettingsVM}"
         dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
@@ -36,6 +37,9 @@
         <TabControl x:Name="tcSettings" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="1,0,-1,0" TextInput="TabControl_TextInput" SelectedIndex="{Binding CurrIndex, UpdateSourceTrigger=PropertyChanged}" >
             <TabItem Name="pwInterface" Header="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_Interface}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden">
+                    <ScrollViewer.Resources>
+                        <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+                    </ScrollViewer.Resources>
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition />
@@ -207,6 +211,9 @@
             <TabItem Name="pwReport" Header="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_TemplateReport}">
                 <TabItem.Content>
                     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                        <ScrollViewer.Resources>
+                            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+                        </ScrollViewer.Resources>
                         <Grid Margin="2,0,6,0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="25"/>
@@ -533,6 +540,9 @@
             </TabItem>
             <TabItem Name="pwModerator" Header="{Binding Source={x:Static cmn:Common.Res}, Path=ModeratorUser}">
                 <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                    <ScrollViewer.Resources>
+                        <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
+                    </ScrollViewer.Resources>
                     <Grid Margin="5,2">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="22"/>

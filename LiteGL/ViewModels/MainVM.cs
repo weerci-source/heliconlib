@@ -104,8 +104,6 @@ namespace LiteGL.ViewModels
 
         #region Command
 
-        #region Menu
-
         /// <summary>
         /// Unload profiles to excel cards
         /// </summary>
@@ -245,6 +243,20 @@ namespace LiteGL.ViewModels
 
             }, obj => ProjectNotEmpty));
 
+        private AllwaysExecCommand<object> _OpenLocusViewCommand;
+        public AllwaysExecCommand<object> OpenLocusViewCommand => _OpenLocusViewCommand ?? (_OpenLocusViewCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == "LocusMenu");
+                if (v == null)
+                {
+                    core.Common.UserMessage.Send(PluggersRes.error_plugg_locus_not_found, MessageBoxImage.Information);
+                    return;
+                }
+
+                v.Command.Execute(null);
+            }));
+
         /// <summary>
         /// Открывается форма таблицы генотипов
         /// </summary>
@@ -330,8 +342,6 @@ namespace LiteGL.ViewModels
                 CreateDialog(new AboutVM() { OnCancel = (o) => CloseDialog() });
             }));
 
-        #endregion
-
         /// <summary>
         /// Открывается окно mdi с локусами выбранного профиля эксперта/контроля
         /// </summary>
@@ -372,6 +382,58 @@ namespace LiteGL.ViewModels
 
             },
             obj => _CurrentProjectProfile != null));
+
+
+        /// <summary>
+        /// Команда загрузки проекта из файла
+        /// </summary>
+        private AllwaysExecCommand<object> loadProjectCommand;
+        public AllwaysExecCommand<object> LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                Dialog = new OpenFileDialogVM
+                {
+                    Title = Common.Res.OpenGenotypeFile_Title,
+                    Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
+                    Multiselect = false,
+                    DialogType = DialogType.Modal,
+                };
+                if (Dialog is OpenFileDialogVM ofd && ofd.Result == true)
+                {
+                    NewProjectCommand.Execute(null);
+                    Project.LoadFromFile(ofd.FileName);
+                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {ofd.FileName}\"";
+
+                    ProjectProfileView.Refresh();
+                }
+            }, this));
+
+        /// <summary>
+        /// Команда сохранения проекта
+        /// </summary>
+        private ActionCommand<object> saveProjectCommand;
+        public ActionCommand<object> SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(this,
+            obj =>
+            {
+                saveProjectCommand.Tag = true;
+
+                Dialog = new SaveFileDialogVM
+                {
+                    Title = Common.Res.OpenGenotypeFile_Title,
+                    Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
+                    Multiselect = false
+                };
+
+                if (Dialog is SaveFileDialogVM sfd && sfd.Result == true)
+                {
+                    Project.SaveToFile(sfd.FileName);
+                    saveProjectCommand.Tag = false;
+                    Caption = $"{Common.Res.MainWindow_Title} 'Проект: {sfd.FileName}'";
+                    core.Common.UserMessage.Send(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
+                }
+
+            },
+            obj => Project.Count > 0 && Project.IsChanged));
 
         #region Add, edit, delete profile from file
 
@@ -607,81 +669,14 @@ namespace LiteGL.ViewModels
 
         #endregion
 
-        /// <summary>
-        /// Команда загрузки проекта из файла
-        /// </summary>
-        private AllwaysExecCommand<object> loadProjectCommand;
-        public AllwaysExecCommand<object> LoadProjectCommand => loadProjectCommand ?? (loadProjectCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                Dialog = new OpenFileDialogVM
-                {
-                    Title = Common.Res.OpenGenotypeFile_Title,
-                    Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
-                    Multiselect = false,
-                    DialogType = DialogType.Modal,
-                };
-                if (Dialog is OpenFileDialogVM ofd && ofd.Result == true)
-                {
-                    NewProjectCommand.Execute(null);
-                    Project.LoadFromFile(ofd.FileName);
-                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {ofd.FileName}\"";
-
-                    ProjectProfileView.Refresh();
-                }
-            }, this));
-
-        /// <summary>
-        /// Команда сохранения проекта
-        /// </summary>
-        private ActionCommand<object> saveProjectCommand;
-        public ActionCommand<object> SaveProjectCommand => saveProjectCommand ?? (saveProjectCommand = new ActionCommand<object>(this,
-            obj =>
-            {
-                saveProjectCommand.Tag = true;
-
-                Dialog = new SaveFileDialogVM
-                {
-                    Title = Common.Res.OpenGenotypeFile_Title,
-                    Filter = "Project files (*.mgc)|*.mgc|All files (*.*)|*.*",
-                    Multiselect = false
-                };
-
-                if (Dialog is SaveFileDialogVM sfd && sfd.Result == true)
-                {
-                    Project.SaveToFile(sfd.FileName);
-                    saveProjectCommand.Tag = false;
-                    Caption = $"{Common.Res.MainWindow_Title} 'Проект: {sfd.FileName}'";
-                    core.Common.UserMessage.Send(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
-                }
-
-            },
-            obj => Project.Count > 0 && Project.IsChanged));
-
-
-        private AllwaysExecCommand<object> helpCommand;
-        public AllwaysExecCommand<object> HelpCommand =>
-            helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                if (obj is string o && o == "about")
-                    System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.HelpAbout);
-                else
-                    System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Main);
-            }));
-
-
         #endregion
 
-        #region Helper
         public bool CancelCloseProject()
         {
             if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged) == ConfirmResult.Yes)
                 SaveProjectCommand.Execute(null);
             return false;
         }
-
-        #endregion
 
         #region Observer
 

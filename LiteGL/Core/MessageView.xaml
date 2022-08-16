@@ -32,7 +32,7 @@
             <ScrollViewer
                 VerticalScrollBarVisibility="Auto">
                 <ScrollViewer.Resources>
-                    <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">8</sys:Double>
+                    <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
                 </ScrollViewer.Resources>
                 <ItemsControl 
                     ItemsSource="{Binding Source={x:Static res:UserMessage.Get}, Path=Msgs}">
