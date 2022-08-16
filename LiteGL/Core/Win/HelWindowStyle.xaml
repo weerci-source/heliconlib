@@ -162,8 +162,7 @@
                                                     VerticalAlignment="Center" 
                                                     Margin="10 0" 
                                                     WindowChrome.IsHitTestVisibleInChrome="True">
-                                                    <MenuItem 
-                                                        x:Name="miNewProject"
+                                                    <MenuItem
                                                         Style="{StaticResource HelWindowMenuItemStyle}"
                                                         Header="{x:Static cs:PluggersRes.main_menu_file}">
                                                         <MenuItem 

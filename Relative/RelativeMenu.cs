@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows.Input;
 
 namespace Relative
 {
@@ -39,14 +40,14 @@ namespace Relative
                     Header = Common.Res.MainWindow_Cognation,
                     Name = "miOpenCognation",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/CognationPng.png")) },
-                    Command = _Command
+                    Command = Command
                 });
 
                 return _Menu;
             }
         }
 
-        private ActionCommand<object> _Command =>  new ActionCommand<object>(Common.Routing.GetMainVM(), 
+        public ICommand Command =>  new ActionCommand<object>(Common.Routing.GetMainVM(), 
             obj =>
             {
                 BaseControl uc = new RelativeView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().RelativePlugs);
@@ -70,7 +71,7 @@ namespace Relative
                 {
                     Name = "btnCognation",
                     ToolTip = Common.Res.MainWindow_Cognation,
-                    Command = _Command,
+                    Command = Command,
                     Content = image,
                     Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };

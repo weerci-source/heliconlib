@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows.Input;
 
 namespace Blend
 {
@@ -38,17 +39,18 @@ namespace Blend
 
                 (_Menu.Items[i] as MenuItem).Items.Add(new MenuItem
                 {
+                    
                     Header = Common.Res.MainWindow_Mix,
                     Name = "miOpenBlend",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/MixPng.png")) }, 
-                    Command = _Command,
+                    Command = Command,
                 });
 
                 return _Menu;
             }
         }
 
-        private ActionCommand<object> _Command => new ActionCommand<object>(Common.Routing.GetMainVM(),
+        public ICommand Command => new ActionCommand<object>(Common.Routing.GetMainVM(),
             obj =>
             {
                 BaseControl uc = new BlendView(Common.Routing.GetMainVM().LoadedProjects, Common.Routing.GetMainVM().BlendPluggs);
@@ -71,7 +73,7 @@ namespace Blend
                 {
                     Name = "btnBlend",
                     ToolTip = Common.Res.MainWindow_Mix,
-                    Command = _Command,
+                    Command = Command,
                     Content = image,
                     Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };

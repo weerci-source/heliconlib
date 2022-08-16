@@ -1,14 +1,21 @@
 ﻿<win:BaseWindow
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:win="clr-namespace:LIteGL.Core.Win"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
-        xmlns:local1="clr-namespace:LiteGL.Frames"
-        xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
-        xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d" x:Class="LiteGL.View.ProfileView"
-        dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
-        Title="{Binding Title}" Height="520" Width="700" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:win="clr-namespace:LIteGL.Core.Win"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+    xmlns:local1="clr-namespace:LiteGL.Frames"
+    xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    d:DataContext="{d:DesignInstance Type=dlgs:ProfileVM}"
+    mc:Ignorable="d" x:Class="LiteGL.View.ProfileView"
+    dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
+    WindowStyle="None"
+    Help="work_with_base.html"
+    Style="{DynamicResource HelWindowStyle}"
+    Title="{Binding Title}" Height="520" Width="700" 
+    >
     <Window.Resources>
         <CollectionViewSource x:Key="SortedLocus" IsLiveSortingRequested="True" Source="{Binding SelectedItem.Locuses, ElementName=lvProfiles}">
             <CollectionViewSource.SortDescriptions>
@@ -23,7 +30,7 @@
             <EventSetter Event="Control.MouseDoubleClick" Handler="HandleDoubleClick" />
         </Style>
     </Window.Resources>
-    <Grid d:IsLocked="True">
+    <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="190"/>
             <ColumnDefinition Width="Auto"/>
@@ -34,45 +41,57 @@
             <RowDefinition/>
             <RowDefinition Height="25"/>
         </Grid.RowDefinitions>
-        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}" d:IsLocked="True"/>
-        <ToolBar Grid.ColumnSpan="4" Style="{DynamicResource ToolBarStyleResearch}" d:IsLocked="True">
-            <ToolBar.Resources>
-                <Style TargetType="{x:Type ToolBarPanel}">
-                    <Setter Property="Orientation" Value="Vertical"/>
-                </Style>
-            </ToolBar.Resources>
-            <DockPanel Height="22" d:IsLocked="True">
-                <DockPanel.Resources>
-                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                </DockPanel.Resources>
-                <Button ToolTip="{Binding ProfileWindow_LoadProfile, Source={x:Static cmn:Common.Res}}" Command="{Binding LoadProfileCommand}" d:IsLocked="True" >
-                    <Image Source="/LiteGL;component/img/Down.png" d:IsLocked="True" />
-                </Button>
-                <Button ToolTip="{Binding ProfileWindow_AddProfile, Source={x:Static cmn:Common.Res}}" Command="{Binding AddProfileCommand}" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/Add.png" d:IsLocked="True" />
-                </Button>
-                <Button Command="{Binding EditProfileCommand}" ToolTip="{Binding ProfileWindow_EditProfile, Source={x:Static cmn:Common.Res}}" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/Edit.png" d:IsLocked="True"/>
-                </Button>
-                <Button Tag="deleteProfile" ToolTip="{Binding ProfileWindow_DeleteProfile, Source={x:Static cmn:Common.Res}}"
-                    Click="Delete_Click" IsEnabled="{Binding IsSelectedProfile}" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/Delete.png" d:IsLocked="True"/>
-                </Button>
-                <Separator Style="{StaticResource groupProjectVisible}" d:IsLocked="True"/>
-                <Button Command="{Binding ImportCommand}" ToolTip="{Binding ProfileWindow_ImportExpert, Source={x:Static cmn:Common.Res}}" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/DownFile_32x.png" d:IsLocked="True"/>
-                </Button>
-                <Button Command="{Binding ExportCommand}" ToolTip="{Binding ProfileWindow_ExportExpert, Source={x:Static cmn:Common.Res}}" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/UpFile_32x.png" d:IsLocked="True"/>
-                </Button>
-                <Button Command="{Binding HelpCommand}" ToolTip="{Binding MainWindow_Help, Source={x:Static cmn:Common.Res}}" HorizontalAlignment="Right" Margin="0,0,-10,0" d:IsLocked="True">
-                    <Image Source="/LiteGL;component/img/HelpPng.png" d:IsLocked="True"/>
-                </Button>
-            </DockPanel>
-        </ToolBar>
+        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
+        <DockPanel 
+            Margin="4 0"
+            Style="{StaticResource DockPanelHel}">
+            <Button 
+                ToolTip="{Binding ProfileWindow_LoadProfile, 
+                Source={x:Static cmn:Common.Res}}" 
+                Command="{Binding LoadProfileCommand}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;component/img/Down.png" />
+            </Button>
+            <Button 
+                ToolTip="{Binding ProfileWindow_AddProfile, 
+                Source={x:Static cmn:Common.Res}}" 
+                Command="{Binding AddProfileCommand}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;component/img/Add.png" />
+            </Button>
+            <Button 
+                Command="{Binding EditProfileCommand}" 
+                ToolTip="{Binding ProfileWindow_EditProfile, Source={x:Static cmn:Common.Res}}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;component/img/Edit.png"/>
+            </Button>
+            <Button 
+                Tag="deleteProfile" 
+                ToolTip="{Binding ProfileWindow_DeleteProfile, Source={x:Static cmn:Common.Res}}"
+                Click="Delete_Click" IsEnabled="{Binding IsSelectedProfile}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;component/img/Delete.png"/>
+            </Button>
+            <Separator Style="{StaticResource groupProjectVisible}"/>
+            <Button 
+                Command="{Binding ImportCommand}" 
+                ToolTip="{Binding ProfileWindow_ImportExpert, Source={x:Static cmn:Common.Res}}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;component/img/DownFile_32x.png"/>
+            </Button>
+            <Button 
+                Command="{Binding ExportCommand}" 
+                ToolTip="{Binding ProfileWindow_ExportExpert, Source={x:Static cmn:Common.Res}}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
+                HorizontalAlignment="Left">
+                <Image Source="/LiteGL;component/img/UpFile_32x.png"/>
+            </Button>
+            
+        </DockPanel>
+
         <ListView x:Name="lvProfiles" Grid.Row="1" ItemsSource="{Binding ViewProfiles}" 
                   Margin="3,2,0,3" IsSynchronizedWithCurrentItem="True"  KeyUp="lvProfiles_KeyUp"
-                  ItemContainerStyle="{StaticResource ProfileDoubleEvent}" d:IsLocked="True" >
+                  ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="{Binding ProfileWindow_Profiles, Source={x:Static cmn:Common.Res}}" DisplayMemberBinding="{Binding Name}" Width="150"/>
@@ -106,7 +125,7 @@
             </ListView.ContextMenu>
         </ListView>
         <ListView x:Name="lvLocuses" Grid.Column="2" Grid.Row="1" Margin="0,2,3,3" SelectionMode="Single"
-                  ItemsSource="{Binding Source={StaticResource SortedLocus}}" ItemContainerStyle="{StaticResource LocusColor}" d:IsLocked="True" >
+                  ItemsSource="{Binding Source={StaticResource SortedLocus}}" ItemContainerStyle="{StaticResource LocusColor}" >
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="{Binding MainWindow_Locuses, Source={x:Static cmn:Common.Res}}" Width="120">
@@ -126,17 +145,17 @@
                 </GridView>
             </ListView.View>
         </ListView>
-        <StackPanel Grid.Row="2" Grid.ColumnSpan="4" HorizontalAlignment="Stretch" Orientation="Horizontal" d:IsLocked="True">
-            <Ellipse Height="13" Width="13" Fill="{Binding PFromFile, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0" d:IsLocked="True"/>
-            <TextBlock Text="{Binding ColorLegend_FromFile, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center" d:IsLocked="True"/>
-            <Ellipse Height="13" Width="13" Fill="{Binding PCreated, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0" d:IsLocked="True"/>
-            <TextBlock Text="{Binding ColorLegend_Profiles, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center" d:IsLocked="True"/>
-            <Ellipse Height="13" Width="13" Fill="{Binding PExpert, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0" d:IsLocked="True"/>
-            <TextBlock Text="{Binding ColorLegend_Experts, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center" d:IsLocked="True"/>
-            <Ellipse Height="13" Width="13" Fill="{Binding PControl, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0" d:IsLocked="True"/>
-            <TextBlock Text="{Binding ColorLegend_Controls, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center" d:IsLocked="True"/>
-            <Ellipse Height="13" Width="13" Fill="{Binding PWrongLocusAllele, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0" d:IsLocked="True"/>
-            <TextBlock Text="{Binding ColorLegend_WrongLocusAllele, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center" d:IsLocked="True"/>
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="4" HorizontalAlignment="Stretch" Orientation="Horizontal">
+            <Ellipse Height="13" Width="13" Fill="{Binding PFromFile, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+            <TextBlock Text="{Binding ColorLegend_FromFile, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center"/>
+            <Ellipse Height="13" Width="13" Fill="{Binding PCreated, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+            <TextBlock Text="{Binding ColorLegend_Profiles, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center"/>
+            <Ellipse Height="13" Width="13" Fill="{Binding PExpert, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+            <TextBlock Text="{Binding ColorLegend_Experts, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center"/>
+            <Ellipse Height="13" Width="13" Fill="{Binding PControl, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+            <TextBlock Text="{Binding ColorLegend_Controls, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center"/>
+            <Ellipse Height="13" Width="13" Fill="{Binding PWrongLocusAllele, Source={x:Static cmn:Common.Settings}}" VerticalAlignment="Center" Margin="10,0,3,0"/>
+            <TextBlock Text="{Binding ColorLegend_WrongLocusAllele, Source={x:Static cmn:Common.Res}}" VerticalAlignment="Center"/>
         </StackPanel>
     </Grid>
 </win:BaseWindow>

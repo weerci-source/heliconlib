@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace LiteGL.CommonSet
 {
@@ -34,6 +35,11 @@ namespace LiteGL.CommonSet
         /// Желательное расположение пункта меню и кнопки доступа в итоговом списке действий
         /// </summary>
         int Ord { get; }
+
+        /// <summary>
+        /// Комманда связанная с меню
+        /// </summary>
+        ICommand Command { get; }
 
         /// <summary>
         /// Интерфейс для вызова метода реализованого в плагине

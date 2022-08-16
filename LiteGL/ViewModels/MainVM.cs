@@ -20,6 +20,7 @@ using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
 using core = LIteGL.Core;
 using LIteGL.Core.Ordinary;
+using ctrl = System.Windows.Controls;
 
 namespace LiteGL.ViewModels
 {
@@ -88,7 +89,14 @@ namespace LiteGL.ViewModels
         /// </summary>
         public IEnumerable<Profile> LoadedProjects => ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>());
 
+        /// <summary>
+        /// Список загруженных методов вычисления родства
+        /// </summary>
         public ObservableCollection<IComputeMethod> RelativePlugs { get; set; } = new ObservableCollection<IComputeMethod>();
+
+        /// <summary>
+        /// Список загруженных методов вычисления смесей
+        /// </summary>
         public ObservableCollection<IComputeMethod> BlendPluggs { get; set; } = new ObservableCollection<IComputeMethod>();
         public int IsReseacheable => RelativePlugs.Count + BlendPluggs.Count;
 
@@ -209,34 +217,32 @@ namespace LiteGL.ViewModels
             _OpenBlendCommand ?? (_OpenBlendCommand = new ActionCommand<object>(this,
             obj =>
             {
-                CreateDialog(new BlendVME(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
+                IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == "BlendMenu");
+                if (v == null)
                 {
-                    Caption = Common.Res.MainWindow_Mix,
+                    core.Common.UserMessage.Send(PluggersRes.error_plugg_mixed_not_found, MessageBoxImage.Information);
+                    return;
+                }
 
-                    OnCancel = (sender) =>
-                    {
-                        CloseDialog();
-                    }
-                });
+                v.Command.Execute(null);
             }, obj => ProjectNotEmpty));
 
         /// <summary>
         /// Открывается форма исследования родства
         /// </summary>
         private ActionCommand<object> _OpenCognationVMCommand;
-        public ActionCommand<object> OpenCognationVMCommand =>
-            _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> OpenCognationVMCommand => _OpenCognationVMCommand ?? (_OpenCognationVMCommand = new ActionCommand<object>(this,
             obj =>
             {
-                CreateDialog(new CognationVM(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>()))
-                {
-                    Caption = Common.Res.CognationWindow_Title,
+                IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == "RelativeMenu");
+                if (v == null)
+                { 
+                    core.Common.UserMessage.Send(PluggersRes.error_plugg_relative_not_found, MessageBoxImage.Information);
+                    return;
+                }
 
-                    OnCancel = (sender) =>
-                    {
-                        CloseDialog();
-                    }
-                });
+                v.Command.Execute(null);              
+
             }, obj => ProjectNotEmpty));
 
         /// <summary>
@@ -278,16 +284,17 @@ namespace LiteGL.ViewModels
         /// Команда открывает форму настроек программы
         /// </summary>
         private AllwaysExecCommand<object> _ShowSettingsWindowCommand;
-        public AllwaysExecCommand<object> ShowSettingsWindowCommand =>
-            _ShowSettingsWindowCommand ?? (_ShowSettingsWindowCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> ShowSettingsWindowCommand => _ShowSettingsWindowCommand ?? (_ShowSettingsWindowCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                SettingsVM svm = new SettingsVM();
+                IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == "SettingsMenu");
+                if (v == null)
+                {
+                    core.Common.UserMessage.Send(PluggersRes.error_plugg_settings_not_found, MessageBoxImage.Information);
+                    return;
+                }
 
-                //Устанавливаем цвета из MegaCSetting
-                svm.CancelColorCommand.Execute(null);
-
-                CreateDialog(svm);
+                v.Command.Execute(null);
             }));
 
         /// <summary>

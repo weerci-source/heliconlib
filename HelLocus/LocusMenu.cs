@@ -10,6 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using System.Windows;
 using System.Resources;
+using System.Windows.Input;
 
 namespace HelLocus
 {
@@ -18,7 +19,7 @@ namespace HelLocus
     {
         public string Name { get; } = "miAdmin";
 
-        public static AllwaysExecCommand<object> RunPlugin = new AllwaysExecCommand<object>(obj =>
+        public ICommand Command => new AllwaysExecCommand<object>(obj =>
         {
             BaseControl uc = new HelLocuses();
             LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
@@ -44,7 +45,7 @@ namespace HelLocus
                     Header = Common.Res.MainWindow_Locuses,
                     Name = "miOpenLocuses",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/LocusesPng.png")) },
-                    Command = RunPlugin
+                    Command = Command
                 });
 
                 return _Menu;
@@ -66,7 +67,7 @@ namespace HelLocus
                 {
                     Name = "btnLocus",
                     ToolTip = Common.Res.MainWindow_Locuses,
-                    Command = RunPlugin,
+                    Command = Command,
                     Content = image,
                     Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };
@@ -101,13 +102,13 @@ namespace HelLocus
 
         public override object GetObject(object obj)
         {
-            if (obj is Tuple<string, string> t && t.Item1 == "show_plugin")
-            {
-                _AsyncCompute.Tick += (sender, e) => { LocusMenu.RunPlugin.Execute(null); _AsyncCompute.Stop(); };
-                _AsyncCompute.Start();
-                return null;
-            }
-            return 0;
+            //if (obj is Tuple<string, string> t && t.Item1 == "show_plugin")
+            //{
+            //    _AsyncCompute.Tick += (sender, e) => { LocusMenu.Command.Execute(null); _AsyncCompute.Stop(); };
+            //    _AsyncCompute.Start();
+            //    return null;
+            //}
+           return 0;
         }
     }
 }

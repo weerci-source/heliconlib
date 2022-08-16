@@ -7,6 +7,7 @@ using System.ComponentModel.Composition;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using System.Windows;
+using System.Windows.Input;
 
 namespace Settings
 {
@@ -35,16 +36,13 @@ namespace Settings
                     Header = Common.Res.MainWindow_Settings,
                     Name = "miSettings",
                     Icon = new Image { Source = new BitmapImage(new Uri("pack://application:,,,/LiteGL;component/img/SettingsPng.png")) },
-                    Command = new AllwaysExecCommand<object>(obj =>
-                    {
-                        BaseControl uc = new Settings();
-                        LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
-                    })
-                });
+                    Command = Command
+                }); ;
 
                 return _Menu;
             }
         }
+
         private Button _Button;
         public Button Button
         {
@@ -60,11 +58,7 @@ namespace Settings
                 {
                     Name = "btnSettings",
                     ToolTip = Common.Res.MainWindow_Settings,
-                    Command = new AllwaysExecCommand<object>(obj =>
-                    {
-                        BaseControl uc = new Settings();
-                        LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
-                    }),
+                    Command = Command,
                     Content = image,
                     Style = Application.Current.TryFindResource(ToolBar.ButtonStyleKey) as Style
                 };
@@ -74,7 +68,13 @@ namespace Settings
         }
         public int Ord => 30;
 
-        public PlugCallback PlugCallback { get; } = new SettingsPlugCallback();
+         public PlugCallback PlugCallback { get; } = new SettingsPlugCallback();
+
+        public ICommand Command => new AllwaysExecCommand<object>(obj =>
+        {
+            BaseControl uc = new Settings();
+            LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
+        });
     }
 
     public class SettingsPlugCallback : PlugCallback

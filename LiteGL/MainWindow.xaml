@@ -127,13 +127,15 @@
                 Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
             <Button 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                x:Name="btnCognation">
-                <d:Image Source="img/CognationPng.png" />
+                Command="{Binding OpenCognationVMCommand}" 
+                ToolTip="{x:Static cmn:PluggersRes.main_menu_counting_kinship}">
+                <Image Source="img/CognationPng.png" />
             </Button>
             <Button 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                    x:Name="btnBlend" >
-                <d:Image Source="img/MixPng.png" />
+                Command="{Binding OpenBlendCommand}" 
+                ToolTip="{x:Static cmn:PluggersRes.main_menu_counting_mixture}">
+                <Image Source="img/MixPng.png" />
             </Button>
             <Separator x:Name="spResearch" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
             <Button 
@@ -168,11 +170,11 @@
                 <Image Source="img/exportToFile.png" />
             </Button>
             <Button 
-                    x:Name="btnExportToCard" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" 
-                    Command="{Binding ExportToExcelCommand}"
+                x:Name="btnExportToCard" 
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" 
+                Command="{Binding ExportToExcelCommand}"
                 HorizontalAlignment="Left"
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="img/ExportToExcel.png" />
             </Button>
         </DockPanel>
@@ -337,7 +339,7 @@
                 <Image Width="16" Margin="15 0 5 0 "  Source="img/Danger_16x.png"/>
                 <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_MatchingProfile}" />
             </DockPanel>
- 
+
         </DockPanel>
     </Grid>
 </win:BaseWindow>

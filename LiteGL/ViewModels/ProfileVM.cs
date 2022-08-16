@@ -152,18 +152,17 @@ namespace LiteGL.ViewModels
         /// Загрузка профилией из файла
         /// </summary>
         private AllwaysExecCommand<object> _LoadProfileCommand;
-        public AllwaysExecCommand<object> LoadProfileCommand => 
-            _LoadProfileCommand ?? (_LoadProfileCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> LoadProfileCommand => _LoadProfileCommand ?? (_LoadProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = Common.Routing.GetFilterForFiles(FileStruct.GetFileExt()),
                     Multiselect = false
                 };
 
-                if (dlg.Show(Dialog))
+                if (Dialog is OpenFileDialogVM dlg && dlg.Result == true)
                 {
                     CreateDialog(new ProfileFromFileVM(dlg.FileName)
                     {
@@ -321,16 +320,7 @@ namespace LiteGL.ViewModels
                 
             }));
 
-        /// <summary>
-        /// Получение справки о форме экспертов/контролей
-        /// </summary>
-        private AllwaysExecCommand<object> helpCommand;
-        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.WorkWithBase);
-            }));
-
+        
         #endregion
 
         #region Observer
