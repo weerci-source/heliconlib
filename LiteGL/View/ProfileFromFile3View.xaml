@@ -6,7 +6,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:cmn="clr-namespace:LiteGL.CommonSet"
-    xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase" 
+    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+    d:DataContext="{d:DesignInstance Type=viewmodels:ProfileFromFile3VM}"
     mc:Ignorable="d"
     Help="Select_profile_id3m.html"
     Title="{Binding Caption}" 
@@ -58,72 +60,85 @@
                 Grid.Row="1"
                 Style="{StaticResource DockPanelHel}"
                 Margin="2 0">
+                <DockPanel.Resources>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                </DockPanel.Resources>
                 <Button 
                     Command="{Binding SelectAllCommand}" 
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                     CommandParameter="IKL" 
                     ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
                     <Image Source="/LiteGL;component/img/Chec16.png"/>
                 </Button>
                 <Button 
                     Command="{Binding DeSelectAllCommand}" CommandParameter="IKL" 
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                     ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
                     <Image Source="/LiteGL;component/img/UnCheck16.png"/>
                 </Button>
                 <Button 
                     Command="{Binding RevertCommand}" CommandParameter="IKL" 
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                     ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}" 
                     HorizontalAlignment="Left">
                     <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform" />
                 </Button>
             </DockPanel>
-            <ToolBar Grid.Row="1" Grid.Column="1" Style="{DynamicResource ToolBarStyleResearch}" >
-                <ToolBar.Resources>
-                    <Style TargetType="{x:Type ToolBarPanel}">
-                        <Setter Property="Orientation" Value="Vertical"/>
-                    </Style>
-                </ToolBar.Resources>
-                <DockPanel Height="22">
-                    <DockPanel.Resources>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                    </DockPanel.Resources>
-                    <Button Command="{Binding SelectAllCommand}" CommandParameter="IK2" ToolTip="Выбрать все" >
-                        <Image Source="/LiteGL;component/img/Chec16.png"/>
-                    </Button>
-                    <Button Command="{Binding DeSelectAllCommand}" CommandParameter="IK2" ToolTip="Очистить все">
-                        <Image Source="/LiteGL;component/img/UnCheck16.png"/>
-                    </Button>
-                    <Button Command="{Binding RevertCommand}" CommandParameter="IK2" ToolTip="Инвертировать выбор" HorizontalAlignment="Left">
-                        <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
-                    </Button>
-                </DockPanel>
-            </ToolBar>
-            <ToolBar Grid.Row="1" Grid.Column="2" Style="{DynamicResource ToolBarStyleResearch}" >
-                <ToolBar.Resources>
-                    <Style TargetType="{x:Type ToolBarPanel}">
-                        <Setter Property="Orientation" Value="Vertical"/>
-                    </Style>
-                </ToolBar.Resources>
-                <DockPanel Height="22">
-                    <DockPanel.Resources>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                    </DockPanel.Resources>
-                    <Button Command="{Binding SelectAllCommand}" CommandParameter="DNA" ToolTip="Выбрать все" >
-                        <Image Source="/LiteGL;component/img/Chec16.png"/>
-                    </Button>
-                    <Button Command="{Binding DeSelectAllCommand}" CommandParameter="DNA" ToolTip="Очистить все">
-                        <Image Source="/LiteGL;component/img/UnCheck16.png"/>
-                    </Button>
-                    <Button Command="{Binding RevertCommand}" CommandParameter="DNA" ToolTip="Инвертировать выбор">
-                        <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
-                    </Button>
-                    <Button HorizontalAlignment="Right" Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}" Margin="0,0,-10,0">
-                        <Image Source="/LiteGL;component/img/HelpPng.png" />
-                    </Button>
-                </DockPanel>
-            </ToolBar>
+            <DockPanel 
+                    Grid.Row="1" 
+                    Grid.Column="1" 
+                    Style="{StaticResource DockPanelHel}"
+                    Margin="2 0">
+                <DockPanel.Resources>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                </DockPanel.Resources>
+                <Button 
+                    Command="{Binding SelectAllCommand}" 
+                    CommandParameter="IK2" 
+                    ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
+                    <Image Source="/LiteGL;component/img/Chec16.png"/>
+                </Button>
+                <Button 
+                    Command="{Binding DeSelectAllCommand}" 
+                    CommandParameter="IK2" 
+                    ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
+                    <Image Source="/LiteGL;component/img/UnCheck16.png"/>
+                </Button>
+                <Button 
+                    Command="{Binding RevertCommand}" 
+                    CommandParameter="IK2" 
+                    ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}" 
+                    HorizontalAlignment="Left">
+                    <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
+                </Button>
+            </DockPanel>
+
+            <DockPanel Grid.Row="1" 
+                    Grid.Column="2" 
+                    Style="{StaticResource DockPanelHel}"
+                    Margin="2 0">
+                <DockPanel.Resources>
+                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                </DockPanel.Resources>
+                <Button 
+                    Command="{Binding SelectAllCommand}" 
+                    CommandParameter="DNA" 
+                    ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
+                    <Image Source="/LiteGL;component/img/Chec16.png"/>
+                </Button>
+                <Button 
+                    Command="{Binding DeSelectAllCommand}" 
+                    CommandParameter="DNA" 
+                    ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
+                    <Image Source="/LiteGL;component/img/UnCheck16.png"/>
+                </Button>
+                <Button 
+                    Command="{Binding RevertCommand}" 
+                    CommandParameter="DNA" 
+                    ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}"
+                    HorizontalAlignment="Left">
+                    <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
+                </Button>
+               
+            </DockPanel>
+
             <ListBox x:Name="lbProfileIKL" Grid.Row="2" ItemsSource="{Binding ProfilesIKL}" Margin="4" HorizontalContentAlignment="Stretch" BorderThickness="0" >
                 <ListBox.ItemTemplate>
                     <DataTemplate>

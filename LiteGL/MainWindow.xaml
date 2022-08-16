@@ -20,7 +20,8 @@
         Style="{DynamicResource HelMainWindowStyle}"
         mc:Ignorable="d"
         TextOptions.TextFormattingMode="Display"
-        Title="{x:Static ord:Routine.AppName}" 
+        Title="{Binding Caption, Converter={x:Static cnv:Converters.MainTitleToProjectName}}" 
+        Caption="{Binding Caption}"
         Height="680" Width="940" WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Command="{Binding NewProjectCommand}" Key="N" Modifiers="Control"/>

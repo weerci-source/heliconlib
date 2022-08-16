@@ -61,13 +61,13 @@
             </Setter.Value>
         </Setter>
     </Style>
-    
+
     <Style x:Key="HelWindowMenuItemStyle" TargetType="{x:Type MenuItem}">
         <Setter Property="Padding" Value="5 4"/>
         <Setter Property="Background" Value="White"/>
         <Setter Property="BorderThickness" Value="0"/>
     </Style>
-    
+
     <Style x:Key="MySeparatorStyle" TargetType="{x:Type Separator}">
         <Setter Property="Background" Value="LightGray"/>
         <Setter Property="Margin" Value="4 0 "/>
@@ -85,7 +85,7 @@
             </Setter.Value>
         </Setter>
     </Style>
-    
+
     <Style x:Key="HelMainWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="AllowsTransparency" Value="true" />
@@ -312,14 +312,15 @@
                                                             Command="{Binding OpenAboutBoxCommand}"/>
                                                     </MenuItem>
                                                 </Menu>
-                                                <TextBlock 
-                                                    x:Name="Caption" 
-                                                    HorizontalAlignment="Left" 
-                                                    VerticalAlignment="Center" 
-                                                    Margin="14,0,0,0"
-                                                    FontFamily="Segoe UI" 
-                                                    FontSize="12" 
-                                                    Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                                <Border Margin="14 2 0 0" VerticalAlignment="Center" BorderBrush="LightGray" BorderThickness="0.5" CornerRadius="2">
+                                                    <TextBlock 
+                                                        x:Name="PART_Caption" 
+                                                        WindowChrome.IsHitTestVisibleInChrome="True"
+                                                        Padding="4 2 4 3"
+                                                        FontFamily="Segoe UI" 
+                                                        FontSize="14" 
+                                                        Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                                </Border>
                                             </StackPanel>
 
                                             <Button 
@@ -410,6 +411,9 @@
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PART_Caption" Property="ToolTip" Value="{Binding Path=Caption, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </Trigger>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter TargetName="PART_MaxButton_Path" Property="Data" Value="M0,3 H5 V8 H0 V3 M0,4 H5 M3,0 H8 V5 H7 M3,1 H8"/>
                             <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static cs:PluggersRes.win_normal}"/>

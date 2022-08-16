@@ -124,7 +124,7 @@ namespace LiteGL.ViewModels
             obj =>
             {
                 IsEnabled = ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => n.IsChecked);
-            }));
+            }, this));
 
         #endregion
     }

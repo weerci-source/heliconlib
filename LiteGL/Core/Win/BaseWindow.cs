@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Controls;
 
 namespace LIteGL.Core.Win
 {
@@ -22,6 +23,17 @@ namespace LIteGL.Core.Win
     /// </summary>
     public class BaseWindow : Window
     {
+        public static readonly DependencyProperty CaptionProperty;
+        static BaseWindow()
+        {
+            CaptionProperty = DependencyProperty.Register(
+                            "Caption",
+                            typeof(string),
+                            typeof(BaseWindow),
+                            new FrameworkPropertyMetadata( string.Empty));
+            // остальной код
+        }
+
         protected BaseWindow()
         {
             Loaded += BaseWindow_Loaded;
@@ -50,13 +62,26 @@ namespace LIteGL.Core.Win
             DialogBehavior.RemoveDialog();
         }
 
+
+        public string Caption
+        {
+            get
+            {
+                return (string)GetValue(CaptionProperty);
+            }
+            set
+            {
+                SetValue(CaptionProperty, value);
+            }
+        }
+
         #region Show message or error
 
         /// <summary>
         /// Name of current application
         /// </summary>
-        public string Caption => Path.GetFileNameWithoutExtension(Application.ResourceAssembly.Location);
-        
+        //public string Caption { get; set; } = Path.GetFileNameWithoutExtension(Application.ResourceAssembly.Location);
+
         /// <summary>
         /// Name of current message or error dialog's window
         /// </summary>

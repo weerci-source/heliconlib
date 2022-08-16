@@ -21,6 +21,8 @@ using Cursors = System.Windows.Input.Cursors;
 using core = LIteGL.Core;
 using LIteGL.Core.Ordinary;
 using ctrl = System.Windows.Controls;
+using System.IO;
+using System.Security.Cryptography;
 
 namespace LiteGL.ViewModels
 {
@@ -51,9 +53,9 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Заголовок основной формы, включает в себя название загруженного проекта
         /// </summary>
-        private string _Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\". Trial version";
+        private string _Caption = $"Trial version";
 #else
-        private string _Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
+        private string _Caption = null;
 #endif
 
         // Профили контролей и экпертов
@@ -402,7 +404,7 @@ namespace LiteGL.ViewModels
                 {
                     NewProjectCommand.Execute(null);
                     Project.LoadFromFile(ofd.FileName);
-                    Caption = $"{Common.Res.MainWindow_Title} \"Проект: {ofd.FileName}\"";
+                    Caption = $"{ofd.FileName}";
 
                     ProjectProfileView.Refresh();
                 }
@@ -428,7 +430,7 @@ namespace LiteGL.ViewModels
                 {
                     Project.SaveToFile(sfd.FileName);
                     saveProjectCommand.Tag = false;
-                    Caption = $"{Common.Res.MainWindow_Title} 'Проект: {sfd.FileName}'";
+                    Caption = $"{sfd.FileName}";
                     core.Common.UserMessage.Send(String.Format(PluggersRes.project_is_saved, sfd.FileName), MessageBoxImage.Information);
                 }
 
@@ -637,7 +639,7 @@ namespace LiteGL.ViewModels
                 _MdiContainer.Children.Clear();
 
                 // Заглавие с новым проектом
-                Caption = $"{Common.Res.MainWindow_Title} \"{Common.Res.MainWindow_NewProjectTitle}\"";
+                Caption = null;
 
                 // Сбрасываем флаг наличия изменений в проекте
                 Project.SetChange(false);

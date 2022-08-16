@@ -3,6 +3,7 @@ using LiteGL.Compute;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -44,8 +45,24 @@ namespace LiteGL.Converters
         public static ConvertMethodToTotalWidth ConvertMethodToTotalWidth { get; } = new ConvertMethodToTotalWidth();
 
         public static AccessLevelToVisibilityConverter AccessLevelToVisibilityConverter { get; } = new AccessLevelToVisibilityConverter();
+
+        public static MainTitleToProjectNameConverter MainTitleToProjectName { get; } = new MainTitleToProjectNameConverter();
     }
-    
+    public class MainTitleToProjectNameConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value == null)
+                return PluggersRes.main_menu_new_project;
+            else
+                return $"{PluggersRes.project_title}: '{Path.GetFileNameWithoutExtension(value.ToString())}'";
+
+        }
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
     public class ConvertMutantIsReadOnly : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
@@ -182,6 +199,6 @@ public class ProfileNameWithCountPersonConverter : IValueConverter
     {
         return DependencyProperty.UnsetValue;
     }
-    
+
 }
 
