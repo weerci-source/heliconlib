@@ -224,8 +224,7 @@ namespace LiteGL.ViewModels
                     default:
                         break;
                 }
-            }, cmb => getVisible(cmb)
-            ));
+            }, cmb => getVisible(cmb)));
 
         private AllwaysExecCommand<bool> invertEqual;
         public AllwaysExecCommand<bool> InvertEqual => invertEqual ?? (invertEqual = new AllwaysExecCommand<bool>(

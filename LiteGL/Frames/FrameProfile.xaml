@@ -9,7 +9,7 @@
     xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
     dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-    xmlns:local1="clr-namespace:LiteGL.Frames"
+    xmlns:local1="clr-namespace:LiteGL.Frames" xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:FrameProfileVM}"
     mc:Ignorable="d" 
     d:DesignHeight="300" d:DesignWidth="300">
     <Control.Resources>
@@ -41,38 +41,33 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <ToolBar Style="{DynamicResource ToolBarStyleResearch}">
-            <ToolBar.Resources>
-                <Style TargetType="{x:Type ToolBarPanel}">
-                    <Setter Property="Orientation" Value="Vertical"/>
-                </Style>
-            </ToolBar.Resources>
-            <DockPanel Height="24" Margin="0,1,0,1">
-                <DockPanel.Resources>
-                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                </DockPanel.Resources>
-                <Button x:Name="btnLoadProfile" Command="{Binding LoadProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Style="{StaticResource HideButton}" >
-                    <Image Source="/LiteGL;component/img/Down.png"/>
-                </Button>
-                <Button x:Name="btnEditProfile" Command="{Binding EditProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Style="{StaticResource HideButton}">
-                    <Image Source="/LiteGL;component/img/Edit.png"/>
-                </Button>
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
-                <Button x:Name="btnDirectIdent" Command="{Binding DirectIdentCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}">
-                    <Image Source="/LiteGL;component/img/Direction.png"/>
-                </Button>
-                <Button x:Name="btnDirectIdentWord" Command="{Binding DirectIdentToWordCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}">
-                    <Image Source="/LiteGL;component/img/Word_48.png"/>
-                </Button>
-                <Button x:Name="btnCopyProfile" Command="{Binding CopyProfileCommand}" CommandParameter="{Binding ElementName=btnCopyProfile}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_CopyProfile}">
-                    <Image Source="/LiteGL;component/img/Copy_16x.png"/>
-                </Button>
-                <Button HorizontalAlignment="Right" Margin="0,0,-10,0"  Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}">
-                    <Image Source="/LiteGL;component/img/Help_32x.png" />
-                </Button>
-            </DockPanel>
-        </ToolBar>
-        <ListView x:Name="lvLocuses" Grid.Row="1" Margin="3,0,3,3" 
+        <DockPanel Style="{StaticResource DockPanelHel}" Margin="2 0">
+            <DockPanel.Resources>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+            </DockPanel.Resources>
+            <Button x:Name="btnLoadProfile" Command="{Binding LoadProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Style="{StaticResource HideButton}" >
+                <Image Source="/LiteGL;component/img/Down.png"/>
+            </Button>
+            <Button x:Name="btnEditProfile" Command="{Binding EditProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Style="{StaticResource HideButton}">
+                <Image Source="/LiteGL;component/img/Edit.png"/>
+            </Button>
+            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+            <Button x:Name="btnDirectIdent" Command="{Binding DirectIdentCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}">
+                <Image Source="/LiteGL;component/img/Direction.png"/>
+            </Button>
+            <Button x:Name="btnDirectIdentWord" Command="{Binding DirectIdentToWordCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_DirectIdentification}">
+                <Image Source="/LiteGL;component/img/Word_48.png"/>
+            </Button>
+            <Button 
+                x:Name="btnCopyProfile" 
+                Command="{Binding CopyProfileCommand}" 
+                CommandParameter="{Binding ElementName=btnCopyProfile}" 
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_CopyProfile}"
+                HorizontalAlignment="Left">
+                <Image Source="/LiteGL;component/img/Copy_16x.png"/>
+            </Button>
+        </DockPanel>
+        <ListView x:Name="lvLocuses" Grid.Row="1" 
                   ItemsSource="{Binding Source={StaticResource SortedLocus}}" IsSynchronizedWithCurrentItem="True"
                   ItemContainerStyle="{StaticResource HandleDoubleClick}" >
             <ListView.Resources>

@@ -1069,9 +1069,7 @@
         <Setter Property="BorderThickness" Value="0.5"/>
         <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="CornerRadius" Value="3"/>
-        <Setter Property="Margin" Value="2"/>
     </Style>
-
 
     <!--Control colors.-->
     <Color x:Key="WindowColor">#FFE8EDF9</Color>
@@ -1158,6 +1156,7 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     </Style>
 
     <Style TargetType="ListBox">

@@ -22,41 +22,37 @@
             Grid.Row="1" 
             Style="{StaticResource BorderForWindow}" 
             Margin="3"/>
-
         <DockPanel Style="{StaticResource DockPanelHel}" Margin="2 0">
+            <DockPanel.Resources>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+            </DockPanel.Resources>
             <Button 
                 Command="{Binding CheckAllCommand}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 ToolTip="{x:Static cs:PluggersRes.gene_select_all}" >
                 <Image Source="/LiteGL;component/img/Chec16.png"/>
             </Button>
             <Button 
                 Command="{Binding UncheckAllCommand}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 ToolTip="{x:Static cs:PluggersRes.gene_clear_all}">
                 <Image Source="/LiteGL;component/img/UnCheck16.png"/>
             </Button>
             <Button 
                 Command="{Binding ReverseCommand}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 ToolTip="{x:Static cs:PluggersRes.gene_invert_selection}">
                 <Image Source="/LiteGL;component/img/SyncArrow_32.png" />
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
             <Button 
                 Command="{Binding ToExcelCommand}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 ToolTip="{Binding Source={x:Static cs:Common.Res}, Path=GeneTable_UploadToExcel}">
                 <Image Source="/LiteGL;component/img/Excel_16.png"/>
             </Button>
             <Button 
                 Command="{Binding ToWordCommand}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 HorizontalAlignment="Left"
                 ToolTip="{Binding Source={x:Static cs:Common.Res}, Path=GeneTable_UploadToWord}">
                 <Image Source="/LiteGL;component/img/Word_48.png"/>
             </Button>
-
         </DockPanel>
 
         <ListBox 

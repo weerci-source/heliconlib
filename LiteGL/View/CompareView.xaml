@@ -25,89 +25,86 @@
             </Style.Resources>
         </Style>
     </Window.Resources>
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Hidden">
-        <ScrollViewer.Resources>
-            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">5</sys:Double>
-        </ScrollViewer.Resources>
-        <Grid x:Name="CompareViewGrid">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="30"/>
-                <RowDefinition Height="100*"/>
-            </Grid.RowDefinitions>
-            <Grid Margin="3,3,3,3">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                    <ColumnDefinition/>
-                </Grid.ColumnDefinitions>
-                <CheckBox x:Name="cbInvert" Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}" VerticalAlignment="Center" IsChecked="True" />
-                <DockPanel Grid.Column="1">
-                    <Button Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbOne}" DockPanel.Dock="Right" Width="25">
-                        <StackPanel>
-                            <Image Source="/LiteGL;component/img/Delete.png" />
-                        </StackPanel>
-                    </Button>
-                    <ComboBox x:Name="cmbOne" ItemsSource="{Binding Profiles}" DisplayMemberPath="Name" Margin="0,0,1,0"
+    <Grid x:Name="CompareViewGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="100*"/>
+        </Grid.RowDefinitions>
+        <Grid Margin="3,3,3,3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <CheckBox x:Name="cbInvert" Content="{Binding Source={x:Static cmn:Common.Res}, Path=CompareWindow_Invert}" VerticalAlignment="Center" IsChecked="True" />
+            <DockPanel Grid.Column="1">
+                <Button Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbOne}" DockPanel.Dock="Right" Width="25">
+                    <StackPanel>
+                        <Image Source="/LiteGL;component/img/Delete.png" />
+                    </StackPanel>
+                </Button>
+                <ComboBox x:Name="cmbOne" ItemsSource="{Binding Profiles}" DisplayMemberPath="Name" Margin="0,0,1,0"
                       SelectedItem="{Binding SelectedOne}" />
-                </DockPanel>
-                <DockPanel Grid.Column="2">
-                    <Button Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbSecond}" DockPanel.Dock="Right" Width="25">
-                        <StackPanel>
-                            <Image Source="/LiteGL;component/img/Delete.png" />
-                        </StackPanel>
-                    </Button>
-                    <ComboBox x:Name="cmbSecond" ItemsSource="{Binding SecondCollection}" DisplayMemberPath="Name" 
+            </DockPanel>
+            <DockPanel Grid.Column="2">
+                <Button Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbSecond}" DockPanel.Dock="Right" Width="25">
+                    <StackPanel>
+                        <Image Source="/LiteGL;component/img/Delete.png" />
+                    </StackPanel>
+                </Button>
+                <ComboBox x:Name="cmbSecond" ItemsSource="{Binding SecondCollection}" DisplayMemberPath="Name" 
                       SelectedItem="{Binding SelectedSecond}" IsEnabled="{Binding SecondVisible}" Margin="3,0,1,0"/>
-                </DockPanel>
-                <DockPanel Grid.Column="3">
-                    <Button  Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbThird}" DockPanel.Dock="Right" Width="25">
-                        <StackPanel>
-                            <Image Source="/LiteGL;component/img/Delete.png" />
-                        </StackPanel>
-                    </Button>
-                    <ComboBox x:Name="cmbThird" Grid.Column="4" ItemsSource="{Binding ThirdCollection}" DisplayMemberPath="Name" 
+            </DockPanel>
+            <DockPanel Grid.Column="3">
+                <Button  Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbThird}" DockPanel.Dock="Right" Width="25">
+                    <StackPanel>
+                        <Image Source="/LiteGL;component/img/Delete.png" />
+                    </StackPanel>
+                </Button>
+                <ComboBox x:Name="cmbThird" Grid.Column="4" ItemsSource="{Binding ThirdCollection}" DisplayMemberPath="Name" 
                       SelectedItem="{Binding SelectedThird}" IsEnabled="{Binding ThirdVisible}" Margin="3,0,1,0"/>
-                </DockPanel>
-                <DockPanel Grid.Column="4">
-                    <Button Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbForth}" DockPanel.Dock="Right" Width="25">
-                        <StackPanel>
-                            <Image Source="/LiteGL;component/img/Delete.png" />
-                        </StackPanel>
-                    </Button>
-                    <ComboBox x:Name="cmbForth" Grid.Column="6" ItemsSource="{Binding ForthCollection}" DisplayMemberPath="Name"
+            </DockPanel>
+            <DockPanel Grid.Column="4">
+                <Button Command="{Binding ClearCommand}" CommandParameter="{Binding ElementName=cmbForth}" DockPanel.Dock="Right" Width="25">
+                    <StackPanel>
+                        <Image Source="/LiteGL;component/img/Delete.png" />
+                    </StackPanel>
+                </Button>
+                <ComboBox x:Name="cmbForth" Grid.Column="6" ItemsSource="{Binding ForthCollection}" DisplayMemberPath="Name"
                       SelectedItem="{Binding SelectedForth}" IsEnabled="{Binding ForthVisible}" Margin="3,0,1,0"/>
-                </DockPanel>
-            </Grid>
-            <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
-            <ListBox x:Name="listBoxProfiles" Margin="5" Grid.Row="1" ItemsSource="{Binding PresenterView}" 
-                 Style="{StaticResource ListBoxNotScrolled}" >
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="20"/>
-                                <RowDefinition Height="3"/>
-                            </Grid.RowDefinitions>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                                <ColumnDefinition/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{Binding Path=Name}" VerticalAlignment="Center" FontWeight="DemiBold"/>
-                            <Border BorderThickness="0.5" BorderBrush="LightGray" Grid.Row="1" Grid.ColumnSpan="5" VerticalAlignment="Center"/>
-                            <local1:FrameCompare ItemsSource="{Binding Alleles1}" Grid.Column="1" VerticalAlignment="Center"/>
-                            <local1:FrameCompare ItemsSource="{Binding Alleles2}" Grid.Column="2" VerticalAlignment="Center"/>
-                            <local1:FrameCompare ItemsSource="{Binding Alleles3}" Grid.Column="3" VerticalAlignment="Center"/>
-                            <local1:FrameCompare ItemsSource="{Binding Alleles4}" Grid.Column="4" VerticalAlignment="Center"/>
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+            </DockPanel>
         </Grid>
-    </ScrollViewer>
-
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
+        <ListBox 
+                x:Name="listBoxProfiles" 
+                Margin="5" 
+                Grid.Row="1" 
+                ItemsSource="{Binding PresenterView}">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="20"/>
+                            <RowDefinition Height="3"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Path=Name}" VerticalAlignment="Center" FontWeight="DemiBold"/>
+                        <Border BorderThickness="0.5" BorderBrush="LightGray" Grid.Row="1" Grid.ColumnSpan="5" VerticalAlignment="Center"/>
+                        <local1:FrameCompare ItemsSource="{Binding Alleles1}" Grid.Column="1" VerticalAlignment="Center"/>
+                        <local1:FrameCompare ItemsSource="{Binding Alleles2}" Grid.Column="2" VerticalAlignment="Center"/>
+                        <local1:FrameCompare ItemsSource="{Binding Alleles3}" Grid.Column="3" VerticalAlignment="Center"/>
+                        <local1:FrameCompare ItemsSource="{Binding Alleles4}" Grid.Column="4" VerticalAlignment="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
 </win:BaseWindow>
