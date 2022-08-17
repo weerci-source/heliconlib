@@ -75,7 +75,17 @@ namespace LIteGL.Core.MVVM
                     _Windows.Last().ShowDialog();
                     return;
                 }
+                if (resource is BaseWindow childWin)
+                {
+                    childWin.DataContext = bvmCtrl;
+                    childWin.Owner = CommonRouting.Get.GetMainWindow();
+                    childWin.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+                    _Windows.Add(childWin);
+                    childWin.ShowDialog();
+                    return;
+                }
             }
+
 
             if (d is Window parentWindow && e.NewValue is BaseVM bvmWin)
             {
@@ -90,8 +100,7 @@ namespace LIteGL.Core.MVVM
                     return;
                 }
             }
-
-            
+        
         }
 
         public static void SetDialogViewModels(DependencyObject source, BaseVM value)

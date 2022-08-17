@@ -100,7 +100,7 @@ namespace Relative
                 {
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
-            }));
+            }, this));
 
         private void _SetMethod()
         {
@@ -123,7 +123,7 @@ namespace Relative
                 {
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
-            }));
+            }, this));
 
         private AllwaysExecCommand<ComputeOptionType> _SelectOptionCommand;
         public AllwaysExecCommand<ComputeOptionType> SelectOptionCommand => _SelectOptionCommand ?? (_SelectOptionCommand = new AllwaysExecCommand<ComputeOptionType>(
@@ -142,7 +142,7 @@ namespace Relative
                 {
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
-            }));
+            }, this));
 
         #endregion
 

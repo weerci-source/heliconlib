@@ -89,7 +89,7 @@ namespace Blend
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
 
-            }));
+            }, this));
 
         private void _SetMethod()
         {
@@ -115,7 +115,7 @@ namespace Blend
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
 
-            }));
+            }, this));
 
 
         private AllwaysExecCommand<Tuple<int, Profile, Profile>> _SelectProfileCommand;
@@ -133,7 +133,7 @@ namespace Blend
                 {
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
-            }));
+            }, this));
 
         private void _SetProfile(int idx, Profile cp)
         {
