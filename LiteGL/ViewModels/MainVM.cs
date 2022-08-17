@@ -358,7 +358,7 @@ namespace LiteGL.ViewModels
                 _MdiContainer.Children.Add(new MdiChild()
                 {
                     Title = Common.Routing.TitleMdiForm(profile),
-                    Content = new FrameProfile(profile, Dialog),
+                    Content = new FrameProfile(profile),
                     Profile = profile
                 });
             }));
@@ -378,7 +378,7 @@ namespace LiteGL.ViewModels
                 _MdiContainer.Children.Add(new MdiChild()
                 {
                     Title = profileName,
-                    Content = new FrameProfile(profile, Dialog),
+                    Content = new FrameProfile(profile),
                     Profile = profile
                 });
 

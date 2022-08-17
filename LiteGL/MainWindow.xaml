@@ -201,7 +201,6 @@
             <ListView 
                 x:Name="lvProjectProfileView" 
                 ItemsSource="{Binding ProjectProfileView}" 
-                BorderThickness="0" 
                 Margin="0,5,2,4"  
                 IsSynchronizedWithCurrentItem="True" 
                 KeyUp="lvProjectProfileView_KeyUp"

@@ -13,10 +13,10 @@ namespace LiteGL.Frames
     /// </summary>
     public partial class FrameProfile : FrameControl
     {
-        public FrameProfile(Profile profile, BaseVM dialog)
+        public FrameProfile(Profile profile)
         {
             InitializeComponent();
-            this.DataContext = new FrameProfileVM(profile, dialog);
+            this.DataContext = new FrameProfileVM(profile);
         }
 
         private void HandleDoubleClick(object sender, MouseButtonEventArgs e)

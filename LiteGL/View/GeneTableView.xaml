@@ -59,23 +59,22 @@
 
         </DockPanel>
 
-        <ListView 
+        <ListBox 
             x:Name="lvProfiles" 
             Grid.Row="1" 
             ItemsSource="{Binding Profiles}" 
-            Margin="4" 
-            HorizontalContentAlignment="Stretch" 
-            BorderThickness="0" 
-            >
-            <ListView.ItemTemplate>
+            Margin="4">
+            <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <CheckBox Tag="{Binding}" IsChecked="{Binding IsChecked, Mode=TwoWay}" 
-                              Checked="CheckBox_Checked" Unchecked="CheckBox_Checked">
+                    <CheckBox 
+                        Tag="{Binding}" 
+                        IsChecked="{Binding IsChecked, Mode=TwoWay}" 
+                        Checked="CheckBox_Checked" Unchecked="CheckBox_Checked">
                         <TextBlock Text="{Binding Name}"/>
                     </CheckBox>
                 </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 
 </win:BaseWindow>

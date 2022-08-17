@@ -54,9 +54,7 @@
         <ListBox 
             Grid.Row="1" 
             ItemsSource="{Binding Profiles}" 
-            Margin="4" 
-            HorizontalContentAlignment="Stretch" 
-            BorderThickness="0" >
+            Margin="4">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <CheckBox 

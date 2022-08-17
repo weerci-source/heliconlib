@@ -18,9 +18,8 @@ namespace LiteGL.ViewModels
 {
     public class FrameProfileVM : BaseVM
     {
-        public FrameProfileVM(Profile profile, BaseVM dialog)
+        public FrameProfileVM(Profile profile)
         {
-            Dialog = dialog;
             Profile = profile;
         }
 

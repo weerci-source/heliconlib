@@ -953,11 +953,13 @@
         <Setter Property="Margin" Value="2,0,5,0"/>
         <Setter Property="Padding" Value="2,0,2,0"/>
     </Style>
+
     <Style x:Key="TextBlock14" TargetType="TextBlock">
         <Setter Property="Foreground" Value="#FF171717"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="5"/>
     </Style>
+
     <Style x:Key="TextBox14" TargetType="TextBox">
         <Setter Property="Foreground" Value="#FF171717"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -965,6 +967,7 @@
         <Setter Property="Margin" Value="5"/>
         <Setter Property="MinWidth" Value="125"/>
     </Style>
+
     <Style x:Key="BorderCommon" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.2"/>
         <Setter Property="BorderBrush" Value="Gray"/>
@@ -972,6 +975,7 @@
     </Style>
     <SolidColorBrush x:Key="TextBox.MouseOver.Border" Color="#FF7EB4EA"/>
     <SolidColorBrush x:Key="TextBox.Focus.Border" Color="#FF569DE5"/>
+
     <ControlTemplate x:Key="TextBoxWithError" TargetType="{x:Type TextBoxBase}">
         <Border 
                     x:Name="border" 
@@ -1013,6 +1017,7 @@
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
+
     <Style x:Key="ComboBox14" TargetType="ComboBox">
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Height" Value="21"/>
@@ -1021,9 +1026,11 @@
         <Setter Property="Margin" Value="5"/>
         <Setter Property="MinWidth" Value="125"/>
     </Style>
+
     <Style x:Key="Combobox14_1" BasedOn="{StaticResource ComboBox14}" TargetType="ComboBox">
         <Setter Property="Foreground" Value="#FF171717"/>
     </Style>
+
     <Style x:Key="LocusViewItem" TargetType="{x:Type ListViewItem}" >
         <Style.Triggers>
             <DataTrigger Binding="{Binding AllowCalc}" Value="False">
@@ -1036,9 +1043,11 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
+
     <Style x:Key="ProfileViewItem" TargetType="{x:Type ListViewItem}" >
         <Setter Property="Background" Value="{Binding ProfileType, Converter={x:Static ext:Converters.ConvertProfileTypeColor}}"/>
     </Style>
+
     <Style x:Key="AlleleViewItem" TargetType="{x:Type ListViewItem}" >
         <Style.Triggers>
             <DataTrigger Binding="{Binding Unknown}" Value="True">
@@ -1046,6 +1055,7 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
+
     <Style x:Key="BorderForAllele" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.5"/>
         <Setter Property="BorderBrush" Value="Gray"/>
@@ -1054,11 +1064,122 @@
         <Setter Property="Height" Value="15"/>
         <Setter Property="MinWidth" Value="22"/>
     </Style>
+
     <Style x:Key="BorderForWindow" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.5"/>
         <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="CornerRadius" Value="3"/>
         <Setter Property="Margin" Value="2"/>
+    </Style>
+
+
+    <!--Control colors.-->
+    <Color x:Key="WindowColor">#FFE8EDF9</Color>
+    <Color x:Key="ContentAreaColorLight">#FFC5CBF9</Color>
+    <Color x:Key="ContentAreaColorDark">#FF7381F9</Color>
+
+    <Color x:Key="DisabledControlLightColor">#FFE8EDF9</Color>
+    <Color x:Key="DisabledControlDarkColor">#FFC5CBF9</Color>
+    <Color x:Key="DisabledForegroundColor">#FF888888</Color>
+
+    <Color x:Key="SelectedBackgroundColor">#FFC5CBF9</Color>
+    <Color x:Key="SelectedUnfocusedColor">#FFDDDDDD</Color>
+
+    <Color x:Key="ControlLightColor">White</Color>
+    <Color x:Key="ControlMediumColor">#FF7381F9</Color>
+    <Color x:Key="ControlDarkColor">#FF211AA9</Color>
+
+    <Color x:Key="ControlMouseOverColor">#FF3843C4</Color>
+    <Color x:Key="ControlPressedColor">#FF211AA9</Color>
+
+
+    <Color x:Key="GlyphColor">#FF444444</Color>
+    <Color x:Key="GlyphMouseOver">sc#1, 0.004391443, 0.002428215, 0.242281124</Color>
+
+    <!--Border colors-->
+    <Color x:Key="BorderLightColor">#FFCCCCCC</Color>
+    <Color x:Key="BorderMediumColor">#FF888888</Color>
+    <Color x:Key="BorderDarkColor">#FF444444</Color>
+
+    <Color x:Key="PressedBorderLightColor">#FF888888</Color>
+    <Color x:Key="PressedBorderDarkColor">#FF444444</Color>
+
+    <Color x:Key="DisabledBorderLightColor">#FFAAAAAA</Color>
+    <Color x:Key="DisabledBorderDarkColor">#FF888888</Color>
+
+    <Color x:Key="DefaultBorderBrushDarkColor">Black</Color>
+
+    <!--Control-specific resources.-->
+    <Color x:Key="HeaderTopColor">#FFC5CBF9</Color>
+    <Color x:Key="DatagridCurrentCellBorderColor">Black</Color>
+    <Color x:Key="SliderTrackDarkColor">#FFC5CBF9</Color>
+
+    <Color x:Key="NavButtonFrameColor">#FF3843C4</Color>
+
+    <LinearGradientBrush x:Key="MenuPopupBrush"
+                     EndPoint="0.5,1"
+                     StartPoint="0.5,0">
+        <GradientStop Color="{DynamicResource ControlLightColor}"
+                Offset="0" />
+        <GradientStop Color="{DynamicResource ControlMediumColor}"
+                Offset="0.5" />
+        <GradientStop Color="{DynamicResource ControlLightColor}"
+                Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="ProgressBarIndicatorAnimatedFill"
+                     StartPoint="0,0"
+                     EndPoint="1,0">
+        <LinearGradientBrush.GradientStops>
+            <GradientStopCollection>
+                <GradientStop Color="#000000FF"
+                    Offset="0" />
+                <GradientStop Color="#600000FF"
+                    Offset="0.4" />
+                <GradientStop Color="#600000FF"
+                    Offset="0.6" />
+                <GradientStop Color="#000000FF"
+                    Offset="1" />
+            </GradientStopCollection>
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+
+    <Style TargetType="ListView">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListView">
+                    <ScrollViewer Style="{DynamicResource {x:Static GridView.GridViewScrollViewerStyleKey}}">
+                        <ScrollViewer.Resources>
+                            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">8</sys:Double>
+                            <sys:Double x:Key="{x:Static SystemParameters.HorizontalScrollBarHeightKey}">8</sys:Double>
+                        </ScrollViewer.Resources>
+                        <ItemsPresenter />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ListBox">
+        <Style.Resources>
+            <Style TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Focusable" Value="False"/>
+            </Style>
+        </Style.Resources>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox">
+                    <ScrollViewer >
+                        <ScrollViewer.Resources>
+                            <sys:Double x:Key="{x:Static SystemParameters.VerticalScrollBarWidthKey}">8</sys:Double>
+                            <sys:Double x:Key="{x:Static SystemParameters.HorizontalScrollBarHeightKey}">8</sys:Double>
+                        </ScrollViewer.Resources>
+                        <ItemsPresenter />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     </Style>
 
 </ResourceDictionary>
