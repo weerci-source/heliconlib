@@ -7,12 +7,17 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
 using System.Collections.Generic;
+using LiteGL.CommonSet;
+using LiteGL.Handlers;
+using LiteGL.Frames;
+using LiteGL.Model;
+using LiteGL.ViewModels;
 
 namespace LiteGL.mdi
 {
 	[ContentProperty("Content")]
-	public class MdiChild : Control
-	{
+	public class MdiChild : Control, IObserverLg<MessageInfo>
+    {
 		#region Constants
 
 		/// <summary>
@@ -25,15 +30,18 @@ namespace LiteGL.mdi
 		/// </summary>
 		internal const int MinimizedHeight = 29;
 
-		#endregion
+        #endregion
 
-		#region Dependency Properties
+        #region Dependency Properties
 
-		/// <summary>
-		/// Identifies the WPF.MDI.MdiChild.ContentProperty dependency property.
-		/// </summary>
-		/// <returns>The identifier for the WPF.MDI.MdiChild.ContentProperty property.</returns>
-		public static readonly DependencyProperty ContentProperty =
+
+        public Profile Profile { get; set; }
+
+        /// <summary>
+        /// Identifies the WPF.MDI.MdiChild.ContentProperty dependency property.
+        /// </summary>
+        /// <returns>The identifier for the WPF.MDI.MdiChild.ContentProperty property.</returns>
+        public static readonly DependencyProperty ContentProperty =
 			DependencyProperty.Register("Content", typeof(UIElement), typeof(MdiChild));
 
 		/// <summary>
@@ -297,13 +305,15 @@ namespace LiteGL.mdi
 			remove { RemoveHandler(ClosedEvent, value); }
 		}
 
-		#endregion
+        #endregion
 
-		#region Member Declarations
+        #region Member Declarations
 
-		#region Top Buttons
+        private readonly IDisposable _Cancellation;
 
-		private Button minimizeButton;
+        #region Top Buttons
+
+        private Button minimizeButton;
 
 		private Button maximizeButton;
 
@@ -356,7 +366,9 @@ namespace LiteGL.mdi
 			Loaded += MdiChild_Loaded;
 			GotFocus += MdiChild_GotFocus;
 			KeyDown += MdiChild_KeyDown;
-		}
+
+            _Cancellation = ProfileHandler.Item.Subscribe(this);
+        }
 
 		static void MdiChild_KeyDown(object sender, KeyEventArgs e)
 		{
@@ -1053,5 +1065,29 @@ namespace LiteGL.mdi
 				Buttons.Children.Clear();
 			Container.Children.Remove(this);
 		}
-	}
+
+		public void OnNext(MessageInfo value)
+		{
+            switch (value.MessageType)
+            {
+                case MessageType.EditProfileFromFile:
+                    {
+                        if (value.obj is Profile p && p.Id == Profile.Id)
+                            Title = Common.Routing.TitleMdiForm(p);
+                    }
+                    break;
+                case MessageType.DeleteProfile:
+                    {
+                        if (value.obj is Profile p && p.Id == Profile.Id)
+                            this.Close();
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if (this.Content is FrameProfile content && content.DataContext is FrameProfileVM dc)
+                dc.OnNext(value);
+
+        }
+    }
 }
