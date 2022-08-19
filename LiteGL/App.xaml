@@ -681,7 +681,7 @@
                                     <RowDefinition/>
                                 </Grid.RowDefinitions>
                                 <Border Grid.RowSpan="2"  BorderBrush="Gray" BorderThickness="1" CornerRadius="3" />
-                                <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="0.5" Margin="2" CornerRadius="3">
+                                <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="0" Margin="2" CornerRadius="3">
                                     <ContentControl Content="{TemplateBinding Content}" />
                                 </Border>
                                 <Thumb Name="DragThumb" Height="30" Opacity="1" IsHitTestVisible="True">

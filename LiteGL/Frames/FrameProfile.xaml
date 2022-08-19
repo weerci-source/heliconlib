@@ -33,7 +33,7 @@
             <EventSetter Event="MouseDoubleClick" Handler="HandleDoubleClick" />
         </Style>
     </Control.Resources>
-    <Grid>
+    <Grid Margin="0">
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition />
@@ -67,7 +67,12 @@
                 <Image Source="/LiteGL;component/img/Copy_16x.png"/>
             </Button>
         </DockPanel>
+        <Border 
+            Grid.Row="1" 
+            Style="{StaticResource BorderForWindow}"
+            Margin="3"/>
         <ListView x:Name="lvLocuses" Grid.Row="1" 
+                  Margin="4"
                   ItemsSource="{Binding Source={StaticResource SortedLocus}}" IsSynchronizedWithCurrentItem="True"
                   ItemContainerStyle="{StaticResource HandleDoubleClick}" >
             <ListView.Resources>
