@@ -86,11 +86,10 @@
                 HorizontalAlignment="Left">
                 <Image Source="/LiteGL;component/img/UpFile_32x.png"/>
             </Button>
-            
         </DockPanel>
-
+        <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView x:Name="lvProfiles" Grid.Row="1" ItemsSource="{Binding ViewProfiles}" 
-                  Margin="3,2,0,3" IsSynchronizedWithCurrentItem="True"  KeyUp="lvProfiles_KeyUp"
+                  Margin="4,4,0,4" IsSynchronizedWithCurrentItem="True"  KeyUp="lvProfiles_KeyUp"
                   ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
             <ListView.View>
                 <GridView>
@@ -124,7 +123,7 @@
                 </ContextMenu>
             </ListView.ContextMenu>
         </ListView>
-        <ListView x:Name="lvLocuses" Grid.Column="2" Grid.Row="1" Margin="0,2,3,3" SelectionMode="Single"
+        <ListView x:Name="lvLocuses" Grid.Column="2" Grid.Row="1" Margin="0,4,4,4" SelectionMode="Single"
                   ItemsSource="{Binding Source={StaticResource SortedLocus}}" ItemContainerStyle="{StaticResource LocusColor}" >
             <ListView.View>
                 <GridView>

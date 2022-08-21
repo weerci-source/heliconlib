@@ -1,15 +1,21 @@
-﻿<win:BaseWindow x:Class="LiteGL.View.SelectedAlleleDialog"
-        xmlns:win="clr-namespace:LIteGL.Core.Win"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
-        xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d"
-        xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
-        dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
-        Title="{Binding Caption}" Height="300" Width="300" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize" >
+﻿<win:BaseWindow 
+    x:Class="LiteGL.View.SelectedAlleleDialog"
+    xmlns:win="clr-namespace:LIteGL.Core.Win"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+    xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Help="ctrl_exp_id.html#select_allele_id"      
+    xmlns:dialog="clr-namespace:LIteGL.Core.MVVM" 
+    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+    d:DataContext="{d:DesignInstance Type=viewmodels:SelectAlleleDialogVM}"
+    dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
+    Title="{Binding Caption}"
+    Style="{DynamicResource HelDialogWindowStyle}"
+    Height="300" Width="300" >
     <Window.Resources>
         <cmn:TempAlleleConverter x:Key="tempAllele" IdValue="0"/>
         <Style TargetType="TextBlock">
@@ -28,24 +34,15 @@
             <RowDefinition Height="20*"/>
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
-        <ToolBar Style="{DynamicResource ToolBarStyleResearch}" ToolBarTray.IsLocked="True">
-            <ToolBar.Resources>
-                <Style TargetType="{x:Type ToolBarPanel}">
-                    <Setter Property="Orientation" Value="Vertical"/>
-                </Style>
-            </ToolBar.Resources>
-            <DockPanel Height="32">
-                <DockPanel.Resources>
-                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
-                </DockPanel.Resources>
-                <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=LocusDialogWindow_LocusName}"/>
-                <TextBlock Name="tbLocus" Text="{Binding Locus.Name}" Foreground="Black"/>
-                <Button HorizontalAlignment="Right" Margin="0,0,-10,0" Command="{Binding HelpCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_Help}">
-                    <Image Source="/LiteGL;component/img/HelpPng.png" Width="16"/>
-                </Button>
-            </DockPanel>
-        </ToolBar>
-        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}"/>
+        <DockPanel>
+            <DockPanel.Resources>
+                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+            </DockPanel.Resources>
+            <TextBlock Text="{Binding Source={x:Static cmn:Common.Res}, Path=LocusDialogWindow_LocusName}"/>
+            <TextBlock Name="tbLocus" Text="{Binding Locus.Name}" Foreground="Black"/>
+        </DockPanel>
+
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView x:Name="lvAllelies" Grid.Row="1" ItemsSource="{Binding AlleliesView}" 
                   Margin="4" BorderThickness="0" Focusable="False" IsSynchronizedWithCurrentItem="True" >
             <ListView.Resources>
@@ -75,7 +72,7 @@
                                     </Button>
                                 </StackPanel>
                             </DockPanel>
-                            
+
                         </GridViewColumn.Header>
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>

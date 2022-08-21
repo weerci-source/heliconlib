@@ -86,16 +86,6 @@ namespace LiteGL.ViewModels
 
         private bool AllowSave => Allelies.Any(n => n.IsChecked == true);
 
-        /// <summary>
-        /// Получение справки о форме выбора аллелей
-        /// </summary>
-        private AllwaysExecCommand<object> helpCommand;
-        public AllwaysExecCommand<object> HelpCommand => helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.SelectAllele);
-            }));
-
         private AllwaysExecCommand<object> _AddTempAllele;
         public AllwaysExecCommand<object> AddTempAllele => _AddTempAllele ?? (_AddTempAllele = new AllwaysExecCommand<object>(
             obj =>
