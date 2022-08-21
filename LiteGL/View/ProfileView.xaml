@@ -10,8 +10,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     d:DataContext="{d:DesignInstance Type=dlgs:ProfileVM}"
     mc:Ignorable="d" x:Class="LiteGL.View.ProfileView"
-    dlgs:DialogBehavior.DialogViewModels="{Binding Dialogs}"
-    WindowStyle="None"
+    dlgs:DialogBehavior.DialogViewModels="{Binding Dialog}"
+    ShowInTaskbar="False"
     Help="work_with_base.html"
     Style="{DynamicResource HelWindowStyle}"
     Title="{Binding Title}" Height="520" Width="700" 
@@ -87,9 +87,9 @@
                 <Image Source="/LiteGL;component/img/UpFile_32x.png"/>
             </Button>
         </DockPanel>
-        <Border Grid.Row="1" Grid.ColumnSpan="3" Style="{StaticResource BorderForWindow}" Margin="3"/>
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView x:Name="lvProfiles" Grid.Row="1" ItemsSource="{Binding ViewProfiles}" 
-                  Margin="4,4,0,4" IsSynchronizedWithCurrentItem="True"  KeyUp="lvProfiles_KeyUp"
+                  Margin="4" IsSynchronizedWithCurrentItem="True"  KeyUp="lvProfiles_KeyUp"
                   ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
             <ListView.View>
                 <GridView>
@@ -123,7 +123,8 @@
                 </ContextMenu>
             </ListView.ContextMenu>
         </ListView>
-        <ListView x:Name="lvLocuses" Grid.Column="2" Grid.Row="1" Margin="0,4,4,4" SelectionMode="Single"
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderForWindow}" Margin="3"/>
+        <ListView x:Name="lvLocuses" Grid.Column="2" Grid.Row="1" Margin="4" SelectionMode="Single"
                   ItemsSource="{Binding Source={StaticResource SortedLocus}}" ItemContainerStyle="{StaticResource LocusColor}" >
             <ListView.View>
                 <GridView>

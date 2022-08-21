@@ -85,11 +85,13 @@
         </Setter>
     </Style>
 
-    <Style x:Key="HelMainWindowStyle" TargetType="{x:Type Window}">
+    <Style x:Key="BaseWindowStyle" TargetType="{x:Type Window}">
         <Setter Property="WindowStyle" Value="None" />
+        <Setter Property="ShowInTaskbar" Value="False"/>
         <Setter Property="AllowsTransparency" Value="true" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="ResizeMode" Value="CanResize" />
+        <EventSetter Event="Loaded" Handler="WindowLoaded" />
         <Setter Property="WindowChrome.WindowChrome">
             <Setter.Value>
                 <WindowChrome
@@ -100,7 +102,21 @@
                 />
             </Setter.Value>
         </Setter>
-        <EventSetter Event="Loaded" Handler="WindowLoaded" />
+        <Style.Resources>
+            <Style TargetType="{x:Type StatusBar}">
+                <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForeground}" />
+                <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrush}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
+                        <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForegroundInactive}" />
+                        <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrushInactive}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Style.Resources>
+    </Style>
+
+    <Style x:Key="HelMainWindowStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource BaseWindowStyle}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Window}">
@@ -431,36 +447,9 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Style.Resources>
-            <Style TargetType="{x:Type StatusBar}">
-                <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForeground}" />
-                <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrush}" />
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
-                        <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForegroundInactive}" />
-                        <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrushInactive}" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Style.Resources>
     </Style>
 
-    <Style x:Key="HelWindowStyle" TargetType="{x:Type Window}">
-        <Setter Property="WindowStyle" Value="None" />
-        <Setter Property="AllowsTransparency" Value="true" />
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="ResizeMode" Value="CanResize" />
-        <Setter Property="WindowChrome.WindowChrome">
-            <Setter.Value>
-                <WindowChrome
-                    NonClientFrameEdges="None"
-                    GlassFrameThickness="0"
-                    ResizeBorderThickness="7"
-                    CaptionHeight="32"
-                />
-            </Setter.Value>
-        </Setter>
-        <EventSetter Event="Loaded" Handler="WindowLoaded" />
+    <Style x:Key="HelWindowStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource BaseWindowStyle}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Window}">
@@ -629,37 +618,9 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Style.Resources>
-            <Style TargetType="{x:Type StatusBar}">
-                <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForeground}" />
-                <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrush}" />
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
-                        <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForegroundInactive}" />
-                        <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrushInactive}" />
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Style.Resources>
     </Style>
 
-    <Style x:Key="HelDialogWindowStyle" TargetType="{x:Type Window}">
-        <Setter Property="WindowStyle" Value="None" />
-        <Setter Property="AllowsTransparency" Value="true" />
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="ResizeMode" Value="NoResize" />
-        <Setter Property="ShowInTaskbar" Value="False"/>
-        <Setter Property="WindowChrome.WindowChrome">
-            <Setter.Value>
-                <WindowChrome
-                    NonClientFrameEdges="None"
-                    GlassFrameThickness="0"
-                    ResizeBorderThickness="7"
-                    CaptionHeight="32"
-                />
-            </Setter.Value>
-        </Setter>
-        <EventSetter Event="Loaded" Handler="WindowLoaded" />
+    <Style x:Key="HelDialogWindowStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource BaseWindowStyle}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Window}">
@@ -785,37 +746,9 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Style.Resources>
-            <Style TargetType="{x:Type StatusBar}">
-                <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForeground}"/>
-                <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrush}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
-                        <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForegroundInactive}"/>
-                        <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrushInactive}"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Style.Resources>
     </Style>
 
-    <Style x:Key="HelMessageWindowStyle" TargetType="{x:Type Window}">
-        <Setter Property="WindowStyle" Value="None" />
-        <Setter Property="AllowsTransparency" Value="true" />
-        <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="ResizeMode" Value="NoResize" />
-        <Setter Property="WindowStyle" Value="None" />
-        <Setter Property="WindowChrome.WindowChrome">
-            <Setter.Value>
-                <WindowChrome
-                    NonClientFrameEdges="None"
-                    GlassFrameThickness="0"
-                    ResizeBorderThickness="7"
-                    CaptionHeight="32"
-                />
-            </Setter.Value>
-        </Setter>
-        <EventSetter Event="Loaded" Handler="WindowLoaded" />
+    <Style x:Key="HelMessageWindowStyle" TargetType="{x:Type Window}" BasedOn="{StaticResource BaseWindowStyle}">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type Window}">
@@ -922,19 +855,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Style.Resources>
-            <Style TargetType="{x:Type StatusBar}">
-                <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForeground}"/>
-                <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrush}"/>
-                <Style.Triggers>
-                    <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="False">
-                        <Setter Property="Foreground" Value="{StaticResource VS2012WindowStatusForegroundInactive}"/>
-                        <Setter Property="Background" Value="{StaticResource VS2012WindowBorderBrushInactive}"/>
-                    </DataTrigger>
-                </Style.Triggers>
-            </Style>
-        </Style.Resources>
-
     </Style>
 
     <Style x:Key="DockPanelHel" TargetType="DockPanel" >
