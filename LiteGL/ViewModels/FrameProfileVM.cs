@@ -135,7 +135,7 @@ namespace LiteGL.ViewModels
                 if (IsExpertControl)
                     return;
 
-                CreateDialog(new ProfileDialogVM(Profile, PROFILE_TYPE_WINDOW.fromFile, true)
+                CreateDialog(new ProfileDialogVM(Profile, PROFILE_TYPE_WINDOW.fromFile, true, obj as Locus)
                 {
                     Caption = Common.Res.ProfileWindow_EditProfile,
                     IsEnabled = false,
@@ -202,18 +202,10 @@ namespace LiteGL.ViewModels
                 var abyDataStr = myEncoding.GetBytes(sb.ToString());
                 Clipboard.SetDataObject(myEncoding.GetString(abyDataStr));
 
-                new MessageBoxVM { Message = string.Format(Common.Res.ProfileWindow_ProfileCopied, sb.ToString()), Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Information }.Show(Dialog);
+                core.Common.UserMessage.Send(sb.ToString(), MessageBoxImage.Information);
+
             }));
 
-        /// <summary>
-        /// Вызов справки
-        /// </summary>
-        private AllwaysExecCommand<object> _HelpCommand;
-        public AllwaysExecCommand<object> HelpCommand => _HelpCommand ?? (_HelpCommand = new AllwaysExecCommand<object>(
-            obj =>
-            {
-                System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.ProfileWork);
-            }));
 
         #endregion
 

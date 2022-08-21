@@ -18,14 +18,20 @@ namespace LiteGL.ViewModels
 {
     public class ProfileDialogVM : BaseVM
     {
+        public Locus CurrentLocus { get; set; }
+        public List<CheckedLocus> ListLocuses { get; set; }
+
         #region Constructor
 
-        public ProfileDialogVM(Profile profile = null, PROFILE_TYPE_WINDOW typeWindow = PROFILE_TYPE_WINDOW.expert, bool withHandleAddAllele = false)
+        public ProfileDialogVM(Profile profile = null, PROFILE_TYPE_WINDOW typeWindow = PROFILE_TYPE_WINDOW.expert, bool withHandleAddAllele = false,
+            Locus locus = null)
         {
             _TypeWindow = typeWindow;
             WithHandleAddAllele = withHandleAddAllele;
+            CurrentLocus = locus;
 
-            Locuses = new ListCollectionView(Fb.Locus.Load().Select(n => new CheckedLocus(n)).ToList());
+            ListLocuses = Fb.Locus.Load().Select(n => new CheckedLocus(n)).ToList();
+            Locuses = new ListCollectionView(ListLocuses);
             Locuses.SortDescriptions.Add(new SortDescription("AllowCalc", ListSortDirection.Descending));
             Locuses.SortDescriptions.Add(new SortDescription("Ord", ListSortDirection.Ascending));
 

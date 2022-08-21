@@ -73,7 +73,8 @@
             Margin="3"/>
         <ListView x:Name="lvLocuses" Grid.Row="1" 
                   Margin="4"
-                  ItemsSource="{Binding Source={StaticResource SortedLocus}}" IsSynchronizedWithCurrentItem="True"
+                  ItemsSource="{Binding Source={StaticResource SortedLocus}}" 
+                  IsSynchronizedWithCurrentItem="True"
                   ItemContainerStyle="{StaticResource HandleDoubleClick}" >
             <ListView.Resources>
                 <Style x:Key="HeaderStyle" TargetType="GridViewColumnHeader">
@@ -82,7 +83,10 @@
             </ListView.Resources>
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="{Binding HeaderListLocuses}" Width="100" HeaderContainerStyle="{StaticResource HeaderStyle}">
+                    <GridViewColumn 
+                        Header="{Binding HeaderListLocuses}" 
+                        Width="100" 
+                        HeaderContainerStyle="{StaticResource HeaderStyle}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Name}" Style="{StaticResource WrongLocusStyle}"/>

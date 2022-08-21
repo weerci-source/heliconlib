@@ -29,10 +29,13 @@ namespace LiteGL.View
 
         private void ProfileDialogView_Loaded(object sender, RoutedEventArgs e)
         {
-            lvLocuses.SelectedIndex = 0;
-            lvAlleles.SelectedIndex = 0;
-            lvAlleles.SelectionChanged += lvAlleles_SelectionChanged;
-            lvLocuses.SelectionChanged += lvLocuses_SelectionChanged;
+            if (DataContext is ProfileDialogVM pvm)
+            {
+                lvAlleles.SelectionChanged += lvAlleles_SelectionChanged;
+                lvLocuses.SelectionChanged += lvLocuses_SelectionChanged;
+                if (pvm.CurrentLocus != null)
+                    lvLocuses.SelectedItem = pvm.ListLocuses.FirstOrDefault(n => n.Id == pvm.CurrentLocus.Id);
+            }
         }
 
         private void FilterLocusBehind(object sender, FilterEventArgs e)
@@ -159,7 +162,7 @@ namespace LiteGL.View
             else if (lvAlleles.Items.CurrentItem is Locus l && DataContext is ProfileDialogVM pvm &&
                         Common.Routing.MessageConfirm(Common.Settings.EnableConfirmLocusAllDelete, Common.Res.LocusWindow_LocusDelete,
                         String.Format(Common.Res.MessageDeleteLocus, l.Name), (BaseVM)DataContext)
-)               pvm.DeleteUnexistLocus.Execute(l);
+) pvm.DeleteUnexistLocus.Execute(l);
         }
 
     }

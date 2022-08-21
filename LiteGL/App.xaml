@@ -8,6 +8,7 @@
              xmlns:Themes="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero"        
              DispatcherUnhandledException="Application_DispatcherUnhandledException"
              xmlns:local="clr-namespace:LiteGL.mdi"
+             xmlns:cs="clr-namespace:LiteGL.CommonSet"
              xmlns:ext="clr-namespace:LiteGL.Converters"
              Exit="Application_Exit"
              Startup="Application_Startup">
@@ -702,8 +703,15 @@
                                         </ControlTemplate>
                                     </Thumb.Template>
                                 </Thumb>
-                                <Button x:Name="CloseButton" Width="22" Height="16" Style="{DynamicResource CloseButtonStyle}" Margin="0,4,6,0" HorizontalAlignment="Right">
-                                    <Image Source="/LiteGL;component/img/Close.png" />
+                                <Button 
+                                    x:Name="CloseButton" Style="{DynamicResource HelWindowStyleTitleBarButton}" HorizontalAlignment="Right"
+                                    ToolTip="{x:Static cs:PluggersRes.win_close}" >
+                                    <Grid MaxHeight="9" MaxWidth="9">
+                                        <Path 
+                                            Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" 
+                                            Stretch="None" 
+                                            Data="M0,0 L8,8 M0,8 L8,0"/>
+                                    </Grid>
                                 </Button>
 
                                 <Thumb Grid.Row="1" Name="ResizeLeft" Width="6" HorizontalAlignment="Left" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />
