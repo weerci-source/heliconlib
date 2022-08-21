@@ -7,7 +7,7 @@
                  xmlns:ext="clr-namespace:LIteGL.Core.Extensions;assembly=LiteGL"
                  xmlns:dialog="clr-namespace:LIteGL.Core.MVVM;assembly=LiteGL"
                  xmlns:Win="clr-namespace:LIteGL.Core.Win;assembly=LiteGL"
-                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
+                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" xmlns:hellocus="clr-namespace:HelLocus" d:DataContext="{d:DesignInstance Type=hellocus:HelLocusVM}"
                  dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
                  dialog:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
                  Help="locus_id.html"
@@ -128,10 +128,12 @@
                 <Image Source="/LiteGL;Component/img/Delete.ico" />
             </Button>
         </DockPanel>
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView
             x:Name="lvAllelies"
             Grid.Row="1" Grid.Column="2"  
             ItemsSource="{Binding ViewAllelies}"
+            Margin="4"
             ItemContainerStyle="{StaticResource AlleleItemDoubleClick}" 
             KeyUp="lvLocuses_KeyUp"
             SelectionChanged="lvAllelies_SelectionChanged"
@@ -173,9 +175,11 @@
                 </ContextMenu>
             </ListView.ContextMenu>
         </ListView>
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView 
             x:Name="lvLocuses" 
             Grid.Row="1" 
+            Margin="4"
             ItemsSource="{Binding ViewLocuses, Mode=TwoWay}" 
             ItemContainerStyle="{StaticResource LocusItemDoubleClick}" 
             KeyUp="lvLocuses_KeyUp"

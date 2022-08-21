@@ -57,10 +57,11 @@
                 <Image Source="/LiteGL;Component/img/Delete.ico"/>
             </Button>
         </DockPanel>
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView 
             x:Name="lvSynonyms" 
             Grid.Row="1" ItemsSource="{Binding ViewSynonym}" 
-            Margin="4 2 4 4" HorizontalContentAlignment="Stretch" 
+            Margin="4" HorizontalContentAlignment="Stretch" 
             ItemContainerStyle="{StaticResource SynonymItemDoubleClick}" 
             IsSynchronizedWithCurrentItem="True" 
             KeyUp="lvSynonyms_KeyUp">
