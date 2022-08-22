@@ -23,6 +23,7 @@ using LIteGL.Core.Ordinary;
 using ctrl = System.Windows.Controls;
 using System.IO;
 using System.Security.Cryptography;
+using MdiLayout = LiteGL.mdi.MdiLayout;
 
 namespace LiteGL.ViewModels
 {
@@ -385,7 +386,6 @@ namespace LiteGL.ViewModels
             },
             obj => _CurrentProjectProfile != null));
 
-
         /// <summary>
         /// Команда загрузки проекта из файла
         /// </summary>
@@ -436,6 +436,22 @@ namespace LiteGL.ViewModels
 
             },
             obj => Project.Count > 0 && Project.IsChanged));
+
+        private ActionCommand<object> _ArrangeHCommand;
+        public ActionCommand<object> ArrangeHCommand => _ArrangeHCommand ?? (_ArrangeHCommand = new ActionCommand<object>(this,
+           obj =>
+           {
+               _MdiContainer.MdiLayout = MdiLayout.TileHorizontal;   
+           },
+           obj => _MdiContainer.Children.Count > 0));
+
+        private ActionCommand<object> _ArrangeVCommand;
+        public ActionCommand<object> ArrangeVCommand => _ArrangeVCommand ?? (_ArrangeVCommand = new ActionCommand<object>(this,
+           obj =>
+           {
+               _MdiContainer.MdiLayout = MdiLayout.TileVertical;
+           },
+           obj => _MdiContainer.Children.Count > 0));
 
         #region Add, edit, delete profile from file
 

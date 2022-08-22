@@ -674,6 +674,7 @@
     <Resource Include="img\wnd_minimize.ico" />
     <Resource Include="img\wnd_restore.ico" />
     <Resource Include="img\Clear_32.png" />
+    <Resource Include="img\rectangle.png" />
     <Content Include="SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
