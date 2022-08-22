@@ -23,7 +23,11 @@ namespace LiteGL.Frames
         private void HandleDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (DataContext is FrameProfileVM lm)
+            {
+                int idx = lvLocuses.SelectedIndex;
                 lm.EditProfileCommand.Execute(lvLocuses.SelectedItem);
+                lvLocuses.SelectedIndex = idx;
+            }
         }
 
     }

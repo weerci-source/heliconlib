@@ -1280,14 +1280,19 @@ namespace LiteGL.CommonSet
         public static string win_normal { get; set; } = "Восстановить";
 
         /// <summary>
-        /// Tiled horizontally, Выровнять горизонтально
+        /// Tiled horizontally, Окна горизонтально
         /// </summary>
-        public static string main_horizontal { get; set; } = "Выровнять горизонтально";
+        public static string main_horizontal { get; set; } = "Окна горизонтально";
 
         /// <summary>
-        /// Tile vertically, Выровнять вертикально
+        /// Tile vertically, Окна вертикально
         /// </summary>
-        public static string main_vertical { get; set; } = "Выровнять вертикально";
+        public static string main_vertical { get; set; } = "Окна вертикально";
+
+        /// <summary>
+        /// Tile cascade, Окна каскадом
+        /// </summary>
+        public static string main_cascade { get; set; } = "Окна каскадом";
 
     }
 }

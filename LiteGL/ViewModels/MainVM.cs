@@ -437,6 +437,14 @@ namespace LiteGL.ViewModels
             },
             obj => Project.Count > 0 && Project.IsChanged));
 
+        private ActionCommand<object> _ArrangeCascadeCommand;
+        public ActionCommand<object> ArrangeCascadeCommand => _ArrangeCascadeCommand ?? (_ArrangeCascadeCommand = new ActionCommand<object>(this,
+           obj =>
+           {
+               _MdiContainer.MdiLayout = MdiLayout.Cascade;
+           },
+           obj => _MdiContainer.Children.Count > 0));
+
         private ActionCommand<object> _ArrangeHCommand;
         public ActionCommand<object> ArrangeHCommand => _ArrangeHCommand ?? (_ArrangeHCommand = new ActionCommand<object>(this,
            obj =>
@@ -963,7 +971,7 @@ namespace LiteGL.ViewModels
         {
             if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
                 ComparerProfile.ShowMatchedProfile(Project.Profiles);
-            ProjectProfileView.Refresh();
+
         }
         private void changeVisibleProfilies()
         {

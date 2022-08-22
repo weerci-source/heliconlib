@@ -48,7 +48,11 @@
             <Button x:Name="btnLoadProfile" Command="{Binding LoadProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" Style="{StaticResource HideButton}" >
                 <Image Source="/LiteGL;component/img/Down.png"/>
             </Button>
-            <Button x:Name="btnEditProfile" Command="{Binding EditProfileCommand}" ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Style="{StaticResource HideButton}">
+            <Button 
+                x:Name="btnEditProfile" 
+                Command="{Binding EditProfileCommand}" 
+                CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItem}"
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Style="{StaticResource HideButton}">
                 <Image Source="/LiteGL;component/img/Edit.png"/>
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
