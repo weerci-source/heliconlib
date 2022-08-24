@@ -6,7 +6,8 @@
     xmlns:res="clr-namespace:LIteGL.Core.Ordinary"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:cs="clr-namespace:LiteGL.CommonSet">
-    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="White" />
+    
+<SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="White" />
     <SolidColorBrush x:Key="VS2012WindowBorderBrush" Color="DarkGray" />
     <SolidColorBrush x:Key="VS2012WindowBorderBrushInactive" Color="#999999" />
     <SolidColorBrush x:Key="VS2012WindowStatusForeground" Color="#FFFFFF" />

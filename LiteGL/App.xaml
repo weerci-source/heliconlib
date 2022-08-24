@@ -33,7 +33,7 @@
             <view:SaveFileDialogPresenter x:Key="{x:Type vm:SaveFileDialogVM}"/>
             <view:OpenFolderDialogPresenter x:Key="{x:Type vm:OpenFolderDialogVM}"/>
             <view:AboutView x:Key="{x:Type vm:AboutVM}" x:Shared ="False"/>
-            
+
             <Style x:Key="RichEditor" TargetType="RichTextBox">
                 <Setter Property="IsReadOnly" Value="True" />
                 <Setter Property="BorderThickness" Value="0"/>
@@ -703,16 +703,30 @@
                                         </ControlTemplate>
                                     </Thumb.Template>
                                 </Thumb>
-                                <Button 
-                                    x:Name="CloseButton" Style="{DynamicResource HelWindowStyleTitleBarButton}" HorizontalAlignment="Right"
-                                    ToolTip="{x:Static cs:PluggersRes.win_close}" >
-                                    <Grid MaxHeight="9" MaxWidth="9">
-                                        <Path 
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button 
+                                        x:Name="HelpButton" 
+                                        Grid.Column="3" 
+                                        ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                        Style="{StaticResource HelWindowStyleTitleBarButton}"
+                                        WindowChrome.IsHitTestVisibleInChrome="True">
+                                        <Image 
+                                            Source="img/Help_32x.png" 
+                                            Height="16"
+                                            Width="16"
+                                            Stretch="Fill"/>
+                                    </Button>
+                                    <Button 
+                                        x:Name="CloseButton" Style="{DynamicResource HelWindowStyleTitleBarButton}"
+                                        ToolTip="{x:Static cs:PluggersRes.win_close}" >
+                                        <Grid MaxHeight="9" MaxWidth="9">
+                                            <Path 
                                             Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" 
                                             Stretch="None" 
                                             Data="M0,0 L8,8 M0,8 L8,0"/>
-                                    </Grid>
-                                </Button>
+                                        </Grid>
+                                    </Button>
+                                </StackPanel>
 
                                 <Thumb Grid.Row="1" Name="ResizeLeft" Width="6" HorizontalAlignment="Left" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />
                                 <Thumb Grid.Row="1" Name="ResizeRight" Width="6" HorizontalAlignment="Right" Margin="0,6,0,6" Opacity="0" Cursor="SizeWE" IsHitTestVisible="{TemplateBinding Resizable}" />

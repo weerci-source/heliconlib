@@ -30,5 +30,9 @@ namespace LiteGL.Frames
             }
         }
 
+        private void btnEditProfile_Click(object sender, RoutedEventArgs e)
+        {
+            HandleDoubleClick(null, null);
+        }
     }
 }

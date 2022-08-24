@@ -50,8 +50,7 @@
             </Button>
             <Button 
                 x:Name="btnEditProfile" 
-                Command="{Binding EditProfileCommand}" 
-                CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItem}"
+                Click="btnEditProfile_Click"
                 ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_EditProfile}" Style="{StaticResource HideButton}">
                 <Image Source="/LiteGL;component/img/Edit.png"/>
             </Button>
