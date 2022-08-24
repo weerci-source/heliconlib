@@ -22,15 +22,20 @@
                  x:Name="winBlendView"
                  d:DesignHeight="550" d:DesignWidth="1100">
     <UserControl.Resources>
-        <Style TargetType="Border" x:Key="brListViewItemValue">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Margin" Value="0 3 0 0"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IndexAccount}" Value="0">
-                    <Setter Property="Background" Value="#FFF0F0F0"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Border" x:Key="brListViewItemValue">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Margin" Value="0 3 0 0"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IndexAccount}" Value="0">
+                        <Setter Property="Background" Value="#FFF0F0F0"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -253,7 +258,6 @@
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
-            
         </GroupBox>
         <StackPanel 
             Grid.Row="1" 
@@ -264,13 +268,14 @@
             Background="#FFEBEBEB"  
             VerticalAlignment="Top" 
             Margin="9,30,9,0">
-            <ListView 
+            <ListBox 
                 ItemsSource="{Binding ComputeTable.Reason}" 
                 HorizontalAlignment="Center" 
                 Background="Transparent"
                 BorderThickness="0"
                 />
         </StackPanel>
+        <Border Grid.Row="2" Grid.ColumnSpan="5" Style="{StaticResource  BorderForWindow}" Margin="3"/>
         <ListView 
             x:Name="lvLocuses" 
             ItemsSource="{Binding ComputeTable.Items}" 

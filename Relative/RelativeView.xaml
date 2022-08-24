@@ -25,27 +25,31 @@
                  d:DesignWidth="1100" d:DesignHeight="550"
                  Background="White">
     <UserControl.Resources>
-        <mvvm:MutationConfirmView x:Key="{x:Type mvvm:MutationConfirmVM}" x:Shared="False" />
-        <Style TargetType="Border" x:Key="brListViewItemValue">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Margin" Value="0 3 0 0"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IndexAccount}" Value="0">
-                    <Setter Property="Background" Value="#FFF0F0F0"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="SplitterForWindowsV" TargetType="GridSplitter">
-            <EventSetter Event="MouseEnter" Handler="Split_V_MousEnter"/>
-            <EventSetter Event="MouseLeave" Handler="Split_V__MouseLeave"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Width" Value="3"/>
-            <Setter Property="Margin" Value="-2 0"/>
-            <Setter Property="ResizeDirection" Value="Columns"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="VerticalAlignment" Value="Stretch"/>
-        </Style>
-
+        <ResourceDictionary >
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style TargetType="Border" x:Key="brListViewItemValue">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Margin" Value="0 3 0 0"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IndexAccount}" Value="0">
+                        <Setter Property="Background" Value="#FFF0F0F0"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="SplitterForWindowsV" TargetType="GridSplitter">
+                <EventSetter Event="MouseEnter" Handler="Split_V_MousEnter"/>
+                <EventSetter Event="MouseLeave" Handler="Split_V__MouseLeave"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Width" Value="3"/>
+                <Setter Property="Margin" Value="-2 0"/>
+                <Setter Property="ResizeDirection" Value="Columns"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Stretch"/>
+            </Style>
+           
+        </ResourceDictionary>
     </UserControl.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
@@ -329,13 +333,14 @@
             Background="#FFEBEBEB"  
             VerticalAlignment="Top" 
             Margin="9,30,9,0">
-            <ListView 
+            <ListBox 
                 ItemsSource="{Binding ComputeTable.Reason}" 
                 HorizontalAlignment="Center" 
                 BorderThickness="0"
                 Background="Transparent"
                 />
         </StackPanel>
+        <Border Grid.Row="2" Grid.ColumnSpan="5" Style="{StaticResource  BorderForWindow}" Margin="3"/>
         <ListView 
             x:Name="lvLocuses" 
             ItemsSource="{Binding ComputeTable.Items}" 
