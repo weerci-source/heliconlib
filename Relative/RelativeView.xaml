@@ -103,7 +103,7 @@
                             VerticalAlignment="Center"/>
                         <ComboBox 
                             Margin="10 0 0 0"
-                            Name="cbxZero"
+                            x:Name="cbxZero"
                             ItemsSource="{Binding ProfileList[0]}" 
                             DisplayMemberPath="Name"
                             SelectionChanged="ComboBox_SelectionChanged"

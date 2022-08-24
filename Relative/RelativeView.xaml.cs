@@ -55,7 +55,6 @@ namespace Relative
                     {
                         Name = methods.ElementAt(i).Type,
                         GroupName = "Methods",
-                        IsChecked = i == 0,
                         Content = methods.ElementAt(i).Caption,
                         ToolTip = methods.ElementAt(i).Caption,
                         DataContext = methods.ElementAt(i)
@@ -70,7 +69,12 @@ namespace Relative
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             rbP.IsChecked = true;
+            TabItem ti = tcTypeMethods.Items[0] as TabItem;
+            var rb = Common.Routing.FindVisualChildren<RadioButton>(tcTypeMethods).FirstOrDefault();
             tcTypeMethods.SelectionChanged += tcTypeMethods_SelectionChanged;
+            if (rb != null)
+                rb.IsChecked = true;
+
         }
 
         private void tcTypeMethods_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -94,7 +98,7 @@ namespace Relative
 
         private void _SelectMethod(StackPanel sp, string buttonName)
         {
-            var buttons = Common.Routing.FindVisualChildren<RadioButton>(sp);
+            IEnumerable<RadioButton> buttons = Common.Routing.FindVisualChildren<RadioButton>(sp);
             RadioButton button = buttons.Where(r => r.IsChecked == true).FirstOrDefault();
             if (button == null)
             {
