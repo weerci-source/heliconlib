@@ -697,6 +697,16 @@ namespace LiteGL.ViewModels
 
         #endregion
 
+        private AllwaysExecCommand<object> helpCommand;
+        public AllwaysExecCommand<object> HelpCommand =>
+            helpCommand ?? (helpCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                if (obj is string o && o == "about")
+                    System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.HelpAbout);
+                else
+                    System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, HelpNavigator.Topic, Common.Help.Main);
+            }));
         public bool CancelCloseProject()
         {
             if (Routine.Confirm(Common.Res.MainWindow_SaveProjectDialog, Project.IsChanged) == ConfirmResult.Yes)

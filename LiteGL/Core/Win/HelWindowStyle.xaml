@@ -316,7 +316,7 @@
                                                         <MenuItem 
                                                             Header="{x:Static cs:PluggersRes.main_menu_help_look}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
-                                                            
+                                                            Command="{Binding HelpCommand}"
                                                             CommandParameter="about">
                                                             <MenuItem.Icon>
                                                                 <Image Source="../../img/HelpPng.png"/>
