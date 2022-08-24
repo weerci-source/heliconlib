@@ -126,14 +126,14 @@ namespace LiteGL.ViewModels
                         {
                             if (sender is ProfileFromFile3VM pvm)
                             {
-                                var dlg = new OpenFolderDialogVM
+                                Dialog = new OpenFolderDialogVM
                                 {
                                     ShowNewFolderButton = true,
                                     RootFolder = Environment.SpecialFolder.Desktop,
                                     Description = Common.Res.MainWindow_UnloadCardExcel,
                                 };
 
-                                if (dlg.Show(Dialog))
+                                if (Dialog is OpenFolderDialogVM dlg && dlg.Result == true)
                                 {
                                     MarkerReport.ToGeneMarkerExcel(dlg.SelectedPath,
                                         pvm.ProfilesIKL.Where(n => n.IsChecked).Cast<Profile>(),
@@ -178,7 +178,7 @@ namespace LiteGL.ViewModels
                         {
                             if (sender is ProfileFromFileVM pvm)
                             {
-                                var dlg = new SaveFileDialogVM
+                                Dialog = new SaveFileDialogVM
                                 {
                                     Title = Common.Res.OpenGenotypeFile_Title,
                                     Filter = "Profiles files (*.txt)|*.exp|All files (*.*)|*.*",
@@ -186,7 +186,7 @@ namespace LiteGL.ViewModels
                                     FileName = $"exp_{DateTime.Now:ddMMyyyy}.txt"
                                 };
 
-                                if (dlg.Show(Dialog))
+                                if (Dialog is SaveFileDialogVM dlg && dlg.Result == true)
                                 {
                                     MarkerReport.ToGeneMarkerFile(pvm.Profiles.Where(n => n.IsChecked).Cast<Profile>().ToList(), dlg.FileName);
                                     CloseDialog();
