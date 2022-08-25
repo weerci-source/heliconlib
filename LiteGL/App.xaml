@@ -707,6 +707,7 @@
                                     <Button 
                                         x:Name="HelpButton" 
                                         Grid.Column="3" 
+                                        Click="HelpButton_Click"
                                         ToolTip="{x:Static cs:PluggersRes.win_help}" 
                                         Style="{StaticResource HelWindowStyleTitleBarButton}"
                                         WindowChrome.IsHitTestVisibleInChrome="True">

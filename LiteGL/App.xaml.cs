@@ -111,5 +111,10 @@ namespace LiteGL
             if (App.Current.MainWindow.Cursor != Cursors.Wait)
                 Mouse.OverrideCursor = Cursors.Arrow;
         }
+
+        private void HelpButton_Click(object sender, RoutedEventArgs e)
+        {
+            System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.ProfileWork);
+        }
     }
 }
