@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Extensions;
 using LiteGL.Data;
 using LiteGL.Model;
 using LIteGL.Core.MVVM;
@@ -150,8 +151,7 @@ namespace LiteGL.ViewModels
         /// Вызывает форму выбора нового аллеля, для добавления в локус
         /// </summary>
         private ActionCommand<object> addAlleleCommand;
-        public ActionCommand<object> AddAlleleCommand =>
-            addAlleleCommand ?? (addAlleleCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> AddAlleleCommand => addAlleleCommand ?? (addAlleleCommand = new ActionCommand<object>(this,
             obj =>
             {
                 Locus locus = _CurrentProfileLocus;
@@ -171,19 +171,19 @@ namespace LiteGL.ViewModels
                     Mouse.OverrideCursor = Cursors.Wait;
                     try
                     {
-                        //SelectAlleleDialogVM sadlg = sender as SelectAlleleDialogVM;
-                        //locus.Allelies.Clear();
-                        //locus.Allelies = new ObservableCollection<Allele>(sadlg.Allelies.Where(n => n.IsChecked == true)
-                        //    .Select(n => new Allele
-                        //    {
-                        //        Id = n.Id,
-                        //        Name = n.Name,
-                        //        Freq = n.Freq,
-                        //        Unknown = n.Unknown,
-                        //        LocusId = n.LocusId
-                        //    }));
+                        SelectAlleleDialogVM sadlg = sender as SelectAlleleDialogVM;
+                        locus.Allelies.Clear();
+                        locus.Allelies = new ObservableCollection<Allele>(sadlg.Allelies.Where(n => (bool)n.GetValue(WpfExtensions.IsCheckedProperty))
+                            .Select(n => new Allele
+                            {
+                                Id = n.Id,
+                                Name = n.Name,
+                                Freq = n.Freq,
+                                Unknown = n.Unknown,
+                                LocusId = n.LocusId
+                            }));
 
-                        //IsEnabled = AllowSave();
+                        IsEnabled = AllowSave();
 
                         CloseDialog();
                     }
