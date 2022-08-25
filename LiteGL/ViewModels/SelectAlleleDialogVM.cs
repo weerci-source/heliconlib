@@ -12,235 +12,113 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using LIteGL.Core.Ordinary;
+using MegaC.Reports;
+using LiteGL.Core.Extensions;
+using LiteGL.Converters;
+using WpfExtensions = LiteGL.Core.Extensions.WpfExtensions;
 
 namespace LiteGL.ViewModels
 {
-    public class SelectAlleleDialogVM : BaseVM, IObserverLg<MessageInfo>
+    public class SelectAlleleDialogVM : BaseVM
     {
+        private Locus _Locus;
+        
+        private List<Allele> _CheckedList = new List<Allele>();
 
-        #region Constructor
-
-        public SelectAlleleDialogVM() { }
-        public SelectAlleleDialogVM(Locus locus, bool withHandleAddAllele = false)
+        public SelectAlleleDialogVM(Locus locus, bool flag) : base()
         {
-            Locus = locus;
-            IsHandleVisible = withHandleAddAllele ? Visibility.Visible : Visibility.Collapsed;
+            _Locus = locus;
+            // Get all allelies of the locus
+            Allelies = new ObservableCollection<Allele>( Fb.Locus.LoadAllele(locus.Id).AlleleOrder());
 
-            _Allelies = LoadAlleles(locus);
-            AlleliesView = new CollectionViewSource { Source = Allelies }.View as ListCollectionView;
-            AlleliesView.SortDescriptions.Add(new SortDescription("Ord", ListSortDirection.Ascending));
+            foreach (Allele allele in Allelies)
+                allele.SetValue(WpfExtensions.IsCheckedProperty, locus.Allelies.Contains(allele, new AlleleNameComparer()));
         }
 
-        private ObservableCollection<CheckedAllele> LoadAlleles(Locus locus)
-        {
-            Allelies = new ObservableCollection<CheckedAllele>(
-                Fb.Locus.LoadAllele(locus.Id).Select(n => new CheckedAllele(n))
-                .Union(locus.Allelies.Select(n => new CheckedAllele(n)), new CheckedAlleleNameComparer()));
-            foreach (var allele in locus.Allelies)
-            {
-                var res = Allelies.Where(n => n.Name == allele.Name);
-                if (res.Count() > 0)
-                    res.First().IsChecked = true;
-            }
-            return Allelies;
-        }
+        #region Command
 
-        #endregion
-
-        private Visibility _IsHandleVisible;
-        public Visibility IsHandleVisible
-        {
-            get => _IsHandleVisible;
-            set { _IsHandleVisible = value; OnPropertyChanged("IsHandleVisible"); }
-        }
-        /// <summary>
-        /// Полный список аллелей возможных для выбранного локуса
-        /// </summary>
-        private ObservableCollection<CheckedAllele> _Allelies;
-        public ObservableCollection<CheckedAllele> Allelies
-        {
-            get => _Allelies;
-            set { _Allelies = value; OnPropertyChanged("Allelies"); }
-        }
-
-        public ICollectionView AlleliesView { get; }
+        public ObservableCollection<Allele> Allelies { get; set; }
 
         /// <summary>
-        /// Локус
+        /// Составление отчета и вывод его в Excel
         /// </summary>
-        public Locus Locus { get; set; }
-
-        /// <summary>
-        /// Провряет есть ли выбранные аллели
-        /// </summary>
-        private bool _IsChecked;
-        public bool IsChecked
-        {
-            get => _IsChecked;
-            set
-            {
-                _IsChecked = value;
-                OnPropertyChanged("IsChecked");
-            }
-        }
-
-        private bool AllowSave => Allelies.Any(n => n.IsChecked == true);
-
-        private AllwaysExecCommand<object> _AddTempAllele;
-        public AllwaysExecCommand<object> AddTempAllele => _AddTempAllele ?? (_AddTempAllele = new AllwaysExecCommand<object>(
+        private ActionCommand<object> _ToExcelCommand;
+        public ActionCommand<object> ToExcelCommand => _ToExcelCommand ?? (_ToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
-                CreateDialog(new AlleleDialogVM
-                {
-                    Caption = Common.Res.LocusWindow_AlleleAdd,
-                    IsEnabled = false,
+                //new ReportTemplates().GeneTableToExcel(_CheckedList.ToArray());
+                //OkCommand.Execute(null);
+            },
+            obj => true));
 
-                    OnOk = (sender) =>
-                    {
-                        Mouse.OverrideCursor = Cursors.Wait;
-                        try
-                        {
-                            Allele allele = new Allele()
-                            {
-                                LocusId = Locus.Id,
-                                Name = ((AlleleDialogVM)sender).AlleleName.Replace(',', '.'),
-                                Freq = Convert.ToDouble(((AlleleDialogVM)sender).AlleleFreq.Replace('.', ','))
-                            };
-                            LocusHandler.Item.AddTempAllele(allele);
-
-                            CloseDialog();
-
-                        }
-                        finally
-                        {
-                            Mouse.OverrideCursor = Cursors.Arrow;
-                        }
-                    },
-
-                    OnCancel = (sender) =>
-                    {
-                        CloseDialog();
-                    }
-                });
-            }));
-
-        private AllwaysExecCommand<CheckedAllele> _EditTempAllele;
-        public AllwaysExecCommand<CheckedAllele> EditTempAllele => _EditTempAllele ?? (_EditTempAllele = new AllwaysExecCommand<CheckedAllele>(
-            allele =>
+        /// <summary>
+        /// Составление отчета и вывод его в Excel
+        /// </summary>
+        private ActionCommand<object> _ToWordCommand;
+        public ActionCommand<object> ToWordCommand => _ToWordCommand ?? (_ToWordCommand = new ActionCommand<object>(this,
+            obj =>
             {
-                CreateDialog(new AlleleDialogVM
-                {
-                    Caption = Common.Res.LocusWindow_AlleleEdit,
-                    AlleleName = allele.Name,
-                    AlleleFreq = allele.Freq.ToString(),
-                    IsEnabled = false,
+                //new ReportTemplates().GeneTableToWord(_CheckedList.ToArray());
+                //OkCommand.Execute(null);
+            },
+            obj => true));
 
-                    OnOk = (sender) =>
-                    {
-                        Mouse.OverrideCursor = Cursors.Wait;
-                        try
-                        {
-                            AlleleDialogVM avm = (AlleleDialogVM)sender;
-                            string name = avm.AlleleName.Replace(',', '.');
-                            double freq = Convert.ToDouble(avm.AlleleFreq.Replace('.', ','));
-
-                            LocusHandler.Item.EditTempAllele(new CheckedAllele
-                            {
-                                Id = allele.Id,
-                                Name = name,
-                                Freq = freq,
-                                LocusId = allele.LocusId,
-                                IsChecked = allele.IsChecked,
-                                Ord = allele.Ord
-                            });
-
-                            CloseDialog();
-                        }
-                        finally
-                        {
-                            Mouse.OverrideCursor = Cursors.Arrow;
-                        }
-                    },
-
-                    OnCancel = (sender) =>
-                    {
-                        CloseDialog();
-                    }
-                });
-            }));
-
-        private AllwaysExecCommand<List<Allele>> _DeleteTempAllele;
-        public AllwaysExecCommand<List<Allele>> DeleteTempAllele => _DeleteTempAllele ?? (_DeleteTempAllele = new AllwaysExecCommand<List<Allele>>(
-            allele =>
+        /// <summary>
+        /// Проверка возможности вывода данных в отчет
+        /// </summary>
+        private AllwaysExecCommand<CheckedProfile> _CheckItemCommand;
+        public AllwaysExecCommand<CheckedProfile> CheckItemCommand =>
+            _CheckItemCommand ?? (_CheckItemCommand = new AllwaysExecCommand<CheckedProfile>(
+            cp =>
             {
-                LocusHandler.Item.DeleteTempAllele(allele);
-            }));
+                //if (cp.IsChecked)
+                //    _CheckedList.Add(cp);
+                //else
+                //    _CheckedList.Remove(cp);
 
-        private AllwaysExecCommand<object> _DeleteAllTempAllele;
-        public AllwaysExecCommand<object> DeleteAllTempAllele => _DeleteAllTempAllele ?? (_DeleteAllTempAllele = new AllwaysExecCommand<object>(
+                //IsEnabled = Allelies.Any(n => (bool)n.GetValue(WpfExtensions.IsCheckedProperty));
+            }, this));
+
+        /// <summary>
+        /// Для всех генотипов устнавливает состояние выбран
+        /// </summary>
+        private ActionCommand<object> _CheckAllCommand;
+        public ActionCommand<object> CheckAllCommand =>
+            _CheckAllCommand ?? (_CheckAllCommand = new ActionCommand<object>(this,
+            obj =>
+            {
+                //Allelies.ToList().ForEach(n => n.SetValue(WpfExtensions.IsCheckedProperty, true));
+                //IsEnabled = true;
+            },
+            obj => true));
+
+        /// <summary>
+        /// Для всех генотипов устанавливает состояние checkbox в false
+        /// </summary>
+        private ActionCommand<object> _UncheckAllCommand;
+        public ActionCommand<object> UncheckAllCommand =>
+            _UncheckAllCommand ?? (_UncheckAllCommand = new ActionCommand<object>(this,
             obj =>
             {
 
-                if (Routine.Confirm(Common.Res.SettingsWindows_DeleteAllTempAllele, Common.Settings.EnableConfirmAlleleDelete && IsHandleVisible == Visibility.Collapsed) == ConfirmResult.No)
-                    return;
-                else
-                    LocusHandler.Item.DeleteAllTempAllele();
+            },
+            obj => true
+        ));
 
-            }));
-
-
-        #region Observer
-        public void OnNext(MessageInfo value)
-        {
-            switch (value.MessageType)
+        /// <summary>
+        /// Выбранные генотипы становятся не выбранными и наоборот
+        /// </summary>
+        private ActionCommand<object> _ReverseCommand;
+        public ActionCommand<object> ReverseCommand =>
+            _ReverseCommand ?? (_ReverseCommand = new ActionCommand<object>(this,
+            obj =>
             {
-                case MessageType.AddAllele:
-                    addAllele(value);
-                    break;
-                case MessageType.EditAllele:
-                    editAllele(value);
-                    break;
-                case MessageType.DeleteAllele:
-                    deleteAllele(value);
-                    break;
-                case MessageType.DeleteAllTempAllele:
-                    deleteAllTempAllele();
-                    break;
-                default:
-                    break;
-            }
-        }
-        private void addAllele(MessageInfo value)
-        {
-            CheckedAllele a = new CheckedAllele((Allele)value.obj);
-            a.Id = -a.Id;
-            _Allelies.Add(a);
-            AlleliesView.MoveCurrentTo(a);
-        }
-        private void editAllele(MessageInfo value)
-        {
-            CheckedAllele eAllele = (CheckedAllele)value.obj;
-            CheckedAllele a = _Allelies.Where(n => n.Id == eAllele.Id).First();
-            a.Name = eAllele.Name;
-            a.Freq = eAllele.Freq;
-            AlleliesView.Refresh();
-            AlleliesView.MoveCurrentTo(a);
-        }
-        private void deleteAllele(MessageInfo value)
-        {
-            CheckedAllele allele = _Allelies.Where(n => n.Id == ((CheckedAllele)value.obj).Id).First();
-            _Allelies.Remove(allele);
-        }
-        private void deleteAllTempAllele()
-        {
-            for (int i = _Allelies.Count - 1; i >= 0; i--)
-            {
-                if (_Allelies[i].Id < 0)
-                    _Allelies.RemoveAt(i);
-            }
 
-        }
+            },
+            obj => true
+            ));
 
-        #endregion
+
+        #endregion       
     }
 }

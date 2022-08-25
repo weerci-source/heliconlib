@@ -1,4 +1,4 @@
-﻿using LIteGL.Core.Extensions;
+﻿using LiteGL.Core.Extensions;
 using LIteGL.Core.MVVM;
 using LIteGL.Core.Win;
 using LiteGL.CommonSet;

@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:r="clr-namespace:LIteGL.Core"
-        xmlns:ext="clr-namespace:LIteGL.Core.Extensions"
+        xmlns:ext="clr-namespace:LiteGL.Core.Extensions"
         xmlns:src="clr-namespace:LIteGL.Core.Win"
         xmlns:local="clr-namespace:LIteGL.Core"
         mc:Ignorable="d"

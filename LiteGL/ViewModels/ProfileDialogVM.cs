@@ -171,19 +171,19 @@ namespace LiteGL.ViewModels
                     Mouse.OverrideCursor = Cursors.Wait;
                     try
                     {
-                        SelectAlleleDialogVM sadlg = sender as SelectAlleleDialogVM;
-                        locus.Allelies.Clear();
-                        locus.Allelies = new ObservableCollection<Allele>(sadlg.Allelies.Where(n => n.IsChecked == true)
-                            .Select(n => new Allele
-                            {
-                                Id = n.Id,
-                                Name = n.Name,
-                                Freq = n.Freq,
-                                Unknown = n.Unknown,
-                                LocusId = n.LocusId
-                            }));
+                        //SelectAlleleDialogVM sadlg = sender as SelectAlleleDialogVM;
+                        //locus.Allelies.Clear();
+                        //locus.Allelies = new ObservableCollection<Allele>(sadlg.Allelies.Where(n => n.IsChecked == true)
+                        //    .Select(n => new Allele
+                        //    {
+                        //        Id = n.Id,
+                        //        Name = n.Name,
+                        //        Freq = n.Freq,
+                        //        Unknown = n.Unknown,
+                        //        LocusId = n.LocusId
+                        //    }));
 
-                        IsEnabled = AllowSave();
+                        //IsEnabled = AllowSave();
 
                         CloseDialog();
                     }

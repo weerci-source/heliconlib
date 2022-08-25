@@ -9,7 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace LIteGL.Core.Extensions
+namespace LiteGL.Core.Extensions
 {
     public static class WpfExtensions
     {
@@ -150,6 +150,25 @@ namespace LIteGL.Core.Extensions
         public static Profile GetLinkToProfile(UIElement element)
         {
             return element.GetValue(LinkToProfileProperty) as Profile;
+        }
+        #endregion
+
+        #region IsCheckedProperty
+
+        public static readonly DependencyProperty IsCheckedProperty = DependencyProperty.RegisterAttached(
+            "IsChecked",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false)
+            );
+
+        public static void SetIsChecked(UIElement element, bool value)
+        {
+            element.SetValue(IsCheckedProperty, value);
+        }
+        public static bool GetIsChecked(UIElement element)
+        {
+            return (bool)element.GetValue(IsCheckedProperty);
         }
         #endregion
 

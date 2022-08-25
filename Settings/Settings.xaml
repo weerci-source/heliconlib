@@ -11,7 +11,7 @@
     dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
     dialog:InteractionBehavior.InteractionModel="{Binding InteractionMsg}"
     Help="settings_interface_id.html"
-    xmlns:ext="clr-namespace:LIteGL.Core.Extensions;assembly=LiteGL"
+    xmlns:ext="clr-namespace:LiteGL.Core.Extensions;assembly=LiteGL"
     ext:WpfExtensions.WithParent="540"
     xmlns:conv ="clr-namespace:Settings.Converters"
     ext:WpfExtensions.HeightParent="360"

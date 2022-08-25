@@ -7,12 +7,14 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:cs="clr-namespace:LiteGL.CommonSet"
     xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase" 
-    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:GeneTableVM}"
+    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+    d:DataContext="{d:DesignInstance Type=viewmodels:GeneTableVM}"
     mc:Ignorable="d"
     Help="gene_table_id.html"
     Style="{DynamicResource HelDialogWindowStyle}"
     WindowStartupLocation="CenterOwner"
-    Title="{Binding Caption}" Height="300" Width="270" >
+    Title="{Binding Caption}" Height="300" Width="270" 
+    >
     <Grid >
         <Grid.RowDefinitions >
             <RowDefinition Height="auto"/>
@@ -54,7 +56,6 @@
                 <Image Source="/LiteGL;component/img/Word_48.png"/>
             </Button>
         </DockPanel>
-
         <ListBox 
             x:Name="lvProfiles" 
             Grid.Row="1" 

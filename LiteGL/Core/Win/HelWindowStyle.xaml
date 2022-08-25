@@ -2,7 +2,7 @@
     x:Class="HelWidowStyle.CustomizedWindow.HelWindowStyle"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:ext="clr-namespace:LIteGL.Core.Extensions"
+    xmlns:ext="clr-namespace:LiteGL.Core.Extensions"
     xmlns:res="clr-namespace:LIteGL.Core.Ordinary"
     xmlns:sys="clr-namespace:System;assembly=mscorlib"
     xmlns:cs="clr-namespace:LiteGL.CommonSet">

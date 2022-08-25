@@ -10,7 +10,7 @@
         mc:Ignorable="d" 
         xmlns:cs="clr-namespace:LiteGL.CommonSet"
         xmlns:res="clr-namespace:LIteGL.Core.Ordinary"
-        xmlns:ext="clr-namespace:LIteGL.Core.Extensions"
+        xmlns:ext="clr-namespace:LiteGL.Core.Extensions"
         ext:WpfExtensions.HeightParent="360"
         ext:WpfExtensions.WithParent="400"
         Background="White"
