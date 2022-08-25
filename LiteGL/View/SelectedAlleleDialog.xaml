@@ -8,7 +8,7 @@
     xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Help="ctrl_exp_id.html#select_allele_id"      
+    Help="select_allele_id.html"      
     xmlns:dialog="clr-namespace:LIteGL.Core.MVVM" 
     xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
     d:DataContext="{d:DesignInstance Type=viewmodels:SelectAlleleDialogVM}"
