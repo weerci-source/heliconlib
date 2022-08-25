@@ -95,19 +95,21 @@ namespace LiteGL.View
             if (sender is CheckBox cb && DataContext is ProfileDialogVM pvm && cb.Tag is CheckedLocus locus)
             {
                 if (co.Routine.Confirm(String.Format(Common.Res.MessageDeleteLocus, locus.Name), Common.Settings.EnableConfirmLocusAllDelete) == co.ConfirmResult.No)
-                    return;
-                else
                 {
                     try
                     {
                         cb.Checked -= cbCheckedLocus_Checked;
-                        lvLocuses.Items.MoveCurrentTo(locus);
+                        cb.IsChecked = true;
                     }
                     finally
                     {
                         cb.Checked += cbCheckedLocus_Checked;
                     }
+
+                    return;
                 }
+                else
+                    pvm.SelectLocusCommand.Execute(cb.Tag);
             }
         }
 

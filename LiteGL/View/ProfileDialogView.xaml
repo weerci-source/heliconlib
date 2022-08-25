@@ -63,7 +63,10 @@
                                         Checked="cbCheckedLocus_Checked" 
                                         Unchecked="cbCheckedLocus_Unchecked"
                                         VerticalAlignment="Center" Margin="0"/>
-                                    <TextBlock Name="chLocuses" Text="{Binding Name}" VerticalAlignment="Center" Margin="10,0"/>
+                                    <TextBlock 
+                                        Name="chLocuses" 
+                                        Text="{Binding Name}" 
+                                        VerticalAlignment="Center" Margin="10,0"/>
                                 </StackPanel>
                                 <DataTemplate.Triggers>
                                     <DataTrigger Binding="{Binding AllowCalc}" Value="False">
