@@ -566,9 +566,10 @@ namespace LiteGL.ViewModels
                 int curPos = ProjectProfileView.CurrentPosition;
 
                 if (Routine.Confirm(
-                    profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
-                            : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
-                    Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.No)
+                    profile.Count > 1 ? 
+                        String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                        : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
+                        Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.No)
                     return;
                 else
                     innerProfileDelete(profile);
