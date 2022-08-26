@@ -851,6 +851,9 @@ namespace LiteGL.ViewModels
                 return;
 
             Profile profile = _Profiles.Where(n => n.Id == ((Profile)value.obj).Id).FirstOrDefault();
+            if (profile == null)
+                return;
+
             int idx = _Profiles.IndexOf(profile);
             _Profiles.Remove(profile);
 

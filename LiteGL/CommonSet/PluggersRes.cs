@@ -1299,5 +1299,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string selected_allele_manual_inptut { get; set; } = "Ручной ввод:";
 
+        /// <summary>
+        /// Profiles exported to file: \"{0}\", Профили экспортированы в файл: \"{0}\"
+        /// </summary>
+        public static string message_profilies_loaded { get; set; } = "Профили экспортированы в файл: \"{0}\"";
+
     }
 }

@@ -65,7 +65,7 @@ namespace LiteGL
                 if (DataContext is MainVM mv)
                 {
                     foreach (IComputeMethod plug in _ComputeMethods)
-                    { 
+                    {
                         Pluggers.ComputeMethods.Add(plug);
                         if (ComputeCommon.IsBlend(plug))
                             mv.BlendPluggs.Add(plug);
@@ -124,16 +124,7 @@ namespace LiteGL
         {
             if (this.DataContext is MainVM mvm)
             {
-                Mouse.OverrideCursor = Cursors.Wait;
-
-                try
-                {
-                    mvm.OpenEqualProfileCommand.Execute(lvProjectProfileView.SelectedItem);
-                }
-                finally
-                {
-                    Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
-                }
+                mvm.OpenEqualProfileCommand.Execute(lvProjectProfileView.SelectedItem);
             }
         }
 

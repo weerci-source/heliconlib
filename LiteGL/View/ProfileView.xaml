@@ -8,7 +8,9 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     mc:Ignorable="d" x:Class="LiteGL.View.ProfileView"
-    xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+    xmlns:dialog="clr-namespace:LIteGL.Core.MVVM" 
+    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+    d:DataContext="{d:DesignInstance Type=viewmodels:ProfileVM}"
     dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
     Help="work_with_base.html"
     Style="{DynamicResource HelWindowStyle}"
@@ -65,7 +67,8 @@
             <Button 
                 Tag="deleteProfile" 
                 ToolTip="{Binding ProfileWindow_DeleteProfile, Source={x:Static cmn:Common.Res}}"
-                Click="Delete_Click" IsEnabled="{Binding IsSelectedProfile}"
+                Click="Delete_Click" 
+                IsEnabled="{Binding IsSelectedProfile}"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/LiteGL;component/img/Delete.png"/>
             </Button>

@@ -56,18 +56,17 @@ namespace LiteGL.ViewModels
         #region Command
 
         private AllwaysExecCommand<object> _ImportCommand;
-        public AllwaysExecCommand<object> ImportCommand => 
-            _ImportCommand ?? (_ImportCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> ImportCommand => _ImportCommand ?? (_ImportCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
                     Filter = "Experts files (*.exp)|*.exp|All files (*.*)|*.*",
                     Multiselect = false
                 };
 
-                if (dlg.Show(Dialog))
+                if (Dialog is OpenFileDialogVM dlg && dlg.Result == true)
                 {
                     ProfileStore ps = ProfileStore.Load(dlg.FileName);
 
@@ -99,9 +98,8 @@ namespace LiteGL.ViewModels
                 }
             }));
 
-        private AllwaysExecCommand<object> _ExportCommand;
-        public AllwaysExecCommand<object> ExportCommand => 
-            _ExportCommand ?? (_ExportCommand = new AllwaysExecCommand<object>(
+        private ActionCommand<object> _ExportCommand;
+        public ActionCommand<object> ExportCommand => _ExportCommand ?? (_ExportCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new ProfileFromFileVM(_Profiles)
@@ -115,7 +113,7 @@ namespace LiteGL.ViewModels
                         {
                             if (sender is ProfileFromFileVM pvm)
                             {
-                                var dlg = new SaveFileDialogVM
+                                Dialog = new SaveFileDialogVM
                                 {
                                     Title = Common.Res.OpenGenotypeFile_Title,
                                     Filter = "Experts files (*.exp)|*.exp|All files (*.*)|*.*",
@@ -123,7 +121,7 @@ namespace LiteGL.ViewModels
                                     FileName = $"exp_{DateTime.Now:dd.MM.yyyy}"
                                 };
 
-                                if (dlg.Show(Dialog))
+                                if (Dialog is SaveFileDialogVM dlg && dlg.Result == true)
                                 {
                                     ProfileStore.Save(new ProfileStore
                                     {
@@ -131,7 +129,8 @@ namespace LiteGL.ViewModels
                                         Profiles = pvm.Profiles.Where(n => n.IsChecked).Select(n => new Profile(n)).ToArray()
                                     }, dlg.FileName);
 
-                                    Caption = $"{Common.Res.MainWindow_Title}";
+                                    UserMessage.Get.Send(string.Format(PluggersRes.message_profilies_loaded, dlg.FileName), MessageBoxImage.Information);
+                                    //Caption = $"{Common.Res.MainWindow_Title}";
                                 }
                             }
                             CloseDialog();
@@ -147,7 +146,7 @@ namespace LiteGL.ViewModels
                         CloseDialog();
                     }
                 });
-            }));
+            }, obj => ViewProfiles.Count > 0));
 
         /// <summary>
         /// Загрузка профилией из файла
@@ -306,19 +305,17 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Удаление существующего локуса
         /// </summary>
-        private AllwaysExecCommand<List<Profile>> _DeleteProfileCommand;
-        public AllwaysExecCommand<List<Profile>> DeleteProfileCommand => 
-            _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<List<Profile>>(
-            profile =>
+        private AllwaysExecCommand<System.Collections.IList> _DeleteProfileCommand;
+        public AllwaysExecCommand<System.Collections.IList> DeleteProfileCommand => _DeleteProfileCommand ?? (_DeleteProfileCommand = new AllwaysExecCommand<System.Collections.IList>(
+            obj =>
             {
-                if (Routine.Confirm(
-                    profile.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
-                            : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
-                    Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.No)
+                List<Profile> profiles = obj.Cast<Profile>().ToList();
+                string msg = profiles.Count > 1 ? String.Format(Common.Res.MessageDeleteProfiles, profiles.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
+                            : String.Format(Common.Res.MessageDeleteProfile, profiles[0].Name);
+                if (Routine.Confirm(msg, Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.No)
                     return;
                 else
-                    ProfileHandler.Item.Delete(profile);
-                
+                    ProfileHandler.Item.Delete(profiles);
             }));
 
         

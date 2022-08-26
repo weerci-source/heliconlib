@@ -187,7 +187,7 @@
                     Command="{Binding ArrangeCascadeCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image Width="16" Source="img/cascade.png"/>
+                    <Image Width="14" Source="img/cascade.png"/>
                 </Button>
                 <Button 
                     x:Name="btnArrangeH" 
@@ -195,7 +195,7 @@
                     Command="{Binding ArrangeHCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image Width="16">
+                    <Image>
                         <Image.Source>
                             <BitmapImage UriSource="img/Rectangle.png"/>
                         </Image.Source>
@@ -207,7 +207,7 @@
                     Command="{Binding ArrangeVCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image Width="16">
+                    <Image>
                         <Image.Source>
                             <BitmapImage UriSource="img/Rectangle.png" Rotation="Rotate90" />
                         </Image.Source>
@@ -288,8 +288,13 @@
                                 <DataTemplate>
                                     <DockPanel Width="auto">
                                         <TextBlock Text="{Binding Name}"/>
-                                        <Image Source="img/Danger_16x.png" Width="16" ToolTip="{Binding ComparedProfile}" Margin="5,0,0,0" Style="{StaticResource EqualProfiles}"
-                                               MouseUp="Image_MouseDown"/>
+                                        <Image 
+                                            Source="img/Danger_16x.png" 
+                                            Width="16" 
+                                            ToolTip="{Binding ComparedProfile}" 
+                                            Margin="5,0,0,0" 
+                                            Style="{StaticResource EqualProfiles}"
+                                            MouseUp="Image_MouseDown"/>
                                     </DockPanel>
                                 </DataTemplate>
                             </GridViewColumn.CellTemplate>
