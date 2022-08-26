@@ -163,11 +163,11 @@ namespace LiteGL.CommonSet
             switch (profile.TypeId)
             {
                 case ProfileType.ID_FROM_FILE:
-                    return $"{profile.Name} (из файла)";
+                    return $"{profile.Name} {PluggersRes.mdi_from_file}";
                 case ProfileType.ID_EXPERT:
-                    return $"{profile.Name} (контроль\\эксперт)";
+                    return $"{profile.Name} {PluggersRes.mdi_control_expert}";
                 case ProfileType.ID_PROFILE:
-                    return $"{profile.Name} (создан)";
+                    return $"{profile.Name} {PluggersRes.mdi_created}";
                 default:
                     return $"{profile.Name}";
             }

@@ -1319,5 +1319,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string message_profilies_loaded { get; set; } = "Профили экспортированы в файл: \"{0}\"";
 
+        /// <summary>
+        /// (from file), (из файла)
+        /// </summary>
+        public static string mdi_from_file { get; set; } = "(из файла)";
+
+        /// <summary>
+        /// (control\\expert), (контроль\\эксперт)
+        /// </summary>
+        public static string mdi_control_expert { get; set; } = "(контроль\\эксперт)";
+
+        /// <summary>
+        /// (created), (создан)
+        /// </summary>
+        public static string mdi_created { get; set; } = "(создан)";
+
     }
 }
