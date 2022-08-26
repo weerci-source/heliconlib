@@ -56,23 +56,35 @@ namespace LIteGL.Core.Observer
         /// Initialization of the next message execution
         /// </summary>
         /// <param name="messageInfo">Information of message</param>
-        public void Start(SysMessageInfo messageInfo)
+        public async void Start(SysMessageInfo messageInfo)
         {
-            for (int i = _Observers.Count - 1; i >= 0; i--)
+            await Task.Run(() =>
             {
-                try
+                for (int i = _Observers.Count - 1; i >= 0; i--)
                 {
-                    _Observers[i].OnNext(messageInfo);
-                    if (_Observers[i] is BaseVM vm)
-                        vm.RefreshCommand();
+                    IObserverHL<SysMessageInfo> v = _Observers[i];
+                    try
+                    {
+                        Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            v.OnNext(messageInfo);
+                            if (v is BaseVM vm)
+                                vm.RefreshCommand();
+                        });
+                    }
+                    catch (Exception e)
+                    {
+                        Application.Current.Dispatcher.InvokeAsync(() =>
+                        {
+                            Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
+                        });
+
+                        continue;
+                    }
                 }
-                catch (Exception e)
-                {
-                    Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
-                    continue;
-                }
-            }
+            });
         }
+
 
         #region Construtors
 
