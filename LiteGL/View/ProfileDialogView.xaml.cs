@@ -37,6 +37,8 @@ namespace LiteGL.View
                 lvLocuses.SelectionChanged += lvLocuses_SelectionChanged;
                 if (pvm.CurrentLocus != null)
                     lvLocuses.SelectedItem = pvm.ListLocuses.FirstOrDefault(n => n.Id == pvm.CurrentLocus.Id);
+                else
+                    lvAlleles.UnselectAll();
             }
         }
 
@@ -168,5 +170,9 @@ namespace LiteGL.View
             }
         }
 
+        private void lvAlleles_SelectionChanged_1(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }

@@ -141,16 +141,7 @@
                 </Style.Triggers>
             </Style>
             <Style x:Key="groupProjectVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
-                <Style.Triggers>
-                    <MultiDataTrigger>
-                        <MultiDataTrigger.Conditions>
-                            <Condition Binding="{Binding ElementName=btnNewProject, Path=Visibility}" Value="Collapsed" />
-                            <Condition Binding="{Binding ElementName=btnLoadProject, Path=Visibility}" Value="Collapsed" />
-                            <Condition Binding="{Binding ElementName=btnSaveProject, Path=Visibility}" Value="Collapsed" />
-                        </MultiDataTrigger.Conditions>
-                        <Setter Property="Visibility" Value="Collapsed" />
-                    </MultiDataTrigger>
-                </Style.Triggers>
+                
             </Style>
             <Style x:Key="groupActionsVisible" TargetType="{x:Type Separator}" BasedOn="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}">
                 <Style.Triggers>

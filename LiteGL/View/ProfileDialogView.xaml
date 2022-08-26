@@ -45,11 +45,10 @@
             </StackPanel>
         </DockPanel>
         <Border 
-            Grid.Row="1" 
-            Grid.ColumnSpan="3"
+            Grid.Row="1"
             Style="{StaticResource BorderForWindow}"
             Margin="3"/>
-        <ListView x:Name="lvLocuses" Grid.Row="1" ItemsSource="{Binding Locuses}" Margin="3,4,0,4" 
+        <ListView x:Name="lvLocuses" Grid.Row="1" ItemsSource="{Binding Locuses}" Margin="4" 
                   IsSynchronizedWithCurrentItem="True" >
             <ListView.View>
                 <GridView>
@@ -92,9 +91,19 @@
                 </Style>
             </ListView.ItemContainerStyle>
         </ListView>
-        <ListView x:Name="lvAlleles" Grid.Column="2" Grid.Row="1" Margin="0,4,4,4" ItemsSource="{Binding ProfileLocuses}"  
-                  IsSynchronizedWithCurrentItem="True" KeyUp="LvAlleles_KeyUp"
-                  SelectionMode="Single" ItemContainerStyle="{StaticResource itemstyle}" >
+        <Border 
+            Grid.Row="1"
+            Grid.Column="2"
+            Style="{StaticResource BorderForWindow}"
+            Margin="3"/>
+        <ListView 
+            x:Name="lvAlleles" 
+            Grid.Column="2" Grid.Row="1" 
+            Margin="4" 
+            ItemsSource="{Binding ProfileLocuses}"  
+            IsSynchronizedWithCurrentItem="True" KeyUp="LvAlleles_KeyUp"
+            SelectionChanged="lvAlleles_SelectionChanged"
+            SelectionMode="Single" ItemContainerStyle="{StaticResource itemstyle}" >
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_SelectedLocuses}" Width="120">
