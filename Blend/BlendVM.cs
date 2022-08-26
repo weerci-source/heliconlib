@@ -53,7 +53,7 @@ namespace Blend
             obj =>
             {
                 List<Profile> profiles = ProfileList.Currents.Where(n => n != null).ToList();
-                vm.CompareVM compareVM = new vm.CompareVM(false)
+                vm.CompareVM compareVM = new vm.CompareVM()
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(profiles)

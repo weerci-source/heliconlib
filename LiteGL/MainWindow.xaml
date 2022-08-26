@@ -187,7 +187,7 @@
                     Command="{Binding ArrangeCascadeCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image Source="img/cascade.png"/>
+                    <Image Width="16" Source="img/cascade.png"/>
                 </Button>
                 <Button 
                     x:Name="btnArrangeH" 
@@ -195,7 +195,7 @@
                     Command="{Binding ArrangeHCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image>
+                    <Image Width="16">
                         <Image.Source>
                             <BitmapImage UriSource="img/Rectangle.png"/>
                         </Image.Source>
@@ -207,7 +207,7 @@
                     Command="{Binding ArrangeVCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                    <Image>
+                    <Image Width="16">
                         <Image.Source>
                             <BitmapImage UriSource="img/Rectangle.png" Rotation="Rotate90" />
                         </Image.Source>

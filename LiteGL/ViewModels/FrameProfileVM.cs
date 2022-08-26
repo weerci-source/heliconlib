@@ -13,6 +13,7 @@ using System.Windows;
 using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
 using core = LIteGL.Core;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.ViewModels
 {
@@ -215,7 +216,7 @@ namespace LiteGL.ViewModels
         /// Управление передается из родительского контейнера, именно он реализует интерфейс IObservable
         /// </summary>
         /// <param name="value"></param>
-        public void OnNext(MessageInfo value)
+        public override void OnNext(SysMessageInfo value)
         {
             OnPropertyChanged("HeaderListAllelies");
             OnPropertyChanged("HeaderListLocuses");

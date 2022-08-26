@@ -248,7 +248,6 @@
     <Compile Include="CommonSet\ErrorHandling.cs" />
     <Compile Include="CommonSet\IHelMenu.cs" />
     <Compile Include="CommonSet\Hooks.cs" />
-    <Compile Include="CommonSet\IObserverLg.cs" />
     <Compile Include="CommonSet\MenuBuilder.cs" />
     <Compile Include="CommonSet\PlugCallback.cs" />
     <Compile Include="CommonSet\Pluggers.cs" />
@@ -328,14 +327,11 @@
     </Compile>
     <Compile Include="Frames\GridViewColumnVisibilityManager.cs" />
     <Compile Include="GlobalSuppressions.cs" />
-    <Compile Include="Handlers\BaseHandler.cs" />
     <Compile Include="Handlers\BuilderComparer.cs" />
     <Compile Include="Handlers\LocusHandler.cs" />
     <Compile Include="Handlers\MessageBoxViewModel.cs" />
-    <Compile Include="Handlers\MessageInfo.cs" />
     <Compile Include="Handlers\ProfileHandler.cs" />
     <Compile Include="Handlers\SCHandler.cs" />
-    <Compile Include="Handlers\Unsubscriber.cs" />
     <Compile Include="mdi\ClosingEventArgs.cs" />
     <Compile Include="mdi\MdiChild.cs" />
     <Compile Include="mdi\MdiContainer.cs" />

@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 namespace LIteGL.Core.Observer
 {
-    internal class Unsubscriber<MessageInfo> : IDisposable
+    internal class Unsubscriber<SysMessageInfo> : IDisposable
     {
-        private readonly List<IObserverHL<MessageInfo>> observers;
-        private readonly IObserverHL<MessageInfo> observer;
+        private readonly List<IObserverHL<SysMessageInfo>> observers;
+        private readonly IObserverHL<SysMessageInfo> observer;
 
-        public Unsubscriber(List<IObserverHL<MessageInfo>> observers, IObserverHL<MessageInfo> observer)
+        public Unsubscriber(List<IObserverHL<SysMessageInfo>> observers, IObserverHL<SysMessageInfo> observer)
         {
             this.observers = observers;
             this.observer = observer;

@@ -1,11 +1,12 @@
 ﻿using LiteGL.Data;
 using LiteGL.Model;
+using LIteGL.Core.Observer;
 using System;
 using System.Collections.Generic;
 
 namespace LiteGL.Handlers
 {
-    public class LocusHandler : BaseHandler
+    public class LocusHandler
     {
         #region Constructor
 
@@ -40,7 +41,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.Add(locus);
-            base.Start(new MessageInfo { MessageType = MessageType.AddLocus, obj = locus });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddLocus, obj = locus });
         }
 
         /// <summary>
@@ -53,7 +54,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.Edit(locus);
-            base.Start(new MessageInfo { MessageType = MessageType.EditLocus, obj = locus });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditLocus, obj = locus });
         }
 
         /// <summary>
@@ -67,7 +68,7 @@ namespace LiteGL.Handlers
 
             Fb.Locus.Delete(locus);
             foreach (var item in locus)
-                base.Start(new MessageInfo { MessageType = MessageType.DeleteLocus, obj = item });
+                SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteLocus, obj = item });
         }
 
         /// <summary>
@@ -81,7 +82,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.AddAllele(allele);
-            base.Start(new MessageInfo { MessageType = MessageType.AddAllele, obj = allele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddAllele, obj = allele });
         }
 
         public void AddTempAllele(Allele allele)
@@ -90,7 +91,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.AddTempAllele(allele);
-            base.Start(new MessageInfo { MessageType = MessageType.AddAllele, obj = allele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddAllele, obj = allele });
         }
         /// <summary>
         /// Алель удаляется из локуса
@@ -103,7 +104,7 @@ namespace LiteGL.Handlers
 
             Fb.Locus.DeleteAllele(alleles);
             foreach (var item in alleles)
-                base.Start(new MessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
+                SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
         }
 
         public void DeleteTempAllele(IList<Allele> alleles)
@@ -113,14 +114,14 @@ namespace LiteGL.Handlers
 
             Fb.Locus.DeleteTempAllele(alleles);
             foreach (var item in alleles)
-                base.Start(new MessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
+                SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
         }
 
         public void DeleteAllTempAllele()
         {
 
             Fb.Locus.DeleteAllTempAllele();
-            base.Start(new MessageInfo { MessageType = MessageType.DeleteAllTempAllele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllTempAllele });
         }
 
         /// <summary>
@@ -134,7 +135,7 @@ namespace LiteGL.Handlers
                 return null;
 
             Synonym item = Fb.Locus.AddSyn(locus, name);
-            base.Start(new MessageInfo { MessageType = MessageType.AddSynonym, obj = item });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddSynonym, obj = item });
             
             return item;
         }
@@ -149,7 +150,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.EditSyn(synonym);
-            base.Start(new MessageInfo { MessageType = MessageType.EditSynonym, obj = synonym });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditSynonym, obj = synonym });
         }
 
         /// <summary>
@@ -163,7 +164,7 @@ namespace LiteGL.Handlers
 
             Fb.Locus.DeleteSyn(synonyms);
             foreach (var item in synonyms)
-                base.Start(new MessageInfo { MessageType = MessageType.DeleteSynonym, obj = item });
+                SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteSynonym, obj = item });
         }
 
 
@@ -177,7 +178,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.EditAllele(allele);
-            base.Start(new MessageInfo { MessageType = MessageType.EditAllele, obj = allele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
         }
 
         public void EditTempAllele(CheckedAllele allele)
@@ -186,7 +187,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.EditTempAllele(allele);
-            base.Start(new MessageInfo { MessageType = MessageType.EditAllele, obj = allele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
         }
 
         /// <summary>
@@ -200,7 +201,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.Move(fromLocus, toLocus);
-            base.Start(new MessageInfo { MessageType = MessageType.OrderLocus, obj = fromLocus, obj1 = toLocus });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.OrderLocus, obj = fromLocus, obj1 = toLocus });
         }
 
         #endregion

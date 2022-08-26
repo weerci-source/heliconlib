@@ -24,10 +24,11 @@ using ctrl = System.Windows.Controls;
 using System.IO;
 using System.Security.Cryptography;
 using MdiLayout = LiteGL.mdi.MdiLayout;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.ViewModels
 {
-    public class MainVM : BaseVM, IObserverLg<MessageInfo>
+    public class MainVM : BaseVM
     {
         private readonly MdiContainer _MdiContainer;
 
@@ -42,9 +43,7 @@ namespace LiteGL.ViewModels
             ProjectProfileView = CollectionViewSource.GetDefaultView(Project.Profiles.ProfileOrder());
             ProjectProfileView.CurrentChanged += (object sender, EventArgs e) => { IsSelectedProfile = ProjectProfileView.CurrentItem != null; };
 
-            LocusHandler.Item.Subscribe(this);
-            ProfileHandler.Item.Subscribe(this);
-            SCHandler.Item.Subscribe(this);
+            SysMessage.Get.Subscribe(this);
 
         }
 
@@ -286,7 +285,7 @@ namespace LiteGL.ViewModels
         public ActionCommand<object> OpenCompareCommand => _OpenCompareCommand ?? (_OpenCompareCommand = new ActionCommand<object>(this,
             obj =>
             {
-                CreateDialog(new CompareVM(false)
+                CreateDialog(new CompareVM()
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(ProjectProfileView.Cast<Profile>().Concat(ProfileView.Cast<Profile>())),
@@ -684,7 +683,7 @@ namespace LiteGL.ViewModels
             {
                 List<Profile> list = new List<Profile>(cp.EqualPrifiles);
                 list.Insert(0, cp as Profile);
-                CompareVM compareVM = new CompareVM(false)
+                CompareVM compareVM = new CompareVM()
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(list)
@@ -716,15 +715,7 @@ namespace LiteGL.ViewModels
 
         #region Observer
 
-        public void OnError(Exception error)
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnCompleted()
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnNext(MessageInfo value)
+        public override void OnNext(SysMessageInfo value)
         {
             switch (value.MessageType)
             {
@@ -776,7 +767,7 @@ namespace LiteGL.ViewModels
             }
         }
 
-        private void addEditSynonym(MessageInfo value)
+        private void addEditSynonym(SysMessageInfo value)
         {
             Synonym eSyn = (Synonym)value.obj;
             foreach (var item in Project.Profiles.SelectMany(n => n.Locuses).Where(n => n.Id == 0))
@@ -804,12 +795,12 @@ namespace LiteGL.ViewModels
                 _Profiles.Add(item);
             ProfileView.Refresh();
         }
-        private void changeVisibleLocus(MessageInfo value)
+        private void changeVisibleLocus(SysMessageInfo value)
         {
             if (value.obj is bool v)
                 LocusVisible = v ? Visibility.Visible : Visibility.Collapsed;
         }
-        private void addProfile(MessageInfo value)
+        private void addProfile(SysMessageInfo value)
         {
             Profile profile = new Profile((Profile)value.obj);
             _Profiles.Add(profile);
@@ -820,7 +811,7 @@ namespace LiteGL.ViewModels
                 ProfileView.MoveCurrentTo(profile);
             }
         }
-        private void importExperts(MessageInfo value)
+        private void importExperts(SysMessageInfo value)
         {
             if (value.obj is IEnumerable<Profile> iep)
             {
@@ -831,7 +822,7 @@ namespace LiteGL.ViewModels
                 ProfileView.Refresh();
             }
         }
-        private void editProfile(MessageInfo value)
+        private void editProfile(SysMessageInfo value)
         {
             Profile eProfile = new Profile((Profile)value.obj);
             Profile p = _Profiles.Where(n => n.Id == eProfile.Id).FirstOrDefault();
@@ -854,7 +845,7 @@ namespace LiteGL.ViewModels
         /// вызывающем методе
         /// </summary>
         /// <param name="value"></param>
-        private void deleteProfile(MessageInfo value)
+        private void deleteProfile(SysMessageInfo value)
         {
             if (value.obj.GetType() == typeof(ComparerProfile))
                 return;
@@ -871,7 +862,7 @@ namespace LiteGL.ViewModels
             }
 
         }
-        private void editLocus(MessageInfo value)
+        private void editLocus(SysMessageInfo value)
         {
             Locus locus = (Locus)value.obj;
 
@@ -896,7 +887,7 @@ namespace LiteGL.ViewModels
             }
 
         }
-        private void deleteLocus(MessageInfo value)
+        private void deleteLocus(SysMessageInfo value)
         {
             Locus dLocus = (Locus)value.obj;
             foreach (var item in _Profiles)
@@ -914,7 +905,7 @@ namespace LiteGL.ViewModels
             }
 
         }
-        private void deleteAllele(MessageInfo value)
+        private void deleteAllele(SysMessageInfo value)
         {
             Allele dAllele = (Allele)value.obj;
             foreach (var item in _Profiles.SelectMany(n => n.Locuses).Where(n => n.Id == dAllele.LocusId))
@@ -932,7 +923,7 @@ namespace LiteGL.ViewModels
             }
 
         }
-        private void editAllele(MessageInfo value)
+        private void editAllele(SysMessageInfo value)
         {
             Allele eAllele = (Allele)value.obj;
             foreach (var item in _Profiles.SelectMany(n => n.Locuses).SelectMany(n => n.Allelies).Where(n => n.Id == eAllele.Id))
@@ -947,7 +938,7 @@ namespace LiteGL.ViewModels
                 item.Freq = eAllele.Freq;
             }
         }
-        private void orderLocus(MessageInfo value)
+        private void orderLocus(SysMessageInfo value)
         {
             Locus l = (Locus)value.obj;
             Locus l1 = (Locus)value.obj1;
@@ -977,7 +968,7 @@ namespace LiteGL.ViewModels
             }
 
         }
-        private void editProfileFromFile(MessageInfo value)
+        private void editProfileFromFile(SysMessageInfo value)
         {
             if (ComparerProfile.Match(ProjectProfileView.Cast<ComparerProfile>(), ProfileView.Cast<Profile>()))
                 ComparerProfile.ShowMatchedProfile(Project.Profiles);

@@ -1,11 +1,12 @@
 ﻿using LiteGL.Data;
 using LiteGL.Model;
+using LIteGL.Core.Observer;
 using System;
 using System.Collections.Generic;
 
 namespace LiteGL.Handlers
 {
-    public class ProfileHandler : BaseHandler
+    public class ProfileHandler
     {
         #region Constructor
 
@@ -35,7 +36,7 @@ namespace LiteGL.Handlers
             if (profiles == null)
                 return;
 
-            base.Start(new MessageInfo { MessageType = MessageType.AddProfileFromFile, obj = profiles });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddProfileFromFile, obj = profiles });
         }
 
         /// <summary>
@@ -49,7 +50,7 @@ namespace LiteGL.Handlers
 
             Fb.Profile.Import(profiles);
 
-            base.Start(new MessageInfo { MessageType = MessageType.ImportExpertFromFile, obj = profiles });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.ImportExpertFromFile, obj = profiles });
         }
 
 
@@ -62,7 +63,7 @@ namespace LiteGL.Handlers
             if (profile == null)
                 return;
 
-            base.Start(new MessageInfo { MessageType = MessageType.EditProfileFromFile, obj = profile });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditProfileFromFile, obj = profile });
         }
 
         /// <summary>
@@ -75,7 +76,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Profile.Add(profile);
-            base.Start(new MessageInfo { MessageType = MessageType.AddProfile, obj = profile });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddProfile, obj = profile });
         }
 
         /// <summary>
@@ -88,7 +89,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Profile.Edit(profile);
-            base.Start(new MessageInfo { MessageType = MessageType.EditProfile, obj = profile });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditProfile, obj = profile });
         }
 
         /// <summary>
@@ -102,7 +103,7 @@ namespace LiteGL.Handlers
 
             Fb.Profile.Delete(profile);
             foreach (var item in profile)
-                base.Start(new MessageInfo { MessageType = MessageType.DeleteProfile, obj = item });
+                SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteProfile, obj = item });
         }
 
         /// <summary>
@@ -116,7 +117,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Profile.AddLocus(profile, locus);
-            base.Start(new MessageInfo { MessageType = MessageType.AddProfileLocus, obj = profile, obj1 = locus });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddProfileLocus, obj = profile, obj1 = locus });
         }
 
         /// <summary>
@@ -130,7 +131,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Profile.DeleteLocus(profile, locus);
-            base.Start(new MessageInfo { MessageType = MessageType.DeleteProfileLocus, obj = profile, obj1 = locus });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteProfileLocus, obj = profile, obj1 = locus });
         }
 
         /// <summary>
@@ -144,7 +145,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Profile.AddAllele(profile, allele);
-            base.Start(new MessageInfo { MessageType = MessageType.AddAlleleToProfile, obj = profile, obj1 = allele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddAlleleToProfile, obj = profile, obj1 = allele });
         }
 
         /// <summary>
@@ -158,14 +159,14 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Profile.DeleteAllele(profile, allele);
-            base.Start(new MessageInfo { MessageType = MessageType.DeleteAlleleFromProfile, obj = profile, obj1 = allele });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAlleleFromProfile, obj = profile, obj1 = allele });
         }
         /// <summary>
         /// Изменяются условия отображения профилей
         /// </summary>
         public void ChangeVisibleProfilies()
         {
-            base.Start(new MessageInfo { MessageType = MessageType.ChangeVisibleProfilies });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.ChangeVisibleProfilies });
         }
 
     }

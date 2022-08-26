@@ -10,12 +10,13 @@ using System.Linq;
 using System.Windows.Controls;
 using System.Windows.Data;
 using static LiteGL.Handlers.BuilderComparer;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.ViewModels
 {
-    public class CompareVM : BaseVM, IObserverLg<MessageInfo>
+    public class CompareVM : BaseVM
     {
-        public CompareVM(bool isModal = true) : base(isModal)
+        public CompareVM() : base(true)
         {
 
             _PresenterView = CollectionViewSource.GetDefaultView(ComparePresenter);
@@ -282,7 +283,7 @@ namespace LiteGL.ViewModels
 
         #region Observer
 
-        public void OnNext(MessageInfo value)
+        public override void OnNext(SysMessageInfo value)
         {
             switch (value.MessageType)
             {
@@ -306,19 +307,19 @@ namespace LiteGL.ViewModels
             }
         }
 
-        private void deleteAllele(MessageInfo value)
+        private void deleteAllele(SysMessageInfo value)
         {
             throw new NotImplementedException();
         }
-        private void editAllele(MessageInfo value)
+        private void editAllele(SysMessageInfo value)
         {
             throw new NotImplementedException();
         }
-        private void moveLocus(MessageInfo value)
+        private void moveLocus(SysMessageInfo value)
         {
             throw new NotImplementedException();
         }
-        private void deleteLocus(MessageInfo value)
+        private void deleteLocus(SysMessageInfo value)
         {
             Locus locus = (Locus)value.obj;
             if (locus is Locus l)
@@ -327,7 +328,7 @@ namespace LiteGL.ViewModels
                 ComparePresenter.Remove(cp);
             }
         }
-        private void editLocus(MessageInfo value)
+        private void editLocus(SysMessageInfo value)
         {
             Locus locus = (Locus)value.obj;
         }

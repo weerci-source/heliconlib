@@ -113,7 +113,6 @@ namespace LiteGL.View
             }
         }
 
-
         private void ListViewItem_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ClickCount == 2)
@@ -155,11 +154,18 @@ namespace LiteGL.View
         private void _DeleteLocuses()
         {
             if (lvLocuses.Items.CurrentItem is CheckedLocus ch)
+            {
                 ch.IsChecked = false;
-            else if (lvAlleles.Items.CurrentItem is Locus l && DataContext is ProfileDialogVM pvm &&
-                        Common.Routing.MessageConfirm(Common.Settings.EnableConfirmLocusAllDelete, Common.Res.LocusWindow_LocusDelete,
-                        String.Format(Common.Res.MessageDeleteLocus, l.Name), (BaseVM)DataContext)
-) pvm.DeleteUnexistLocus.Execute(l);
+                return;
+            }    
+
+            if (lvAlleles.Items.CurrentItem is Locus l && DataContext is ProfileDialogVM pvm)
+            {
+                if (co.Routine.Confirm(String.Format(Common.Res.MessageDeleteLocus, l.Name), Common.Settings.EnableConfirmLocusAllDelete) == co.ConfirmResult.No)
+                    return;
+                else
+                    pvm.DeleteUnexistLocus.Execute(l);
+            }
         }
 
     }

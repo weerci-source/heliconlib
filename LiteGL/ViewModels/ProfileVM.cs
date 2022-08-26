@@ -16,10 +16,11 @@ using Cursors = System.Windows.Input.Cursors;
 using MessageBox = System.Windows.MessageBox;
 using WarningException = LiteGL.CommonSet.WarningException;
 using LIteGL.Core.Ordinary;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.ViewModels
 {
-    public class ProfileVM : BaseVM, IObserverLg<MessageInfo>
+    public class ProfileVM : BaseVM
     {
 
         public ProfileVM(bool isModal = true) : base(isModal)
@@ -325,15 +326,7 @@ namespace LiteGL.ViewModels
 
         #region Observer
 
-        public void OnCompleted()
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnError(Exception error)
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnNext(MessageInfo value)
+        public override void OnNext(SysMessageInfo value)
         {
             switch (value.MessageType)
             {
@@ -384,7 +377,7 @@ namespace LiteGL.ViewModels
             }
         }
 
-        private void importExperts(MessageInfo value)
+        private void importExperts(SysMessageInfo value)
         {
             if (value.obj is IEnumerable<Profile> iep)
             {
@@ -395,7 +388,7 @@ namespace LiteGL.ViewModels
             }
 
         }
-        private void addProfile(MessageInfo value)
+        private void addProfile(SysMessageInfo value)
         {
             Profile profile = new Profile((Profile)value.obj);
 
@@ -403,7 +396,7 @@ namespace LiteGL.ViewModels
             ViewProfiles.Refresh();
             ViewProfiles.MoveCurrentTo(profile);
         }
-        private void editProfile(MessageInfo value)
+        private void editProfile(SysMessageInfo value)
         {
             Profile eProfile = new Profile((Profile)value.obj);
             Profile p = _Profiles.Where(n => n.Id == eProfile.Id).FirstOrDefault();
@@ -413,7 +406,7 @@ namespace LiteGL.ViewModels
             ViewProfiles.Refresh();
             ViewProfiles.MoveCurrentTo(p);
         }
-        private void deleteProfile(MessageInfo value)
+        private void deleteProfile(SysMessageInfo value)
         {
             int idx = ViewProfiles.CurrentPosition;
             Profile profile = _Profiles.Where(n => n.Id == ((Profile)value.obj).Id).FirstOrDefault();
@@ -422,7 +415,7 @@ namespace LiteGL.ViewModels
             if (idx > 1)
                 ViewProfiles.MoveCurrentToPosition(idx - 1);
         }
-        private void addLocusToProfile(MessageInfo value)
+        private void addLocusToProfile(SysMessageInfo value)
         {
             Profile profile = (Profile)value.obj;
             Locus locus = (Locus)value.obj1;
@@ -430,7 +423,7 @@ namespace LiteGL.ViewModels
             _Profiles.Where(n => n.Id == profile.Id).FirstOrDefault().Locuses.Add(locus);
             ViewProfiles.Refresh();
         }
-        private void deleteLocusFromProfile(MessageInfo value)
+        private void deleteLocusFromProfile(SysMessageInfo value)
         {
             Profile profile = (Profile)value.obj;
             Locus locus = (Locus)value.obj1;
@@ -438,7 +431,7 @@ namespace LiteGL.ViewModels
 
             _Profiles.Where(n => n.Id == profile.Id).First().Locuses.Remove(dLocus);
         }
-        private void deleteAlleleFromProfile(MessageInfo value)
+        private void deleteAlleleFromProfile(SysMessageInfo value)
         {
             Profile profile = (Profile)value.obj;
             Allele allele = (Allele)value.obj1;
@@ -447,7 +440,7 @@ namespace LiteGL.ViewModels
             _Profiles.Where(n => n.Id == profile.Id).First()
                 .Locuses.Where(n => n.Id == allele.LocusId).First().Allelies.Remove(dAllele);
         }
-        private void addAlleleToProfile(MessageInfo value)
+        private void addAlleleToProfile(SysMessageInfo value)
         {
             Profile profile = (Profile)value.obj;
             Allele allele = (Allele)value.obj1;
@@ -456,13 +449,13 @@ namespace LiteGL.ViewModels
                 .Locuses.Where(n => n.Id == allele.LocusId).First()
                 .Allelies.Add(allele);
         }
-        private void addProfileFromFile(MessageInfo value)
+        private void addProfileFromFile(SysMessageInfo value)
         {
             IEnumerable<Profile> collection = (IEnumerable<Profile>)value.obj;
             foreach (var item in collection)
                 _Profiles.Add(item);
         }
-        private void editLocus(MessageInfo value)
+        private void editLocus(SysMessageInfo value)
         {
             Locus locus = (Locus)value.obj;
             foreach (var item in _Profiles.SelectMany(n => n.Locuses).Where(n => n.Id == locus.Id))
@@ -474,19 +467,19 @@ namespace LiteGL.ViewModels
             }
             ViewProfiles.Refresh();
         }
-        private void deleteLocus(MessageInfo value)
+        private void deleteLocus(SysMessageInfo value)
         {
             Locus locus = (Locus)value.obj;
             foreach (var item in _Profiles.Where(n => n.Locuses.Any(l => l.Id == locus.Id)))
                 item.Locuses.Remove(item.Locuses.Where(n => n.Id == locus.Id).FirstOrDefault());
         }
-        private void deleteAllele(MessageInfo value)
+        private void deleteAllele(SysMessageInfo value)
         {
             Allele allele = (Allele)value.obj;
             foreach (var item in _Profiles.SelectMany(n => n.Locuses).Where(n => n.Allelies.Any(a => a.Id == allele.Id)))
                 item.Allelies.Remove(item.Allelies.Where(n => n.Id == allele.Id).FirstOrDefault());
         }
-        private void editAllele(MessageInfo value)
+        private void editAllele(SysMessageInfo value)
         {
             Allele allele = (Allele)value.obj;
             foreach (var item in _Profiles.SelectMany(n => n.Locuses).SelectMany(n => n.Allelies).Where(n => n.Id == allele.Id))
@@ -495,7 +488,7 @@ namespace LiteGL.ViewModels
                 item.Freq = allele.Freq;
             }
         }
-        private void orderLocus(MessageInfo value)
+        private void orderLocus(SysMessageInfo value)
         {
             Locus l = (Locus)value.obj;
             Locus l1 = (Locus)value.obj1;

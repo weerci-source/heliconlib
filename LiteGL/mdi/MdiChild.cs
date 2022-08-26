@@ -12,11 +12,12 @@ using LiteGL.Handlers;
 using LiteGL.Frames;
 using LiteGL.Model;
 using LiteGL.ViewModels;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.mdi
 {
 	[ContentProperty("Content")]
-	public class MdiChild : Control, IObserverLg<MessageInfo>
+	public class MdiChild : Control, IObserverHL<SysMessageInfo>
     {
 		#region Constants
 
@@ -367,7 +368,7 @@ namespace LiteGL.mdi
 			GotFocus += MdiChild_GotFocus;
 			KeyDown += MdiChild_KeyDown;
 
-            _Cancellation = ProfileHandler.Item.Subscribe(this);
+            _Cancellation = SysMessage.Get.Subscribe(this);
         }
 
 		static void MdiChild_KeyDown(object sender, KeyEventArgs e)
@@ -1066,7 +1067,7 @@ namespace LiteGL.mdi
 			Container.Children.Remove(this);
 		}
 
-		public void OnNext(MessageInfo value)
+		public void OnNext(SysMessageInfo value)
 		{
             switch (value.MessageType)
             {

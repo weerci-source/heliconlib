@@ -167,7 +167,7 @@ namespace LiteGL.ViewModels
                 if (CurrentSecondParent != null)
                     list.Add(CurrentSecondParent);
 
-                CompareVM compareVM = new CompareVM(false)
+                CompareVM compareVM = new CompareVM()
                 {
                     Caption = Common.Res.MainWindow_Compare,
                     Profiles = new ObservableCollection<Profile>(list)

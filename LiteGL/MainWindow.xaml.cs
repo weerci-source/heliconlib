@@ -2,6 +2,7 @@
 using LiteGL.Compute;
 using LiteGL.Handlers;
 using LiteGL.ViewModels;
+using LIteGL.Core.Observer;
 using LIteGL.Core.Win;
 using System;
 using System.Collections.Generic;
@@ -116,7 +117,7 @@ namespace LiteGL
                 e.Cancel = mvm.CancelCloseProject();
             }
             if (!e.Cancel)
-                SCHandler.Item.Dispose(this.DataContext as MainVM);
+                SysMessage.Get.Dispose(this.DataContext as MainVM);
         }
 
         private void Image_MouseDown(object sender, MouseButtonEventArgs e)

@@ -15,10 +15,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using LIteGL.Core.Ordinary;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.ViewModels
 {
-    public class SettingsVM : BaseVM, IObserverLg<MessageInfo>, IDataErrorInfo
+    public class SettingsVM : BaseVM, IDataErrorInfo
     {
         public SettingsVM()
         {
@@ -1000,7 +1001,7 @@ namespace LiteGL.ViewModels
             }));
 
         #region Observer
-        public void OnNext(MessageInfo value)
+        public override void OnNext(SysMessageInfo value)
         {
             switch (value.MessageType)
             {
@@ -1023,7 +1024,7 @@ namespace LiteGL.ViewModels
             //throw new NotImplementedException();
         }
 
-        private void ActivateAdminInterface(MessageInfo value)
+        private void ActivateAdminInterface(SysMessageInfo value)
         {
             if (value.obj is bool activeAdminInterfase)
             {
@@ -1038,7 +1039,7 @@ namespace LiteGL.ViewModels
 
             }
         }
-        private void ActivateModeratorInterface(MessageInfo value)
+        private void ActivateModeratorInterface(SysMessageInfo value)
         {
             if (value.obj is bool v)
             {

@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Handlers;
+using LIteGL.Core.Observer;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -131,12 +132,10 @@ namespace LiteGL.ViewModels
             // is this resource a dialog box window?
             else if (resource is Window)
             {
-                if (viewModel is IObserverLg<MessageInfo> observer)
+                if (viewModel is IObserverHL<SysMessageInfo> observer)
                 {
                     //Debug.WriteLine($"Add observer {observer.GetType()}");
-                    LocusHandler.Item.Subscribe(observer);
-                    ProfileHandler.Item.Subscribe(observer);
-                    SCHandler.Item.Subscribe(observer);
+                    SysMessage.Get.Subscribe(observer);                    
                 }
 
                 if (!(viewModel is IUserDialogViewModel userViewModel))
@@ -184,12 +183,10 @@ namespace LiteGL.ViewModels
                 }
                 dialog.SetValue(ClosedProperty, true);
 
-                if (viewModel is IObserverLg<MessageInfo> observer)
+                if (viewModel is IObserverHL<SysMessageInfo> observer)
                 {
                     //Debug.WriteLine($"Remove observer {observer.GetType()}");
-                    LocusHandler.Item.Dispose(observer);
-                    ProfileHandler.Item.Dispose(observer);
-                    SCHandler.Item.Dispose(observer);
+                    SysMessage.Get.Subscribe(observer);
                 }
             }
         }

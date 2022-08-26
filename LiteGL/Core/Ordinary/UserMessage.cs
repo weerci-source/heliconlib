@@ -22,11 +22,11 @@ namespace LIteGL.Core.Ordinary
 
         #region Properties
 
-        private List<UserMessageInfo> _Msgs = new List<UserMessageInfo>();
+        private List<UserSysMessageInfo> _Msgs = new List<UserSysMessageInfo>();
         /// <summary>
         /// List of all messages
         /// </summary>
-        public List<UserMessageInfo> Msgs { get => _Msgs; private set { _Msgs = value; OnPropertyChanged("Msgs"); } }
+        public List<UserSysMessageInfo> Msgs { get => _Msgs; private set { _Msgs = value; OnPropertyChanged("Msgs"); } }
 
         /// <summary>
         /// Messaage for user
@@ -111,7 +111,7 @@ namespace LIteGL.Core.Ordinary
         {
             Text = text;
             MessageImage = messageType;
-            Msgs.Insert(0, new UserMessageInfo
+            Msgs.Insert(0, new UserSysMessageInfo
             {
                 Text = text,
                 Stack = desc,
@@ -136,7 +136,7 @@ namespace LIteGL.Core.Ordinary
         /// <param name="v"></param>
         public bool LastErrContains(string partOfMessage)
         {
-            UserMessageInfo u = this.Msgs.Last();
+            UserSysMessageInfo u = this.Msgs.Last();
             return u.Text.Contains(partOfMessage) &&
                 (u.TimeOccur >= DateTime.Now.AddMinutes(-1) && u.TimeOccur <= DateTime.Now);
         }
@@ -184,7 +184,7 @@ namespace LIteGL.Core.Ordinary
     /// <summary>
     /// The class contains information about an error or a message
     /// </summary>
-    public class UserMessageInfo
+    public class UserSysMessageInfo
     {
         /// <summary>
         /// Time when the error occurred

@@ -14,10 +14,11 @@ using System.Windows.Forms;
 using System.Windows.Input;
 using Cursors = System.Windows.Input.Cursors;
 using LIteGL.Core.Ordinary;
+using LIteGL.Core.Observer;
 
 namespace LiteGL.ViewModels
 {
-    public class SynonymVM : BaseVM, IObserverLg<MessageInfo>
+    public class SynonymVM : BaseVM
     {
         private readonly List<Synonym> _Synonyms = Fb.Locus.LoadSynonym();
 
@@ -149,15 +150,7 @@ namespace LiteGL.ViewModels
 
         #region Observer
 
-        public void OnCompleted()
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnError(Exception error)
-        {
-            //throw new NotImplementedException();
-        }
-        public void OnNext(MessageInfo value)
+        public override void OnNext(SysMessageInfo value)
         {
             switch (value.MessageType)
             {
@@ -169,7 +162,7 @@ namespace LiteGL.ViewModels
             }
         }
 
-        private void deleteSynonym(MessageInfo value)
+        private void deleteSynonym(SysMessageInfo value)
         {
             _Synonyms.Remove(_Synonyms.Where(n => n.Id == ((Synonym)value.obj).Id).First());
             SynonymView.Refresh();

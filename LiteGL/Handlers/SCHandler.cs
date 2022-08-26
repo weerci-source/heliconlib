@@ -1,10 +1,10 @@
 ﻿using LIteGL.Core;
+using LIteGL.Core.Observer;
 using System;
-using hco = LIteGL.Core.Observer;
 
 namespace LiteGL.Handlers
 {
-    public class SCHandler : BaseHandler
+    public class SCHandler
     {
         #region Constructors
 
@@ -32,18 +32,18 @@ namespace LiteGL.Handlers
         /// <param name="flag">Если активируется профиль администратора - true, если профиль администратора деактивируется - false</param>
         public void ActivateAdmin(bool flag)
         {
-            Start(new MessageInfo { MessageType = MessageType.ActivateAdmin, obj = flag });
-            Common.SysMessage.Start(new hco.SysMessageInfo { MessageType = hco.MessageType.ActivateAdmin, obj = flag });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.ActivateAdmin, obj = flag });
+            Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.ActivateAdmin, obj = flag });
         }
 
         public void ActivateModerator(bool flag)
         {
 #if TRIAL
-            Start(new MessageInfo { MessageType = MessageType.ActivateModerator, obj = true });
-            Common.SysMessage.Start(new hco.SysMessageInfo { MessageType = hco.MessageType.ActivateModerator,  obj = true });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.ActivateModerator, obj = true });
+            Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.ActivateModerator,  obj = true });
 #else
-            Start(new MessageInfo { MessageType = MessageType.ActivateModerator, obj = flag });
-            Common.SysMessage.Start(new hco.SysMessageInfo { MessageType = hco.MessageType.ActivateModerator,  obj = flag });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.ActivateModerator, obj = flag });
+            Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.ActivateModerator,  obj = flag });
 #endif
         }
         /// <summary>
@@ -52,7 +52,7 @@ namespace LiteGL.Handlers
         /// <param name="pswd"></param>
         public void SetAdminPswd(string pswd)
         {
-            base.Start(new MessageInfo { MessageType = MessageType.SetAdminPswd, obj = pswd });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.SetAdminPswd, obj = pswd });
         }
 
         /// <summary>
@@ -61,7 +61,7 @@ namespace LiteGL.Handlers
         /// <param name="pswd"></param>
         public void SetModeratorPswd(string pswd)
         {
-            base.Start(new MessageInfo { MessageType = MessageType.SetModeratorPswd, obj = pswd });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.SetModeratorPswd, obj = pswd });
         }
 
         /// <summary>
@@ -70,7 +70,7 @@ namespace LiteGL.Handlers
         /// <param name="pswd">Пароль пользователя системы</param>
         public void SetUserPswd(string pswd)
         {
-            base.Start(new MessageInfo { MessageType = MessageType.SetUserPswd, obj = pswd });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.SetUserPswd, obj = pswd });
         }
 
         /// <summary>
@@ -78,7 +78,7 @@ namespace LiteGL.Handlers
         /// </summary>
         public void ClearAdminUserPswd()
         {
-            base.Start(new MessageInfo { MessageType = MessageType.SetUserPswd });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.SetUserPswd });
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace LiteGL.Handlers
         /// </summary>
         public void LoadedOtherDb()
         {
-            base.Start(new MessageInfo { MessageType = MessageType.LoadedDataFromOtherDb });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.LoadedDataFromOtherDb });
         }
     }
 }
