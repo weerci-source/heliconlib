@@ -699,7 +699,7 @@
                                         x:Name="HelpButton" 
                                         Grid.Column="3" 
                                         Click="HelpButton_Click"
-                                        ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                        ToolTip="{Binding Path=(cs:PluggersRes.win_help)}" 
                                         Style="{StaticResource HelWindowStyleTitleBarButton}"
                                         WindowChrome.IsHitTestVisibleInChrome="True">
                                         <Image 
@@ -710,7 +710,7 @@
                                     </Button>
                                     <Button 
                                         x:Name="CloseButton" Style="{DynamicResource HelWindowStyleTitleBarButton}"
-                                        ToolTip="{x:Static cs:PluggersRes.win_close}" >
+                                        ToolTip="{Binding Path=(cs:PluggersRes.win_close)}" >
                                         <Grid MaxHeight="9" MaxWidth="9">
                                             <Path 
                                             Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" 

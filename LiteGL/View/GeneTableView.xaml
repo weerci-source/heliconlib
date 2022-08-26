@@ -30,17 +30,17 @@
             </DockPanel.Resources>
             <Button 
                 Command="{Binding CheckAllCommand}" 
-                ToolTip="{x:Static cs:PluggersRes.gene_select_all}" >
+                ToolTip="{Binding Path=(cs:PluggersRes.gene_select_all)}" >
                 <Image Source="/LiteGL;component/img/Chec16.png"/>
             </Button>
             <Button 
                 Command="{Binding UncheckAllCommand}" 
-                ToolTip="{x:Static cs:PluggersRes.gene_clear_all}">
+                ToolTip="{Binding Path=(cs:PluggersRes.gene_clear_all)}">
                 <Image Source="/LiteGL;component/img/UnCheck16.png"/>
             </Button>
             <Button 
                 Command="{Binding ReverseCommand}" 
-                ToolTip="{x:Static cs:PluggersRes.gene_invert_selection}">
+                ToolTip="{Binding Path=(cs:PluggersRes.gene_invert_selection)}">
                 <Image Source="/LiteGL;component/img/SyncArrow_32.png" />
             </Button>
             <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>

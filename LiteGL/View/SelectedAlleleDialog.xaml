@@ -38,7 +38,7 @@
                     Margin="4 0"
                     HorizontalAlignment="Right" 
                     d:Text="Ручной ввод:"
-                    Text="{x:Static cs:PluggersRes.selected_allele_manual_inptut}" />
+                    Text="{Binding Path=(cs:PluggersRes.selected_allele_manual_inptut)}" />
                 <TextBox 
                         x:Name="tbxTempAllele" 
                         Width="40"

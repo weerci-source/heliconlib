@@ -31,14 +31,14 @@
                 x:Name="btnSelectAll" 
                 Command="{Binding SelectAllCommand}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
+                ToolTip="{Binding Path=(cmn:PluggersRes.gene_select_all)}" >
                 <Image Source="/LiteGL;component/img/Chec16.png"/>
             </Button>
             <Button 
                 x:Name="btnDeSelectAll" 
                 Command="{Binding DeSelectAllCommand}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
+                ToolTip="{Binding Path=(cmn:PluggersRes.gene_clear_all)}">
                 <Image Source="/LiteGL;component/img/UnCheck16.png"/>
             </Button>
             <Button 
@@ -46,7 +46,7 @@
                 Command="{Binding RevertCommand}" 
                 HorizontalAlignment="Left"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
-                ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}">
+                ToolTip="{Binding Path=(cmn:PluggersRes.gene_invert_selection)}">
                 <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
             </Button>
            

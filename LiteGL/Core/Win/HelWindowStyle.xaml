@@ -185,7 +185,7 @@
                                                         Header="{Binding Path=(cs:PluggersRes.main_menu_file)}">
                                                         <MenuItem 
                                                             Command="{Binding NewProjectCommand}"                     
-                                                            Header="{x:Static cs:PluggersRes.main_menu_new_project}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_new_project)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             InputGestureText="Ctrl+N">
                                                             <MenuItem.Icon>
@@ -195,7 +195,7 @@
                                                         <MenuItem
                                                             Command="{Binding LoadProjectCommand}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
-                                                            Header="{x:Static cs:PluggersRes.main_menu_load_project}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_load_project)}" 
                                                             InputGestureText="Ctrl+O">
                                                             <MenuItem.Icon>
                                                                 <Image Source="../../img/OpenProjectPng.png"/>
@@ -204,7 +204,7 @@
                                                         <MenuItem
                                                             Command="{Binding SaveProjectCommand}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
-                                                            Header="{x:Static cs:PluggersRes.main_menu_save_project}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_save_project)}" 
                                                             InputGestureText="Ctrl+S">
                                                             <MenuItem.Icon>
                                                                 <Image Source="../../img/SaveProjectPng.png"/>
@@ -214,7 +214,7 @@
                                                         <MenuItem
                                                             Command="{Binding CloseMainWindowCommand}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
-                                                            Header="{x:Static cs:PluggersRes.main_menu_close_project}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_close_project)}" 
                                                             InputGestureText="Alt+F4">
                                                             <MenuItem.Icon>
                                                                 <Image Source="../../img/CloseApplicationPng.png"/>
@@ -222,10 +222,10 @@
                                                         </MenuItem>
                                                     </MenuItem>
                                                     <MenuItem
-                                                        Header="{x:Static cs:PluggersRes.main_menu_actions}"
+                                                        Header="{Binding Path=(cs:PluggersRes.main_menu_actions)}"
                                                         Style="{StaticResource HelWindowMenuItemStyle}">
                                                         <MenuItem
-                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_gene_table}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_actions_gene_table)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding OpenGeneTableCommand}" InputGestureText="Ctrl+G">
                                                             <MenuItem.Icon>
@@ -233,7 +233,7 @@
                                                             </MenuItem.Icon>
                                                         </MenuItem>
                                                         <MenuItem
-                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_compare}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_actions_compare)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding OpenCompareCommand}" InputGestureText="Ctrl+F">
                                                             <MenuItem.Icon>
@@ -242,7 +242,7 @@
                                                         </MenuItem>
                                                         <Separator Style="{StaticResource MySeparatorStyle}"/>
                                                         <MenuItem
-                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_export_profile}"
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_actions_export_profile)}"
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding ExportToFileCommand}" >
                                                             <MenuItem.Icon>
@@ -250,7 +250,7 @@
                                                             </MenuItem.Icon>
                                                         </MenuItem>
                                                         <MenuItem
-                                                            Header="{x:Static cs:PluggersRes.main_menu_actions_export_cards}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_actions_export_cards)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding ExportToExcelCommand}" >
                                                             <MenuItem.Icon>
@@ -259,11 +259,11 @@
                                                         </MenuItem>
                                                     </MenuItem>
                                                     <MenuItem 
-                                                        Header="{x:Static cs:PluggersRes.main_menu_counting}"
+                                                        Header="{Binding Path=(cs:PluggersRes.main_menu_counting)}"
                                                         Style="{StaticResource HelWindowMenuItemStyle}">
                                                         <MenuItem
                                                             Command="{Binding OpenCognationVMCommand}" 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_counting_kinship}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_counting_kinship)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             InputGestureText="Ctrl+R">
                                                             <MenuItem.Icon>
@@ -272,7 +272,7 @@
                                                         </MenuItem>
                                                         <MenuItem
                                                             Command="{Binding OpenBlendCommand}" 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_counting_mixture}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_counting_mixture)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             InputGestureText="Ctrl+B">
                                                             <MenuItem.Icon>
@@ -281,10 +281,10 @@
                                                         </MenuItem>
                                                     </MenuItem>
                                                     <MenuItem
-                                                        Header="{x:Static cs:PluggersRes.main_menu_administrations}"
+                                                        Header="{Binding Path=(cs:PluggersRes.main_menu_administrations)}"
                                                         Style="{StaticResource HelWindowMenuItemStyle}">
                                                         <MenuItem 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_administrations_locuses}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_administrations_locuses)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding OpenLocusViewCommand}">
                                                             <MenuItem.Icon>
@@ -292,7 +292,7 @@
                                                             </MenuItem.Icon>
                                                         </MenuItem>
                                                         <MenuItem 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_administrations_control_expert}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_administrations_control_expert)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding ShowExpertWindowCommand}">
                                                             <MenuItem.Icon>
@@ -301,7 +301,7 @@
                                                         </MenuItem>
                                                         <Separator Style="{StaticResource MySeparatorStyle}"/>
                                                         <MenuItem 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_administrations_settings}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_administrations_settings)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding ShowSettingsWindowCommand}" 
                                                             InputGestureText="Ctrl+I">
@@ -311,10 +311,10 @@
                                                         </MenuItem>
                                                     </MenuItem>
                                                     <MenuItem 
-                                                        Header="{x:Static cs:PluggersRes.main_menu_help}"
+                                                        Header="{Binding Path=(cs:PluggersRes.main_menu_help)}"
                                                         Style="{StaticResource HelWindowMenuItemStyle}">
                                                         <MenuItem 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_help_look}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_help_look)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding HelpCommand}"
                                                             CommandParameter="about">
@@ -324,7 +324,7 @@
                                                         </MenuItem>
                                                         <Separator Style="{StaticResource MySeparatorStyle}"/>
                                                         <MenuItem 
-                                                            Header="{x:Static cs:PluggersRes.main_menu_help_about}" 
+                                                            Header="{Binding Path=(cs:PluggersRes.main_menu_help_about)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
                                                             Command="{Binding OpenAboutBoxCommand}"/>
                                                     </MenuItem>
@@ -343,7 +343,7 @@
                                             <Button 
                                                 x:Name="UserMessageButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_error_wnd_caption}"
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_error_wnd_caption)}"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -356,7 +356,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_help)}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -369,7 +369,7 @@
                                             <Button 
                                                 x:Name="MinButton" 
                                                 Grid.Column="4" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_min}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_min)}" 
                                                 Click="MinButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -387,7 +387,7 @@
                                             <Button 
                                                 x:Name="MaxButton" 
                                                 Grid.Column="5" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_max}"
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_max)}"
                                                 Click="MaxButtonClick" 
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -406,7 +406,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="6" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_close)}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -433,7 +433,7 @@
                         </Trigger>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter TargetName="PART_MaxButton_Path" Property="Data" Value="M0,3 H5 V8 H0 V3 M0,4 H5 M3,0 H8 V5 H7 M3,1 H8"/>
-                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static cs:PluggersRes.win_normal}"/>
+                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{Binding Path=(cs:PluggersRes.win_normal)}"/>
                         </Trigger>
                         <Trigger Property="WindowState" Value="Normal">
                             <Setter TargetName="PART_Border" Property="Effect">
@@ -517,7 +517,7 @@
                                             <Button 
                                                 x:Name="UserMessageButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_error_wnd_caption}"
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_error_wnd_caption)}"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -530,7 +530,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_help)}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -543,7 +543,7 @@
                                             <Button 
                                                 x:Name="MinButton" 
                                                 Grid.Column="4" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_min}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_min)}" 
                                                 Click="MinButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -561,7 +561,7 @@
                                             <Button 
                                                 x:Name="MaxButton" 
                                                 Grid.Column="5" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_max}"
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_max)}"
                                                 Click="MaxButtonClick" 
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -580,7 +580,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="6" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_close)}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -604,7 +604,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="WindowState" Value="Maximized">
                             <Setter TargetName="PART_MaxButton_Path" Property="Data" Value="M0,3 H5 V8 H0 V3 M0,4 H5 M3,0 H8 V5 H7 M3,1 H8"/>
-                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{x:Static cs:PluggersRes.win_normal}"/>
+                            <Setter TargetName="MaxButton" Property="ToolTip" Value="{Binding Path=(cs:PluggersRes.win_normal)}"/>
                         </Trigger>
                         <Trigger Property="WindowState" Value="Normal">
                             <Setter TargetName="PART_Border" Property="Effect">
@@ -687,7 +687,7 @@
                                             <Button 
                                                 x:Name="UserMessageButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_error_wnd_caption}"
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_error_wnd_caption)}"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 Click="UserMessageClick"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -700,7 +700,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_help)}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -713,7 +713,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="4" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_close)}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"
@@ -808,7 +808,7 @@
                                             <Button 
                                                 x:Name="HelpButton" 
                                                 Grid.Column="2" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_help}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_help)}" 
                                                 Click="HelpClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}"
                                                 WindowChrome.IsHitTestVisibleInChrome="True">
@@ -822,7 +822,7 @@
                                             <Button 
                                                 x:Name="CloseButton" 
                                                 Grid.Column="3" 
-                                                ToolTip="{x:Static cs:PluggersRes.win_close}" 
+                                                ToolTip="{Binding Path=(cs:PluggersRes.win_close)}" 
                                                 Click="CloseButtonClick"
                                                 Style="{StaticResource HelWindowStyleTitleBarButton}" 
                                                 WindowChrome.IsHitTestVisibleInChrome="True"

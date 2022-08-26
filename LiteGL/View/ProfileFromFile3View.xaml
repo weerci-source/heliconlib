@@ -70,17 +70,17 @@
                     <Button 
                     Command="{Binding SelectAllCommand}" 
                     CommandParameter="IKL" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_select_all)}" >
                         <Image Source="/LiteGL;component/img/Chec16.png"/>
                     </Button>
                     <Button 
                     Command="{Binding DeSelectAllCommand}" CommandParameter="IKL" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_clear_all)}">
                         <Image Source="/LiteGL;component/img/UnCheck16.png"/>
                     </Button>
                     <Button 
                     Command="{Binding RevertCommand}" CommandParameter="IKL" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}" 
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_invert_selection)}" 
                     HorizontalAlignment="Left">
                         <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform" />
                     </Button>
@@ -136,19 +136,19 @@
                     <Button 
                     Command="{Binding SelectAllCommand}" 
                     CommandParameter="IK2" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_select_all)}" >
                         <Image Source="/LiteGL;component/img/Chec16.png"/>
                     </Button>
                     <Button 
                     Command="{Binding DeSelectAllCommand}" 
                     CommandParameter="IK2" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_clear_all)}">
                         <Image Source="/LiteGL;component/img/UnCheck16.png"/>
                     </Button>
                     <Button 
                     Command="{Binding RevertCommand}" 
                     CommandParameter="IK2" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}" 
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_invert_selection)}" 
                     HorizontalAlignment="Left">
                         <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
                     </Button>
@@ -199,19 +199,19 @@
                     <Button 
                     Command="{Binding SelectAllCommand}" 
                     CommandParameter="DNA" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_select_all}" >
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_select_all)}" >
                         <Image Source="/LiteGL;component/img/Chec16.png"/>
                     </Button>
                     <Button 
                     Command="{Binding DeSelectAllCommand}" 
                     CommandParameter="DNA" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_clear_all}">
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_clear_all)}">
                         <Image Source="/LiteGL;component/img/UnCheck16.png"/>
                     </Button>
                     <Button 
                     Command="{Binding RevertCommand}" 
                     CommandParameter="DNA" 
-                    ToolTip="{x:Static cmn:PluggersRes.gene_invert_selection}"
+                    ToolTip="{Binding Path=(cmn:PluggersRes.gene_invert_selection)}"
                     HorizontalAlignment="Left">
                         <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
                     </Button>

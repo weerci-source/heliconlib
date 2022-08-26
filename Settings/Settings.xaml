@@ -283,7 +283,7 @@
                             Orientation="Horizontal" 
                             HorizontalAlignment="Left">
                             <TextBlock 
-                                Text="{x:Static cmn:PluggersRes.method_view_result}" 
+                                Text="{Binding Path=(cmn:PluggersRes.method_view_result)}" 
                                 Margin="0 0 20 0"
                                 VerticalAlignment="Center"/>
                             <ComboBox
@@ -301,7 +301,7 @@
                             HorizontalAlignment="Left"
                             Margin="0 5">
                             <TextBlock 
-                                Text="{x:Static cmn:PluggersRes.calc_decimal_places}" 
+                                Text="{Binding Path=(cmn:PluggersRes.calc_decimal_places)}" 
                                 Width="292"
                                 VerticalAlignment="Center"/>
                             <TextBox
@@ -316,7 +316,7 @@
                             HorizontalAlignment="Left"
                             Margin="0 5">
                             <TextBlock 
-                                Text="{x:Static cmn:PluggersRes.number_mutation}" 
+                                Text="{Binding Path=(cmn:PluggersRes.number_mutation)}" 
                                 Width="292"
                                 VerticalAlignment="Center"/>
                             <TextBox
@@ -333,7 +333,7 @@
                                 Orientation="Horizontal">
                                 <TextBlock 
                                     VerticalAlignment="Center"
-                                    Text="{x:Static cmn:PluggersRes.method_calc_avg}" 
+                                    Text="{Binding Path=(cmn:PluggersRes.method_calc_avg)}" 
                                     Width="210"/>
                                 <ComboBox
                                     x:Name="cbxCalcAvg"
@@ -350,7 +350,7 @@
                                 TextWrapping="Wrap"
                                 FontStyle="Italic"
                                 Foreground="Gray"
-                                Text="{x:Static cmn:PluggersRes.r_mutation_avg_period}" />
+                                Text="{Binding Path=(cmn:PluggersRes.r_mutation_avg_period)}" />
                         </StackPanel>
                         <StackPanel 
                             HorizontalAlignment="Left"
@@ -359,7 +359,7 @@
                                 Orientation="Horizontal">
                                 <TextBlock 
                                     VerticalAlignment="Center"
-                                    Text="{x:Static cmn:PluggersRes.calc_used_population}" 
+                                    Text="{Binding Path=(cmn:PluggersRes.calc_used_population)}" 
                                     Width="210"/>
                                 <ComboBox
                                     x:Name="cbxPopulation"
@@ -405,7 +405,7 @@
                                     Orientation="Vertical">
                                     <TextBlock 
                                     Margin="5 0"
-                                    Text="{x:Static cmn:PluggersRes.settings_temp_tempname}"/>
+                                    Text="{Binding Path=(cmn:PluggersRes.settings_temp_tempname)}"/>
                                     <TreeView
                                         x:Name="tvTemplates"
                                         SelectedItemChanged="tvTemplates_SelectedItemChanged"
@@ -423,43 +423,43 @@
                                         </TreeView.Template>
                                         <TreeViewItem 
                                             x:Name="tviDirect"
-                                            Header="{x:Static cmn:PluggersRes.settings_temp_direct}"/>
+                                            Header="{Binding Path=(cmn:PluggersRes.settings_temp_direct)}"/>
                                         <TreeViewItem 
                                             IsExpanded="True"
-                                            Header="{x:Static cmn:PluggersRes.settings_temp_relative}">
+                                            Header="{Binding Path=(cmn:PluggersRes.settings_temp_relative)}">
                                             <TreeViewItem 
                                                 IsExpanded="True"
-                                                Header="{x:Static cmn:PluggersRes.calc_parents}">
+                                                Header="{Binding Path=(cmn:PluggersRes.calc_parents)}">
                                                 <TreeViewItem 
                                                     x:Name="tviCA"
-                                                    Header="{x:Static cmn:PluggersRes.settings_temp_relative_сa}"/>
+                                                    Header="{Binding Path=(cmn:PluggersRes.settings_temp_relative_сa)}"/>
                                                 <TreeViewItem 
                                                     x:Name="tviCAA"
-                                                    Header="{x:Static cmn:PluggersRes.settings_temp_relative_caa}"/>
+                                                    Header="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa)}"/>
                                                 <TreeViewItem 
                                                     x:Name="tviCKA"
-                                                    Header="{x:Static cmn:PluggersRes.settings_temp_relative_cka}"/>
+                                                    Header="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cka)}"/>
                                             </TreeViewItem>
                                             <TreeViewItem 
                                                 x:Name="tviProgenitors"
-                                                Header="{x:Static cmn:PluggersRes.calc_progenitors}"/>
+                                                Header="{Binding Path=(cmn:PluggersRes.calc_progenitors)}"/>
                                             <TreeViewItem 
                                                 x:Name="tviSiblings"
-                                                Header="{x:Static cmn:PluggersRes.calc_siblings}"/>
+                                                Header="{Binding Path=(cmn:PluggersRes.calc_siblings)}"/>
                                         </TreeViewItem>
                                         <TreeViewItem 
                                             IsExpanded="True"
-                                            Header="{x:Static cmn:PluggersRes.settings_temp_blends}">
+                                            Header="{Binding Path=(cmn:PluggersRes.settings_temp_blends)}">
                                             <TreeViewItem 
                                                 x:Name="tviBlend2"
-                                                Header="{x:Static cmn:PluggersRes.settings_temp_blends2x}"/>
+                                                Header="{Binding Path=(cmn:PluggersRes.settings_temp_blends2x)}"/>
                                             <TreeViewItem 
                                                 x:Name="tviBlend3"
-                                                Header="{x:Static cmn:PluggersRes.settings_temp_blends3x}"/>
+                                                Header="{Binding Path=(cmn:PluggersRes.settings_temp_blends3x)}"/>
                                         </TreeViewItem>
                                         <TreeViewItem 
                                             x:Name="tviCards"
-                                            Header="{x:Static cmn:PluggersRes.settings_temp_cards}"/>
+                                            Header="{Binding Path=(cmn:PluggersRes.settings_temp_cards)}"/>
                                     </TreeView>
                                 </StackPanel>
                             </Border>
@@ -527,7 +527,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock 
                                             Width="170"
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_d_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_d_lr)}" 
                                             HorizontalAlignment="Left" 
                                             VerticalAlignment="Center" 
                                             Grid.ColumnSpan="2" />
@@ -597,7 +597,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -623,7 +623,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -650,7 +650,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="True">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_pp}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_pp)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -676,7 +676,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ca_mut_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_mut_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -703,7 +703,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="False">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cca_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cca_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -729,7 +729,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cca_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cca_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -756,7 +756,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="False">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccca_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ccca_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -782,7 +782,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccca_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ccca_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -814,7 +814,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                         Text="{x:Static cmn:PluggersRes.settings_temp_relative_caa_p}" 
+                                         Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_p)}" 
                                          Style="{StaticResource CaptionTemplate}"
                                          Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -840,7 +840,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_caa_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -867,7 +867,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="False">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_caa_pp}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_pp)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -893,7 +893,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_caa_mut_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_mut_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -920,7 +920,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="False">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccaa_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ccaa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -947,7 +947,7 @@
                                     IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cccaa_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cccaa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -979,7 +979,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cka_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cka_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1006,7 +1006,7 @@
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_cka_mut_a_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cka_mut_a_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1034,7 +1034,7 @@
                                     IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_cka_mut_k_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cka_mut_k_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1060,7 +1060,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_ccka_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ccka_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1087,7 +1087,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="True">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cccka_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cccka_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1120,7 +1120,7 @@
                                     IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cpa_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cpa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1148,7 +1148,7 @@
                                     Height="28">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_ckpa_p}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ckpa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1175,7 +1175,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="True">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cp_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cp_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1202,7 +1202,7 @@
                                     IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cpp_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cpp_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1230,7 +1230,7 @@
                                     IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_cap_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cap_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1258,7 +1258,7 @@
                                     IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_capp_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_capp_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1291,7 +1291,7 @@
                                     IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_cs_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cs_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1318,7 +1318,7 @@
                                     IsEnabled="True"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_relative_css_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_css_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1346,7 +1346,7 @@
                                     IsEnabled="True">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_relative_cas_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_cas_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1378,7 +1378,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aa_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_aa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1405,7 +1405,7 @@
                                     IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aa_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_aa_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1432,7 +1432,7 @@
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_blend_ka_p}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_ka_p)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1460,7 +1460,7 @@
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_blend_ka_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_ka_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1487,7 +1487,7 @@
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                         TextWrapping="Wrap"
-                                        Text="{x:Static cmn:PluggersRes.settings_temp_blend_au_lr}" 
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_au_lr)}" 
                                         Style="{StaticResource CaptionTemplate}"
                                         Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1519,7 +1519,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aaa_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_aaa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1547,7 +1547,7 @@
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
                                             Style="{StaticResource CaptionTemplate}"
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aaa_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_aaa_lr)}" 
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
                                         <TextBlock 
@@ -1572,7 +1572,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_kaa_p}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_kaa_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1599,7 +1599,7 @@
                                     IsEnabled="False"
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_kaa_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_kaa_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1625,7 +1625,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_kau_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_kau_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1651,7 +1651,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_auu_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_auu_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1677,7 +1677,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_blend_aau_lr}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_blend_aau_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1709,7 +1709,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_card_ikl}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_card_ikl)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1735,7 +1735,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_card_ik2}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_card_ik2)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
@@ -1761,7 +1761,7 @@
                                 <DockPanel 
                                     Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{x:Static cmn:PluggersRes.settings_temp_card_dna}" 
+                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_card_dna)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >

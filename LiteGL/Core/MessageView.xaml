@@ -75,7 +75,7 @@
                 IsDefault="True" 
                 IsCancel="True" 
                 Command="{Binding CancelCommand}" 
-                Content="{x:Static cs:PluggersRes.button_close}" 
+                Content="{Binding Path=(cs:PluggersRes.button_close)}" 
                 Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>

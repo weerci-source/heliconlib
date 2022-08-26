@@ -37,10 +37,10 @@
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <TextBlock 
-                Text="{x:Static cs:PluggersRes.locus_name}" 
+                Text="{Binding Path=(cs:PluggersRes.locus_name)}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBlock 
-                Text="{x:Static cs:PluggersRes.synonym_name}" 
+                Text="{Binding Path=(cs:PluggersRes.synonym_name)}" 
                 Grid.Row="1" 
                 Style="{StaticResource TextBlock14}"/>
             <ComboBox 
@@ -65,12 +65,12 @@
                 IsDefault="True" 
                 Command="{Binding OkCommand}" 
                 IsEnabled="{Binding IsEnabled}" 
-                Content="{x:Static cs:PluggersRes.button_ok}" 
+                Content="{Binding Path=(cs:PluggersRes.button_ok)}" 
                 Style="{StaticResource ButtonDialog}"/>
             <Button 
                 IsCancel="True" 
                 Command="{Binding CancelCommand}" 
-                Content="{x:Static cs:PluggersRes.button_cancel}" 
+                Content="{Binding Path=(cs:PluggersRes.button_cancel)}" 
                 Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>

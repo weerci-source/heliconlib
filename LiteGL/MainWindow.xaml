@@ -131,13 +131,13 @@
             <Button 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 Command="{Binding OpenCognationVMCommand}" 
-                ToolTip="{x:Static cmn:PluggersRes.main_menu_counting_kinship}">
+                ToolTip="{Binding Path=(cmn:PluggersRes.main_menu_counting_kinship)}">
                 <Image Source="img/CognationPng.png" />
             </Button>
             <Button 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"
                 Command="{Binding OpenBlendCommand}" 
-                ToolTip="{x:Static cmn:PluggersRes.main_menu_counting_mixture}">
+                ToolTip="{Binding Path=(cmn:PluggersRes.main_menu_counting_mixture)}">
                 <Image Source="img/MixPng.png" />
             </Button>
             <Separator x:Name="spResearch" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
@@ -183,7 +183,7 @@
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button 
                     x:Name="btnArrangeCascade" 
-                    ToolTip="{x:Static cmn:PluggersRes.main_cascade}" 
+                    ToolTip="{Binding Path=(cmn:PluggersRes.main_cascade)}" 
                     Command="{Binding ArrangeCascadeCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
@@ -191,7 +191,7 @@
                 </Button>
                 <Button 
                     x:Name="btnArrangeH" 
-                    ToolTip="{x:Static cmn:PluggersRes.main_horizontal}" 
+                    ToolTip="{Binding Path=(cmn:PluggersRes.main_horizontal)}" 
                     Command="{Binding ArrangeHCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
@@ -203,7 +203,7 @@
                 </Button>
                 <Button 
                     x:Name="btnArrangeV" 
-                    ToolTip="{x:Static cmn:PluggersRes.main_vertical}" 
+                    ToolTip="{Binding Path=(cmn:PluggersRes.main_vertical)}" 
                     Command="{Binding ArrangeVCommand}"
                     HorizontalAlignment="Right"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
@@ -364,7 +364,7 @@
             </DockPanel.Resources>
             <DockPanel>
                 <Ellipse Height="13" Width="13" Fill="{Binding Source={x:Static cmn:Common.Settings}, Path=PFromFile}" />
-                <TextBlock Text="{x:Static cmn:PluggersRes.main_status_bar_from_file}" />
+                <TextBlock Text="{Binding Path=(cmn:PluggersRes.main_status_bar_from_file)}" />
             </DockPanel>
             <DockPanel Grid.Column="1">
                 <Ellipse Height="13" Width="13" Fill="{Binding Source={x:Static cmn:Common.Settings}, Path=PCreated}"/>

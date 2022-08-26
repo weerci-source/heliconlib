@@ -35,7 +35,7 @@
                     <Button 
                         Command="{Binding OkCommand}"
                         Height="25" Width="70"
-                        Content="{x:Static cs:PluggersRes.common_next}" Margin="0 4 0 0"
+                        Content="{Binding Path=(cs:PluggersRes.common_next)}" Margin="0 4 0 0"
                         />
                 </StackPanel>
                 <StackPanel>
@@ -44,17 +44,17 @@
                         Command="{Binding IsMutationCommand}" 
                         CommandParameter="1"
                         IsChecked="True"
-                        Content="{x:Static cs:PluggersRes.calc_is_mutation}"/>
+                        Content="{Binding Path=(cs:PluggersRes.calc_is_mutation)}"/>
                     <RadioButton 
                         Margin="5 0 0 2"
                         Command="{Binding IsMutationCommand}" 
                         CommandParameter="0"
-                        Content="{x:Static cs:PluggersRes.calc_is_no_mutation}"/>
+                        Content="{Binding Path=(cs:PluggersRes.calc_is_no_mutation)}"/>
                 </StackPanel>
             </DockPanel>
             <Label 
                 DockPanel.Dock="Bottom" 
-                Content="{x:Static cs:PluggersRes.calc_presence_mutation}"
+                Content="{Binding Path=(cs:PluggersRes.calc_presence_mutation)}"
                 Margin="5 0"
                 FontSize="14"
                 FontWeight="DemiBold"/>
@@ -171,7 +171,7 @@
                 x:Name="btnCancel"
                 IsCancel="True" 
                 Command="{Binding CancelCommand}" 
-                Content="{x:Static cs:PluggersRes.button_cancel}" 
+                Content="{Binding Path=(cs:PluggersRes.button_cancel)}" 
                 Style="{StaticResource ButtonDialog}"/>
         </StackPanel>
     </Grid>

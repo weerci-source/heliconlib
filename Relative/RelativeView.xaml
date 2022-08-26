@@ -71,7 +71,7 @@
             Grid.Column="3"/>
         <GroupBox
             x:Name="gbRelation"
-            Header="{x:Static cmn:PluggersRes.r_faces}"
+            Header="{Binding Path=(cmn:PluggersRes.r_faces)}"
             Margin="4 0 1 0">
             <Grid >
                 <Grid.RowDefinitions>
@@ -239,11 +239,11 @@
         </GroupBox>
         <GroupBox 
             Grid.Column="2" 
-            Header="{x:Static cmn:PluggersRes.calc_type_calculation}">
+            Header="{Binding Path=(cmn:PluggersRes.calc_type_calculation)}">
             <TabControl
                 x:Name="tcTypeMethods">
                 <TabItem 
-                    Header="{x:Static cmn:PluggersRes.calc_parents}">
+                    Header="{Binding Path=(cmn:PluggersRes.calc_parents)}">
                     <ScrollViewer 
                         x:Name="vsParents"
                         VerticalScrollBarVisibility="Auto">
@@ -254,7 +254,7 @@
                     </ScrollViewer>
                 </TabItem>
                 <TabItem
-                    Header="{x:Static cmn:PluggersRes.calc_progenitors}">
+                    Header="{Binding Path=(cmn:PluggersRes.calc_progenitors)}">
                     <ScrollViewer 
                         x:Name="vsProgenitors"
                         VerticalScrollBarVisibility="Auto">
@@ -265,7 +265,7 @@
                     </ScrollViewer>
                 </TabItem>
                 <TabItem
-                    Header="{x:Static cmn:PluggersRes.calc_siblings}">
+                    Header="{Binding Path=(cmn:PluggersRes.calc_siblings)}">
                     <ScrollViewer 
                         x:Name="vsSiblings"
                         VerticalScrollBarVisibility="Auto">
@@ -281,7 +281,7 @@
             x:Name="gbOptions"
             Grid.Column="4" 
             Margin="1 0 4 0"
-            Header="{x:Static cmn:PluggersRes.calc_calculation_method}">
+            Header="{Binding Path=(cmn:PluggersRes.calc_calculation_method)}">
             <StackPanel>
                 <RadioButton 
                     x:Name="rbP"
@@ -289,21 +289,21 @@
                     Margin="4 1"
                     Checked="Options_Checked"
                     IsEnabled="{Binding CurrentMethod.Options[0].IsEnable}"
-                    Content="{x:Static cmn:PluggersRes.r_method_option_p}"/>
+                    Content="{Binding Path=(cmn:PluggersRes.r_method_option_p)}"/>
                 <RadioButton 
                     x:Name="rbLR"
                     Margin="4 1"
                     GroupName="gnOptions"
                     Checked="Options_Checked"
                     IsEnabled="{Binding CurrentMethod.Options[1].IsEnable}"
-                    Content="{x:Static cmn:PluggersRes.r_method_option_lr}"/>
+                    Content="{Binding Path=(cmn:PluggersRes.r_method_option_lr)}"/>
                 <RadioButton 
                     x:Name="rbPP"
                     GroupName="gnOptions"
                     Margin="4 1"
                     Checked="Options_Checked"
                     IsEnabled="{Binding CurrentMethod.Options[2].IsEnable}"
-                    Content="{x:Static cmn:PluggersRes.r_method_option_pp}"/>
+                    Content="{Binding Path=(cmn:PluggersRes.r_method_option_pp)}"/>
                 <StackPanel Orientation="Horizontal" Margin="0 5">
                     <Button 
                         Margin="4 1" 
