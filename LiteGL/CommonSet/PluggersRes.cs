@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data.SQLite;
+using System.Runtime.CompilerServices;
 
 namespace LiteGL.CommonSet
 {
@@ -10,6 +13,7 @@ namespace LiteGL.CommonSet
     public static class PluggersRes
     {
         private static Dictionary<string, string> _Dic = new Dictionary<string, string>();
+        public static event PropertyChangedEventHandler StaticPropertyChanged;
 
         public static void LoadResoruces()
         {
@@ -30,11 +34,16 @@ namespace LiteGL.CommonSet
                                 _Dic.Add(r[0].ToString().ToLower(), r[1].ToString());
                             
                             foreach (var prop in typeof(PluggersRes).GetProperties())
+                            {
                                 prop.SetValue(null, _Dic[prop.Name]);
+                                StaticPropertyChanged?.Invoke(null, new PropertyChangedEventArgs(prop.Name));
+                            }
+                                
                         }
                     }
                 }
             }
+
         }
 
         public static string GetLang(int idLang)

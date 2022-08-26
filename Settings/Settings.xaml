@@ -267,8 +267,7 @@
             </TabItem>
             <TabItem
                 Name="pwCalc"
-                Header="{x:Static cmn:PluggersRes.calc_research}"
-                >
+                Header="{Binding Path=(cmn:PluggersRes.calc_research)}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition/>

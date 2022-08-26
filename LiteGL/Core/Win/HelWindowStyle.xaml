@@ -182,7 +182,7 @@
                                                     WindowChrome.IsHitTestVisibleInChrome="True">
                                                     <MenuItem
                                                         Style="{StaticResource HelWindowMenuItemStyle}"
-                                                        Header="{x:Static cs:PluggersRes.main_menu_file}">
+                                                        Header="{Binding Path=(cs:PluggersRes.main_menu_file)}">
                                                         <MenuItem 
                                                             Command="{Binding NewProjectCommand}"                     
                                                             Header="{x:Static cs:PluggersRes.main_menu_new_project}" 
