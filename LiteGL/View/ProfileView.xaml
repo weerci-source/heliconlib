@@ -5,17 +5,14 @@
     xmlns:cmn="clr-namespace:LiteGL.CommonSet"
     xmlns:local1="clr-namespace:LiteGL.Frames"
     xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase"
-    xmlns:dlgs="clr-namespace:LiteGL.ViewModels"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-    d:DataContext="{d:DesignInstance Type=dlgs:ProfileVM}"
     mc:Ignorable="d" x:Class="LiteGL.View.ProfileView"
-    dlgs:DialogBehavior.DialogViewModels="{Binding Dialog}"
-    ShowInTaskbar="False"
+    xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+    dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
     Help="work_with_base.html"
     Style="{DynamicResource HelWindowStyle}"
-    Title="{Binding Title}" Height="520" Width="700" 
-    >
+    Title="{Binding Title}" Height="520" Width="700">
     <Window.Resources>
         <CollectionViewSource x:Key="SortedLocus" IsLiveSortingRequested="True" Source="{Binding SelectedItem.Locuses, ElementName=lvProfiles}">
             <CollectionViewSource.SortDescriptions>

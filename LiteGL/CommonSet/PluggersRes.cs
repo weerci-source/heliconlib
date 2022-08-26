@@ -1294,5 +1294,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string main_cascade { get; set; } = "Окна каскадом";
 
+        /// <summary>
+        /// Manual input, Ручной ввод:
+        /// </summary>
+        public static string selected_allele_manual_inptut { get; set; } = "Ручной ввод:";
+
     }
 }

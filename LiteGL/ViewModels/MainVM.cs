@@ -316,8 +316,7 @@ namespace LiteGL.ViewModels
         /// Открывается форма редактирования экспертов
         /// </summary>
         private AllwaysExecCommand<object> _ShowExpertWindowCommand;
-        public AllwaysExecCommand<object> ShowExpertWindowCommand =>
-            _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<object>(
+        public AllwaysExecCommand<object> ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<object>(
             obj =>
             {
                 CreateDialog(new ProfileVM());

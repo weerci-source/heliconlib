@@ -1,28 +1,28 @@
 ﻿<win:BaseWindow 
     x:Class="LiteGL.MainWindow"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
-        xmlns:win="clr-namespace:LIteGL.Core.Win"
-        dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
-        xmlns:cmn="clr-namespace:LiteGL.CommonSet"
-        xmlns:cmp="clr-namespace:LiteGL.Compute"
-        xmlns:cnv="clr-namespace:LiteGL.Converters"
-        xmlns:mdi="clr-namespace:LiteGL.mdi" 
-        xmlns:stl="clr-namespace:LIteGL.Core.Win"
-        xmlns:ord="clr-namespace:LIteGL.Core.Ordinary"
-        xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
-        d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
-        Help="main_form_id.html"            
-        WindowStyle="None"
-        Style="{DynamicResource HelMainWindowStyle}"
-        mc:Ignorable="d"
-        TextOptions.TextFormattingMode="Display"
-        Title="{Binding Caption, Converter={x:Static cnv:Converters.MainTitleToProjectName}}" 
-        Caption="{Binding Caption}"
-        Height="680" Width="940" WindowStartupLocation="CenterScreen">
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+    dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
+    xmlns:win="clr-namespace:LIteGL.Core.Win"
+    xmlns:cmn="clr-namespace:LiteGL.CommonSet"
+    xmlns:cmp="clr-namespace:LiteGL.Compute"
+    xmlns:cnv="clr-namespace:LiteGL.Converters"
+    xmlns:mdi="clr-namespace:LiteGL.mdi" 
+    xmlns:stl="clr-namespace:LIteGL.Core.Win"
+    xmlns:ord="clr-namespace:LIteGL.Core.Ordinary"
+    xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+    d:DataContext="{d:DesignInstance Type=viewmodels:MainVM}"
+    Help="main_form_id.html"            
+    WindowStyle="None"
+    Style="{DynamicResource HelMainWindowStyle}"
+    mc:Ignorable="d"
+    TextOptions.TextFormattingMode="Display"
+    Title="{Binding Caption, Converter={x:Static cnv:Converters.MainTitleToProjectName}}" 
+    Caption="{Binding Caption}"
+    Height="680" Width="940" WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
         <KeyBinding Command="{Binding NewProjectCommand}" Key="N" Modifiers="Control"/>
         <KeyBinding Command="{Binding LoadProjectCommand}" Key="O" Modifiers="Control"/>
@@ -53,10 +53,10 @@
             Margin="4 0"
             Style="{StaticResource DockPanelHel}" >
             <Button 
-                    x:Name="btnNewProject" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
-                    Command="{Binding NewProjectCommand}" 
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                x:Name="btnNewProject" 
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=MainWindow_NewProfject}" 
+                Command="{Binding NewProjectCommand}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="img/NewProjectPng.png" />
             </Button>
             <Button 
@@ -82,10 +82,10 @@
                 <Image Source="img/OpenFolder_16x.png"/>
             </Button>
             <Button 
-                    x:Name="btnLoadProfile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" 
-                    Command="{Binding LoadProfileCommand}" 
-                    Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                x:Name="btnLoadProfile" 
+                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=ProfileWindow_LoadProfile}" 
+                Command="{Binding LoadProfileCommand}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="img/Down_16.png" />
             </Button>
             <Button 
