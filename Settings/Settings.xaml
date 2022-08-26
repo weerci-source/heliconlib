@@ -245,10 +245,10 @@
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Style="{StaticResource TextBlock14}" Margin="5,0" Text="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindows_Lang}" VerticalAlignment="Center"/>
                                 <ComboBox 
+                                    x:Name="cbxLang"
                                     Grid.Column="1" 
                                     ItemsSource="{Binding LangView}" 
-                                    VerticalAlignment="Center" 
-                                    SelectionChanged="ComboBox_SelectionChanged"
+                                    VerticalAlignment="Center"                                     
                                     SelectedItem="{Binding CurrentLang}"  
                                     DisplayMemberPath="Name" 
                                     Margin="0,2"/>

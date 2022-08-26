@@ -13,7 +13,7 @@ namespace LiteGL.CommonSet
 
         public static void LoadResoruces()
         {
-            using (SQLiteConnection con = new SQLiteConnection("Data Source=res.dll;"))
+            using (SQLiteConnection con = new SQLiteConnection("Data Source=hel.res;"))
             {
                 con.Open();
                 using (SQLiteCommand cmd = con.CreateCommand())
@@ -22,11 +22,17 @@ namespace LiteGL.CommonSet
                         $"select e.name, case when f.value is null then e.value else f.value end value  from LG_ENGLAND e left join LG_{GetLang(Common.Settings.Lang)} f on f.name = e.name ";
                     using (SQLiteDataReader r = cmd.ExecuteReader())
                     {
-                        while (r.Read())
-                            _Dic.Add(r[0].ToString().ToLower(), r[1].ToString());
+                        if (r.HasRows)
+                        {
+                            _Dic.Clear();
+
+                            while (r.Read())
+                                _Dic.Add(r[0].ToString().ToLower(), r[1].ToString());
+                            
+                            foreach (var prop in typeof(PluggersRes).GetProperties())
+                                prop.SetValue(null, _Dic[prop.Name]);
+                        }
                     }
-                    foreach (var prop in typeof(PluggersRes).GetProperties())
-                        prop.SetValue(null, _Dic[prop.Name]);
                 }
             }
         }

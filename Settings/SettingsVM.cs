@@ -380,6 +380,9 @@ namespace Settings
                 Common.Settings.Lang = CurrentLang.Id;
                 Common.Settings.Save();
                 Common.Res.Load();
+
+                PluggersRes.LoadResoruces();
+
             }));
 
         /// <summary>

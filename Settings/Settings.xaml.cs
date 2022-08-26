@@ -19,7 +19,13 @@ namespace Settings
         {
             InitializeComponent();
             DataContext = new SettingsVM();
+            Loaded += Settings_Loaded;
+        }
+
+        private void Settings_Loaded(object sender, RoutedEventArgs e)
+        {
             btnShowClose.Click += BtnShowClose_Click;
+            cbxLang.SelectionChanged += ComboBox_SelectionChanged;
         }
 
         private void BtnShowClose_Click(object sender, RoutedEventArgs e)
