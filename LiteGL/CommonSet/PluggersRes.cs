@@ -1334,5 +1334,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string mdi_created { get; set; } = "(создан)";
 
+        /// <summary>
+        /// The unloading of the cards is completed. The cards are saved by the path \"{0}\", Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"
+        /// </summary>
+        public static string message_export_card_down { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"";
+
+        /// <summary>
+        /// Profile upload is complete. Profiles are saved in the directory: \"{0}\", Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"
+        /// </summary>
+        public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"";
+
     }
 }

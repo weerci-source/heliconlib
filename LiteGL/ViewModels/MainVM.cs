@@ -110,8 +110,7 @@ namespace LiteGL.ViewModels
         /// Unload profiles to excel cards
         /// </summary>
         private ActionCommand<object> _ExportToExcelCommand;
-        public ActionCommand<object> ExportToExcelCommand =>
-            _ExportToExcelCommand ?? (_ExportToExcelCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> ExportToExcelCommand => _ExportToExcelCommand ?? (_ExportToExcelCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new ProfileFromFile3VM(Project.Profiles.Cast<Profile>().ProfileOrder())
@@ -140,7 +139,7 @@ namespace LiteGL.ViewModels
                                         pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>());
                                     CloseDialog();
 
-                                    core.Common.UserMessage.Send(Common.Res.MainWindows_ExprotIsDone, MessageBoxImage.Information);
+                                    core.Common.UserMessage.Send(string.Format(PluggersRes.message_export_card_down, dlg.SelectedPath), MessageBoxImage.Information);
                                 }
                                 else
                                     CloseDialog();
@@ -162,8 +161,7 @@ namespace LiteGL.ViewModels
         /// Открывается форма сохранения профилей в виде карт в формате Gene Maker
         /// </summary>
         private ActionCommand<object> _ExportToFileCommand;
-        public ActionCommand<object> ExportToFileCommand =>
-            _ExportToFileCommand ?? (_ExportToFileCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> ExportToFileCommand => _ExportToFileCommand ?? (_ExportToFileCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new ProfileFromFileVM(Project.Profiles.Cast<Profile>())
@@ -190,7 +188,7 @@ namespace LiteGL.ViewModels
                                     MarkerReport.ToGeneMarkerFile(pvm.Profiles.Where(n => n.IsChecked).Cast<Profile>().ToList(), dlg.FileName);
                                     CloseDialog();
 
-                                    core.Common.UserMessage.Send(Common.Res.MainWindows_ExprotIsDone, MessageBoxImage.Information);
+                                    core.Common.UserMessage.Send(string.Format(PluggersRes.message_export_profile_down, dlg.FileName), MessageBoxImage.Information);
 
                                 }
                                 else

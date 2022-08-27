@@ -19,7 +19,7 @@
     Background="White"
     xmlns:cmn="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" 
     xmlns:viewmodels="clr-namespace:LiteGL.ViewModels;assembly=LiteGL" d:DataContext="{d:DesignInstance Type=local:SettingsVM}"
-    d:DesignHeight="320" d:DesignWidth="540">
+    d:DesignHeight="820" d:DesignWidth="540">
     <UserControl.Resources>
         <Style x:Key="BorderForWindow" TargetType="Border">
             <Setter Property="BorderThickness" Value="0.5"/>
@@ -253,15 +253,7 @@
                                     DisplayMemberPath="Name" 
                                     Margin="0,2"/>
                             </Grid>
-                            <CheckBox x:Name="cbShowMenu" Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_ShowMenu}"
-                                      Command="{Binding SetShowMenuCommand}" CommandParameter="{Binding ElementName=cbShowMenu, Path=IsChecked}"
-                                      IsChecked="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleMenu}"/>
-                            <CheckBox x:Name="cbShowToolBar" Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_ShowToolBar}"
-                                      IsChecked="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleToolBar}"
-                                      Command="{Binding SetShowToolBarCommand}" CommandParameter="{Binding ElementName=cbShowToolBar, Path=IsChecked}"/>
-                            <CheckBox x:Name="cbShowStatusBar" Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_ShowStatusBar}"
-                                       IsChecked="{Binding Source={x:Static cmn:Common.Settings}, Path=VisibleStatusBar}"/>
-                        </StackPanel>
+                            </StackPanel>
                     </Grid>
                 </ScrollViewer>
             </TabItem>

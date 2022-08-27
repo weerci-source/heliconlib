@@ -23,9 +23,9 @@ namespace LiteGL
             {
                 Hooks.SetHook();
                 Common.Res.Load();
+                PluggersRes.LoadResoruces();
                 Fb.UpdateDb();
                 SC.Run();
-
             }
             catch (System.Exception err)
             {
