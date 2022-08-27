@@ -55,12 +55,6 @@ namespace LiteGL.ViewModels
         private string _ModeratorConfirm = "";
         public string ModeratorConfirm { get => _ModeratorConfirm; set { _ModeratorConfirm = value; IsEnabled = AllowSave; OnPropertyChanged("ModeratorConfirm"); } }
 
-        /// <summary>
-        /// Задает доступность кнопки Ok
-        /// </summary>
-        private bool isEnabled;
-        public bool IsEnabled { get => isEnabled; set { isEnabled = value; OnPropertyChanged("IsEnabled"); } }
-
         #endregion
 
         private void Ok()
