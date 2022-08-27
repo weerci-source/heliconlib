@@ -12,6 +12,7 @@ using System.Collections;
 using LIteGL.Core;
 using LIteGL.Core.Ordinary;
 using LIteGL.Core.Win;
+using LiteGL;
 
 namespace HelWidowStyle.CustomizedWindow
 {
@@ -110,6 +111,24 @@ namespace HelWidowStyle.CustomizedWindow
             {
                 containerBorder.Padding = new Thickness(7, 7, 7, 5);
             }
+        }
+
+        private void Split_V_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeWE;
+        }
+
+        private void Split_H_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeNS;
+        }
+
+        private void Split_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.Arrow;
         }
 
     }

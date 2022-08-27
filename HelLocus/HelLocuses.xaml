@@ -15,7 +15,7 @@
                  ext:WpfExtensions.HeightParent="520"
                  mc:Ignorable="d"
                  Background="White"
-                 d:DesignHeight="450" d:DesignWidth="800">
+                 d:DesignHeight="450" d:DesignWidth="700">
     <UserControl.Resources>
         <ResourceDictionary >
             <ResourceDictionary.MergedDictionaries>
@@ -27,6 +27,7 @@
             </Style>
             <mvvm:EditLocusDialogView x:Key="{x:Type mvvm:EditLocusDialogVM}" x:Shared="False" />
             <mvvm:AlleleDialogView x:Key="{x:Type mvvm:AlleleDialogVM}" x:Shared="False" />
+            <mvvm:GeneDialogView x:Key="{x:Type mvvm:GeneDialogVM}" x:Shared="False" />
             <mvvm:SynonymView x:Key="{x:Type mvvm:SynonymVM}" x:Shared="False" />
             <Style x:Key="LocusItemDoubleClick" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource LocusViewItem}">
                 <EventSetter Event="MouseDoubleClick" Handler="Locus_MouseDoubleClick"/>
@@ -38,17 +39,92 @@
     </UserControl.Resources>
     <Grid Margin="2,0,2,2">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="auto"/>
-            <ColumnDefinition Width="200*"/>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="28"/>
             <RowDefinition Height="407*"/>
         </Grid.RowDefinitions>
-        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
+        
+        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <DockPanel 
-            Style="{StaticResource DockPanelHel}" Grid.ColumnSpan="2" Margin="2,0,0,0">
+            x:Name="dpPopulations"
+            Style="{StaticResource DockPanelHel}" Margin="3">
+            <Button 
+                Command="{Binding AddPopulationCommand}"
+                ToolTip="{Binding Path=(cs:PluggersRes.locus_add)}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/Add.ico" />
+            </Button>
+            <Button 
+                Command="{Binding EditPopulationCommand}" 
+                CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItem}" 
+                ToolTip="{Binding Path=(cs:PluggersRes.locus_edit)}"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/Edit.ico"/>
+            </Button>
+            <Button 
+                x:Name="btnPopDelete"
+                Click="Button_Click"
+                Command="{Binding DeletePopulationCommand}"
+                CommandParameter="{Binding ElementName=lvPops, Path=SelectedItems}"
+                ToolTip="{Binding Path=(cs:PluggersRes.locus_del)}" 
+                HorizontalAlignment="Left"
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/Delete.ico"/>
+            </Button>
+        </DockPanel>
+        <ListView
+            x:Name="lvPops"
+            Grid.Row="1"  
+            ItemsSource="{Binding ViewPops}"
+            Margin="4"
+            IsSynchronizedWithCurrentItem="True" 
+            SelectedIndex="0">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{Binding Path=(cs:PluggersRes.pop_name)}" DisplayMemberBinding="{Binding Name}" Width="160"/>                    
+                </GridView>
+            </ListView.View>
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem 
+                        Command="{Binding AddPopulationCommand}"
+                        Header="{Binding Path=(cs:PluggersRes.pop_add)}">
+                        <MenuItem.Icon>
+                            <Image Source="/LiteGL;Component/img/Add.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Command="{Binding EditPopulationCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{Binding Path=(cs:PluggersRes.pop_edit)}">
+                        <MenuItem.Icon>
+                            <Image Source="/LiteGL;Component/img/Edit.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Name="miDelPop"
+                        Click="Button_Click"
+                        Command="{Binding DeletePopulationCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{Binding Path=(cs:PluggersRes.pop_del)}">
+                        <MenuItem.Icon>
+                            <Image Source="/LiteGL;Component/img/Delete.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>
+        <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
+        
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderForWindow}" Margin="3"/>
+        <DockPanel 
+            Style="{StaticResource DockPanelHel}" Grid.Column="2"  Margin="2,0,0,0">
             <Button 
                 Command="{Binding MoveUpLocusCommand}" 
                 ToolTip="{Binding Path=(cs:PluggersRes.locus_up)}" 
@@ -103,82 +179,10 @@
                 <Image Source="/LiteGL;Component/img/Excel_16.png"/>
             </Button>
         </DockPanel>
-        <DockPanel Margin="0,0,2,0" Grid.Column="2" Style="{StaticResource DockPanelHel}">
-            <Button 
-                Command="{Binding AddAlleleCommand}" 
-                ToolTip="{Binding Path=(cs:PluggersRes.locus_add_allele)}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                <Image Source="/LiteGL;Component/img/Add.ico"/>
-            </Button>
-            <Button 
-                Command="{Binding EditAlleleCommand}" 
-                CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItem}"
-                ToolTip="{Binding Path=(cs:PluggersRes.locus_edit_allele)}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-                <Image Source="/LiteGL;Component/img/Edit.ico"/>
-            </Button>
-            <Button 
-                x:Name="btnDeleteAllele"
-                Click="Button_Click"
-                Command="{Binding DeleteAlleleCommand}"
-                CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItems}"
-                ToolTip="{Binding Path=(cs:PluggersRes.locus_del_allele)}" 
-                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
-                HorizontalAlignment="Left">
-                <Image Source="/LiteGL;Component/img/Delete.ico" />
-            </Button>
-        </DockPanel>
-        <Border Grid.Row="1" Style="{StaticResource BorderForWindow}" Margin="3"/>
-        <ListView
-            x:Name="lvAllelies"
-            Grid.Row="1" Grid.Column="2"  
-            ItemsSource="{Binding ViewAllelies}"
-            Margin="4"
-            ItemContainerStyle="{StaticResource AlleleItemDoubleClick}" 
-            KeyUp="lvLocuses_KeyUp"
-            SelectionChanged="lvAllelies_SelectionChanged"
-            IsSynchronizedWithCurrentItem="True" 
-            SelectedIndex="0" >
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="{Binding Path=(cs:PluggersRes.allele_names)}" DisplayMemberBinding="{Binding Name}" Width="150"/>
-                    <GridViewColumn Header="{Binding Path=(cs:PluggersRes.allele_freq)}" Width="250" DisplayMemberBinding="{Binding Freq}"/>
-                </GridView>
-            </ListView.View>
-            <ListView.ContextMenu>
-                <ContextMenu>
-                    <MenuItem 
-                        Command="{Binding AddAlleleCommand}"
-                        Header="{Binding Path=(cs:PluggersRes.locus_add_allele)}">
-                        <MenuItem.Icon>
-                            <Image Source="/LiteGL;Component/img/Add.ico"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-                    <MenuItem 
-                        Command="{Binding EditAlleleCommand}"
-                        CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                        Header="{Binding Path=(cs:PluggersRes.locus_edit_allele)}">
-                        <MenuItem.Icon>
-                            <Image Source="/LiteGL;Component/img/Edit.ico"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-                    <MenuItem 
-                        Name="miDelAllele"
-                        Click="Button_Click"
-                        Command="{Binding DeleteAlleleCommand}"
-                        CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
-                        Header="{Binding Path=(cs:PluggersRes.locus_del_allele)}">
-                        <MenuItem.Icon>
-                            <Image Source="/LiteGL;Component/img/Delete.ico"/>
-                        </MenuItem.Icon>
-                    </MenuItem>
-                </ContextMenu>
-            </ListView.ContextMenu>
-        </ListView>
-        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderForWindow}" Margin="3"/>
         <ListView 
             x:Name="lvLocuses" 
             Grid.Row="1" 
+            Grid.Column="2"
             Margin="4"
             ItemsSource="{Binding ViewLocuses, Mode=TwoWay}" 
             ItemContainerStyle="{StaticResource LocusItemDoubleClick}" 
@@ -214,6 +218,80 @@
                         Command="{Binding DeleteLocusCommand}"
                         CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
                         Header="{Binding Path=(cs:PluggersRes.locus_del)}">
+                        <MenuItem.Icon>
+                            <Image Source="/LiteGL;Component/img/Delete.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </ContextMenu>
+            </ListView.ContextMenu>
+        </ListView>
+        <GridSplitter Grid.Column="3" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
+        
+        <Border Grid.Row="1" Grid.Column="4" Style="{StaticResource BorderForWindow}" Margin="3"/>
+        <DockPanel Margin="0,0,2,0" Grid.Column="4" Style="{StaticResource DockPanelHel}">
+            <Button 
+                Command="{Binding AddAlleleCommand}" 
+                ToolTip="{Binding Path=(cs:PluggersRes.locus_add_allele)}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/Add.ico"/>
+            </Button>
+            <Button 
+                Command="{Binding EditAlleleCommand}" 
+                CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItem}"
+                ToolTip="{Binding Path=(cs:PluggersRes.locus_edit_allele)}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/Edit.ico"/>
+            </Button>
+            <Button 
+                x:Name="btnDeleteAllele"
+                Click="Button_Click"
+                Command="{Binding DeleteAlleleCommand}"
+                CommandParameter="{Binding ElementName=lvAllelies, Path=SelectedItems}"
+                ToolTip="{Binding Path=(cs:PluggersRes.locus_del_allele)}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" 
+                HorizontalAlignment="Left">
+                <Image Source="/LiteGL;Component/img/Delete.ico" />
+            </Button>
+        </DockPanel>
+        <ListView
+            x:Name="lvAllelies"
+            Grid.Row="1" Grid.Column="4"  
+            ItemsSource="{Binding ViewAllelies}"
+            Margin="4"
+            ItemContainerStyle="{StaticResource AlleleItemDoubleClick}" 
+            KeyUp="lvLocuses_KeyUp"
+            SelectionChanged="lvAllelies_SelectionChanged"
+            IsSynchronizedWithCurrentItem="True" 
+            SelectedIndex="0" >
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="{Binding Path=(cs:PluggersRes.allele_names)}" DisplayMemberBinding="{Binding Name}" Width="100"/>
+                    <GridViewColumn Header="{Binding Path=(cs:PluggersRes.allele_freq)}" Width="180" DisplayMemberBinding="{Binding Freq}"/>
+                </GridView>
+            </ListView.View>
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem 
+                        Command="{Binding AddAlleleCommand}"
+                        Header="{Binding Path=(cs:PluggersRes.locus_add_allele)}">
+                        <MenuItem.Icon>
+                            <Image Source="/LiteGL;Component/img/Add.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Command="{Binding EditAlleleCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItem, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{Binding Path=(cs:PluggersRes.locus_edit_allele)}">
+                        <MenuItem.Icon>
+                            <Image Source="/LiteGL;Component/img/Edit.ico"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem 
+                        Name="miDelAllele"
+                        Click="Button_Click"
+                        Command="{Binding DeleteAlleleCommand}"
+                        CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                        Header="{Binding Path=(cs:PluggersRes.locus_del_allele)}">
                         <MenuItem.Icon>
                             <Image Source="/LiteGL;Component/img/Delete.ico"/>
                         </MenuItem.Icon>

@@ -890,6 +890,13 @@
         <Setter Property="MinWidth" Value="125"/>
     </Style>
 
+    <Style x:Key="TextComment" TargetType="TextBlock">
+        <Setter Property="Margin" Value="4 2"/>
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+        <Setter Property="Foreground" Value="Gray"/>
+    </Style>
+
     <Style x:Key="BorderCommon" TargetType="Border">
         <Setter Property="BorderThickness" Value="0.2"/>
         <Setter Property="BorderBrush" Value="Gray"/>
@@ -988,6 +995,7 @@
     </Style>
 
     <Style x:Key="BorderForWindow" TargetType="Border">
+        <Setter Property="Panel.ZIndex" Value="-1"/>
         <Setter Property="BorderThickness" Value="0.5"/>
         <Setter Property="BorderBrush" Value="Gray"/>
         <Setter Property="CornerRadius" Value="3"/>
@@ -1102,5 +1110,24 @@
         </Setter>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
     </Style>
-
+    <Style x:Key="SplitterForWindowsV" TargetType="GridSplitter">
+        <EventSetter Event="MouseEnter" Handler="Split_V_MousEnter"/>
+        <EventSetter Event="MouseLeave" Handler="Split_MouseLeave"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Width" Value="3"/>
+        <Setter Property="Margin" Value="-2 0"/>
+        <Setter Property="ResizeDirection" Value="Columns"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="VerticalAlignment" Value="Stretch"/>
+    </Style>
+    <Style x:Key="SplitterForWindowsH" TargetType="GridSplitter">
+        <EventSetter Event="MouseEnter" Handler="Split_H_MousEnter"/>
+        <EventSetter Event="MouseLeave" Handler="Split_MouseLeave"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Height" Value="3"/>
+        <Setter Property="Margin" Value="-2 0"/>
+        <Setter Property="ResizeDirection" Value="Rows"/>
+        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
 </ResourceDictionary>

@@ -342,6 +342,7 @@
     <Compile Include="Model\FileStruct.cs" />
     <Compile Include="Model\FileStructEx.cs" />
     <Compile Include="Model\GroupTable.cs" />
+    <Compile Include="Model\IClone.cs" />
     <Compile Include="Model\Lang.cs" />
     <Compile Include="Model\LinkList.cs" />
     <Compile Include="Model\Locus.cs" />

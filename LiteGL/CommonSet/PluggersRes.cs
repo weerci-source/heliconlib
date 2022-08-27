@@ -1344,5 +1344,25 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"";
 
+        /// <summary>
+        /// Create population, Создать популяцию
+        /// </summary>
+        public static string pop_add { get; set; } = "Создать популяцию";
+
+        /// <summary>
+        /// Edit population, Редактировать популяцию
+        /// </summary>
+        public static string pop_edit { get; set; } = "Редактировать популяцию";
+
+        /// <summary>
+        /// Delete population, Удалить популяцию
+        /// </summary>
+        public static string pop_del { get; set; } = "Удалить популяцию";
+
+        /// <summary>
+        /// Population, Популяция
+        /// </summary>
+        public static string pop_name { get; set; } = "Популяция";
+
     }
 }

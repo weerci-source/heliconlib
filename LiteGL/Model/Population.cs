@@ -14,15 +14,52 @@ using System.Threading.Tasks;
 
 namespace LiteGL.Model
 {
-    public class Population : BaseNotify
+    public class Population : BaseNotify, IClone
     {
+        #region Clone
+
+        public static Population Clone(object cloneObj)
+        {
+            if (cloneObj == null)
+                return null;
+
+            if (cloneObj is Population p)
+            {
+                return new Population
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                };
+            }
+            throw new Exception("Clone error. Type is not Population.");
+        }
+
+        public string Hash => $"{Name}";
+
+        public object Clone()
+        {
+            return Clone(this);
+        }
+
+        public void CopyTo(object obj)
+        {
+            if (obj is Population p)
+            {
+                p.Id = Id;
+                p.Name = Name;
+            }
+        }
+
+
+        #endregion
+
         #region Properties
 
         /// <summary>
         /// ID of the population in the database
         /// </summary>
         public int Id { get; set; } = 1;
-        
+
         private string _Name;
         public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
 
@@ -140,7 +177,6 @@ namespace LiteGL.Model
         {
             return a.Name.CompareTo(b.Name);
         }
-
     }
 
     /// <summary>

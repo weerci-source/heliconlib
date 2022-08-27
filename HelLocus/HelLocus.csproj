@@ -112,6 +112,10 @@
       <DependentUpon>EditLocusDialogView.xaml</DependentUpon>
     </Compile>
     <Compile Include="MVVM\EditLocusDialogVM.cs" />
+    <Compile Include="MVVM\GeneDialogView.xaml.cs">
+      <DependentUpon>GeneDialogView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MVVM\GeneDialogVM.cs" />
     <Compile Include="MVVM\PopulationDialogVM.cs" />
     <Compile Include="MVVM\PopulationVM.cs" />
     <Compile Include="MVVM\SynonymDialogView.xaml.cs">
@@ -138,6 +142,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="MVVM\EditLocusDialogView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MVVM\GeneDialogView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

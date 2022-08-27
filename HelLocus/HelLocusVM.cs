@@ -14,6 +14,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.ComponentModel;
 
 namespace HelLocus
 {
@@ -24,9 +25,19 @@ namespace HelLocus
             ViewLocuses = new CollectionViewSource { Source = Locuses }.View as ListCollectionView;
             ViewLocuses.CustomSort = new SortLocusesView();
             ViewLocuses.CurrentChanged += ViewLocuses_CurrentChanged1;
+            
             ViewAllelies = new CollectionViewSource { Source = Locuses.SelectMany(n => n.Allelies).ToList() }.View as ListCollectionView;
             ViewAllelies.CustomSort = new SortAlleleView();
             ViewAllelies.Filter = IsLocusAlleles;
+
+            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+            ViewPopulation.CurrentChanged += ViewPopulation_CurrentChanged; ;
+        }
+
+        private void ViewPopulation_CurrentChanged(object sender, EventArgs e)
+        {
+            throw new NotImplementedException();
         }
 
         private bool IsLocusAlleles(object obj)
@@ -44,12 +55,112 @@ namespace HelLocus
         #region Properties
 
         public ListCollectionView ViewLocuses { get; set; }
-        public ListCollectionView ViewAllelies { get; set; }
         public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load());
+
+        public ListCollectionView ViewAllelies { get; set; }
+        
+        public ListCollectionView ViewPopulation;
+        public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
+        
 
         #endregion
 
         #region Commands
+
+        private AllwaysExecCommand<object> _AddPopulationCommand;
+        /// <summary>
+        /// Add new populations
+        /// </summary>
+        public AllwaysExecCommand<object> AddPopulationCommand => _AddPopulationCommand ?? (_AddPopulationCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                CreateDialog(new GeneDialogVM
+                {
+                    Caption = PluggersRes.population_add,
+                    DialogType = DialogType.Modal,
+                    OnOk = (sender) =>
+                    {
+                        Mouse.OverrideCursor = Cursors.Wait;
+                        try
+                        {
+                            GeneDialogVM genForm = (GeneDialogVM)sender;
+
+                            Population pop = new Population { Name = genForm.Name };
+
+#if TRIAL
+                            LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+#else
+                           
+                            // Update view
+                            Locuses.Add(locus);
+                            ViewLocuses.MoveCurrentTo(locus);
+                            InteractionMsg = new InteractionMsg { Name = "AddLocusCommand" };
+#endif
+
+                            this.CloseDialog();
+                        }
+                        catch (Exception ex)
+                        {
+                            if (ex.Message.Contains("UNIQUE"))
+                            {
+                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                            }
+                            else
+                                LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        }
+                        finally
+                        {
+                            Mouse.OverrideCursor = Cursors.Arrow;
+                        }
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        this.CloseDialog();
+                    }
+                });
+            }, this
+        ));
+
+        private ActionCommand<object> _EditPopulationCommand;
+        /// <summary>
+        /// Редактирование выбранной популяции
+        /// </summary>
+        public ActionCommand<object> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<object>(this,
+            obj =>
+            {
+                
+            }, obj => ViewPopulation.CurrentPosition > 0
+        ));
+
+        private ActionCommand<System.Collections.IList> _DeletePopulationCommand;
+        public ActionCommand<System.Collections.IList> DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new ActionCommand<System.Collections.IList>(this,
+            obj =>
+            {
+                //if (Routine.Confirm(PluggersRes.confirm_population_delete, Common.Settings.EnableConfirmPopulationAllDelete) == ConfirmResult.No)
+                //    return;
+
+                
+
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+                    //LocusHandler.Item.Delete(locuses);
+
+                    //foreach (Locus item in locuses)
+                    //    ViewLocuses.Remove(item);
+
+                    //InteractionMsg = new InteractionMsg { Name = "DeleteLocusCommand" };
+
+                }
+                catch (Exception ex)
+                {
+                    LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
+            }, obj => ViewPopulation.Count > 0));
 
         /// <summary>
         /// The locus moves up the list by one position. If CommandParametr > 0 - move down, else - move up

@@ -94,24 +94,6 @@ namespace LiteGL
             e.Handled = true;
         }
 
-        private void Split_V_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
-        {
-            if (App.Current.MainWindow.Cursor != Cursors.Wait)
-                Mouse.OverrideCursor = Cursors.SizeWE;
-        }
-
-        private void Split_H_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
-        {
-            if (App.Current.MainWindow.Cursor != Cursors.Wait)
-                Mouse.OverrideCursor = Cursors.SizeNS;
-        }
-
-        private void Split_MouseLeave(object sender, MouseEventArgs e)
-        {
-            if (App.Current.MainWindow.Cursor != Cursors.Wait)
-                Mouse.OverrideCursor = Cursors.Arrow;
-        }
-
         private void HelpButton_Click(object sender, RoutedEventArgs e)
         {
             System.Windows.Forms.Help.ShowHelp(null, Common.Help.File, System.Windows.Forms.HelpNavigator.Topic, Common.Help.ProfileWork);
