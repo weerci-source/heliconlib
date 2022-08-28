@@ -35,6 +35,12 @@ namespace HelLocus
             ViewPopulation.CurrentChanged += ViewPopulation_CurrentChanged; ;
         }
 
+        private bool IsPopulationLocus(object obj)
+        {
+            if (ViewPopulation.Count == 0 || ViewPopulation.CurrentItem == null)
+                return false;
+            return ((Locus)obj).PopId == ((Locus)ViewLocuses.CurrentItem).Id;
+        }
         private void ViewPopulation_CurrentChanged(object sender, EventArgs e)
         {
             throw new NotImplementedException();
@@ -85,16 +91,16 @@ namespace HelLocus
                         {
                             GeneDialogVM genForm = (GeneDialogVM)sender;
 
-                            Population pop = new Population { Name = genForm.Name };
+                            Population newPop = new Population { Name = genForm.Name };
 
 #if TRIAL
                             LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
 #else
                            
                             // Update view
-                            Locuses.Add(locus);
-                            ViewLocuses.MoveCurrentTo(locus);
-                            InteractionMsg = new InteractionMsg { Name = "AddLocusCommand" };
+                            Populations.Add(newPop);
+                            ViewPopulation.MoveCurrentTo(newPop);
+                            InteractionMsg = new InteractionMsg { Name = "AddPopulationCommand" };
 #endif
 
                             this.CloseDialog();
@@ -103,7 +109,7 @@ namespace HelLocus
                         {
                             if (ex.Message.Contains("UNIQUE"))
                             {
-                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                                LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_pop_unique, MessageBoxImage.Warning, ex.StackTrace, false);
                             }
                             else
                                 LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);

@@ -1364,5 +1364,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string pop_name { get; set; } = "Популяция";
 
+        /// <summary>
+        /// Name of population must be unique, Имя популящии должно быть уникально
+        /// </summary>
+        public static string message_pop_unique { get; set; } = "Имя популящии должно быть уникально";
+
     }
 }

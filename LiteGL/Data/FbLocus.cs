@@ -26,6 +26,7 @@ namespace LiteGL.Data
         public string Run { get; set; }
         public string Panel { get; set; }
         public double Mutant { get; set; }
+        public int PopId { get; set; }
     }
 
     /// <summary>
@@ -45,6 +46,7 @@ namespace LiteGL.Data
         public string Run { get; set; }
         public string Panel { get; set; }
         public double Mutant { get; set; }
+        public int PopId { get; set; }
     }
 
 
@@ -74,7 +76,8 @@ namespace LiteGL.Data
                             Freq = r[8] == DBNull.Value ? 0 : Convert.ToDouble(r[8]),
                             MinFreq = Convert.ToDouble(r[9]),
                             Unknown = r[10] == DBNull.Value ? 0 : Convert.ToInt32(r[10]),
-                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11])
+                            Mutant = r[11] == DBNull.Value ? 1 : Convert.ToDouble(r[11]),
+                            PopId = Convert.ToInt32(r[12])
                         }); ;
                 }
                 return result;
@@ -106,6 +109,7 @@ namespace LiteGL.Data
                             MinFreq = Convert.ToDouble(r[9]),
                             Sname = r[10].ToString(),
                             Mutant = r[12] == DBNull.Value ? 1 : Convert.ToDouble(r[12]),
+                            PopId = Convert.ToInt32(r[13]),
                         });
                 }
                 return result.ToList();
@@ -139,7 +143,8 @@ namespace LiteGL.Data
                               l.IsCalc,
                               l.LocusOrd,
                               l.MinFreq,
-                              l.Mutant
+                              l.Mutant,
+                              l.PopId
                           } into locus
                           select new Locus
                           {
@@ -149,6 +154,7 @@ namespace LiteGL.Data
                               Ord = locus.Key.LocusOrd,
                               MinFreq = locus.Key.MinFreq,
                               //Mutant = locus.Key.Mutant,
+                              PopId = locus.Key.PopId,
                               Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId > 0)
                                   .Select(n => new Allele
                                   {
@@ -168,7 +174,8 @@ namespace LiteGL.Data
                             l.IsCalc,
                             l.LocusOrd,
                             l.MinFreq,
-                            l.Mutant
+                            l.Mutant,
+                            l.PopId,
                         } into locus
                         select new Locus
                         {
@@ -178,6 +185,7 @@ namespace LiteGL.Data
                             Ord = locus.Key.LocusOrd,
                             MinFreq = locus.Key.MinFreq,
                             //Mutant = locus.Key.Mutant,
+                            PopId = locus.Key.PopId,
                             Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
                                 .Select(n => new Allele { Id = n.AlleleId, Name = n.AlleleName, Freq = n.Freq, LocusId = n.LocusId, Unknown = n.Unknown }))
                         }).ToList();

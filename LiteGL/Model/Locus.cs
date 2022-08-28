@@ -177,6 +177,12 @@ namespace LiteGL.Model
         //private double _Mutant = 1;
         public double Mutant => Common.Routing.GetLocusMutant(this);
 
+        private int _PopId;
+        /// <summary>
+        /// Популящия, которой принадлежит локус
+        /// </summary>
+        public int PopId { get => _PopId; set { _PopId = value; OnPropertyChanged("PopId"); } }
+
         /// <summary>
         /// Определяет, содержит ли локус выбранную аллель
         /// </summary>
