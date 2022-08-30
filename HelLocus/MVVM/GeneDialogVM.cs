@@ -23,7 +23,7 @@ namespace HelLocus.MVVM
         }
 
         private string _Name;
-        public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
+        public string Name { get => _Name; set { _Name = value; IsEnabled = _Name.Length > 0; OnPropertyChanged("Name"); } }
 
     }
 }

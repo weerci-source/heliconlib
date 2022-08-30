@@ -136,6 +136,12 @@
                                 Command="{Binding ComfirmDeleteSynonymCommand}" CommandParameter="{Binding ElementName=cbConfirmSynonymDeleteAll, Path=IsChecked}"
                                 Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_ConfirmDeleteSynonym}">
                             </CheckBox>
+                            <CheckBox 
+                                x:Name="cbConfirmPopulationDelete" 
+                                IsChecked="{Binding Source={x:Static cmn:Common.Settings}, Path=EnableConfirmPopulationDelete}"
+                                Command="{Binding ComfirmDeletePopulationCommand}" CommandParameter="{Binding ElementName=cbConfirmPopulationDelete, Path=IsChecked}"
+                                Content="{Binding Path=(cmn:PluggersRes.confirm_pop_delete_name)}">
+                            </CheckBox>
                         </StackPanel>
                         <GroupBox Margin="5,2,5,2" Grid.Row="2" Grid.ColumnSpan="2">
                             <GroupBox.Header>

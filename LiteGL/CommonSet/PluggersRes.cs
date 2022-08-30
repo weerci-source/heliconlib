@@ -1369,5 +1369,25 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string message_pop_unique { get; set; } = "Имя популящии должно быть уникально";
 
+        /// <summary>
+        /// When creating a population based on another one, new loci and alleles are created for a new population. Data on loci and alleles, including names and frequencies of occurrence are copied., При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.
+        /// </summary>
+        public static string population_create_warning { get; set; } = "При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.";
+
+        /// <summary>
+        /// The population on which the current one is based, Популяция, на которой основана текущая
+        /// </summary>
+        public static string pop_on_founded { get; set; } = "Популяция, на которой основана текущая";
+
+        /// <summary>
+        /// Do you really want to delete the selected populations?, Вы действительно хотите удалить выбранные популяции?
+        /// </summary>
+        public static string confirm_pop_delete { get; set; } = "Вы действительно хотите удалить выбранные популяции?";
+
+        /// <summary>
+        /// Confirmation of population removal, Подтверждение на удаление популяции
+        /// </summary>
+        public static string confirm_pop_delete_name { get; set; } = "Подтверждение на удаление популяции";
+
     }
 }

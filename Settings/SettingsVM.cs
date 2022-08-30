@@ -148,6 +148,16 @@ namespace Settings
                 Common.Settings.Save();
             }));
 
+        private mvvm.AllwaysExecCommand<bool> _ComfirmDeletePopulationCommand;
+        /// <summary>
+        /// Установка отображения поддтверждения на удаление популяции
+        /// </summary>
+        public mvvm.AllwaysExecCommand<bool> ComfirmDeletePopulationCommand => _ComfirmDeletePopulationCommand ?? (_ComfirmDeletePopulationCommand = new mvvm.AllwaysExecCommand<bool>(
+            isChecked =>
+            {
+                Common.Settings.EnableConfirmPopulationDelete = isChecked;
+                Common.Settings.Save();
+            }));
         #endregion
 
         #region Colors

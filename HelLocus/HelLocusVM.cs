@@ -39,11 +39,12 @@ namespace HelLocus
         {
             if (ViewPopulation.Count == 0 || ViewPopulation.CurrentItem == null)
                 return false;
-            return ((Locus)obj).PopId == ((Locus)ViewLocuses.CurrentItem).Id;
+            return ((Locus)obj).PopId == ((Population)ViewPopulation.CurrentItem).Id;
         }
         private void ViewPopulation_CurrentChanged(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            ViewLocuses.Filter = IsPopulationLocus;
+            ViewLocuses.MoveCurrentToFirst();
         }
 
         private bool IsLocusAlleles(object obj)
@@ -65,7 +66,7 @@ namespace HelLocus
 
         public ListCollectionView ViewAllelies { get; set; }
         
-        public ListCollectionView ViewPopulation;
+        public ListCollectionView ViewPopulation { get; set; }
         public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
         
 
@@ -91,12 +92,15 @@ namespace HelLocus
                         {
                             GeneDialogVM genForm = (GeneDialogVM)sender;
 
-                            Population newPop = new Population { Name = genForm.Name };
+
 
 #if TRIAL
                             LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
 #else
-                           
+                            Population newPop = new Population { Name = genForm.Name };
+                            int basePop = genForm.Other.CurrentItem is Population cur && cur != null ? cur.Id : 0;
+                            Population.InsertDb(newPop, basePop);
+
                             // Update view
                             Populations.Add(newPop);
                             ViewPopulation.MoveCurrentTo(newPop);
@@ -135,27 +139,27 @@ namespace HelLocus
             obj =>
             {
                 
-            }, obj => ViewPopulation.CurrentPosition > 0
+            }, obj => ViewPopulation.CurrentItem != null 
         ));
 
         private ActionCommand<System.Collections.IList> _DeletePopulationCommand;
         public ActionCommand<System.Collections.IList> DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new ActionCommand<System.Collections.IList>(this,
             obj =>
             {
-                //if (Routine.Confirm(PluggersRes.confirm_population_delete, Common.Settings.EnableConfirmPopulationAllDelete) == ConfirmResult.No)
-                //    return;
-
-                
+                if (Routine.Confirm(PluggersRes.confirm_pop_delete, Common.Settings.EnableConfirmAlleleAllDelete) == ConfirmResult.No)
+                    return;
 
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    //LocusHandler.Item.Delete(locuses);
+                    List<Population> populations = obj.Cast<Population>().ToList();
+                    
+                    Population.DeleteDb(populations);
 
-                    //foreach (Locus item in locuses)
-                    //    ViewLocuses.Remove(item);
+                    foreach (Population item in populations)
+                        ViewPopulation.Remove(item);
 
-                    //InteractionMsg = new InteractionMsg { Name = "DeleteLocusCommand" };
+                    InteractionMsg = new InteractionMsg { Name = "DeletePopulationCommand" };
 
                 }
                 catch (Exception ex)

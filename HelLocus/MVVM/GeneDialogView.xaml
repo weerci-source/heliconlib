@@ -12,8 +12,8 @@
     d:DataContext="{d:DesignInstance Type=mvvm:GeneDialogVM}"
     xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL"
     mc:Ignorable="d" 
-    ext:WpfExtensions.WithParent="290"
-    ext:WpfExtensions.HeightParent="160"
+    ext:WpfExtensions.WithParent="300"
+    ext:WpfExtensions.HeightParent="260"
     Help="locus_id.html"
     d:DesignHeight="220" d:DesignWidth="300">
     <UserControl.Resources>
@@ -23,14 +23,14 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
-    <Grid cmvvm:KeyboardFocus.On="{Binding ElementName=tbAlleleName}">
+    <Grid cmvvm:KeyboardFocus.On="{Binding ElementName=tbPop}">
         <Grid.RowDefinitions>
             <RowDefinition Height="70*"/>
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
         <Grid Margin="5">
             <Grid.RowDefinitions>
-                <RowDefinition Height="30"/>
+                <RowDefinition Height="25"/>
                 <RowDefinition Height="25"/>
                 <RowDefinition Height="30"/>
                 <RowDefinition Height="auto"/>
@@ -41,27 +41,29 @@
             </Grid.ColumnDefinitions>
             <TextBlock 
                 d:Text="Популяция"
-                Text="{Binding Path=(cs:PluggersRes.allele_name)}" 
+                Text="{Binding Path=(cs:PluggersRes.pop_name)}" 
                 Style="{StaticResource TextBlock14}"/>
             <TextBox
+                x:Name="tbPop"
                 Grid.Column="1" 
-                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                 Template="{StaticResource TextBoxWithError}"/>
             <TextBlock 
                 Margin="4 8 0 0"
                 d:Text="Популяция, на которой основана текущая"
-                Text="{Binding Path=(cs:PluggersRes.allele_freq)}" 
+                Text="{Binding Path=(cs:PluggersRes.pop_on_founded)}" 
                 Grid.Row="1" Grid.ColumnSpan="2"
                 Style="{StaticResource TextBlock14}"/>
             <ComboBox 
                 Margin="4"
                 IsSynchronizedWithCurrentItem="True"
+                DisplayMemberPath="Name"
                 ItemsSource="{Binding Other}"
                 Grid.Row="2" Grid.ColumnSpan="2"/>            
             <TextBlock
                 Grid.Row="3" Grid.ColumnSpan="2"
                 d:Text="При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются."
-                Text="{Binding Path=(cs:PluggersRes.allele_freq)}" 
+                Text="{Binding Path=(cs:PluggersRes.population_create_warning)}" 
                 Style="{StaticResource TextComment}"/>
         </Grid>
         <Border Style="{StaticResource BorderForWindow}" Margin="3"/>

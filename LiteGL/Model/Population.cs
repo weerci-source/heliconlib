@@ -58,7 +58,7 @@ namespace LiteGL.Model
         /// <summary>
         /// ID of the population in the database
         /// </summary>
-        public int Id { get; set; } = 1;
+        public int Id { get; set; }
 
         private string _Name;
         public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
@@ -102,7 +102,7 @@ namespace LiteGL.Model
         /// </summary>
         /// <param name="population">The population being added</param>
         /// <returns>Id added population</returns>
-        public static int InsertDb(Population population)
+        public static int InsertDb(Population population, int baseId = 0)
         {
             if (population == null)
                 return 0;
@@ -115,9 +115,38 @@ namespace LiteGL.Model
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
                     population.Id = Convert.ToInt32(r[0]);
+
+                if (baseId > 0)
+                    LoadBasedPopulation(population.Id, baseId);
+                
             }
             LIteGL.Core.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
             return population.Id;
+        }
+
+        /// <summary>
+        /// Для текущей популяции создает локусы и аллели на основе другой популяции
+        /// </summary>
+        /// <param name="baseId">Идентификатор популяции на основе которой будут создаваться локусы и аллели</param>
+        public static void LoadBasedPopulation(int pop_id, int baseId)
+        {
+            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
+            {
+                using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
+                {
+                    cmd.CommandText = $"insert into locus (name, is_calc, min_freq, mutant, pop_id) select name, is_calc, min_freq, mutant, {pop_id} from locus where pop_id = :pop_id";
+                    cmd.Parameters.Add(":pop_id", DbType.Int32).Value = baseId;
+                    cmd.ExecuteNonQuery();
+
+                    cmd.CommandText =
+                        "insert into allele (name, freq, locus_id, unknown) " +
+                        "select a.name, a.freq, ll.id, a.unknown from allele a " +
+                        "left join locus l on a.locus_id = l.id " +
+                        $"left join locus ll on l.name = ll.name and ll.pop_id = {pop_id} where l.pop_id = :pop_id";
+                    cmd.ExecuteNonQuery();
+                }
+                ft.Commit();
+            }
         }
 
         /// <summary>

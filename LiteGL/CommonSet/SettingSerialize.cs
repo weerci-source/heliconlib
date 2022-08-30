@@ -21,6 +21,7 @@ namespace LiteGL.CommonSet
         public bool EnableConfirmAlleleDelete { get; set; }
         public bool EnableConfirmProfileDelete { get; set; }
         public bool EnableConfirmSynonymDelete { get; set; }
+        public bool EnableConfirmPopulationDelete { get; set; }
 
         // Colors
         public Color PFromFile { get; set; }
@@ -85,6 +86,7 @@ namespace LiteGL.CommonSet
             EnableConfirmAlleleDelete = megaCSettings.EnableConfirmAlleleDelete;
             EnableConfirmProfileDelete = megaCSettings.EnableConfirmProfileDelete;
             EnableConfirmSynonymDelete = megaCSettings.EnableConfirmSynonymDelete;
+            EnableConfirmPopulationDelete = megaCSettings.EnableConfirmPopulationDelete;
 
             // Colors
             PFromFile = megaCSettings.PFromFile.Color;
