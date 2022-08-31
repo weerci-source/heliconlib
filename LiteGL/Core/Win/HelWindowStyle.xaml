@@ -1136,8 +1136,10 @@
             <TextBox 
                 Name="tbxName"
                 Text="{Binding Name}" 
+                Tag="{Binding}"
                 BorderThickness="0" 
                 IsVisibleChanged="PopVisibleChange"
+                KeyUp="PopKeyUp"
                 Visibility="Collapsed"/>
             <TextBlock 
                 x:Name="tblName"

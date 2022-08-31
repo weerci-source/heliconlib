@@ -147,23 +147,7 @@ namespace HelLocus
                 }
 
             }
-            else if (DataContext is HelLocusVM lvm1)
-            {
-                switch (e.Key)
-                {
-                    case Key.Escape:
-                        ((Population)lvPops.SelectedItem).SetValue(WpfExtensions.IsEditItemProperty, false);
-                        tbx.Text = (lvPops.Items.CurrentItem as Population).Name;
-                        break;
-                    case Key.Enter:
-                        Population p = new Population { Name = tbx.Text };
-                        lvm1.EditPopulationCommand.Execute(p);
-                        ((Population)lvPops.SelectedItem).SetValue(WpfExtensions.IsEditItemProperty, false);
-                        break;
-                    default:
-                        break;
-                }
-            }
+            
         }
     }
 }

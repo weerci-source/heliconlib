@@ -13,6 +13,8 @@ using LIteGL.Core;
 using LIteGL.Core.Ordinary;
 using LIteGL.Core.Win;
 using LiteGL;
+using LiteGL.Model;
+using LiteGL.Core.Extensions;
 
 namespace HelWidowStyle.CustomizedWindow
 {
@@ -45,7 +47,7 @@ namespace HelWidowStyle.CustomizedWindow
                 Routine.HelpCommand.Execute(bw.Help);
             }
         }
-        
+
         void UserMessageClick(object sender, RoutedEventArgs e)
         {
             Routine.UserMessagesShowCommand.Execute(null);
@@ -137,6 +139,27 @@ namespace HelWidowStyle.CustomizedWindow
             {
                 tbx.Focus();
                 tbx.SelectAll();
+            }
+        }
+
+        private void PopKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (sender is TextBox tbx && tbx.Tag is Population pop)
+            {
+                switch (e.Key)
+                {
+                    case System.Windows.Input.Key.Escape:
+                        pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                        tbx.Text = pop.Name;
+                        break;
+                    case System.Windows.Input.Key.Enter:
+                        pop.Name = tbx.Text;
+                        pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                        break;
+                    default:
+                        break;
+                }
+                
             }
         }
     }
