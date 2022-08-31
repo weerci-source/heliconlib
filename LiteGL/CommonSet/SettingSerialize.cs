@@ -73,6 +73,8 @@ namespace LiteGL.CommonSet
         public int ViewResult { get; set; } = 3;
         public int CalcAvg { get; set; } = 1;
         public int DecimalPlaceCount { get; set; } = 4;
+        public int PopulationId { get; set; } = 1;
+
         #endregion
 
         #region Serialize
@@ -135,6 +137,7 @@ namespace LiteGL.CommonSet
             Pmin = megaCSettings.Pmin;
             MutationCount = megaCSettings.MutationCount;
             ViewResult = megaCSettings.ViewResult;
+            PopulationId = megaCSettings.PopulationId;
             CalcAvg = megaCSettings.CalcAvg;
             DecimalPlaceCount = megaCSettings.DecimalPlaceCount;
 

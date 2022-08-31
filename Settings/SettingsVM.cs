@@ -38,7 +38,7 @@ namespace Settings
             CurrentCalcAvg = ViewCalcAvg.FirstOrDefault(n => n.Item1 == Common.Settings.CalcAvg);
 
             ViewPopulations = Population.Load();
-            CurrentPopulation = ViewPopulations.FirstOrDefault();
+            CurrentPopulation = ViewPopulations.FirstOrDefault(n=>n.Id == Common.Settings.PopulationId);
 
 #if NACCESS
             AdminVisible = Visibility.Visible;

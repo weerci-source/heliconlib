@@ -59,7 +59,6 @@ namespace Blend
                 if (Common.Settings.Pmin)
                     CorrectData.Pmin(profiles.ToList());
 
-
                 foreach (Locus item in profiles.ElementAt(0).Locuses.LocusOrderEx()/*Расчет ведется по смеси*/)
                 {
                     // Удаление не расчетных локусов

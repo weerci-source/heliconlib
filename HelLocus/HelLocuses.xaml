@@ -56,14 +56,14 @@
             Style="{StaticResource DockPanelHel}" Margin="3">
             <Button 
                 Command="{Binding AddPopulationCommand}"
-                ToolTip="{Binding Path=(cs:PluggersRes.locus_add)}" 
+                ToolTip="{Binding Path=(cs:PluggersRes.pop_add)}" 
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/LiteGL;Component/img/Add.ico" />
             </Button>
             <Button 
                 Command="{Binding EditPopulationCommand}" 
-                CommandParameter="{Binding ElementName=lvLocuses, Path=SelectedItem}" 
-                ToolTip="{Binding Path=(cs:PluggersRes.locus_edit)}"
+                CommandParameter="{Binding ElementName=lvPops, Path=SelectedItem}" 
+                ToolTip="{Binding Path=(cs:PluggersRes.pop_edit)}"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/LiteGL;Component/img/Edit.ico"/>
             </Button>
@@ -72,7 +72,7 @@
                 Click="Button_Click"
                 Command="{Binding DeletePopulationCommand}"
                 CommandParameter="{Binding ElementName=lvPops, Path=SelectedItems}"
-                ToolTip="{Binding Path=(cs:PluggersRes.locus_del)}" 
+                ToolTip="{Binding Path=(cs:PluggersRes.pop_del)}" 
                 HorizontalAlignment="Left"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/LiteGL;Component/img/Delete.ico"/>
@@ -82,12 +82,17 @@
             x:Name="lvPops"
             Grid.Row="1"  
             ItemsSource="{Binding ViewPopulation}"
+            KeyUp="lvLocuses_KeyUp"
+            MouseDoubleClick="lvPops_MouseDoubleClick"
             Margin="4"
-            IsSynchronizedWithCurrentItem="True" 
-            SelectedIndex="0">
+            IsSynchronizedWithCurrentItem="True" >
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="{Binding Path=(cs:PluggersRes.pop_name)}" DisplayMemberBinding="{Binding Name}" Width="160"/>                    
+                    <GridViewColumn 
+                        Header="{Binding Path=(cs:PluggersRes.pop_name)}" 
+                        Width="160"
+                        CellTemplate="{DynamicResource PopulationCellTemplate}">
+                    </GridViewColumn>
                 </GridView>
             </ListView.View>
             <ListView.ContextMenu>
@@ -120,6 +125,7 @@
                 </ContextMenu>
             </ListView.ContextMenu>
         </ListView>
+        
         <GridSplitter Grid.Column="1" Grid.Row="1" Style="{StaticResource SplitterForWindowsV}"/>
         
         <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource BorderForWindow}" Margin="3"/>

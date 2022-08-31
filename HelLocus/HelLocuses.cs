@@ -1,4 +1,6 @@
-﻿using LIteGL.Core.MVVM;
+﻿using LiteGL.Core.Extensions;
+using LiteGL.Model;
+using LIteGL.Core.MVVM;
 using LIteGL.Core.Ordinary;
 using LIteGL.Core.Win;
 using System.Windows;
@@ -79,6 +81,15 @@ namespace HelLocus
             }
         }
 
+        private void lvPops_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (DataContext is HelLocusVM hlvm)
+            {
+                hlvm.EditPopulationCommand.Execute(lvPops.SelectedItem);
+                lvPops.ScrollIntoView(lvPops.SelectedItem);
+            }
+        }
+
         public void Button_Click(object sender, RoutedEventArgs e)
         {
             string name = (sender as FrameworkElement).Name;
@@ -91,6 +102,10 @@ namespace HelLocus
                 case "btnDeleteAllele":
                 case "miDelAllele":
                     _MinPos = Routine.GetMinListViewPosition(lvAllelies);
+                    break;
+                case "miDelPop":
+                case "btnPopDelete":
+                    _MinPos = Routine.GetMinListViewPosition(lvPops);
                     break;
                 default:
                     break;
@@ -122,6 +137,28 @@ namespace HelLocus
                     case "lvAllelies":
                         _MinPos = Routine.GetMinListViewPosition(lvAllelies);
                         lvm.DeleteAlleleCommand.Execute(lvAllelies.SelectedItems);
+                        break;
+                    case "lvPops":
+                        _MinPos = Routine.GetMinListViewPosition(lvPops);
+                        lvm.DeletePopulationCommand.Execute(lvPops.SelectedItems);
+                        break;
+                    default:
+                        break;
+                }
+
+            }
+            else if (DataContext is HelLocusVM lvm1)
+            {
+                switch (e.Key)
+                {
+                    case Key.Escape:
+                        ((Population)lvPops.SelectedItem).SetValue(WpfExtensions.IsEditItemProperty, false);
+                        tbx.Text = (lvPops.Items.CurrentItem as Population).Name;
+                        break;
+                    case Key.Enter:
+                        Population p = new Population { Name = tbx.Text };
+                        lvm1.EditPopulationCommand.Execute(p);
+                        ((Population)lvPops.SelectedItem).SetValue(WpfExtensions.IsEditItemProperty, false);
                         break;
                     default:
                         break;

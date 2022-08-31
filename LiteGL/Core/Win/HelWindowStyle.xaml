@@ -1130,4 +1130,25 @@
         <Setter Property="HorizontalAlignment" Value="Stretch"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
+
+    <DataTemplate x:Key="PopulationCellTemplate">
+        <Grid Margin="0 -1 0 1">
+            <TextBox 
+                Name="tbxName"
+                Text="{Binding Name}" 
+                BorderThickness="0" 
+                IsVisibleChanged="PopVisibleChange"
+                Visibility="Collapsed"/>
+            <TextBlock 
+                x:Name="tblName"
+                Text="{Binding Name}" 
+                Visibility="Visible"/>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Path=(ext:WpfExtensions.IsEditItem)}" Value="True">
+                <Setter TargetName="tbxName" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="tblName" Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
 </ResourceDictionary>

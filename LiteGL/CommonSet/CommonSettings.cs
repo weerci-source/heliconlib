@@ -634,6 +634,12 @@ namespace LiteGL.CommonSet
         /// </summary>
         public int CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }
 
+        private int _PopulationId = 1;
+        /// <summary>
+        /// Выбор значения по умолчанию для популяции
+        /// </summary>
+        public int PopulationId { get => _PopulationId; set { _PopulationId = value; OnPropertyChanged("PopulationId"); } }
+
 
         private TimeSpan _UserMessageElapsed = new TimeSpan(0, 0, 5);
         /// <summary>

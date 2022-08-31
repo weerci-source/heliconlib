@@ -131,5 +131,13 @@ namespace HelWidowStyle.CustomizedWindow
                 Mouse.OverrideCursor = Cursors.Arrow;
         }
 
+        private void PopVisibleChange(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is TextBox tbx && (bool)e.NewValue)
+            {
+                tbx.Focus();
+                tbx.SelectAll();
+            }
+        }
     }
 }

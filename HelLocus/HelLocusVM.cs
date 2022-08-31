@@ -15,6 +15,7 @@ using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.ComponentModel;
+using LiteGL.Core.Extensions;
 
 namespace HelLocus
 {
@@ -24,15 +25,18 @@ namespace HelLocus
         {
             ViewLocuses = new CollectionViewSource { Source = Locuses }.View as ListCollectionView;
             ViewLocuses.CustomSort = new SortLocusesView();
-            ViewLocuses.CurrentChanged += ViewLocuses_CurrentChanged1;
-            
-            ViewAllelies = new CollectionViewSource { Source = Locuses.SelectMany(n => n.Allelies).ToList() }.View as ListCollectionView;
+
+            Allelies = new ObservableCollection<Allele>(Locuses.SelectMany(n => n.Allelies));
+            ViewAllelies = new CollectionViewSource { Source = Allelies }.View as ListCollectionView;
             ViewAllelies.CustomSort = new SortAlleleView();
             ViewAllelies.Filter = IsLocusAlleles;
 
             ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
             ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
-            ViewPopulation.CurrentChanged += ViewPopulation_CurrentChanged; ;
+            
+            ViewPopulation.CurrentChanged += ViewPopulation_CurrentChanged;
+            ViewLocuses.CurrentChanged += ViewLocuses_CurrentChanged1;
+            ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
         private bool IsPopulationLocus(object obj)
@@ -62,13 +66,13 @@ namespace HelLocus
         #region Properties
 
         public ListCollectionView ViewLocuses { get; set; }
-        public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load());
+        public ObservableCollection<Locus> Locuses { get; set; } = new ObservableCollection<Locus>(Fb.Locus.Load());
 
         public ListCollectionView ViewAllelies { get; set; }
-        
+        public ObservableCollection<Allele> Allelies { get; set; }
+
         public ListCollectionView ViewPopulation { get; set; }
         public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
-        
 
         #endregion
 
@@ -92,14 +96,19 @@ namespace HelLocus
                         {
                             GeneDialogVM genForm = (GeneDialogVM)sender;
 
-
-
 #if TRIAL
                             LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
 #else
                             Population newPop = new Population { Name = genForm.Name };
                             int basePop = genForm.Other.CurrentItem is Population cur && cur != null ? cur.Id : 0;
                             Population.InsertDb(newPop, basePop);
+                            
+                            Locuses.Clear();
+                            foreach (var item in Fb.Locus.Load())
+                                Locuses.Add(item);
+                            Allelies.Clear();
+                            foreach (var item in Locuses.SelectMany(n => n.Allelies))
+                                Allelies.Add(item);
 
                             // Update view
                             Populations.Add(newPop);
@@ -131,15 +140,15 @@ namespace HelLocus
             }, this
         ));
 
-        private ActionCommand<object> _EditPopulationCommand;
+        private ActionCommand<Population> _EditPopulationCommand;
         /// <summary>
         /// Редактирование выбранной популяции
         /// </summary>
-        public ActionCommand<object> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<object>(this,
-            obj =>
-            {
-                
-            }, obj => ViewPopulation.CurrentItem != null 
+        public ActionCommand<Population> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<Population>(this,
+            population =>
+            { 
+                population.SetValue(WpfExtensions.IsEditItemProperty, true);
+            }, obj => ViewPopulation.CurrentItem != null
         ));
 
         private ActionCommand<System.Collections.IList> _DeletePopulationCommand;
@@ -153,7 +162,7 @@ namespace HelLocus
                 try
                 {
                     List<Population> populations = obj.Cast<Population>().ToList();
-                    
+
                     Population.DeleteDb(populations);
 
                     foreach (Population item in populations)
@@ -192,7 +201,7 @@ namespace HelLocus
             {
                 MoveLocus(1);
                 InteractionMsg = new InteractionMsg { Name = "MoveDownLocusCommand" };
-            }, 
+            },
             obj => ViewLocuses.Count > 0 && ViewLocuses.CurrentPosition < ViewLocuses.Count - 1));
 
         private void MoveLocus(object obj)
@@ -531,7 +540,7 @@ namespace HelLocus
                         Mouse.OverrideCursor = Cursors.Arrow;
                         try
                         {
-                                // copying the object in case the method UpdateDb throws an exception
+                            // copying the object in case the method UpdateDb throws an exception
                             Allele copyAllele = allele.ShallowCopy;
 
                             copyAllele.Name = ((AlleleDialogVM)sender).Name;

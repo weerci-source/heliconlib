@@ -10,6 +10,8 @@ using System.Linq;
 using System.Windows.Input;
 using System.Windows.Threading;
 using vm = LiteGL.ViewModels;
+using System.ComponentModel;
+using System.Windows.Data;
 
 namespace Relative
 {
@@ -30,10 +32,16 @@ namespace Relative
             CurrentMethod = Parents.ElementAt(0);
             AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
             AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
+
+            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+            ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
-
         #region Properties
+
+        public ListCollectionView ViewPopulation { get; set; }
+        public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
 
         public IComputeMethod CurrentMethod { get; set; }
 

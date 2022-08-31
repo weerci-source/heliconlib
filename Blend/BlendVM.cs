@@ -9,6 +9,9 @@ using System.Linq;
 using System.Windows.Input;
 using System.Windows.Threading;
 using vm = LiteGL.ViewModels;
+using System.Windows.Data;
+using System.ComponentModel;
+using LiteGL.Data;
 
 namespace Blend
 {
@@ -28,9 +31,15 @@ namespace Blend
             AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
             AsyncCompute.Tick += (sender, e) => { CurrentMethod.Compute(ComputeTable); ; AsyncCompute.Stop(); };
 
+            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+            ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
         #region Properties
+
+        public ListCollectionView ViewPopulation { get; set; }
+        public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
 
         public LinkList<Profile> ProfileList { get; set; }
 
