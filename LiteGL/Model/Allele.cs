@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -57,13 +58,13 @@ namespace LiteGL.Model
         {
             get
             {
-                return freq;
+                return PEnviron.Freq(this);
             }
             set
             {
                 if (value != freq)
                 {
-                    freq = value;
+                    //freq = value;
                     OnPropertyChanged("Freq");
                 }
             }
@@ -75,7 +76,7 @@ namespace LiteGL.Model
         /// Флаг для аллели с неизвестной частотой встречаемости
         /// </summary>
         private int _Unknown = 0;
-        public int Unknown { get => _Unknown; set { _Unknown = value; OnPropertyChanged("Unknown"); } }
+        public int Unknown { get => PEnviron.Unknown(this); set { _Unknown = value; OnPropertyChanged("Unknown"); } }
 
         public static int Ordering(Allele a, Allele b)
         {

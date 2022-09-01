@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core;
 using LiteGL.Model;
 using System;
 using System.Collections.Generic;
@@ -116,12 +117,13 @@ namespace LiteGL.Data
             }
         }
 
-        public void MutationClear(int locusId)
+        public void MutationClear(int locusId, int PopId)
         {
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "update locus set mutant = 1 where id = @id";
-                cmd.Parameters.Add("@id", DbType.UInt32).Value = locusId;
+                cmd.CommandText = "update pop_locus set mutant = 1 where pop_id = :pop_id and locus_id = :locus_id ";
+                cmd.Parameters.Add(":pop_id", DbType.UInt32).Value = PopId;
+                cmd.Parameters.Add(":locus_id", DbType.UInt32).Value = locusId;
                 cmd.ExecuteNonQuery();
             }
         }

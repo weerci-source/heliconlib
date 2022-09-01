@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.View;
@@ -24,6 +25,7 @@ namespace LiteGL
                 Hooks.SetHook();
                 Common.Res.Load();
                 PluggersRes.LoadResoruces();
+                PEnviron.Load();
                 Fb.UpdateDb();
                 SC.Run();
             }

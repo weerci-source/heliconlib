@@ -16,6 +16,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.ComponentModel;
 using LiteGL.Core.Extensions;
+using LiteGL.Core.Environment;
 
 namespace HelLocus
 {
@@ -263,7 +264,7 @@ namespace HelLocus
                             if (editLocusForm.Mutant != string.Empty)
                                 Fb.Locus.UpdateMutation(locus, Convert.ToDouble(editLocusForm.Mutant.Replace('.', ',')));
                             else
-                                Fb.Locus.MutationClear(locus.Id);
+                                Fb.Locus.MutationClear(locus.Id, PEnviron.CurrentId);
 
                             SysMessage.Get.Start(new SysMessageInfo
                             {
@@ -332,7 +333,7 @@ namespace HelLocus
 
                             if (editLocusForm.Mutant == string.Empty)
                             {
-                                Fb.Locus.MutationClear(locus.Id);
+                                Fb.Locus.MutationClear(locus.Id, PEnviron.CurrentId);
                                 SysMessage.Get.Start(new SysMessageInfo
                                 {
                                     MessageType = LIteGL.Core.Observer.MessageType.ClearMutation,

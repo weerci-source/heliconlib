@@ -1,10 +1,9 @@
 ﻿using LiteGL.CommonSet;
-using LiteGL.Converters;
+using LiteGL.Core.Environment;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Linq;
 
 namespace LiteGL.Model
@@ -114,12 +113,12 @@ namespace LiteGL.Model
         private bool allowCalc;
         public bool AllowCalc
         {
-            get => allowCalc;
+            get => PEnviron.AllowCalc(this);
             set
             {
                 if (value != allowCalc)
                 {
-                    allowCalc = value;
+                    //allowCalc = value;
                     OnPropertyChanged("AllowCalc");
                 }
             }
@@ -132,12 +131,12 @@ namespace LiteGL.Model
         private double _MinFreq;
         public double MinFreq
         {
-            get => _MinFreq;
+            get => PEnviron.MinFreq(this);
             set
             {
                 if (value != _MinFreq)
                 {
-                    _MinFreq = value;
+                    //_MinFreq = value;
                     OnPropertyChanged("MinFreq");
                 }
             }
