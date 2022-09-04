@@ -213,8 +213,9 @@ namespace LiteGL.Model
     {
         public int PopId { get; set; }
         public int LocusId { get; set; }
-        public double MinFreq { get; set; }
-        public bool IsCalc { get; set; }
+        public double MinFreq { get; set; } = 1;
+        public bool IsCalc { get; set; } = true;
+        public double Mutant { get; set; } = 1;
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>

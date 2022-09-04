@@ -91,6 +91,21 @@ namespace LiteGL.Handlers
         }
 
         /// <summary>
+        /// Редактирование выбранной аллели
+        /// </summary>
+        /// <param name="allele">Выбранная аллель</param>
+        public void EditAllele(Allele allele)
+        {
+            if (allele == null)
+                return;
+
+            Fb.Locus.EditAllele(allele);
+            PEnviron.AddOrEditAllelies(allele, new AValue { Freq = allele.PopAllele.Freq, Unknown = allele.PopAllele.Unknown });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
+        }
+
+
+        /// <summary>
         /// Алель удаляется из локуса
         /// </summary>
         /// <param name="allele">Аллель, удаляемая из локуса</param>
@@ -100,6 +115,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.DeleteAllele(alleles);
+            PEnviron.DelAllelies(alleles);
             foreach (var item in alleles)
                 SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
         }
@@ -145,20 +161,6 @@ namespace LiteGL.Handlers
             Fb.Locus.DeleteSyn(synonyms);
             foreach (var item in synonyms)
                 SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteSynonym, obj = item });
-        }
-
-
-        /// <summary>
-        /// Редактирование выбранной аллели
-        /// </summary>
-        /// <param name="allele">Выбранная аллель</param>
-        public void EditAllele(Allele allele)
-        {
-            if (allele == null)
-                return;
-
-            Fb.Locus.EditAllele(allele);
-            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
         }
 
         /// <summary>

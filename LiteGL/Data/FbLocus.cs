@@ -246,7 +246,7 @@ namespace LiteGL.Data
         {
             using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
-                string sql = "update locus set name = @name, mutant = @mutant where id = @id; ";
+                string sql = "update locus set name = @name where id = @id; ";
                 using (LglCommand cmd = new LglCommand(sql, Fb.Connect, ft))
                 {
                     cmd.Parameters.Add("@id", DbType.UInt32).Value = locus.Id;
@@ -254,9 +254,10 @@ namespace LiteGL.Data
                     cmd.ExecuteNonQuery();
 
                     cmd.Parameters.Clear();
-                    cmd.CommandText = "update pop_locus set is_calc = :is_calc, min_freq = :min_freq where pop_id = :pop_id and locus_id = :lcous_id; ";
+                    cmd.CommandText = "update pop_locus set is_calc = :is_calc, min_freq = :min_freq, mutant = :mutant where pop_id = :pop_id and locus_id = :lcous_id; ";
                     cmd.Parameters.Add(":is_calc", DbType.Int32).Value = Convert.ToInt32(locus.PopLocus.IsCalc);
                     cmd.Parameters.Add(":min_freq", DbType.Double).Value = locus.PopLocus.MinFreq;
+                    cmd.Parameters.Add(":mutant", DbType.Double).Value = locus.PopLocus.Mutant;
                 }
                 ft.Commit();
             }

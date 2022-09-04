@@ -108,8 +108,8 @@ namespace LiteGL.Model
     {
         public int PopId { get; set; }
         public int AlleleId { get; set; }
-        public double Freq { get; set; }
-        public bool Unknown { get; set; }
+        public double Freq { get; set; } = 1;
+        public bool Unknown { get; set; } = false;
     }
 
     /// <summary>

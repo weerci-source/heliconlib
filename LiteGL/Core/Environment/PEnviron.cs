@@ -67,7 +67,7 @@ namespace LiteGL.Core.Environment
                 _Allelies.Add(key, value);
         }
 
-        public static void DelAllelies(List<Allele> alleles)
+        public static void DelAllelies(IList<Allele> alleles)
         {
             foreach (Allele allele in alleles)
                 _Allelies.Remove(new AKey { LId = allele.LocusId, PId = CurrentId, AId = allele.Id });
