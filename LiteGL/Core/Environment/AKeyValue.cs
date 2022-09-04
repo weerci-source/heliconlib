@@ -47,6 +47,6 @@ namespace LiteGL.Core.Environment
     public class AValue
     {
         public double Freq { get; set; }
-        public int Unknown { get; set; }
+        public bool Unknown { get; set; }
     }
 }

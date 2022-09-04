@@ -34,7 +34,7 @@ namespace HelLocus
 
             ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
             ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
-            
+
             ViewPopulation.CurrentChanged += ViewPopulation_CurrentChanged;
             ViewLocuses.CurrentChanged += ViewLocuses_CurrentChanged1;
             ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
@@ -103,7 +103,7 @@ namespace HelLocus
                             Population newPop = new Population { Name = genForm.Name };
                             int basePop = genForm.Other.CurrentItem is Population cur && cur != null ? cur.Id : 0;
                             Population.InsertDb(newPop, basePop);
-                            
+
                             Locuses.Clear();
                             foreach (var item in Fb.Locus.Load())
                                 Locuses.Add(item);
@@ -147,7 +147,7 @@ namespace HelLocus
         /// </summary>
         public ActionCommand<Population> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<Population>(this,
             population =>
-            { 
+            {
                 population.SetValue(WpfExtensions.IsEditItemProperty, true);
             }, obj => ViewPopulation.CurrentItem != null
         ));
@@ -251,10 +251,11 @@ namespace HelLocus
                             Locus locus = new Locus()
                             {
                                 Name = editLocusForm.LocusName,
-                                AllowCalc = editLocusForm.AllowCalculate,
-                                MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ',')),
-                                Population = editLocusForm.ViewPopulations.CurrentItem as Population,
-                                //Mutant = Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','))
+                                PopLocus = new PopLocus
+                                {
+                                    IsCalc = editLocusForm.AllowCalculate,
+                                    MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','))
+                                }
                             };
 #if TRIAL
                             new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
@@ -262,15 +263,9 @@ namespace HelLocus
                             LocusHandler.Item.Add(locus);
 
                             if (editLocusForm.Mutant != string.Empty)
-                                Fb.Locus.UpdateMutation(locus, Convert.ToDouble(editLocusForm.Mutant.Replace('.', ',')));
+                                Fb.Locus.UpdateMutation(locus.Id, Convert.ToDouble(editLocusForm.Mutant.Replace('.', ',')));
                             else
                                 Fb.Locus.MutationClear(locus.Id, PEnviron.CurrentId);
-
-                            SysMessage.Get.Start(new SysMessageInfo
-                            {
-                                MessageType = LIteGL.Core.Observer.MessageType.AddLocus,
-                                obj = locus,
-                            });
 
                             // Update view
                             Locuses.Add(locus);
@@ -325,9 +320,8 @@ namespace HelLocus
                                 new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
 #else
                             copyLocus.Name = editLocusForm.LocusName;
-                            copyLocus.AllowCalc = editLocusForm.AllowCalculate;
-                            copyLocus.MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','));
-                            copyLocus.Population = editLocusForm.ViewPopulations.CurrentItem as Population;
+                            copyLocus.PopLocus.IsCalc = editLocusForm.AllowCalculate;
+                            copyLocus.PopLocus.MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','));
 
                             LocusHandler.Item.Edit(copyLocus);
 
@@ -341,20 +335,11 @@ namespace HelLocus
                                 });
                             }
                             else
-                                Fb.Locus.UpdateMutation(locus, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
-
-                            SysMessage.Get.Start(new SysMessageInfo
-                            {
-                                MessageType = LIteGL.Core.Observer.MessageType.EditLocus,
-                                obj = copyLocus,
-                            });
+                                Fb.Locus.UpdateMutation(locus.Id, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
 
 #endif
 
                             locus.Name = copyLocus.Name;
-                            locus.AllowCalc = copyLocus.AllowCalc;
-                            locus.MinFreq = copyLocus.MinFreq;
-                            locus.Population = copyLocus.Population;
 
                             // Update view
                             ViewLocuses.Refresh();
@@ -480,8 +465,8 @@ namespace HelLocus
                             Allele allele = new Allele
                             {
                                 LocusId = (ViewLocuses.CurrentItem as Locus).Id,
-                                Name = ((AlleleDialogVM)sender).Name.Replace(',', '.'),
-                                Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','))
+                                Name = ((AlleleDialogVM)sender).Name.Replace(',', '.'),                                
+                                PopAllele = new PopAllele { Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ',')) }
                             };
                             LocusHandler.Item.AddAllele(allele);
 #if TRIAL
@@ -492,12 +477,6 @@ namespace HelLocus
                             ViewAllelies.CommitNew();
                             ViewAllelies.MoveCurrentTo(allele);
                             InteractionMsg = new InteractionMsg { Name = "AddAlleleCommand" };
-
-                            SysMessage.Get.Start(new SysMessageInfo
-                            {
-                                MessageType = LIteGL.Core.Observer.MessageType.AddAllele,
-                                obj = allele,
-                            });
 
 #endif
 
@@ -545,7 +524,7 @@ namespace HelLocus
                             Allele copyAllele = allele.ShallowCopy;
 
                             copyAllele.Name = ((AlleleDialogVM)sender).Name;
-                            copyAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
+                            copyAllele.PopAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
                             LocusHandler.Item.EditAllele(copyAllele);
 
 #if TRIAL
@@ -556,12 +535,7 @@ namespace HelLocus
                             // Update view
                             ViewAllelies.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
-
-                            SysMessage.Get.Start(new SysMessageInfo
-                            {
-                                MessageType = LIteGL.Core.Observer.MessageType.EditAllele,
-                                obj = allele,
-                            });
+                            
 #endif
                             this.CloseDialog();
                         }
@@ -612,12 +586,7 @@ namespace HelLocus
                     InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 
                     LocusHandler.Item.DeleteAllele(allelies);
-                    SysMessage.Get.Start(new SysMessageInfo
-                    {
-                        MessageType = LIteGL.Core.Observer.MessageType.DeleteAllele,
-                        obj = allelies
 
-                    });
 #endif
 
                 }

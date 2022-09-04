@@ -52,6 +52,8 @@ namespace LiteGL.Model
 
         #region Properties
 
+        public PopLocus PopLocus { get; set; } = new PopLocus();
+
         /// <summary>
         /// Идентификатор локуса униклаьный, не зависимый от базы
         /// </summary>
@@ -193,12 +195,6 @@ namespace LiteGL.Model
             return locus.Contains(allele, new AlleleIdNameComparer());
         }
 
-        private Population _Population = new Population();
-        /// <summary>
-        /// The population to which the locus belongs
-        /// </summary>
-        public Population Population { get => _Population; set { _Population = value; OnPropertyChanged("Population"); } }
-
         #endregion
 
         public static int Ordering(Locus a, Locus b)
@@ -208,7 +204,17 @@ namespace LiteGL.Model
                 result = a.Ord.CompareTo(b.Ord);
             return result;
         }
+    }
 
+    /// <summary>
+    /// Структура содержащая поля локуса для передачи в качестве параметра в методы Add и Update
+    /// </summary>
+    public class PopLocus
+    {
+        public int PopId { get; set; }
+        public int LocusId { get; set; }
+        public double MinFreq { get; set; }
+        public bool IsCalc { get; set; }
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>

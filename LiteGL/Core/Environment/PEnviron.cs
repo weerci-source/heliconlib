@@ -35,7 +35,7 @@ namespace LiteGL.Core.Environment
                 {
                     SQLiteDataReader r = cmd.ExecuteReader();
                     while (r.Read())
-                        _Allelies.Add(new AKey { PId = r.GetInt32(0), LId = r.GetInt32(1), AId = r.GetInt32(2) }, new AValue { Freq = r.GetDouble(3), Unknown = r.GetInt32(4) });
+                        _Allelies.Add(new AKey { PId = r.GetInt32(0), LId = r.GetInt32(1), AId = r.GetInt32(2) }, new AValue { Freq = r.GetDouble(3), Unknown = r.GetBoolean(4) });
                 }
                 ft.Commit();
             }
@@ -52,7 +52,7 @@ namespace LiteGL.Core.Environment
                 _Locuses.Add(key, value);
         }
 
-        public static void DelLocuses(List<Locus> locuses)
+        public static void DelLocuses(IList<Locus> locuses)
         {
             foreach (Locus locus in locuses)
                 _Locuses.Remove(new LKey { LId = locus.Id, PId = CurrentId });
@@ -94,9 +94,9 @@ namespace LiteGL.Core.Environment
             return _Allelies.TryGetValue(new AKey { PId = CurrentId, LId = allele.LocusId, AId = allele.Id }, out AValue result) ? result.Freq : 1;
         }
 
-        public static int Unknown(Allele allele)
+        public static bool Unknown(Allele allele)
         {
-            return _Allelies.TryGetValue(new AKey { PId = CurrentId, LId = allele.LocusId, AId = allele.Id }, out AValue result) ? result.Unknown : 0;
+            return _Allelies.TryGetValue(new AKey { PId = CurrentId, LId = allele.LocusId, AId = allele.Id }, out AValue result) ? result.Unknown : false;
         }
 
         #endregion

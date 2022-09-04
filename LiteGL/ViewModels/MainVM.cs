@@ -873,7 +873,7 @@ namespace LiteGL.ViewModels
                 item.AllowCalc = locus.AllowCalc;
                 item.MinFreq = locus.MinFreq;
                 item.Ord = locus.Ord;
-                foreach (var i1 in item.Allelies.Where(n => n.Unknown == 1))
+                foreach (var i1 in item.Allelies.Where(n => n.Unknown == true))
                     i1.Freq = locus.MinFreq;
             }
 
@@ -883,7 +883,7 @@ namespace LiteGL.ViewModels
                 item.AllowCalc = locus.AllowCalc;
                 item.MinFreq = locus.MinFreq;
                 item.Ord = locus.Ord;
-                foreach (var i1 in item.Allelies.Where(n => n.Unknown == 1))
+                foreach (var i1 in item.Allelies.Where(n => n.Unknown == true))
                     i1.Freq = locus.MinFreq;
             }
 

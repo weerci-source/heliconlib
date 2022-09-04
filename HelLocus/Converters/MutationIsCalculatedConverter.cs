@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.Core.Environment;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -18,7 +19,7 @@ namespace HelLocus.Converters
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (value is int locusId && locusId != 0)
-                return !Mutations.Dic[locusId].Item4;
+                return !Mutations.Dic[new LKey { LId = locusId, PId = PEnviron.CurrentId }].Item4;
 
             return false;
         }

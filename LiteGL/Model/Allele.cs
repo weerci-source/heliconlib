@@ -29,8 +29,7 @@ namespace LiteGL.Model
 
         public Allele() { }
 
-        private string name;
-        private double freq;
+        public PopAllele PopAllele { get; set; } = new PopAllele();
 
         private int _Id;
         public int Id
@@ -38,6 +37,8 @@ namespace LiteGL.Model
             get => _Id;
             set { _Id = value; OnPropertyChanged("Id"); }
         }
+
+        private string name;
         public string Name
         {
             get
@@ -54,6 +55,8 @@ namespace LiteGL.Model
                 }
             }
         }
+        
+        private double freq;
         public double Freq
         {
             get
@@ -69,14 +72,16 @@ namespace LiteGL.Model
                 }
             }
         }
+        
         public int LocusId { get; set; }
+       
         public double Ord { get; set; }
         
         /// <summary>
         /// Флаг для аллели с неизвестной частотой встречаемости
         /// </summary>
-        private int _Unknown = 0;
-        public int Unknown { get => PEnviron.Unknown(this); set { _Unknown = value; OnPropertyChanged("Unknown"); } }
+        private bool _Unknown = false;
+        public bool Unknown { get => PEnviron.Unknown(this); set { _Unknown = value; OnPropertyChanged("Unknown"); } }
 
         public static int Ordering(Allele a, Allele b)
         {
@@ -94,6 +99,17 @@ namespace LiteGL.Model
             return a.Id == a1.Id && a.Name == a1.Name;
         }
 
+    }
+
+    /// <summary>
+    /// Структура содержащая поля локуса для передачи в качестве параметра в методы Add и Update
+    /// </summary>
+    public class PopAllele
+    {
+        public int PopId { get; set; }
+        public int AlleleId { get; set; }
+        public double Freq { get; set; }
+        public bool Unknown { get; set; }
     }
 
     /// <summary>
