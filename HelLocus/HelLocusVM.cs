@@ -30,7 +30,7 @@ namespace HelLocus
             ViewLocuses = new CollectionViewSource { Source = Locuses }.View as ListCollectionView;
             ViewLocuses.CustomSort = new SortLocusesView();
 
-            Allelies = new ObservableCollection<Allele>(Locuses.Where(n=>n.PopId == (ViewPopulation.CurrentItem as Population).Id).SelectMany(n => n.Allelies));
+            Allelies = new ObservableCollection<Allele>(Locuses.SelectMany(n => n.Allelies));
             ViewAllelies = new CollectionViewSource { Source = Allelies }.View as ListCollectionView;
             ViewAllelies.CustomSort = new SortAlleleView();
             ViewAllelies.Filter = IsLocusAlleles;
@@ -48,7 +48,9 @@ namespace HelLocus
         }
         private void ViewPopulation_CurrentChanged(object sender, EventArgs e)
         {
+
             ViewLocuses.Filter = IsPopulationLocus;
+            PEnviron.CurrentId = (ViewPopulation.CurrentItem as Population).Id;
             ViewLocuses.MoveCurrentToFirst();
         }
 
@@ -58,7 +60,7 @@ namespace HelLocus
                 return false;
             Allele allele = (Allele)obj;
             Population pop = (Population)ViewPopulation.CurrentItem;
-            return allele.LocusId == ((Locus)ViewLocuses.CurrentItem).Id;
+            return allele.LocusId == ((Locus)ViewLocuses.CurrentItem).Id && allele.PopAllele.PopId == pop.Id;
         }
         private void ViewLocuses_CurrentChanged1(object sender, EventArgs e)
         {

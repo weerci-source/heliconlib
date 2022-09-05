@@ -135,6 +135,7 @@ namespace LiteGL.Data
         /// </summary>
         public List<Locus> Load(int idx = 0, bool onlyBase = true)
         {
+            PEnviron.Relaod();
             IEnumerable<LocusAllele> view = idx == 0 ? LoadLocusAllele : LoadLocusAllele.Where(n => n.LocusId == idx);
             List<Locus> result = new List<Locus>();
 
@@ -166,7 +167,8 @@ namespace LiteGL.Data
                                       Name = n.AlleleName,
                                       Freq = n.Freq,
                                       LocusId = n.LocusId,
-                                      Unknown = n.Unknown
+                                      Unknown = n.Unknown,
+                                      PopAllele = new PopAllele { PopId = n.PopId}
                                   }))
                           }).ToList();
             else
@@ -196,7 +198,8 @@ namespace LiteGL.Data
                                       Name = n.AlleleName, 
                                       Freq = n.Freq, 
                                       LocusId = n.LocusId, 
-                                      Unknown = n.Unknown
+                                      Unknown = n.Unknown,
+                                      PopAllele = new PopAllele { PopId = n.PopId}
                                   }))
                           }).ToList();
 

@@ -22,7 +22,13 @@ namespace LiteGL.Core.Environment
         public static void Load()
         {
             CurrentId = Common.Settings.PopulationId;
+            Relaod();
+        }
 
+        public static void Relaod()
+        {
+            _Locuses.Clear();
+            _Allelies.Clear();
             using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
                 using (LglCommand cmd = new LglCommand("SELECT pop_id, locus_id, min_freq, is_calc FROM pop_locus; ", Fb.Connect, ft))
