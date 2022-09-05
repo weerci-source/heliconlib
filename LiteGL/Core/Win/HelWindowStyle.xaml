@@ -1135,10 +1135,11 @@
         <Grid Margin="0 -1 0 1">
             <TextBox 
                 Name="tbxName"
-                Text="{Binding Name}" 
+                Text="{Binding Name, Mode=OneWay}" 
                 Tag="{Binding}"
                 BorderThickness="0" 
                 IsVisibleChanged="PopVisibleChange"
+                LostFocus="PopFocusLost"
                 KeyUp="PopKeyUp"
                 Visibility="Collapsed"/>
             <TextBlock 

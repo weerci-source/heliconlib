@@ -162,5 +162,15 @@ namespace HelWidowStyle.CustomizedWindow
                 
             }
         }
+
+
+        private void PopFocusLost(object sender, RoutedEventArgs e)
+        {
+            if (sender is TextBox tbx && tbx.Tag is Population pop)
+            {
+                pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                tbx.Text = pop.Name;
+            }
+        }
     }
 }
