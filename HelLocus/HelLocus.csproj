@@ -116,8 +116,6 @@
       <DependentUpon>GeneDialogView.xaml</DependentUpon>
     </Compile>
     <Compile Include="MVVM\GeneDialogVM.cs" />
-    <Compile Include="MVVM\PopulationDialogVM.cs" />
-    <Compile Include="MVVM\PopulationVM.cs" />
     <Compile Include="MVVM\SynonymDialogView.xaml.cs">
       <DependentUpon>SynonymDialogView.xaml</DependentUpon>
     </Compile>

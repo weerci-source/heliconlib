@@ -11,6 +11,7 @@ using System.Data.SQLite;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static LiteGL.Handlers.BuilderComparer.ComparePresenter;
 
 namespace LiteGL.Model
 {
@@ -107,47 +108,33 @@ namespace LiteGL.Model
             if (population == null)
                 return 0;
 
-            using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
+            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
-                cmd.CommandText = @"INSERT INTO population(name) values (@name); select id from population where id = last_insert_rowid();";
-                cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
+                string sql = @"INSERT INTO population(name) values (@name); select last_insert_rowid(); ";
+                using (SQLiteCommand cmd = new SQLiteCommand(sql, Fb.Connect, ft))
+                {
+                    cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
+                    population.Id = Convert.ToInt32(cmd.ExecuteScalar());
 
-                SQLiteDataReader r = cmd.ExecuteReader();
-                while (r.Read())
-                    population.Id = Convert.ToInt32(r[0]);
+                    if (baseId > 0)
+                    {
+                        cmd.Parameters.Clear();
+                        cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc, mutant) select :pop_id, locus_id, min_freq, is_calc, mutant from pop_locus where pop_id = :base_id; ";
+                        cmd.Parameters.Add(":pop_id", DbType.Int32).Value = population.Id;
+                        cmd.Parameters.Add(":base_id", DbType.Int32).Value = baseId;
+                        cmd.ExecuteNonQuery();
 
-                if (baseId > 0)
-                    LoadBasedPopulation(population.Id, baseId);
-                
+
+                        cmd.CommandText = "INSERT INTO pop_allele (pop_id, allele_id, freq, unknown) SELECT :pop_id, allele_id, freq, unknown FROM pop_allele where pop_id = :base_id; ";
+                        cmd.ExecuteNonQuery();
+                    }
+                    ft.Commit();
+                }
             }
             LIteGL.Core.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
             return population.Id;
         }
 
-        /// <summary>
-        /// Для текущей популяции создает локусы и аллели на основе другой популяции
-        /// </summary>
-        /// <param name="baseId">Идентификатор популяции на основе которой будут создаваться локусы и аллели</param>
-        public static void LoadBasedPopulation(int pop_id, int baseId)
-        {
-            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
-            {
-                using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
-                {
-                    cmd.CommandText = $"insert into locus (name, is_calc, min_freq, mutant, pop_id) select name, is_calc, min_freq, mutant, {pop_id} from locus where pop_id = :pop_id";
-                    cmd.Parameters.Add(":pop_id", DbType.Int32).Value = baseId;
-                    cmd.ExecuteNonQuery();
-
-                    cmd.CommandText =
-                        "insert into allele (name, freq, locus_id, unknown) " +
-                        "select a.name, a.freq, ll.id, a.unknown from allele a " +
-                        "left join locus l on a.locus_id = l.id " +
-                        $"left join locus ll on l.name = ll.name and ll.pop_id = {pop_id} where l.pop_id = :pop_id";
-                    cmd.ExecuteNonQuery();
-                }
-                ft.Commit();
-            }
-        }
 
         /// <summary>
         /// The method edits an existing locus in the database

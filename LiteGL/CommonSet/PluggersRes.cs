@@ -1389,5 +1389,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string confirm_pop_delete_name { get; set; } = "Подтверждение на удаление популяции";
 
+        /// <summary>
+        /// Data modification is available only in the full version of the program, Изменение данных доступно только в полной версии программы
+        /// </summary>
+        public static string message_trial_data_modification { get; set; } = "Изменение данных доступно только в полной версии программы";
+
     }
 }

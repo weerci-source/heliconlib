@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Data;
 using System.Data.SQLite;
 using System.Linq;
+using System.Windows;
 
 namespace LiteGL.Data
 {
@@ -170,32 +171,38 @@ namespace LiteGL.Data
                           }).ToList();
             else
                 result = (from l in view
-                        group l by new
-                        {
-                            l.LocusId,
-                            l.LocusName,
-                            l.IsCalc,
-                            l.LocusOrd,
-                            l.MinFreq,
-                            l.Mutant,
-                            l.PopId,
-                        } into locus
-                        select new Locus
-                        {
-                            Id = locus.Key.LocusId,
-                            Name = locus.Key.LocusName,
-                            AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
-                            Ord = locus.Key.LocusOrd,
-                            MinFreq = locus.Key.MinFreq,
-                            //Mutant = locus.Key.Mutant,
-                            PopId = locus.Key.PopId,
-                            Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
-                                .Select(n => new Allele { Id = n.AlleleId, Name = n.AlleleName, Freq = n.Freq, LocusId = n.LocusId, Unknown = n.Unknown }))
-                        }).ToList();
+                          group l by new
+                          {
+                              l.LocusId,
+                              l.LocusName,
+                              l.IsCalc,
+                              l.LocusOrd,
+                              l.MinFreq,
+                              l.Mutant,
+                              l.PopId,
+                          } into locus
+                          select new Locus
+                          {
+                              Id = locus.Key.LocusId,
+                              Name = locus.Key.LocusName,
+                              AllowCalc = Convert.ToBoolean(locus.Key.IsCalc),
+                              Ord = locus.Key.LocusOrd,
+                              MinFreq = locus.Key.MinFreq,
+                              //Mutant = locus.Key.Mutant,
+                              PopId = locus.Key.PopId,
+                              Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
+                                  .Select(n => new Allele { 
+                                      Id = n.AlleleId, 
+                                      Name = n.AlleleName, 
+                                      Freq = n.Freq, 
+                                      LocusId = n.LocusId, 
+                                      Unknown = n.Unknown
+                                  }))
+                          }).ToList();
 
             return result;
         }
-      
+
 
         /// <summary>
         /// Локус добавляется в базу данных
@@ -214,15 +221,24 @@ namespace LiteGL.Data
                 {
                     cmd.Parameters.Add("@name", DbType.String).Value = locus.Name;
 
-                    SQLiteDataReader r = cmd.ExecuteReader();
-                    while (r.Read())
+                    try
                     {
-                        locus.Id = Convert.ToInt32(r[0]);
-                        locus.Ord = Convert.ToInt32(r[1]);
+                        using (SQLiteDataReader r = cmd.ExecuteReader())
+                        {
+                            while (r.Read())
+                            {
+                                locus.Id = Convert.ToInt32(r[0]);
+                                locus.Ord = Convert.ToInt32(r[1]);
+                            }
+                        }
                     }
-                    r.Close();
-                    cmd.Parameters.Clear();
+                    catch (Exception ex)
+                    {
+                        if (!ex.Message.Contains("UNIQUE"))
+                            LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                    }
 
+                    cmd.Parameters.Clear();
                     cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc)  VALUES (:pop_id, :locus_id, :min_freq, :is_calc); ";
                     cmd.Parameters.Add(":pop_id", DbType.Int32).Value = PEnviron.CurrentId;
                     cmd.Parameters.Add(":locus_id", DbType.Int32).Value = locus.Id;
@@ -231,7 +247,7 @@ namespace LiteGL.Data
 
                     cmd.ExecuteNonQuery();
                 }
-                
+
                 ft.Commit();
             }
             return locus.Id;
@@ -345,7 +361,7 @@ namespace LiteGL.Data
             }
         }
 
-      
+
         /// <summary>
         /// Редактирование аллели
         /// </summary>

@@ -24,16 +24,16 @@ namespace HelLocus
     {
         public HelLocusVM(bool isObserver = true) : base(isObserver)
         {
+            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+
             ViewLocuses = new CollectionViewSource { Source = Locuses }.View as ListCollectionView;
             ViewLocuses.CustomSort = new SortLocusesView();
 
-            Allelies = new ObservableCollection<Allele>(Locuses.SelectMany(n => n.Allelies));
+            Allelies = new ObservableCollection<Allele>(Locuses.Where(n=>n.PopId == (ViewPopulation.CurrentItem as Population).Id).SelectMany(n => n.Allelies));
             ViewAllelies = new CollectionViewSource { Source = Allelies }.View as ListCollectionView;
             ViewAllelies.CustomSort = new SortAlleleView();
             ViewAllelies.Filter = IsLocusAlleles;
-
-            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
-            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
 
             ViewPopulation.CurrentChanged += ViewPopulation_CurrentChanged;
             ViewLocuses.CurrentChanged += ViewLocuses_CurrentChanged1;
@@ -54,9 +54,11 @@ namespace HelLocus
 
         private bool IsLocusAlleles(object obj)
         {
-            if (ViewLocuses.Count == 0 || ViewLocuses.CurrentItem == null)
+            if (ViewLocuses.Count == 0 || ViewLocuses.CurrentItem == null || ViewPopulation.CurrentItem == null)
                 return false;
-            return ((Allele)obj).LocusId == ((Locus)ViewLocuses.CurrentItem).Id;
+            Allele allele = (Allele)obj;
+            Population pop = (Population)ViewPopulation.CurrentItem;
+            return allele.LocusId == ((Locus)ViewLocuses.CurrentItem).Id;
         }
         private void ViewLocuses_CurrentChanged1(object sender, EventArgs e)
         {
@@ -98,7 +100,7 @@ namespace HelLocus
                             GeneDialogVM genForm = (GeneDialogVM)sender;
 
 #if TRIAL
-                            LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_locus_unique, MessageBoxImage.Warning, ex.StackTrace, false);
+                            LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
                             Population newPop = new Population { Name = genForm.Name };
                             int basePop = genForm.Other.CurrentItem is Population cur && cur != null ? cur.Id : 0;
@@ -107,6 +109,7 @@ namespace HelLocus
                             Locuses.Clear();
                             foreach (var item in Fb.Locus.Load())
                                 Locuses.Add(item);
+
                             Allelies.Clear();
                             foreach (var item in Locuses.SelectMany(n => n.Allelies))
                                 Allelies.Add(item);
@@ -148,7 +151,11 @@ namespace HelLocus
         public ActionCommand<Population> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<Population>(this,
             population =>
             {
+#if TRIAL
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
+#else
                 population.SetValue(WpfExtensions.IsEditItemProperty, true);
+#endif
             }, obj => ViewPopulation.CurrentItem != null
         ));
 
@@ -163,14 +170,16 @@ namespace HelLocus
                 try
                 {
                     List<Population> populations = obj.Cast<Population>().ToList();
-
+#if TRIAL
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
+#else
                     Population.DeleteDb(populations);
 
                     foreach (Population item in populations)
                         ViewPopulation.Remove(item);
 
                     InteractionMsg = new InteractionMsg { Name = "DeletePopulationCommand" };
-
+#endif
                 }
                 catch (Exception ex)
                 {
@@ -258,7 +267,7 @@ namespace HelLocus
                                 }
                             };
 #if TRIAL
-                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                            LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
                             LocusHandler.Item.Add(locus);
 
@@ -317,7 +326,7 @@ namespace HelLocus
                             EditLocusDialogVM editLocusForm = (EditLocusDialogVM)sender;
 
 #if TRIAL
-                                new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                            LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
                             copyLocus.Name = editLocusForm.LocusName;
                             copyLocus.PopLocus.IsCalc = editLocusForm.AllowCalculate;
@@ -337,14 +346,13 @@ namespace HelLocus
                             else
                                 Fb.Locus.UpdateMutation(locus.Id, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
 
-#endif
 
                             locus.Name = copyLocus.Name;
 
                             // Update view
                             ViewLocuses.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditLocusCommand" };
-
+#endif
                             this.CloseDialog();
                         }
                         catch (Exception ex)
@@ -383,12 +391,17 @@ namespace HelLocus
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
+
+#if TRIAL
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
+#else
                     LocusHandler.Item.Delete(locuses);
 
                     foreach (Locus item in locuses)
                         ViewLocuses.Remove(item);
 
                     InteractionMsg = new InteractionMsg { Name = "DeleteLocusCommand" };
+#endif
 
                 }
                 catch (Exception ex)
@@ -415,18 +428,6 @@ namespace HelLocus
                 });
 
             }));
-
-        private AllwaysExecCommand<object> _ShowPopulationCommand;
-        public AllwaysExecCommand<object> ShowPopulationCommand => _ShowPopulationCommand ?? (_ShowPopulationCommand = new AllwaysExecCommand<object>(
-           obj =>
-           {
-               CreateDialog(new PopulationVM()
-               {
-                   Caption = PluggersRes.population_name,
-                   DialogType = DialogType.Modal,
-               });
-
-           }));
 
         /// <summary>
         /// Upload locuses to Excel
@@ -465,12 +466,12 @@ namespace HelLocus
                             Allele allele = new Allele
                             {
                                 LocusId = (ViewLocuses.CurrentItem as Locus).Id,
-                                Name = ((AlleleDialogVM)sender).Name.Replace(',', '.'),                                
+                                Name = ((AlleleDialogVM)sender).Name.Replace(',', '.'),
                                 PopAllele = new PopAllele { Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ',')) }
                             };
                             LocusHandler.Item.AddAllele(allele);
 #if TRIAL
-                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                            LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
                             // Update view
                             ViewAllelies.AddNewItem(allele);
@@ -520,6 +521,9 @@ namespace HelLocus
                         Mouse.OverrideCursor = Cursors.Arrow;
                         try
                         {
+#if TRIAL
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
+#else
                             // copying the object in case the method UpdateDb throws an exception
                             Allele copyAllele = allele.ShallowCopy;
 
@@ -527,15 +531,12 @@ namespace HelLocus
                             copyAllele.PopAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
                             LocusHandler.Item.EditAllele(copyAllele);
 
-#if TRIAL
-                            new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
-#else
                             allele.Name = copyAllele.Name;
                             allele.Freq = copyAllele.Freq;
                             // Update view
                             ViewAllelies.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
-                            
+
 #endif
                             this.CloseDialog();
                         }
@@ -578,7 +579,7 @@ namespace HelLocus
                 try
                 {
 #if TRIAL
-                        new MessageBoxVM { Message = Common.Res.TrialWindow_DontSave, Caption = Common.Res.MainWindow_Title, Image = MessageBoxImage.Warning }.Show(Dialogs);
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
                     // Update view
                     foreach (Allele item in allelies)
@@ -586,9 +587,7 @@ namespace HelLocus
                     InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 
                     LocusHandler.Item.DeleteAllele(allelies);
-
 #endif
-
                 }
                 catch (Exception ex)
                 {
