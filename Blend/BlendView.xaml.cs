@@ -9,6 +9,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using LiteGL.Core.Environment;
 
 namespace Blend
 {
@@ -17,10 +18,11 @@ namespace Blend
     /// </summary>
     public partial class BlendView : BaseControl
     {
+
         public BlendView(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)
         {
             InitializeComponent();
-            DataContext = new BlendVM(profiles, computeMethods);
+            DataContext = new BlendVM(profiles, computeMethods) { Caption = PluggersRes.main_menu_counting_mixture};
         }
 
 
@@ -125,6 +127,16 @@ namespace Blend
         {
             Common.Routing.FindVisualChildren<RadioButton>(this).ElementAt(0).IsChecked = true;
             rbP.IsChecked = true;
+            cbPopulations.SelectionChanged += Population_Changed;
+        }
+
+        private void Population_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is BlendVM rvm)
+            {
+                PEnviron.CurrentId = (rvm.ViewPopulation.CurrentItem as Population).Id;
+                rvm.SelectPopulationCommand.Execute(null);
+            }
         }
 
         private void RadioButton_Checked(object sender, RoutedEventArgs e)

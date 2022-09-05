@@ -549,7 +549,7 @@ namespace Settings
         public mvvm.AllwaysExecCommand<Population> SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.AllwaysExecCommand<Population>(
            p =>
            {
-               CurrentPopulation = p;
+               Common.Settings.PopulationId = (CurrentPopulation = p).Id;
                Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
                Common.Settings.Save();
            }));

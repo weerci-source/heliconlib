@@ -1394,5 +1394,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string message_trial_data_modification { get; set; } = "Изменение данных доступно только в полной версии программы";
 
+        /// <summary>
+        /// This population is the default population. To delete it, you need to select another element, the default population., Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.
+        /// </summary>
+        public static string error_do_not_delete_default_population { get; set; } = "Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.";
+
     }
 }

@@ -12,6 +12,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using LiteGL.Core.Environment;
 
 namespace Relative
 {
@@ -23,7 +24,7 @@ namespace Relative
         public RelativeView(IEnumerable<Profile> profiles, ObservableCollection<IComputeMethod> computeMethods)
         {
             InitializeComponent();
-            DataContext = new RelativeVM(profiles, computeMethods);
+            DataContext = new RelativeVM(profiles, computeMethods) { Caption = PluggersRes.main_menu_counting_kinship};
             greateMethods("Progenitors", spProgenitors);
             greateMethods("Parents", spParents);
             greateMethods("Siblings", spSiblings);
@@ -74,6 +75,7 @@ namespace Relative
             tcTypeMethods.SelectionChanged += tcTypeMethods_SelectionChanged;
             if (rb != null)
                 rb.IsChecked = true;
+            cbPopulations.SelectionChanged += Population_Changed;
 
         }
 
@@ -215,6 +217,15 @@ namespace Relative
             }
         }
 
+        private void Population_Changed(object sender, SelectionChangedEventArgs e)
+        {
+            if (DataContext is RelativeVM rvm)
+            {
+                PEnviron.CurrentId = (rvm.ViewPopulation.CurrentItem as Population).Id;
+                rvm.SelectPopulationCommand.Execute(null);
+            }
+        }
+
         private void SetFielsWidth(RelativeVM dc)
         {
             gvcLocus.Width = dc.CurrentMethod.Fields[ComputeFields.Locus].Width;
@@ -254,5 +265,6 @@ namespace Relative
                 Mouse.OverrideCursor = Cursors.Arrow;
 
         }
+
     }
 }

@@ -20,7 +20,7 @@ using LiteGL.Core.Environment;
 
 namespace HelLocus
 {
-    public class HelLocusVM : BaseVM
+    public class HelLocusVM : BaseVM, IEnviron
     {
         public HelLocusVM(bool isObserver = true) : base(isObserver)
         {
@@ -40,6 +40,7 @@ namespace HelLocus
             ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
+
         private bool IsPopulationLocus(object obj)
         {
             if (ViewPopulation.Count == 0 || ViewPopulation.CurrentItem == null)
@@ -50,7 +51,10 @@ namespace HelLocus
         {
 
             ViewLocuses.Filter = IsPopulationLocus;
-            PEnviron.CurrentId = (ViewPopulation.CurrentItem as Population).Id;
+            if (ViewPopulation.CurrentItem is Population p)
+                PEnviron.CurrentId = (ViewPopulation.CurrentItem as Population).Id;
+
+            ViewLocuses.CustomSort = new SortLocusesView();
             ViewLocuses.MoveCurrentToFirst();
         }
 
@@ -165,13 +169,20 @@ namespace HelLocus
         public ActionCommand<System.Collections.IList> DeletePopulationCommand => _DeletePopulationCommand ?? (_DeletePopulationCommand = new ActionCommand<System.Collections.IList>(this,
             obj =>
             {
+                List<Population> populations = obj.Cast<Population>().ToList();
+                if (populations.FirstOrDefault(n=>n.Id == Common.Settings.PopulationId) != null)
+                {
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.error_do_not_delete_default_population, MessageBoxImage.Warning);
+                    return;
+                }
+
                 if (Routine.Confirm(PluggersRes.confirm_pop_delete, Common.Settings.EnableConfirmAlleleAllDelete) == ConfirmResult.No)
                     return;
 
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    List<Population> populations = obj.Cast<Population>().ToList();
+                    
 #if TRIAL
                     LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
@@ -619,6 +630,11 @@ namespace HelLocus
                 default:
                     break;
             }
+        }
+
+        public void SetEnviron()
+        {
+            PEnviron.CurrentId = Common.Settings.PopulationId;
         }
     }
 }

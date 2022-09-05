@@ -286,6 +286,7 @@
                 <DockPanel Margin="4 1">
                     <TextBlock d:Text="Популяция" Text="{Binding Path=(cmn:PluggersRes.pop_name)}" VerticalAlignment="Center"/>
                     <ComboBox 
+                        x:Name="cbPopulations"
                         DisplayMemberPath="Name" 
                         ItemsSource="{Binding ViewPopulation}" 
                         IsSynchronizedWithCurrentItem="True"

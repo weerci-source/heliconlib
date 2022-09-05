@@ -277,6 +277,7 @@
     <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Core\Common.cs" />
     <Compile Include="Core\Environment\AKeyValue.cs" />
+    <Compile Include="Core\Environment\IEnviron.cs" />
     <Compile Include="Core\Environment\LKeyValue.cs" />
     <Compile Include="Core\Extensions\Converts.cs" />
     <Compile Include="Core\Extensions\CsExtentions.cs" />

@@ -1,4 +1,5 @@
-﻿using LiteGL.Core.Extensions;
+﻿using cs = LiteGL.CommonSet;
+using LiteGL.Core.Extensions;
 using LiteGL.Model;
 using LIteGL.Core.MVVM;
 using LIteGL.Core.Ordinary;
@@ -19,7 +20,7 @@ namespace HelLocus
         public HelLocuses()
         {
             InitializeComponent();
-            DataContext = new HelLocusVM();
+            DataContext = new HelLocusVM() { Caption = cs.PluggersRes.locus_name };
             locusFl = new FixList(lvLocuses, lvLocuses.SelectedItem, Dispatcher);
             alleleFl = new FixList(lvAllelies, lvAllelies.SelectedItem, Dispatcher);
         }

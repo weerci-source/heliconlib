@@ -18,7 +18,7 @@ namespace Settings
         public Settings()
         {
             InitializeComponent();
-            DataContext = new SettingsVM();
+            DataContext = new SettingsVM { Caption = PluggersRes.main_menu_administrations_settings};
             Loaded += Settings_Loaded;
         }
 

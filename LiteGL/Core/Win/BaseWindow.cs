@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Controls;
+using LiteGL.Core.Environment;
 
 namespace LIteGL.Core.Win
 {
@@ -57,7 +58,11 @@ namespace LIteGL.Core.Win
             base.OnClosing(e);
 
             if (!e.Cancel)
+            { 
                 Common.SysMessage.Dispose(this.DataContext as BaseVM);
+                if (this.DataContext is IEnviron ie)
+                    ie.SetEnviron();
+            }
 
             DialogBehavior.RemoveDialog();
         }
