@@ -595,12 +595,14 @@ namespace HelLocus
 #if TRIAL
                     LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
+
+                    LocusHandler.Item.DeleteAllele(allelies);
+
                     // Update view
                     foreach (Allele item in allelies)
                         ViewAllelies.Remove(item);
                     InteractionMsg = new InteractionMsg { Name = "DeleteAlleleCommand" };
 
-                    LocusHandler.Item.DeleteAllele(allelies);
 #endif
                 }
                 catch (Exception ex)

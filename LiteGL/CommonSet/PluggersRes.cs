@@ -60,9 +60,9 @@ namespace LiteGL.CommonSet
         // End of the permanent part of the file
 
         /// <summary>
-        /// Add allele, Новая аллель
+        /// Add allele, Добавить аллель
         /// </summary>
-        public static string allele_add { get; set; } = "Новая аллель";
+        public static string allele_add { get; set; } = "Добавить аллель";
 
         /// <summary>
         /// Edit allele, Редактировать аллель
@@ -450,14 +450,14 @@ namespace LiteGL.CommonSet
         public static string gene_select_all { get; set; } = "Выбрать все";
 
         /// <summary>
-        /// Add locus, Создать локус
+        /// Add locus, Добавить локус
         /// </summary>
-        public static string locus_add { get; set; } = "Создать локус";
+        public static string locus_add { get; set; } = "Добавить локус";
 
         /// <summary>
-        /// Add allele, Создать аллель
+        /// Add allele, Добавить аллель
         /// </summary>
-        public static string locus_add_allele { get; set; } = "Создать аллель";
+        public static string locus_add_allele { get; set; } = "Добавить аллель";
 
         /// <summary>
         /// Reset the manually entered mutation frequency, Сбросить, введенную вручную частоту мутации

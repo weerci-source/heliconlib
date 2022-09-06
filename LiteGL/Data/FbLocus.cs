@@ -168,7 +168,7 @@ namespace LiteGL.Data
                                       Freq = n.Freq,
                                       LocusId = n.LocusId,
                                       Unknown = n.Unknown,
-                                      PopAllele = new PopAllele { PopId = n.PopId}
+                                      PopAllele = new PopAllele { PopId = n.PopId }
                                   }))
                           }).ToList();
             else
@@ -193,13 +193,14 @@ namespace LiteGL.Data
                               //Mutant = locus.Key.Mutant,
                               PopId = locus.Key.PopId,
                               Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
-                                  .Select(n => new Allele { 
-                                      Id = n.AlleleId, 
-                                      Name = n.AlleleName, 
-                                      Freq = n.Freq, 
-                                      LocusId = n.LocusId, 
+                                  .Select(n => new Allele
+                                  {
+                                      Id = n.AlleleId,
+                                      Name = n.AlleleName,
+                                      Freq = n.Freq,
+                                      LocusId = n.LocusId,
                                       Unknown = n.Unknown,
-                                      PopAllele = new PopAllele { PopId = n.PopId}
+                                      PopAllele = new PopAllele { PopId = n.PopId }
                                   }))
                           }).ToList();
 
@@ -238,8 +239,22 @@ namespace LiteGL.Data
                     catch (Exception ex)
                     {
                         if (!ex.Message.Contains("UNIQUE"))
+                        {
                             LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                        throw;
+                            throw;
+                        }
+                        else
+                        {
+                            cmd.CommandText = "select id, ord from locus where name = @name; ";
+                            using (SQLiteDataReader r = cmd.ExecuteReader())
+                            {
+                                while (r.Read())
+                                {
+                                    locus.Id = Convert.ToInt32(r[2]);
+                                    locus.Ord = Convert.ToInt32(r[3]);
+                                }
+                            }
+                        }
                     }
 
                     cmd.Parameters.Clear();
@@ -349,9 +364,25 @@ namespace LiteGL.Data
                 string sql = "insert into allele (name, locus_id) values (:name, :locus_id); select last_insert_rowid(); ";
                 using (LglCommand cmd = new LglCommand(sql, Fb.Connect, ft))
                 {
-                    cmd.Parameters.Add(":name", DbType.String).Value = allele.Name;
-                    cmd.Parameters.Add(":locus_id", DbType.Int32).Value = allele.LocusId;
-                    allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
+                    try
+                    {
+                        cmd.Parameters.Add(":name", DbType.String).Value = allele.Name;
+                        cmd.Parameters.Add(":locus_id", DbType.Int32).Value = allele.LocusId;
+                        allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+                    catch (Exception ex)
+                    {
+                        if (!ex.Message.Contains("UNIQUE"))
+                        {
+                            LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                            throw;
+                        }
+                        else
+                        {
+                            cmd.CommandText = "select id from allele where name = :name and locus_id = :locus_id; ";
+                            allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+                    }
 
                     cmd.Parameters.Clear();
                     cmd.CommandText = "INSERT INTO pop_allele (pop_id, allele_id, freq, unknown) values (:pop_id, :allele_id, :freq, :unknown)";
