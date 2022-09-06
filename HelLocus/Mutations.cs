@@ -27,18 +27,23 @@ namespace HelLocus
             List<Tuple<LKey, double>> la = new List<Tuple<LKey, double>>();
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
-                cmd.CommandText = "select locus_id, pop_id, mutant from pop_locus; ";
+                cmd.CommandText = "select locus_id, pop_id, mutant from pop_locus order by locus_id; ";
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
+                {
                     la.Add(Tuple.Create(
                             new LKey { LId = Convert.ToInt32(r["locus_id"]), PId = Convert.ToInt32(r["pop_id"]) },
                             r["mutant"] == DBNull.Value ? 1 : Convert.ToDouble(r["mutant"])));
+                }
             }
 
             double avg = la.Where(n => n.Item2 != 1).Average(n => n.Item2);
             double mediana = getMediana(la);
 
-            _Dic.Add(new LKey { LId =0, PId = 0}, Tuple.Create(avg, mediana, 1.0, true));
+            foreach (int id in la.Select(n=>n.Item1.PId).Distinct())
+                _Dic.Add(new LKey { LId = 0, PId = id}, Tuple.Create(avg, mediana, 1.0, true));
+
+
             foreach (Tuple<LKey, double> item in la)
                 _Dic.Add(item.Item1, Tuple.Create(avg, mediana, item.Item2, item.Item2 == 1));
 

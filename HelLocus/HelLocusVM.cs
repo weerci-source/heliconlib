@@ -274,10 +274,11 @@ namespace HelLocus
                             {
                                 Name = editLocusForm.LocusName,
                                 PopLocus = new PopLocus
-                                {
+                                {   
                                     IsCalc = editLocusForm.AllowCalculate,
                                     MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','))
-                                }
+                                },
+                                PopId = PEnviron.CurrentId
                             };
 #if TRIAL
                             LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
@@ -480,7 +481,7 @@ namespace HelLocus
                             {
                                 LocusId = (ViewLocuses.CurrentItem as Locus).Id,
                                 Name = ((AlleleDialogVM)sender).Name.Replace(',', '.'),
-                                PopAllele = new PopAllele { Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ',')) }
+                                PopAllele = new PopAllele { Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ',')), PopId = PEnviron.CurrentId }
                             };
                             LocusHandler.Item.AddAllele(allele);
 #if TRIAL
@@ -619,6 +620,8 @@ namespace HelLocus
             base.OnNext(value);
             switch (value.MessageType)
             {
+                case LIteGL.Core.Observer.MessageType.AddPopulation:
+                case LIteGL.Core.Observer.MessageType.DeletePopulation:
                 case LIteGL.Core.Observer.MessageType.EditAllele:
                 case LIteGL.Core.Observer.MessageType.DeleteAllele:
                 case LIteGL.Core.Observer.MessageType.AddAllele:

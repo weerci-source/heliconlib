@@ -239,6 +239,7 @@ namespace LiteGL.Data
                     {
                         if (!ex.Message.Contains("UNIQUE"))
                             LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        throw;
                     }
 
                     cmd.Parameters.Clear();
