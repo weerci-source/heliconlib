@@ -10,10 +10,13 @@ using System.Linq;
 using System.Windows.Input;
 using System.Windows.Threading;
 using vm = LiteGL.ViewModels;
+using System.ComponentModel;
+using System.Windows.Data;
+using LiteGL.Core.Environment;
 
 namespace Relative
 {
-    public class RelativeVM : BaseVM
+    public class RelativeVM : BaseVM, IEnviron
     {
         public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
@@ -30,10 +33,16 @@ namespace Relative
             CurrentMethod = Parents.ElementAt(0);
             AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
             AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
+
+            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+            ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
-
         #region Properties
+
+        public ListCollectionView ViewPopulation { get; set; }
+        public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
 
         public IComputeMethod CurrentMethod { get; set; }
 
@@ -144,6 +153,22 @@ namespace Relative
                 }
             }, this));
 
+        private AllwaysExecCommand<object> _SelectPopulationCommand;
+        public AllwaysExecCommand<object> SelectPopulationCommand => _SelectPopulationCommand ?? (_SelectPopulationCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+
+                    _Compute();
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
+            }, this));
+
         #endregion
 
         #region Helper
@@ -234,6 +259,11 @@ namespace Relative
                 ComputeTable = ct;
                 OnPropertyChanged("ComputeTable");
             }
+        }
+
+        public void SetEnviron()
+        {
+            PEnviron.CurrentId = Common.Settings.PopulationId;
         }
 
         #endregion

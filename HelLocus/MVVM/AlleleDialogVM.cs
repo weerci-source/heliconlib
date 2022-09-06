@@ -50,7 +50,6 @@ namespace HelLocus.MVVM
             return HasChanged() && !Valid.HasErrors;
         }
 
-
         private string getHash()
         {
             return $"{_Name}{_Freq}";

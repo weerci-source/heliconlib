@@ -21,65 +21,65 @@
     xmlns:viewmodels="clr-namespace:LiteGL.ViewModels;assembly=LiteGL" d:DataContext="{d:DesignInstance Type=local:SettingsVM}"
     d:DesignHeight="820" d:DesignWidth="540">
     <UserControl.Resources>
-        <Style x:Key="BorderForWindow" TargetType="Border">
-            <Setter Property="BorderThickness" Value="0.5"/>
-            <Setter Property="BorderBrush" Value="Gray"/>
-            <Setter Property="CornerRadius" Value="3"/>
-        </Style>
-        <Style x:Key ="PasswordError" TargetType="TextBox">
-            <Style.Triggers>
-                <Trigger Property="Validation.HasError" Value="True">
-                    <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
-                    <Setter Property="Foreground" Value="Red" />
-                    <Setter Property="BorderThickness" Value="1"/>
-                    <Setter Property="BorderBrush" Value="Red"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="TextBlock14" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#FF171717"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="5"/>
-        </Style>
-        <Style x:Key="ButtonCommon" TargetType="Button">
-            <Setter Property="Margin" Value="2" />
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style x:Key="ButtonFix" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
-            <Setter Property="Width" Value="65" />
-            <Setter Property="Height" Value="22"/>
-        </Style>
-        <Style x:Key="tbWidth" TargetType="TextBlock">
-            <Setter Property="Width" Value="250"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0"/>
-        </Style>
-        <Style x:Key="tbxSize" TargetType="TextBox">
-            <Setter Property="Height" Value="22"/>
-            <Setter Property="Width" Value="120"/>
-            <Setter Property="Margin" Value="5,0"/>
-        </Style>
-        <Storyboard x:Key="OpenMenu">
-            <ThicknessAnimation Storyboard.TargetProperty="Margin" From="-233,0,0,0" To="0,0,0,0" DecelerationRatio="0.9" Duration="0:0:0.5"/>
-        </Storyboard>
-        <Storyboard x:Key="CloseMenu">
-            <ThicknessAnimation Storyboard.TargetProperty="Margin" From="0,0,0,0" To="-233,0,0,0" DecelerationRatio="0.9" Duration="0:0:0.5"/>
-        </Storyboard>
-        <Style x:Key="RowReport" TargetType="DockPanel">
-            <Setter Property="Height" Value="30"/>
-        </Style>
-        <conv:TemplateVisible x:Key="templateVisible"/>
-        <Style x:Key="ShowLoadReportButton" TargetType="Button">
-            <Setter Property="Height" Value="24"/>
-            <Setter Property="Margin" Value="1 3"/>
-        </Style>
-        <Style x:Key="CaptionTemplate" TargetType="TextBlock">
-            <Setter Property="Width" Value="350"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="BorderForWindow" TargetType="Border">
+                <Setter Property="BorderThickness" Value="0.5"/>
+                <Setter Property="BorderBrush" Value="Gray"/>
+                <Setter Property="CornerRadius" Value="3"/>
+            </Style>
+            <Style x:Key ="PasswordError" TargetType="TextBox">
+                <Style.Triggers>
+                    <Trigger Property="Validation.HasError" Value="True">
+                        <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+                        <Setter Property="Foreground" Value="Red" />
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="BorderBrush" Value="Red"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ButtonCommon" TargetType="Button">
+                <Setter Property="Margin" Value="2" />
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="ButtonFix" BasedOn="{StaticResource ButtonCommon}" TargetType="Button">
+                <Setter Property="Width" Value="65" />
+                <Setter Property="Height" Value="22"/>
+            </Style>
+            <Style x:Key="tbWidth" TargetType="TextBlock">
+                <Setter Property="Width" Value="250"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0"/>
+            </Style>
+            <Style x:Key="tbxSize" TargetType="TextBox">
+                <Setter Property="Height" Value="22"/>
+                <Setter Property="Width" Value="120"/>
+                <Setter Property="Margin" Value="5,0"/>
+            </Style>
+            <Storyboard x:Key="OpenMenu">
+                <ThicknessAnimation Storyboard.TargetProperty="Margin" From="-233,0,0,0" To="0,0,0,0" DecelerationRatio="0.9" Duration="0:0:0.5"/>
+            </Storyboard>
+            <Storyboard x:Key="CloseMenu">
+                <ThicknessAnimation Storyboard.TargetProperty="Margin" From="0,0,0,0" To="-233,0,0,0" DecelerationRatio="0.9" Duration="0:0:0.5"/>
+            </Storyboard>
+            <Style x:Key="RowReport" TargetType="DockPanel">
+                <Setter Property="Height" Value="30"/>
+            </Style>
+            <conv:TemplateVisible x:Key="templateVisible"/>
+            <Style x:Key="ShowLoadReportButton" TargetType="Button">
+                <Setter Property="Height" Value="24"/>
+                <Setter Property="Margin" Value="1 3"/>
+            </Style>
+            <Style x:Key="CaptionTemplate" TargetType="TextBlock">
+                <Setter Property="Width" Value="350"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+        </ResourceDictionary>
     </UserControl.Resources>
     <Grid>
         <TabControl 
@@ -135,6 +135,12 @@
                                 IsChecked="{Binding Source={x:Static cmn:Common.Settings}, Path=EnableConfirmSynonymDelete}"
                                 Command="{Binding ComfirmDeleteSynonymCommand}" CommandParameter="{Binding ElementName=cbConfirmSynonymDeleteAll, Path=IsChecked}"
                                 Content="{Binding Source={x:Static cmn:Common.Res}, Path=SettingsWindow_ConfirmDeleteSynonym}">
+                            </CheckBox>
+                            <CheckBox 
+                                x:Name="cbConfirmPopulationDelete" 
+                                IsChecked="{Binding Source={x:Static cmn:Common.Settings}, Path=EnableConfirmPopulationDelete}"
+                                Command="{Binding ComfirmDeletePopulationCommand}" CommandParameter="{Binding ElementName=cbConfirmPopulationDelete, Path=IsChecked}"
+                                Content="{Binding Path=(cmn:PluggersRes.confirm_pop_delete_name)}">
                             </CheckBox>
                         </StackPanel>
                         <GroupBox Margin="5,2,5,2" Grid.Row="2" Grid.ColumnSpan="2">
@@ -253,7 +259,7 @@
                                     DisplayMemberPath="Name" 
                                     Margin="0,2"/>
                             </Grid>
-                            </StackPanel>
+                        </StackPanel>
                     </Grid>
                 </ScrollViewer>
             </TabItem>
@@ -339,9 +345,7 @@
                             </StackPanel>
                             <TextBlock 
                                 Width="338"
-                                TextWrapping="Wrap"
-                                FontStyle="Italic"
-                                Foreground="Gray"
+                                Style="{StaticResource TextComment }"
                                 Text="{Binding Path=(cmn:PluggersRes.r_mutation_avg_period)}" />
                         </StackPanel>
                         <StackPanel 
@@ -550,7 +554,7 @@
 
                                     </StackPanel>
                                 </Grid>
-                               
+
                                 <DockPanel
                                         Name="dpGeneTable"
                                         Style="{StaticResource RowReport}">

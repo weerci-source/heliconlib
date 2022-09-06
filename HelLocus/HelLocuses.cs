@@ -1,4 +1,7 @@
-﻿using LIteGL.Core.MVVM;
+﻿using cs = LiteGL.CommonSet;
+using LiteGL.Core.Extensions;
+using LiteGL.Model;
+using LIteGL.Core.MVVM;
 using LIteGL.Core.Ordinary;
 using LIteGL.Core.Win;
 using System.Windows;
@@ -17,7 +20,7 @@ namespace HelLocus
         public HelLocuses()
         {
             InitializeComponent();
-            DataContext = new HelLocusVM();
+            DataContext = new HelLocusVM() { Caption = cs.PluggersRes.locus_name };
             locusFl = new FixList(lvLocuses, lvLocuses.SelectedItem, Dispatcher);
             alleleFl = new FixList(lvAllelies, lvAllelies.SelectedItem, Dispatcher);
         }
@@ -79,6 +82,15 @@ namespace HelLocus
             }
         }
 
+        private void lvPops_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (DataContext is HelLocusVM hlvm)
+            {
+                hlvm.EditPopulationCommand.Execute(lvPops.SelectedItem);
+                lvPops.ScrollIntoView(lvPops.SelectedItem);
+            }
+        }
+
         public void Button_Click(object sender, RoutedEventArgs e)
         {
             string name = (sender as FrameworkElement).Name;
@@ -91,6 +103,10 @@ namespace HelLocus
                 case "btnDeleteAllele":
                 case "miDelAllele":
                     _MinPos = Routine.GetMinListViewPosition(lvAllelies);
+                    break;
+                case "miDelPop":
+                case "btnPopDelete":
+                    _MinPos = Routine.GetMinListViewPosition(lvPops);
                     break;
                 default:
                     break;
@@ -123,10 +139,16 @@ namespace HelLocus
                         _MinPos = Routine.GetMinListViewPosition(lvAllelies);
                         lvm.DeleteAlleleCommand.Execute(lvAllelies.SelectedItems);
                         break;
+                    case "lvPops":
+                        _MinPos = Routine.GetMinListViewPosition(lvPops);
+                        lvm.DeletePopulationCommand.Execute(lvPops.SelectedItems);
+                        break;
                     default:
                         break;
                 }
+
             }
+            
         }
     }
 }

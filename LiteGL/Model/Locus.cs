@@ -1,10 +1,9 @@
 ﻿using LiteGL.CommonSet;
-using LiteGL.Converters;
+using LiteGL.Core.Environment;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
 using System.Linq;
 
 namespace LiteGL.Model
@@ -52,6 +51,8 @@ namespace LiteGL.Model
         public Locus() { }
 
         #region Properties
+
+        public PopLocus PopLocus { get; set; } = new PopLocus();
 
         /// <summary>
         /// Идентификатор локуса униклаьный, не зависимый от базы
@@ -114,12 +115,12 @@ namespace LiteGL.Model
         private bool allowCalc;
         public bool AllowCalc
         {
-            get => allowCalc;
+            get => PEnviron.AllowCalc(this);
             set
             {
                 if (value != allowCalc)
                 {
-                    allowCalc = value;
+                    //allowCalc = value;
                     OnPropertyChanged("AllowCalc");
                 }
             }
@@ -132,12 +133,12 @@ namespace LiteGL.Model
         private double _MinFreq;
         public double MinFreq
         {
-            get => _MinFreq;
+            get => PEnviron.MinFreq(this);
             set
             {
                 if (value != _MinFreq)
                 {
-                    _MinFreq = value;
+                    //_MinFreq = value;
                     OnPropertyChanged("MinFreq");
                 }
             }
@@ -177,6 +178,12 @@ namespace LiteGL.Model
         //private double _Mutant = 1;
         public double Mutant => Common.Routing.GetLocusMutant(this);
 
+        private int _PopId;
+        /// <summary>
+        /// Популящия, которой принадлежит локус
+        /// </summary>
+        public int PopId { get => _PopId; set { _PopId = value; OnPropertyChanged("PopId"); } }
+
         /// <summary>
         /// Определяет, содержит ли локус выбранную аллель
         /// </summary>
@@ -188,12 +195,6 @@ namespace LiteGL.Model
             return locus.Contains(allele, new AlleleIdNameComparer());
         }
 
-        private Population _Population = new Population();
-        /// <summary>
-        /// The population to which the locus belongs
-        /// </summary>
-        public Population Population { get => _Population; set { _Population = value; OnPropertyChanged("Population"); } }
-
         #endregion
 
         public static int Ordering(Locus a, Locus b)
@@ -203,7 +204,18 @@ namespace LiteGL.Model
                 result = a.Ord.CompareTo(b.Ord);
             return result;
         }
+    }
 
+    /// <summary>
+    /// Структура содержащая поля локуса для передачи в качестве параметра в методы Add и Update
+    /// </summary>
+    public class PopLocus
+    {
+        public int PopId { get; set; }
+        public int LocusId { get; set; }
+        public double MinFreq { get; set; } = 1;
+        public bool IsCalc { get; set; } = true;
+        public double Mutant { get; set; } = 1;
     }
 
     public class LocusNameComparer : IEqualityComparer<Locus>

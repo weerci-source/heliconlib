@@ -1,6 +1,7 @@
 ﻿using LiteGL.Research;
 using System;
 using System.Globalization;
+using System.Text;
 using System.Windows;
 using System.Windows.Data;
 
@@ -13,6 +14,8 @@ namespace LiteGL.Core.Extensions
         public static ConvertProfileTypeColor ConvertProfileTypeColor { get; } = new ConvertProfileTypeColor();
 
         public static ConvertDoubleToString ConvertDoubleToString { get; } = new ConvertDoubleToString();
+
+        public static ConvertNotMutableString ConvertNotMutableString { get; } = new ConvertNotMutableString();
     }
     public class ConvertDoubleToString : IValueConverter
     {
@@ -20,7 +23,7 @@ namespace LiteGL.Core.Extensions
         {
             if (value is double v)
                 return RtfExcelOut.DoubletoString(v);
-            
+
             return string.Empty;
         }
 
@@ -80,6 +83,19 @@ namespace LiteGL.Core.Extensions
                         return LiteGL.CommonSet.Common.Settings.PCreated;
                 }
             return LiteGL.CommonSet.Common.Settings.PCreated;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class ConvertNotMutableString : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return value is string str ? new StringBuilder(str).ToString() : "";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

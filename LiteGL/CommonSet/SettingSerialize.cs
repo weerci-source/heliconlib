@@ -21,6 +21,7 @@ namespace LiteGL.CommonSet
         public bool EnableConfirmAlleleDelete { get; set; }
         public bool EnableConfirmProfileDelete { get; set; }
         public bool EnableConfirmSynonymDelete { get; set; }
+        public bool EnableConfirmPopulationDelete { get; set; }
 
         // Colors
         public Color PFromFile { get; set; }
@@ -72,6 +73,8 @@ namespace LiteGL.CommonSet
         public int ViewResult { get; set; } = 3;
         public int CalcAvg { get; set; } = 1;
         public int DecimalPlaceCount { get; set; } = 4;
+        public int PopulationId { get; set; } = 1;
+
         #endregion
 
         #region Serialize
@@ -85,6 +88,7 @@ namespace LiteGL.CommonSet
             EnableConfirmAlleleDelete = megaCSettings.EnableConfirmAlleleDelete;
             EnableConfirmProfileDelete = megaCSettings.EnableConfirmProfileDelete;
             EnableConfirmSynonymDelete = megaCSettings.EnableConfirmSynonymDelete;
+            EnableConfirmPopulationDelete = megaCSettings.EnableConfirmPopulationDelete;
 
             // Colors
             PFromFile = megaCSettings.PFromFile.Color;
@@ -133,6 +137,7 @@ namespace LiteGL.CommonSet
             Pmin = megaCSettings.Pmin;
             MutationCount = megaCSettings.MutationCount;
             ViewResult = megaCSettings.ViewResult;
+            PopulationId = megaCSettings.PopulationId;
             CalcAvg = megaCSettings.CalcAvg;
             DecimalPlaceCount = megaCSettings.DecimalPlaceCount;
 

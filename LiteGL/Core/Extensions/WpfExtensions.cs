@@ -56,6 +56,25 @@ namespace LiteGL.Core.Extensions
         }
         #endregion
 
+        #region The element IsEditItem
+
+        public static readonly DependencyProperty IsEditItemProperty = DependencyProperty.RegisterAttached(
+            "IsEditItem",
+            typeof(bool),
+            typeof(WpfExtensions),
+            new FrameworkPropertyMetadata(false)
+        );
+
+        public static void SetIsEditItem(UIElement element, bool value)
+        {
+            element.SetValue(IsEditItemProperty, value);
+        }
+        public static bool GetIsEditItem(UIElement element)
+        {
+            return (bool)element.GetValue(IsEditItemProperty);
+        }
+        #endregion
+
         #region Is mutation property 
         public static readonly DependencyProperty IsMutationProperty = DependencyProperty.RegisterAttached(
             "IsMutation",

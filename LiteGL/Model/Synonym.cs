@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using System.Collections;
 using System.Collections.Generic;
 
@@ -103,11 +104,12 @@ namespace LiteGL.Model
         private bool allowCalc;
         public bool AllowCalc
         {
-            get => allowCalc; set
+            get => PEnviron.AllowCalc(new Locus { Id = this.LocusId});
+            set
             {
                 if (value != allowCalc)
                 {
-                    allowCalc = value;
+                    //allowCalc = value;
                     OnPropertyChanged("AllowCalc");
                 }
             }

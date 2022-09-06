@@ -39,7 +39,7 @@
     </UserControl.Resources>
     <Grid Background="White" >
         <Grid.RowDefinitions>
-            <RowDefinition Height="130"/>
+            <RowDefinition Height="140"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -214,6 +214,15 @@
             Margin="4 0"
             Header="{Binding Path=(cs:PluggersRes.calc_calculation_method)}">
             <StackPanel>
+                <DockPanel Margin="4 1">
+                    <TextBlock d:Text="Популяция" Text="{Binding Path=(cs:PluggersRes.pop_name)}" VerticalAlignment="Center"/>
+                    <ComboBox 
+                        x:Name="cbPopulations"
+                        DisplayMemberPath="Name" 
+                        ItemsSource="{Binding ViewPopulation}" 
+                        IsSynchronizedWithCurrentItem="True"
+                        Margin="15 0 4 0" />
+                </DockPanel>
                 <RadioButton 
                     x:Name="rbP"
                     GroupName="gnOptions"

@@ -276,6 +276,9 @@
     <Compile Include="Converters\ProfileNameWithCountPersonConverter.cs" />
     <Compile Include="Converters\WpfExtensions.cs" />
     <Compile Include="Core\Common.cs" />
+    <Compile Include="Core\Environment\AKeyValue.cs" />
+    <Compile Include="Core\Environment\IEnviron.cs" />
+    <Compile Include="Core\Environment\LKeyValue.cs" />
     <Compile Include="Core\Extensions\Converts.cs" />
     <Compile Include="Core\Extensions\CsExtentions.cs" />
     <Compile Include="Core\Extensions\WpfExtensions.cs" />
@@ -299,6 +302,7 @@
     <Compile Include="Core\Ordinary\Routine.cs" />
     <Compile Include="Core\Ordinary\TopOnOther.cs" />
     <Compile Include="Core\Ordinary\UserMessage.cs" />
+    <Compile Include="Core\Environment\PEnviron.cs" />
     <Compile Include="Core\PlugWindow.xaml.cs">
       <DependentUpon>PlugWindow.xaml</DependentUpon>
     </Compile>
@@ -342,6 +346,7 @@
     <Compile Include="Model\FileStruct.cs" />
     <Compile Include="Model\FileStructEx.cs" />
     <Compile Include="Model\GroupTable.cs" />
+    <Compile Include="Model\IClone.cs" />
     <Compile Include="Model\Lang.cs" />
     <Compile Include="Model\LinkList.cs" />
     <Compile Include="Model\Locus.cs" />
@@ -390,8 +395,6 @@
     <Compile Include="ViewModels\SaveFileDialogVM.cs" />
     <Compile Include="ViewModels\SelectAlleleDialogVM.cs" />
     <Compile Include="ViewModels\SettingsVM.cs" />
-    <Compile Include="ViewModels\SynonymDialogVM.cs" />
-    <Compile Include="ViewModels\SynonymVM.cs" />
     <Compile Include="ViewModels\TrialVM.cs" />
     <Compile Include="View\AboutView.xaml.cs">
       <DependentUpon>AboutView.xaml</DependentUpon>

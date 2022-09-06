@@ -69,10 +69,10 @@ namespace LiteGL.Model
                             else
                             {
                                 l.Id = 0;
-                                foreach (var item in l.Allelies)
+                                foreach (Allele item in l.Allelies)
                                 {
                                     item.Id = 0;
-                                    item.Unknown = 1;
+                                    item.Unknown = true;
                                 }
                                     
                             }

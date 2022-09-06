@@ -6,7 +6,9 @@
                  xmlns:ext="clr-namespace:LiteGL.Core.Extensions;assembly=LiteGL"
                  xmlns:mvvm="clr-namespace:LIteGL.Core.MVVM;assembly=LiteGL"
                  xmlns:Win="clr-namespace:LIteGL.Core.Win;assembly=LiteGL"
-                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" xmlns:mvvm1="clr-namespace:HelLocus.MVVM" d:DataContext="{d:DesignInstance Type=mvvm1:AlleleDialogVM}"
+                 xmlns:cs="clr-namespace:LiteGL.CommonSet;assembly=LiteGL" 
+                 xmlns:mvvm1="clr-namespace:HelLocus.MVVM" 
+                 d:DataContext="{d:DesignInstance Type=mvvm1:AlleleDialogVM}"
                  mc:Ignorable="d"
                  ext:WpfExtensions.WithParent="290"
                  ext:WpfExtensions.HeightParent="160"
@@ -47,8 +49,7 @@
                 Template="{StaticResource TextBoxWithError}"/>
         </Grid>
         <Border 
-            Style="{StaticResource BorderCommon}" 
-            Panel.ZIndex="-1"/>
+            Style="{StaticResource BorderForWindow}" Margin="3"/>
         <StackPanel Grid.Row="1"  Orientation="Horizontal" HorizontalAlignment="Right">
             <Button IsDefault="True" Command="{Binding OkCommand}" IsEnabled="{Binding IsEnabled}" Content="{Binding Path=(cs:PluggersRes.button_ok)}" Style="{StaticResource ButtonDialog}"/>
             <Button IsCancel="True" Command="{Binding CancelCommand}" Content="{Binding Path=(cs:PluggersRes.button_cancel)}" Style="{StaticResource ButtonDialog}"/>

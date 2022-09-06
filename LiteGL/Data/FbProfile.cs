@@ -21,7 +21,7 @@ namespace LiteGL.Data
         public int AlleleId { get; set; }
         public string AlleleName { get; set; }
         public double Freq { get; set; }
-        public int Unknown { get; set; }
+        public bool Unknown { get; set; }
         public int LocusId { get; set; }
         public string LocusName { get; set; }
         public int Ord { get; set; }
@@ -58,7 +58,7 @@ namespace LiteGL.Data
                             LocusName = r[7].ToString(),
                             Ord = r[8] == DBNull.Value ? 0 : Convert.ToInt32(r[8]),
                             AllowCalc = r[9] == DBNull.Value ? false : Convert.ToBoolean(r[9]),
-                            Unknown = r[10] == DBNull.Value ? 0 : Convert.ToInt32(r[10])
+                            Unknown = r[10] == DBNull.Value ? false : Convert.ToBoolean(r[10])
                         }); ;
                 }
                 return result;

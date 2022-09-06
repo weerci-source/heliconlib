@@ -11,18 +11,56 @@ using System.Data.SQLite;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static LiteGL.Handlers.BuilderComparer.ComparePresenter;
 
 namespace LiteGL.Model
 {
-    public class Population : BaseNotify
+    public class Population : BaseNotify, IClone
     {
+        #region Clone
+
+        public static Population Clone(object cloneObj)
+        {
+            if (cloneObj == null)
+                return null;
+
+            if (cloneObj is Population p)
+            {
+                return new Population
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                };
+            }
+            throw new Exception("Clone error. Type is not Population.");
+        }
+
+        public string Hash => $"{Name}";
+
+        public object Clone()
+        {
+            return Clone(this);
+        }
+
+        public void CopyTo(object obj)
+        {
+            if (obj is Population p)
+            {
+                p.Id = Id;
+                p.Name = Name;
+            }
+        }
+
+
+        #endregion
+
         #region Properties
 
         /// <summary>
         /// ID of the population in the database
         /// </summary>
-        public int Id { get; set; } = 1;
-        
+        public int Id { get; set; }
+
         private string _Name;
         public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
 
@@ -65,23 +103,38 @@ namespace LiteGL.Model
         /// </summary>
         /// <param name="population">The population being added</param>
         /// <returns>Id added population</returns>
-        public static int InsertDb(Population population)
+        public static int InsertDb(Population population, int baseId = 0)
         {
             if (population == null)
                 return 0;
 
-            using (SQLiteCommand cmd = Fb.Connect.CreateCommand())
+            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
-                cmd.CommandText = @"INSERT INTO population(name) values (@name); select id from population where id = last_insert_rowid();";
-                cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
+                string sql = @"INSERT INTO population(name) values (@name); select last_insert_rowid(); ";
+                using (SQLiteCommand cmd = new SQLiteCommand(sql, Fb.Connect, ft))
+                {
+                    cmd.Parameters.Add("@name", DbType.String).Value = population.Name;
+                    population.Id = Convert.ToInt32(cmd.ExecuteScalar());
 
-                SQLiteDataReader r = cmd.ExecuteReader();
-                while (r.Read())
-                    population.Id = Convert.ToInt32(r[0]);
+                    if (baseId > 0)
+                    {
+                        cmd.Parameters.Clear();
+                        cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc, mutant) select :pop_id, locus_id, min_freq, is_calc, mutant from pop_locus where pop_id = :base_id; ";
+                        cmd.Parameters.Add(":pop_id", DbType.Int32).Value = population.Id;
+                        cmd.Parameters.Add(":base_id", DbType.Int32).Value = baseId;
+                        cmd.ExecuteNonQuery();
+
+
+                        cmd.CommandText = "INSERT INTO pop_allele (pop_id, allele_id, freq, unknown) SELECT :pop_id, allele_id, freq, unknown FROM pop_allele where pop_id = :base_id; ";
+                        cmd.ExecuteNonQuery();
+                    }
+                    ft.Commit();
+                }
             }
             LIteGL.Core.Common.SysMessage.Start(new SysMessageInfo { MessageType = MessageType.AddPopulation, obj = population });
             return population.Id;
         }
+
 
         /// <summary>
         /// The method edits an existing locus in the database
@@ -140,7 +193,6 @@ namespace LiteGL.Model
         {
             return a.Name.CompareTo(b.Name);
         }
-
     }
 
     /// <summary>

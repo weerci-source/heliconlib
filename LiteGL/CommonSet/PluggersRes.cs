@@ -60,9 +60,9 @@ namespace LiteGL.CommonSet
         // End of the permanent part of the file
 
         /// <summary>
-        /// Add allele, Новая аллель
+        /// Add allele, Добавить аллель
         /// </summary>
-        public static string allele_add { get; set; } = "Новая аллель";
+        public static string allele_add { get; set; } = "Добавить аллель";
 
         /// <summary>
         /// Edit allele, Редактировать аллель
@@ -450,14 +450,14 @@ namespace LiteGL.CommonSet
         public static string gene_select_all { get; set; } = "Выбрать все";
 
         /// <summary>
-        /// Add locus, Создать локус
+        /// Add locus, Добавить локус
         /// </summary>
-        public static string locus_add { get; set; } = "Создать локус";
+        public static string locus_add { get; set; } = "Добавить локус";
 
         /// <summary>
-        /// Add allele, Создать аллель
+        /// Add allele, Добавить аллель
         /// </summary>
-        public static string locus_add_allele { get; set; } = "Создать аллель";
+        public static string locus_add_allele { get; set; } = "Добавить аллель";
 
         /// <summary>
         /// Reset the manually entered mutation frequency, Сбросить, введенную вручную частоту мутации
@@ -1343,6 +1343,61 @@ namespace LiteGL.CommonSet
         /// Profile upload is complete. Profiles are saved in the directory: \"{0}\", Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"
         /// </summary>
         public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"";
+
+        /// <summary>
+        /// Create population, Создать популяцию
+        /// </summary>
+        public static string pop_add { get; set; } = "Создать популяцию";
+
+        /// <summary>
+        /// Edit population, Редактировать популяцию
+        /// </summary>
+        public static string pop_edit { get; set; } = "Редактировать популяцию";
+
+        /// <summary>
+        /// Delete population, Удалить популяцию
+        /// </summary>
+        public static string pop_del { get; set; } = "Удалить популяцию";
+
+        /// <summary>
+        /// Population, Популяция
+        /// </summary>
+        public static string pop_name { get; set; } = "Популяция";
+
+        /// <summary>
+        /// Name of population must be unique, Имя популящии должно быть уникально
+        /// </summary>
+        public static string message_pop_unique { get; set; } = "Имя популящии должно быть уникально";
+
+        /// <summary>
+        /// When creating a population based on another one, new loci and alleles are created for a new population. Data on loci and alleles, including names and frequencies of occurrence are copied., При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.
+        /// </summary>
+        public static string population_create_warning { get; set; } = "При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.";
+
+        /// <summary>
+        /// The population on which the current one is based, Популяция, на которой основана текущая
+        /// </summary>
+        public static string pop_on_founded { get; set; } = "Популяция, на которой основана текущая";
+
+        /// <summary>
+        /// Do you really want to delete the selected populations?, Вы действительно хотите удалить выбранные популяции?
+        /// </summary>
+        public static string confirm_pop_delete { get; set; } = "Вы действительно хотите удалить выбранные популяции?";
+
+        /// <summary>
+        /// Confirmation of population removal, Подтверждение на удаление популяции
+        /// </summary>
+        public static string confirm_pop_delete_name { get; set; } = "Подтверждение на удаление популяции";
+
+        /// <summary>
+        /// Data modification is available only in the full version of the program, Изменение данных доступно только в полной версии программы
+        /// </summary>
+        public static string message_trial_data_modification { get; set; } = "Изменение данных доступно только в полной версии программы";
+
+        /// <summary>
+        /// This population is the default population. To delete it, you need to select another element, the default population., Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.
+        /// </summary>
+        public static string error_do_not_delete_default_population { get; set; } = "Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.";
 
     }
 }

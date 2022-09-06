@@ -39,6 +39,7 @@ namespace LiteGL.CommonSet
                 EnableConfirmAlleleDelete = s.EnableConfirmAlleleDelete;
                 EnableConfirmProfileDelete = s.EnableConfirmProfileDelete;
                 EnableConfirmSynonymDelete = s.EnableConfirmSynonymDelete;
+                EnableConfirmPopulationDelete = s.EnableConfirmPopulationDelete;
 
                 // Color
                 PControl = new SolidColorBrush(s.PControl);
@@ -95,7 +96,7 @@ namespace LiteGL.CommonSet
             {
                 // Confirms
                 enableConfirmAlleleAllDelete = endableConfirmLocusAllDelete = enableConfirmProfileDelete =
-                    enableConfirmAlleleDelete = endableConfirmLocusDelete = EnableConfirmSynonymDelete = true;
+                enableConfirmAlleleDelete = endableConfirmLocusDelete = EnableConfirmSynonymDelete = EnableConfirmPopulationDelete = true;
 
                 // Color
                 RestoreColor();
@@ -170,6 +171,13 @@ namespace LiteGL.CommonSet
         /// </summary>
         private bool enableConfirmSynonymDelete;
         public bool EnableConfirmSynonymDelete { get => enableConfirmSynonymDelete; set { enableConfirmSynonymDelete = value; OnPropertyChanged("EnableConfirmSynonymDelete"); } }
+
+        /// <summary>
+        /// Устанавливается подтверждение на удаление популяции
+        /// </summary>
+        private bool enableConfirmPopulationDelete;
+        public bool EnableConfirmPopulationDelete { get => enableConfirmPopulationDelete; set { enableConfirmPopulationDelete = value; OnPropertyChanged("EnableConfirmPopulationDelete"); } }
+
 
         #endregion
 
@@ -625,6 +633,12 @@ namespace LiteGL.CommonSet
         /// 2 - медиана
         /// </summary>
         public int CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }
+
+        private int _PopulationId = 1;
+        /// <summary>
+        /// Выбор значения по умолчанию для популяции
+        /// </summary>
+        public int PopulationId { get => _PopulationId; set { _PopulationId = value; OnPropertyChanged("PopulationId"); } }
 
 
         private TimeSpan _UserMessageElapsed = new TimeSpan(0, 0, 5);

@@ -12,6 +12,9 @@ using System.Collections;
 using LIteGL.Core;
 using LIteGL.Core.Ordinary;
 using LIteGL.Core.Win;
+using LiteGL;
+using LiteGL.Model;
+using LiteGL.Core.Extensions;
 
 namespace HelWidowStyle.CustomizedWindow
 {
@@ -44,7 +47,7 @@ namespace HelWidowStyle.CustomizedWindow
                 Routine.HelpCommand.Execute(bw.Help);
             }
         }
-        
+
         void UserMessageClick(object sender, RoutedEventArgs e)
         {
             Routine.UserMessagesShowCommand.Execute(null);
@@ -112,5 +115,62 @@ namespace HelWidowStyle.CustomizedWindow
             }
         }
 
+        private void Split_V_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeWE;
+        }
+
+        private void Split_H_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.SizeNS;
+        }
+
+        private void Split_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (App.Current.MainWindow.Cursor != Cursors.Wait)
+                Mouse.OverrideCursor = Cursors.Arrow;
+        }
+
+        private void PopVisibleChange(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is TextBox tbx && (bool)e.NewValue)
+            {
+                tbx.Focus();
+                tbx.SelectAll();
+            }
+        }
+
+        private void PopKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (sender is TextBox tbx && tbx.Tag is Population pop)
+            {
+                switch (e.Key)
+                {
+                    case System.Windows.Input.Key.Escape:
+                        pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                        tbx.Text = pop.Name;
+                        break;
+                    case System.Windows.Input.Key.Enter:
+                        pop.Name = tbx.Text;
+                        pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                        break;
+                    default:
+                        break;
+                }
+                
+            }
+        }
+
+
+        private void PopFocusLost(object sender, RoutedEventArgs e)
+        {
+            if (sender is TextBox tbx && tbx.Tag is Population pop)
+            {
+                pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                tbx.Text = pop.Name;
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using LiteGL.Data;
+﻿using LiteGL.Core.Environment;
+using LiteGL.Data;
 using LiteGL.Model;
 using LIteGL.Core.Observer;
 using System;
@@ -41,6 +42,7 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.Add(locus);
+            PEnviron.AddOrEditLocus(locus, new LValue { MinFreq = locus.PopLocus.MinFreq, IsCalc = locus.PopLocus.IsCalc });
             SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddLocus, obj = locus });
         }
 
@@ -54,20 +56,22 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.Edit(locus);
+            PEnviron.AddOrEditLocus(locus, new LValue { MinFreq = locus.PopLocus.MinFreq, IsCalc = locus.PopLocus.IsCalc });
             SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditLocus, obj = locus });
         }
 
         /// <summary>
         /// Удаление локуса из базы и внутреннего кэша
         /// </summary>
-        /// <param name="locus">Локус, предназначенный для удаления</param>
-        public void Delete(IList<Locus> locus)
+        /// <param name="locuses">Локус, предназначенный для удаления</param>
+        public void Delete(IList<Locus> locuses)
         {
-            if (locus == null)
+            if (locuses == null)
                 return;
 
-            Fb.Locus.Delete(locus);
-            foreach (var item in locus)
+            Fb.Locus.Delete(locuses);
+            PEnviron.DelLocuses(locuses);
+            foreach (var item in locuses)
                 SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteLocus, obj = item });
         }
 
@@ -82,17 +86,25 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.AddAllele(allele);
+            PEnviron.AddOrEditAllelies(allele, new AValue { Freq = allele.PopAllele.Freq, Unknown = allele.PopAllele.Unknown });
             SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddAllele, obj = allele });
         }
 
-        public void AddTempAllele(Allele allele)
+        /// <summary>
+        /// Редактирование выбранной аллели
+        /// </summary>
+        /// <param name="allele">Выбранная аллель</param>
+        public void EditAllele(Allele allele)
         {
             if (allele == null)
                 return;
 
-            Fb.Locus.AddTempAllele(allele);
-            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.AddAllele, obj = allele });
+            Fb.Locus.EditAllele(allele);
+            PEnviron.AddOrEditAllelies(allele, new AValue { Freq = allele.PopAllele.Freq, Unknown = allele.PopAllele.Unknown });
+            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
         }
+
+
         /// <summary>
         /// Алель удаляется из локуса
         /// </summary>
@@ -103,25 +115,9 @@ namespace LiteGL.Handlers
                 return;
 
             Fb.Locus.DeleteAllele(alleles);
+            PEnviron.DelAllelies(alleles);
             foreach (var item in alleles)
                 SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
-        }
-
-        public void DeleteTempAllele(IList<Allele> alleles)
-        {
-            if (alleles == null || alleles.Count == 0)
-                return;
-
-            Fb.Locus.DeleteTempAllele(alleles);
-            foreach (var item in alleles)
-                SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllele, obj = item });
-        }
-
-        public void DeleteAllTempAllele()
-        {
-
-            Fb.Locus.DeleteAllTempAllele();
-            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteAllTempAllele });
         }
 
         /// <summary>
@@ -165,29 +161,6 @@ namespace LiteGL.Handlers
             Fb.Locus.DeleteSyn(synonyms);
             foreach (var item in synonyms)
                 SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.DeleteSynonym, obj = item });
-        }
-
-
-        /// <summary>
-        /// Редактирование выбранной аллели
-        /// </summary>
-        /// <param name="allele">Выбранная аллель</param>
-        public void EditAllele(Allele allele)
-        {
-            if (allele == null)
-                return;
-
-            Fb.Locus.EditAllele(allele);
-            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
-        }
-
-        public void EditTempAllele(CheckedAllele allele)
-        {
-            if (allele == null)
-                return;
-
-            Fb.Locus.EditTempAllele(allele);
-            SysMessage.Get.Start(new SysMessageInfo { MessageType = MessageType.EditAllele, obj = allele });
         }
 
         /// <summary>

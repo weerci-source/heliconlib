@@ -38,7 +38,7 @@ namespace Settings
             CurrentCalcAvg = ViewCalcAvg.FirstOrDefault(n => n.Item1 == Common.Settings.CalcAvg);
 
             ViewPopulations = Population.Load();
-            CurrentPopulation = ViewPopulations.FirstOrDefault();
+            CurrentPopulation = ViewPopulations.FirstOrDefault(n=>n.Id == Common.Settings.PopulationId);
 
 #if NACCESS
             AdminVisible = Visibility.Visible;
@@ -148,6 +148,16 @@ namespace Settings
                 Common.Settings.Save();
             }));
 
+        private mvvm.AllwaysExecCommand<bool> _ComfirmDeletePopulationCommand;
+        /// <summary>
+        /// Установка отображения поддтверждения на удаление популяции
+        /// </summary>
+        public mvvm.AllwaysExecCommand<bool> ComfirmDeletePopulationCommand => _ComfirmDeletePopulationCommand ?? (_ComfirmDeletePopulationCommand = new mvvm.AllwaysExecCommand<bool>(
+            isChecked =>
+            {
+                Common.Settings.EnableConfirmPopulationDelete = isChecked;
+                Common.Settings.Save();
+            }));
         #endregion
 
         #region Colors
@@ -539,7 +549,7 @@ namespace Settings
         public mvvm.AllwaysExecCommand<Population> SetPopulation => _SetPopulation ?? (_SetPopulation = new mvvm.AllwaysExecCommand<Population>(
            p =>
            {
-               CurrentPopulation = p;
+               Common.Settings.PopulationId = (CurrentPopulation = p).Id;
                Common.Settings.CalcAvg = CurrentCalcAvg.Item1;
                Common.Settings.Save();
            }));

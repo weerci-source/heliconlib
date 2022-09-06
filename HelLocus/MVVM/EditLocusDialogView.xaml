@@ -101,7 +101,7 @@
                     Width="189" />
             </CheckBox>
         </Grid>
-        <Border Style="{StaticResource BorderCommon}" Panel.ZIndex="-1"/>
+        <Border Style="{StaticResource BorderForWindow}" Margin="3"/>
         <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" Grid.Row="1" >
             <Button IsDefault="True" Content="{Binding Path=(cs:PluggersRes.button_ok)}" Command="{Binding OkCommand}" Style="{StaticResource ButtonDialog}"/>
             <Button IsCancel ="True"  Content="{Binding Path=(cs:PluggersRes.button_cancel)}" Command="{Binding CancelCommand}" Style="{StaticResource ButtonDialog}"/>

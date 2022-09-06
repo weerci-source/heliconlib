@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using LiteGL.Data;
 using LiteGL.Handlers;
 using LiteGL.View;
@@ -24,6 +25,7 @@ namespace LiteGL
                 Hooks.SetHook();
                 Common.Res.Load();
                 PluggersRes.LoadResoruces();
+                PEnviron.Load();
                 Fb.UpdateDb();
                 SC.Run();
             }
@@ -92,24 +94,6 @@ namespace LiteGL
         {
             ErrorHandling.Handle(e.Exception);
             e.Handled = true;
-        }
-
-        private void Split_V_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
-        {
-            if (App.Current.MainWindow.Cursor != Cursors.Wait)
-                Mouse.OverrideCursor = Cursors.SizeWE;
-        }
-
-        private void Split_H_MousEnter(object sender, System.Windows.Input.MouseEventArgs e)
-        {
-            if (App.Current.MainWindow.Cursor != Cursors.Wait)
-                Mouse.OverrideCursor = Cursors.SizeNS;
-        }
-
-        private void Split_MouseLeave(object sender, MouseEventArgs e)
-        {
-            if (App.Current.MainWindow.Cursor != Cursors.Wait)
-                Mouse.OverrideCursor = Cursors.Arrow;
         }
 
         private void HelpButton_Click(object sender, RoutedEventArgs e)

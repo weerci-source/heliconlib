@@ -9,10 +9,14 @@ using System.Linq;
 using System.Windows.Input;
 using System.Windows.Threading;
 using vm = LiteGL.ViewModels;
+using System.Windows.Data;
+using System.ComponentModel;
+using LiteGL.Data;
+using LiteGL.Core.Environment;
 
 namespace Blend
 {
-    public class BlendVM : BaseVM
+    public class BlendVM : BaseVM, IEnviron
     {
         public DispatcherTimer AsyncCompute = new DispatcherTimer(DispatcherPriority.Background, Dispatcher.CurrentDispatcher);
 
@@ -28,9 +32,15 @@ namespace Blend
             AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
             AsyncCompute.Tick += (sender, e) => { CurrentMethod.Compute(ComputeTable); ; AsyncCompute.Stop(); };
 
+            ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
+            ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+            ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
         #region Properties
+
+        public ListCollectionView ViewPopulation { get; set; }
+        public ObservableCollection<Population> Populations { get; set; } = new ObservableCollection<Population>(Population.Load());
 
         public LinkList<Profile> ProfileList { get; set; }
 
@@ -135,9 +145,30 @@ namespace Blend
                 }
             }, this));
 
+        private AllwaysExecCommand<object> _SelectPopulationCommand;
+        public AllwaysExecCommand<object> SelectPopulationCommand => _SelectPopulationCommand ?? (_SelectPopulationCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                Mouse.OverrideCursor = Cursors.Wait;
+                try
+                {
+
+                    CurrentMethod.Compute(ComputeTable);
+                }
+                finally
+                {
+                    Mouse.OverrideCursor = Cursors.Arrow;
+                }
+            }, this));
+
         private void _SetProfile(int idx, Profile cp)
         {
             CurrentMethod.Profiles[idx].Profile = cp;
+        }
+
+        public void SetEnviron()
+        {
+            PEnviron.CurrentId = Common.Settings.PopulationId;
         }
 
         #endregion

@@ -90,7 +90,7 @@ namespace LiteGL.Model
                             Name = n.AlleleName,
                             Freq = n.Freq,
                             LocusId = n.LocusId,
-                            Unknown = 0
+                            Unknown = false
                         }).FirstOrDefault();
 
                         // Если в локусе есть аллели не представленные в базе данных, то вычисления проводятся на основании минимальной
@@ -98,7 +98,7 @@ namespace LiteGL.Model
                         if (allele != null)
                             locus.Allelies.Add(allele);
                         else
-                            locus.Allelies.Add(new Allele() { Name = nameAllele, Freq = locus.MinFreq, LocusId = locus.Id, Unknown = 1 });
+                            locus.Allelies.Add(new Allele() { Name = nameAllele, Freq = locus.MinFreq, LocusId = locus.Id, Unknown = true });
                     };
                 }
 

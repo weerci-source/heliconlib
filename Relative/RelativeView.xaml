@@ -283,6 +283,15 @@
             Margin="1 0 4 0"
             Header="{Binding Path=(cmn:PluggersRes.calc_calculation_method)}">
             <StackPanel>
+                <DockPanel Margin="4 1">
+                    <TextBlock d:Text="Популяция" Text="{Binding Path=(cmn:PluggersRes.pop_name)}" VerticalAlignment="Center"/>
+                    <ComboBox 
+                        x:Name="cbPopulations"
+                        DisplayMemberPath="Name" 
+                        ItemsSource="{Binding ViewPopulation}" 
+                        IsSynchronizedWithCurrentItem="True"
+                        Margin="15 0 4 0" />
+                </DockPanel>
                 <RadioButton 
                     x:Name="rbP"
                     GroupName="gnOptions"
