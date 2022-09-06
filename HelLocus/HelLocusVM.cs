@@ -360,7 +360,7 @@ namespace HelLocus
                                 Fb.Locus.UpdateMutation(locus.Id, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
 
 
-                            locus.Name = copyLocus.Name;
+                            Locuses.Where(n=>n.Name == locus.Name).ToList().ForEach(n=>n.Name = copyLocus.Name);
 
                             // Update view
                             ViewLocuses.Refresh();
@@ -544,8 +544,8 @@ namespace HelLocus
                             copyAllele.PopAllele.Freq = Convert.ToDouble(((AlleleDialogVM)sender).Freq.Replace('.', ','));
                             LocusHandler.Item.EditAllele(copyAllele);
 
-                            allele.Name = copyAllele.Name;
-                            allele.Freq = copyAllele.Freq;
+                            Allelies.Where(n => n.Id == allele.Id).ToList().ForEach(n => { n.Name = copyAllele.Name; n.Freq = copyAllele.Freq; }) ;
+                            
                             // Update view
                             ViewAllelies.Refresh();
                             InteractionMsg = new InteractionMsg { Name = "EditAlleleCommand" };
