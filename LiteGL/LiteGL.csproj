@@ -395,8 +395,6 @@
     <Compile Include="ViewModels\SaveFileDialogVM.cs" />
     <Compile Include="ViewModels\SelectAlleleDialogVM.cs" />
     <Compile Include="ViewModels\SettingsVM.cs" />
-    <Compile Include="ViewModels\SynonymDialogVM.cs" />
-    <Compile Include="ViewModels\SynonymVM.cs" />
     <Compile Include="ViewModels\TrialVM.cs" />
     <Compile Include="View\AboutView.xaml.cs">
       <DependentUpon>AboutView.xaml</DependentUpon>

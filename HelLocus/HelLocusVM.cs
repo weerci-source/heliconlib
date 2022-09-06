@@ -453,7 +453,7 @@ namespace HelLocus
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    new ReportTemplates().LocusToExcel(Locuses.LocusOrderEx());
+                    new ReportTemplates().LocusToExcel(Locuses.Where(n=>n.PopId == PEnviron.CurrentId).LocusOrderEx());
                 }
                 finally
                 {

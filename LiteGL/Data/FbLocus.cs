@@ -485,8 +485,8 @@ namespace LiteGL.Data
             using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
                 cmd.CommandText = id == 0 ?
-                    "select s.id, l.name locus_name, l.id locus_id, s.name, l.ord, l.is_calc  from synonym s left join locus l on l.id = s.locus_id " :
-                    $"select s.id, l.name locus_name, l.id locus_id, s.name, l.ord, l.is_calc from synonym s left join locus l on l.id = s.locus_id where s.id = {id}";
+                    "select s.id, l.name locus_name, l.id locus_id, s.name, l.ord  from synonym s left join locus l on l.id = s.locus_id; " :
+                    $"select s.id, l.name locus_name, l.id locus_id, s.name, l.ord from synonym s left join locus l on l.id = s.locus_id where s.id = {id}; ";
 
                 SQLiteDataReader r = cmd.ExecuteReader();
                 while (r.Read())
@@ -497,7 +497,6 @@ namespace LiteGL.Data
                         LocusId = Convert.ToInt32(r[4]),
                         Name = r[5].ToString(),
                         Ord = Convert.ToInt32(r[6]),
-                        AllowCalc = Convert.ToBoolean(r[7]),
                     });
             }
             return result;
@@ -525,8 +524,7 @@ namespace LiteGL.Data
                     LocusName = locus.Name,
                     LocusId = locus.Id,
                     Name = name,
-                    Ord = locus.Ord,
-                    AllowCalc = locus.AllowCalc
+                    Ord = locus.Ord
                 };
             }
         }
