@@ -12,6 +12,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static LiteGL.Handlers.BuilderComparer.ComparePresenter;
+using LiteGL.Search;
+using LiteGL.ViewModels;
+using System.Windows;
 
 namespace LiteGL.Model
 {
@@ -63,6 +66,38 @@ namespace LiteGL.Model
 
         private string _Name;
         public string Name { get => _Name; set { _Name = value; OnPropertyChanged("Name"); } }
+
+        /// <summary>
+        /// Список локусов входящих в популяцию
+        /// </summary>
+        public List<Locus> Locuses { get; set; } = new List<Locus>();
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// Популяция загуражется из файла и сохраняется в базе данных
+        /// </summary>
+        public static Population LoadFromFile(string fileName)
+        {
+            PopulationStore ps = PopulationStore.Load(fileName);
+            Population.InsertFromStore(ps);
+            return new Population { Name = ps.Name };
+        }
+
+        /// <summary>
+        /// Сохраняет популяцию в файл
+        /// </summary>
+        public void SaveToFile(string fileName)
+        {
+            PopulationStore.Save(new PopulationStore
+            {
+                Name = Name,
+                Locuses = Locuses.ToArray()
+            }, fileName);
+
+        }
 
         #endregion
 
@@ -135,6 +170,60 @@ namespace LiteGL.Model
             return population.Id;
         }
 
+        public static void InsertFromStore(PopulationStore pst)
+        {
+            List<Locus> existLocuses = Fb.Locus.Load();
+            List<Population> ps = Population.Load().ToList();
+
+            string name = ps.Select(n => n.Name).Contains(pst.Name) ? pst.Name += PluggersRes.message_copy : pst.Name;
+
+            using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
+            using (SQLiteCommand cmd = new SQLiteCommand("", Fb.Connect, ft))
+            {
+                cmd.CommandText = "INSERT INTO population(name) values (:name); select last_insert_rowid(); ";
+                cmd.Parameters.Add(":name", DbType.String).Value = pst.Name;
+                int popId = Convert.ToInt32(cmd.ExecuteScalar());
+
+                foreach (Locus addedLocus in pst.Locuses)
+                {
+                    addedLocus.PopLocus.IsCalc = addedLocus.AllowCalc;
+                    addedLocus.PopLocus.MinFreq = addedLocus.MinFreq;
+                    
+                    if (!existLocuses.Contains(addedLocus, new LocusNameComparer()))
+                    {
+                        // Добавляем locus и его аллели, pop_locus and pop_allele
+                        Fb.Locus.AddWT(addedLocus, ft, popId);
+                        foreach (Allele allele in addedLocus.Allelies)
+                        {
+                            allele.PopAllele.Freq = allele.Freq;
+                            allele.PopAllele.Unknown = allele.Unknown;
+
+                            Fb.Locus.AddAlleleWT(allele, ft, popId);
+                        }
+                    }
+                    else
+                    {
+                        var existAllelies = existLocuses.FirstOrDefault(n => n.Name == addedLocus.Name).Allelies;
+
+                        // Добавляем в pop_locus
+                        Fb.Locus.AddPopLocus(addedLocus, cmd, popId);
+
+                        // Добавляем аллели
+                        foreach (Allele allele in addedLocus.Allelies)
+                        {
+                            allele.PopAllele.Freq = allele.Freq;
+                            allele.PopAllele.Unknown = allele.Unknown;
+
+                            if (!existAllelies.Contains(allele, new AlleleNameComparer()))
+                                Fb.Locus.AddAlleleWT(allele, ft, popId);
+                            else
+                                Fb.Locus.AddPopAllele(allele, cmd, popId);
+                        }
+                    }
+                }
+                ft.Commit();
+            }
+        }
 
         /// <summary>
         /// The method edits an existing locus in the database

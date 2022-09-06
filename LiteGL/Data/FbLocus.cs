@@ -220,56 +220,71 @@ namespace LiteGL.Data
                 return 0;
             using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
-                string sql = @"INSERT INTO LOCUS(name) values (@name); select id, ord from locus where id = last_insert_rowid(); ";
-                using (LglCommand cmd = new LglCommand(sql, Fb.Connect, ft))
-                {
-                    cmd.Parameters.Add("@name", DbType.String).Value = locus.Name;
-
-                    try
-                    {
-                        using (SQLiteDataReader r = cmd.ExecuteReader())
-                        {
-                            while (r.Read())
-                            {
-                                locus.Id = Convert.ToInt32(r[0]);
-                                locus.Ord = Convert.ToInt32(r[1]);
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        if (!ex.Message.Contains("UNIQUE"))
-                        {
-                            LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                            throw;
-                        }
-                        else
-                        {
-                            cmd.CommandText = "select id, ord from locus where name = @name; ";
-                            using (SQLiteDataReader r = cmd.ExecuteReader())
-                            {
-                                while (r.Read())
-                                {
-                                    locus.Id = Convert.ToInt32(r[2]);
-                                    locus.Ord = Convert.ToInt32(r[3]);
-                                }
-                            }
-                        }
-                    }
-
-                    cmd.Parameters.Clear();
-                    cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc)  VALUES (:pop_id, :locus_id, :min_freq, :is_calc); ";
-                    cmd.Parameters.Add(":pop_id", DbType.Int32).Value = PEnviron.CurrentId;
-                    cmd.Parameters.Add(":locus_id", DbType.Int32).Value = locus.Id;
-                    cmd.Parameters.Add(":min_freq", DbType.Double).Value = locus.PopLocus.MinFreq;
-                    cmd.Parameters.Add(":is_calc", DbType.Boolean).Value = locus.PopLocus.IsCalc;
-
-                    cmd.ExecuteNonQuery();
-                }
+                AddWT(locus, ft, PEnviron.CurrentId);
 
                 ft.Commit();
             }
             return locus.Id;
+        }
+
+        /// <summary>
+        /// Локус добавляется во внешней транзакции
+        /// </summary>
+        /// <param name="locus">Локус, добавляемый к базе</param>
+        /// <param name="ft">Внешняя транзакция</param>
+        public void AddWT(Locus locus, SQLiteTransaction ft, int popId)
+        {
+            string sql = @"INSERT INTO LOCUS(name) values (@name); select id, ord from locus where id = last_insert_rowid(); ";
+            using (SQLiteCommand cmd = new SQLiteCommand(sql, Fb.Connect, ft))
+            {
+                cmd.Parameters.Add("@name", DbType.String).Value = locus.Name;
+
+                try
+                {
+                    using (SQLiteDataReader r = cmd.ExecuteReader())
+                    {
+                        while (r.Read())
+                        {
+                            locus.Id = Convert.ToInt32(r[0]);
+                            locus.Ord = Convert.ToInt32(r[1]);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (!ex.Message.Contains("UNIQUE"))
+                    {
+                        LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        throw;
+                    }
+                    else
+                    {
+                        cmd.CommandText = "select id, ord from locus where name = @name; ";
+                        using (SQLiteDataReader r = cmd.ExecuteReader())
+                        {
+                            while (r.Read())
+                            {
+                                locus.Id = Convert.ToInt32(r[2]);
+                                locus.Ord = Convert.ToInt32(r[3]);
+                            }
+                        }
+                    }
+                }
+
+                AddPopLocus(locus, cmd, popId);
+            }
+        }
+
+        public void AddPopLocus(Locus locus, SQLiteCommand cmd, int popId)
+        {
+            cmd.Parameters.Clear();
+            cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc)  VALUES (:pop_id, :locus_id, :min_freq, :is_calc); ";
+            cmd.Parameters.Add(":pop_id", DbType.Int32).Value = popId;
+            cmd.Parameters.Add(":locus_id", DbType.Int32).Value = locus.Id;
+            cmd.Parameters.Add(":min_freq", DbType.Double).Value = locus.PopLocus.MinFreq;
+            cmd.Parameters.Add(":is_calc", DbType.Boolean).Value = locus.PopLocus.IsCalc;
+
+            cmd.ExecuteNonQuery();
         }
 
         /// <summary>
@@ -361,39 +376,54 @@ namespace LiteGL.Data
         {
             using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
-                string sql = "insert into allele (name, locus_id) values (:name, :locus_id); select last_insert_rowid(); ";
-                using (LglCommand cmd = new LglCommand(sql, Fb.Connect, ft))
-                {
-                    try
-                    {
-                        cmd.Parameters.Add(":name", DbType.String).Value = allele.Name;
-                        cmd.Parameters.Add(":locus_id", DbType.Int32).Value = allele.LocusId;
-                        allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                    }
-                    catch (Exception ex)
-                    {
-                        if (!ex.Message.Contains("UNIQUE"))
-                        {
-                            LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
-                            throw;
-                        }
-                        else
-                        {
-                            cmd.CommandText = "select id from allele where name = :name and locus_id = :locus_id; ";
-                            allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
-                        }
-                    }
-
-                    cmd.Parameters.Clear();
-                    cmd.CommandText = "INSERT INTO pop_allele (pop_id, allele_id, freq, unknown) values (:pop_id, :allele_id, :freq, :unknown)";
-                    cmd.Parameters.Add(":pop_id", DbType.Int32).Value = PEnviron.CurrentId;
-                    cmd.Parameters.Add(":allele_id", DbType.Int32).Value = allele.Id;
-                    cmd.Parameters.Add(":freq", DbType.Double).Value = allele.PopAllele.Freq;
-                    cmd.Parameters.Add(":unknown", DbType.Int32).Value = allele.PopAllele.Unknown;
-                    cmd.ExecuteNonQuery();
-                }
+                AddAlleleWT(allele, ft, PEnviron.CurrentId);
                 ft.Commit();
             }
+        }
+
+        /// <summary>
+        /// В базу данных добавляется аллель, во внешней транзакции
+        /// </summary>
+        /// <param name="allele">Аллель, добавяемая в базу данных</param>
+        /// <param name="ft">Внешняя транзакция</param>
+        public void AddAlleleWT(Allele allele, SQLiteTransaction ft, int popId)
+        {
+            string sql = "insert into allele (name, locus_id) values (:name, :locus_id); select last_insert_rowid(); ";
+            using (SQLiteCommand cmd = new SQLiteCommand(sql, Fb.Connect, ft))
+            {
+                try
+                {
+                    cmd.Parameters.Add(":name", DbType.String).Value = allele.Name;
+                    cmd.Parameters.Add(":locus_id", DbType.Int32).Value = allele.LocusId;
+                    allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+                catch (Exception ex)
+                {
+                    if (!ex.Message.Contains("UNIQUE"))
+                    {
+                        LIteGL.Core.Common.UserMessage.SendAsync(ex.Message, MessageBoxImage.Error, ex.StackTrace, true);
+                        throw;
+                    }
+                    else
+                    {
+                        cmd.CommandText = "select id from allele where name = :name and locus_id = :locus_id; ";
+                        allele.Id = Convert.ToInt32(cmd.ExecuteScalar());
+                    }
+                }
+
+                AddPopAllele(allele, cmd, popId);
+            }
+        }
+
+        public void AddPopAllele(Allele allele, SQLiteCommand cmd, int popId)
+        {
+            cmd.Parameters.Clear();
+            cmd.CommandText = "INSERT INTO pop_allele (pop_id, allele_id, freq, unknown) values (:pop_id, :allele_id, :freq, :unknown)";
+            cmd.Parameters.Add(":pop_id", DbType.Int32).Value = popId;
+            cmd.Parameters.Add(":allele_id", DbType.Int32).Value = allele.Id;
+            cmd.Parameters.Add(":freq", DbType.Double).Value = allele.PopAllele.Freq;
+            cmd.Parameters.Add(":unknown", DbType.Int32).Value = allele.PopAllele.Unknown;
+            cmd.ExecuteNonQuery();
         }
 
 

@@ -17,6 +17,7 @@ using System.Windows.Input;
 using System.ComponentModel;
 using LiteGL.Core.Extensions;
 using LiteGL.Core.Environment;
+using vm = LiteGL.ViewModels;
 
 namespace HelLocus
 {
@@ -111,14 +112,7 @@ namespace HelLocus
                             Population newPop = new Population { Name = genForm.Name };
                             int basePop = genForm.Other.CurrentItem is Population cur && cur != null ? cur.Id : 0;
                             Population.InsertDb(newPop, basePop);
-
-                            Locuses.Clear();
-                            foreach (var item in Fb.Locus.Load())
-                                Locuses.Add(item);
-
-                            Allelies.Clear();
-                            foreach (var item in Locuses.SelectMany(n => n.Allelies))
-                                Allelies.Add(item);
+                            RefreshLocusAllele();
 
                             // Update view
                             Populations.Add(newPop);
@@ -150,6 +144,17 @@ namespace HelLocus
             }, this
         ));
 
+        private void RefreshLocusAllele()
+        {
+            Locuses.Clear();
+            foreach (var item in Fb.Locus.Load())
+                Locuses.Add(item);
+
+            Allelies.Clear();
+            foreach (var item in Locuses.SelectMany(n => n.Allelies))
+                Allelies.Add(item);
+        }
+
         private ActionCommand<Population> _EditPopulationCommand;
         /// <summary>
         /// Редактирование выбранной популяции
@@ -170,7 +175,7 @@ namespace HelLocus
             obj =>
             {
                 List<Population> populations = obj.Cast<Population>().ToList();
-                if (populations.FirstOrDefault(n=>n.Id == Common.Settings.PopulationId) != null)
+                if (populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId) != null)
                 {
                     LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.error_do_not_delete_default_population, MessageBoxImage.Warning);
                     return;
@@ -182,7 +187,7 @@ namespace HelLocus
                 Mouse.OverrideCursor = Cursors.Wait;
                 try
                 {
-                    
+
 #if TRIAL
                     LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
@@ -203,6 +208,64 @@ namespace HelLocus
                     Mouse.OverrideCursor = Cursors.Arrow;
                 }
             }, obj => ViewPopulation.Count > 0));
+
+        private AllwaysExecCommand<object> _ImportPopulationCommand;
+        /// <summary>
+        /// Импорт популяции из файла
+        /// </summary>
+        public AllwaysExecCommand<object> ImportPopulationCommand => _ImportPopulationCommand ?? (_ImportPopulationCommand = new AllwaysExecCommand<object>(
+            obj => 
+            {
+#if TRIAL
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_import_export, MessageBoxImage.Warning);
+#else
+                Dialog = new vm.OpenFileDialogVM
+                {
+                    Title = PluggersRes.pop_import,
+                    Filter = "Project files (*.ppl)|*.ppl|All files (*.*)|*.*",
+                    Multiselect = false,
+                    DialogType = DialogType.Modal,
+                };
+                if (Dialog is vm.OpenFileDialogVM ofd && ofd.Result == true)
+                {
+                    Population p = Population.LoadFromFile(ofd.FileName);
+
+                    RefreshLocusAllele();
+
+                    // Update view
+                    Populations.Add(p);
+                    ViewPopulation.MoveCurrentTo(p);
+                    InteractionMsg = new InteractionMsg { Name = "AddPopulationCommand" };
+                }
+#endif            
+            }));
+
+        private ActionCommand<Population> _ExportPopulationCommand;
+        /// <summary>
+        /// Редактирование выбранной популяции
+        /// </summary>
+        public ActionCommand<Population> ExportPopulationCommand => _ExportPopulationCommand ?? (_ExportPopulationCommand = new ActionCommand<Population>(this,
+            population =>
+            {
+#if TRIAL
+                    LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_import_export, MessageBoxImage.Warning);
+#else
+                Dialog = new vm.SaveFileDialogVM
+                {
+                    Title = PluggersRes.pop_export,
+                    Filter = "Project files (*.ppl)|*.ppl|All files (*.*)|*.*",
+                    Multiselect = false,
+                    DialogType = DialogType.Modal,
+                };
+                if (Dialog is vm.SaveFileDialogVM ofd && ofd.Result == true)
+                {
+                    population.Locuses = Locuses.Where(n=>n.PopId == PEnviron.CurrentId).ToList();
+                    population.SaveToFile(ofd.FileName);
+                    LIteGL.Core.Common.UserMessage.SendAsync(string.Format(PluggersRes.message_export_population, ofd.FileName), MessageBoxImage.Warning);
+                }
+#endif
+            }, obj => ViewPopulation.CurrentItem != null
+        ));
 
         /// <summary>
         /// The locus moves up the list by one position. If CommandParametr > 0 - move down, else - move up

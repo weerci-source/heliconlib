@@ -1399,5 +1399,30 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string error_do_not_delete_default_population { get; set; } = "Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.";
 
+        /// <summary>
+        /// Import and export are available in the full version of the program, Импорт и экспорт доступны в полной версии программы
+        /// </summary>
+        public static string message_trial_data_import_export { get; set; } = "Импорт и экспорт доступны в полной версии программы";
+
+        /// <summary>
+        /// Import of population, Импорт популяции
+        /// </summary>
+        public static string pop_import { get; set; } = "Импорт популяции";
+
+        /// <summary>
+        /// Export of population, Экспорт популяции
+        /// </summary>
+        public static string pop_export { get; set; } = "Экспорт популяции";
+
+        /// <summary>
+        /// _(copy), _(копия)
+        /// </summary>
+        public static string message_copy { get; set; } = "_(копия)";
+
+        /// <summary>
+        /// The unloading of the cards is completed. The cards are saved by the path \"{0}\", Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"
+        /// </summary>
+        public static string message_export_population { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"";
+
     }
 }

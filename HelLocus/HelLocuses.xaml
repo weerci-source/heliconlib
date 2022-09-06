@@ -73,9 +73,25 @@
                 Command="{Binding DeletePopulationCommand}"
                 CommandParameter="{Binding ElementName=lvPops, Path=SelectedItems}"
                 ToolTip="{Binding Path=(cs:PluggersRes.pop_del)}" 
-                HorizontalAlignment="Left"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/LiteGL;Component/img/Delete.ico"/>
+            </Button>
+            <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}"/>
+            <Button 
+                x:Name="btnPopImport"
+                Command="{Binding ImportPopulationCommand}"
+                ToolTip="{Binding Path=(cs:PluggersRes.pop_import)}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/import_pop.png"/>
+            </Button>
+            <Button 
+                x:Name="btnPopExport"
+                Command="{Binding ExportPopulationCommand}"
+                HorizontalAlignment="Left"
+                CommandParameter="{Binding ElementName=lvPops, Path=SelectedItem}"
+                ToolTip="{Binding Path=(cs:PluggersRes.pop_export)}" 
+                Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Image Source="/LiteGL;Component/img/export_pop.png"/>
             </Button>
         </DockPanel>
         <ListView

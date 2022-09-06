@@ -351,6 +351,7 @@
     <Compile Include="Model\LinkList.cs" />
     <Compile Include="Model\Locus.cs" />
     <Compile Include="Model\Population.cs" />
+    <Compile Include="Model\PopulationStore.cs" />
     <Compile Include="Model\Profile.cs" />
     <Compile Include="Model\ProfileStore.cs" />
     <Compile Include="Model\Project.cs" />
@@ -675,6 +676,8 @@
     <Resource Include="img\Clear_32.png" />
     <Resource Include="img\rectangle.png" />
     <Resource Include="img\cascade.png" />
+    <Resource Include="img\export_pop.png" />
+    <Resource Include="img\import_pop.png" />
     <Content Include="SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
