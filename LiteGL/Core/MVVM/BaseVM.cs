@@ -117,28 +117,40 @@ namespace LIteGL.Core.MVVM
         public List<IRaise> Commands = new List<IRaise>();
         public async void RefreshCommand()
         {
-            await Task.Run(() =>
+            foreach (IRaise item in Commands)
             {
-                foreach (IRaise item in Commands)
+                try
                 {
-                    try
-                    {
-                        Application.Current.Dispatcher.InvokeAsync(() =>
-                        {
-                            item.RaiseCanExecuteChanged();
-                        });
-                    }
-                    catch (Exception e)
-                    {
-                        Application.Current.Dispatcher.InvokeAsync(() =>
-                        {
-                            Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
-                        });
-
-                        continue;
-                    }
+                    item.RaiseCanExecuteChanged();
                 }
-            });
+                catch (Exception e)
+                {
+                    Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
+                    continue;
+                }
+            }
+            //await Task.Run(() =>
+            //{
+            //    foreach (IRaise item in Commands)
+            //    {
+            //        try
+            //        {
+            //            Application.Current.Dispatcher.InvokeAsync(() =>
+            //            {
+            //                item.RaiseCanExecuteChanged();
+            //            });
+            //        }
+            //        catch (Exception e)
+            //        {
+            //            Application.Current.Dispatcher.InvokeAsync(() =>
+            //            {
+            //                Common.UserMessage.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
+            //            });
+
+            //            continue;
+            //        }
+            //    }
+            //});
         }
 
         #endregion

@@ -41,7 +41,6 @@ namespace HelLocus
             ViewPopulation.MoveCurrentTo(Populations.FirstOrDefault(n => n.Id == Common.Settings.PopulationId));
         }
 
-
         private bool IsPopulationLocus(object obj)
         {
             if (ViewPopulation.Count == 0 || ViewPopulation.CurrentItem == null)
