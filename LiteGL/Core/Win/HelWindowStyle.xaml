@@ -329,14 +329,16 @@
                                                             Command="{Binding OpenAboutBoxCommand}"/>
                                                     </MenuItem>
                                                 </Menu>
-                                                <Border Margin="14 2 0 0" VerticalAlignment="Center" BorderBrush="LightGray" BorderThickness="0.5" CornerRadius="2">
+                                                <Border Margin="14 2 0 0" VerticalAlignment="Center" BorderBrush="LightGray" BorderThickness="0" CornerRadius="2">
                                                     <TextBlock 
                                                         x:Name="PART_Caption" 
                                                         WindowChrome.IsHitTestVisibleInChrome="True"
                                                         Padding="4 2 4 3"
                                                         FontFamily="Segoe UI" 
                                                         FontSize="14" 
-                                                        Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                                        MouseDown="Title_MouseDown"
+                                                        Tag="{Binding Path=Caption, RelativeSource={RelativeSource TemplatedParent}}"
+                                                        Text="{Binding Path=Title, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ext:Converters.ConvertTitleApp}}"/>
                                                 </Border>
                                             </StackPanel>
 

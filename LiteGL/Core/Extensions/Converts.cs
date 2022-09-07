@@ -1,4 +1,5 @@
-﻿using LiteGL.Research;
+﻿using LiteGL.CommonSet;
+using LiteGL.Research;
 using System;
 using System.Globalization;
 using System.Text;
@@ -16,7 +17,23 @@ namespace LiteGL.Core.Extensions
         public static ConvertDoubleToString ConvertDoubleToString { get; } = new ConvertDoubleToString();
 
         public static ConvertNotMutableString ConvertNotMutableString { get; } = new ConvertNotMutableString();
+
+        public static ConvertTitleApp ConvertTitleApp { get; } = new ConvertTitleApp();
     }
+
+    public class ConvertTitleApp : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            return (string)value == PluggersRes.main_menu_new_project ? "" : value;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
     public class ConvertDoubleToString : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

@@ -16,6 +16,7 @@ using LiteGL;
 using LiteGL.Model;
 using LiteGL.Core.Extensions;
 using System.Xml.Linq;
+using LIteGL.Core.MVVM;
 
 namespace HelWidowStyle.CustomizedWindow
 {
@@ -134,6 +135,17 @@ namespace HelWidowStyle.CustomizedWindow
                 Mouse.OverrideCursor = Cursors.Arrow;
         }
 
-       
+        private void Title_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (sender is TextBlock tb)
+            {
+                string path = (string)tb.Tag;
+                
+                // ѕытаес€ добавить в Clipboard
+                var myEncoding = Encoding.Default;
+                var abyDataStr = myEncoding.GetBytes(path);
+                Clipboard.SetDataObject(myEncoding.GetString(abyDataStr));
+            }
+        }
     }
 }
