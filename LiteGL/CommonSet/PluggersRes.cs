@@ -1424,5 +1424,10 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string message_export_population { get; set; } = "Экспорт популяции завершен. Файл сохранен по пути: ''{0}''";
 
+        /// <summary>
+        /// Create control/excpert, Создать контроль/эксперт
+        /// </summary>
+        public static string project_to_control { get; set; } = "Создать контроль/эксперт";
+
     }
 }

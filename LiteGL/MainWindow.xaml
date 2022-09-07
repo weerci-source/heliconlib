@@ -330,6 +330,16 @@
                                 <Image Source="img/Delete_16.png"/>
                             </MenuItem.Icon>
                         </MenuItem>
+                        <Separator/>
+                        <MenuItem 
+                            Header="{Binding Path=(cmn:PluggersRes.project_to_control)}" 
+                            Command="{Binding ShowExpertWindowCommand}"
+                            CommandParameter="{Binding Path=PlacementTarget.SelectedItems, RelativeSource={RelativeSource AncestorType={x:Type ContextMenu}}}"
+                            IsEnabled="{Binding IsSelectedProfile}">
+                            <MenuItem.Icon>
+                                <Image Source="img/ExpertPng.png"/>
+                            </MenuItem.Icon>
+                        </MenuItem>
                     </ContextMenu>
                 </ListView.ContextMenu>
             </ListView>

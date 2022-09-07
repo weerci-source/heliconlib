@@ -23,13 +23,18 @@ namespace LiteGL.ViewModels
     public class ProfileVM : BaseVM
     {
 
-        public ProfileVM(bool isModal = true) : base(isModal)
+
+        public ProfileVM(System.Collections.IList list = null) : base(true)
         {
+
             ViewProfiles = new ListCollectionView(Profiles);
             ViewProfiles.CurrentChanged += (object sender, EventArgs e) => { IsSelectedProfile = ViewProfiles.CurrentItem != null; };
             ViewProfiles.CustomSort = new SystemAlphaNumberComparer();
             ViewProfiles.SortDescriptions.Add(new SortDescription("TypeId", ListSortDirection.Ascending));
             ViewProfiles.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
+
+            if (list.Count > 0)
+                ProfileHandler.Item.AddProfileFromFile(list.Cast<Profile>());
         }
 
         #region Properties
@@ -196,7 +201,7 @@ namespace LiteGL.ViewModels
         /// Добавление нового профиля
         /// </summary>
         private AllwaysExecCommand<object> _AddProfileCommand;
-        public AllwaysExecCommand<object> AddProfileCommand => 
+        public AllwaysExecCommand<object> AddProfileCommand =>
             _AddProfileCommand ?? (_AddProfileCommand = new AllwaysExecCommand<object>(
             obj =>
             {
@@ -244,7 +249,7 @@ namespace LiteGL.ViewModels
         /// Редкатирование существующего профиля
         /// </summary>
         private ActionCommand<object> _EditProfileCommand;
-        public ActionCommand<object> EditProfileCommand => 
+        public ActionCommand<object> EditProfileCommand =>
             _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
             obj =>
             {
@@ -299,7 +304,7 @@ namespace LiteGL.ViewModels
                         CloseDialog();
                     }
                 });
-            }, 
+            },
             obj => ViewProfiles.CurrentItem != null));
 
         /// <summary>
@@ -318,7 +323,7 @@ namespace LiteGL.ViewModels
                     ProfileHandler.Item.Delete(profiles);
             }));
 
-        
+
         #endregion
 
         #region Observer

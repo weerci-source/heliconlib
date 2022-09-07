@@ -234,12 +234,12 @@ namespace LiteGL.ViewModels
             {
                 IHelMenu v = Pluggers.HelMenus.FirstOrDefault(n => n.GetType().Name == "RelativeMenu");
                 if (v == null)
-                { 
+                {
                     core.Common.UserMessage.Send(PluggersRes.error_plugg_relative_not_found, MessageBoxImage.Information);
                     return;
                 }
 
-                v.Command.Execute(null);              
+                v.Command.Execute(null);
 
             }, obj => ProjectNotEmpty));
 
@@ -312,11 +312,14 @@ namespace LiteGL.ViewModels
         /// <summary>
         /// Открывается форма редактирования экспертов
         /// </summary>
-        private AllwaysExecCommand<object> _ShowExpertWindowCommand;
-        public AllwaysExecCommand<object> ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<object>(
-            obj =>
+        private AllwaysExecCommand<System.Collections.IList> _ShowExpertWindowCommand;
+        public AllwaysExecCommand<System.Collections.IList> ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<System.Collections.IList>(
+            list =>
             {
-                CreateDialog(new ProfileVM());
+                if (list.Count > 0)
+                    CreateDialog(new ProfileVM(list));
+                else
+                    CreateDialog(new ProfileVM());
             }));
 
         /// <summary>
@@ -445,7 +448,7 @@ namespace LiteGL.ViewModels
         public ActionCommand<object> ArrangeHCommand => _ArrangeHCommand ?? (_ArrangeHCommand = new ActionCommand<object>(this,
            obj =>
            {
-               _MdiContainer.MdiLayout = MdiLayout.TileHorizontal;   
+               _MdiContainer.MdiLayout = MdiLayout.TileHorizontal;
            },
            obj => _MdiContainer.Children.Count > 0));
 
@@ -562,7 +565,7 @@ namespace LiteGL.ViewModels
                 int curPos = ProjectProfileView.CurrentPosition;
 
                 if (Routine.Confirm(
-                    profile.Count > 1 ? 
+                    profile.Count > 1 ?
                         String.Format(Common.Res.MessageDeleteProfiles, profile.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))
                         : String.Format(Common.Res.MessageDeleteProfile, profile[0].Name),
                         Common.Settings.EnableConfirmProfileDelete) == ConfirmResult.No)
