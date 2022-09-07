@@ -1,12 +1,16 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Data;
 using LiteGL.Model;
+using LiteGL.Search;
 using LIteGL.Core.MVVM;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Windows.Forms;
 using System.Windows.Input;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace LiteGL.ViewModels
 {
@@ -17,14 +21,24 @@ namespace LiteGL.ViewModels
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
             try
             {
-                _Profiles = new ObservableCollection<CheckedProfile>(Fb.Profile.LoadFromFile(fileName).ProfileOrder().Select(n => new CheckedProfile
-                {
-                    Id = n.Id,
-                    IsChecked = false,
-                    Locuses = n.Locuses,
-                    Name = n.Name,
-                    TypeId = n.TypeId
-                }));
+                if (Path.GetExtension(fileName) == ".mgc")
+                    _Profiles = new ObservableCollection<CheckedProfile>(ProfileStore.Load(fileName).Profiles.ProfileOrder().Select(n => new CheckedProfile
+                    {
+                        Id = n.Id,
+                        IsChecked = false,
+                        Locuses = n.Locuses,
+                        Name = n.Name,
+                        TypeId = n.TypeId
+                    }));
+                else
+                    _Profiles = new ObservableCollection<CheckedProfile>(Fb.Profile.LoadFromFile(fileName).ProfileOrder().Select(n => new CheckedProfile
+                    {
+                        Id = n.Id,
+                        IsChecked = false,
+                        Locuses = n.Locuses,
+                        Name = n.Name,
+                        TypeId = n.TypeId
+                    }));
             }
             finally
             {
@@ -63,7 +77,7 @@ namespace LiteGL.ViewModels
             get => _Profiles;
             set { _Profiles = value; OnPropertyChanged("Profiles"); }
         }
-        
+
         #endregion
 
         #region Command

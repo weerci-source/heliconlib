@@ -33,7 +33,7 @@ namespace LiteGL.ViewModels
             ViewProfiles.SortDescriptions.Add(new SortDescription("TypeId", ListSortDirection.Ascending));
             ViewProfiles.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));
 
-            if (list.Count > 0)
+            if (list != null && list.Count > 0)
                 ProfileHandler.Item.AddProfileFromFile(list.Cast<Profile>());
         }
 

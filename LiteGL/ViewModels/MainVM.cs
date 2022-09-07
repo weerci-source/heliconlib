@@ -316,7 +316,7 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<System.Collections.IList> ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<System.Collections.IList>(
             list =>
             {
-                if (list.Count > 0)
+                if (list != null && list.Count > 0)
                     CreateDialog(new ProfileVM(list));
                 else
                     CreateDialog(new ProfileVM());
