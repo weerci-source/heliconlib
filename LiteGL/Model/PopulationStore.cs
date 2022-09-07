@@ -49,9 +49,7 @@ namespace LiteGL.Model
             {
                 using (FileStream fs = new FileStream(filePath, FileMode.OpenOrCreate))
                 {
-                    PopulationStore result = (PopulationStore)formatter.Deserialize(fs);
-
-                    return result;
+                    return (PopulationStore)formatter.Deserialize(fs);
                 }
             }
             catch (Exception e)

@@ -207,7 +207,6 @@ namespace LiteGL.Data
             return result;
         }
 
-
         /// <summary>
         /// Локус добавляется в базу данных
         /// </summary>
@@ -425,7 +424,6 @@ namespace LiteGL.Data
             cmd.Parameters.Add(":unknown", DbType.Int32).Value = allele.PopAllele.Unknown;
             cmd.ExecuteNonQuery();
         }
-
 
         /// <summary>
         /// Редактирование аллели

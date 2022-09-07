@@ -695,9 +695,9 @@ namespace LiteGL.CommonSet
         public static string profile_name { get; set; } = "Профиль";
 
         /// <summary>
-        /// The project is saved by the path: \"{0}\", Проект сохранен по пути: \"{0}\"
+        /// The project is saved by the path: ''{0}'', Проект сохранен по пути: ''{0}''
         /// </summary>
-        public static string project_is_saved { get; set; } = "Проект сохранен по пути: \"{0}\"";
+        public static string project_is_saved { get; set; } = "Проект сохранен по пути: ''{0}''";
 
         /// <summary>
         /// Project, Проект
@@ -1315,9 +1315,9 @@ namespace LiteGL.CommonSet
         public static string selected_allele_manual_inptut { get; set; } = "Ручной ввод:";
 
         /// <summary>
-        /// Profiles exported to file: \"{0}\", Профили экспортированы в файл: \"{0}\"
+        /// Profiles exported to file: ''{0}'', Профили экспортированы в файл: ''{0}''
         /// </summary>
-        public static string message_profilies_loaded { get; set; } = "Профили экспортированы в файл: \"{0}\"";
+        public static string message_profilies_loaded { get; set; } = "Профили экспортированы в файл: ''{0}''";
 
         /// <summary>
         /// (from file), (из файла)
@@ -1335,14 +1335,14 @@ namespace LiteGL.CommonSet
         public static string mdi_created { get; set; } = "(создан)";
 
         /// <summary>
-        /// The unloading of the cards is completed. The cards are saved by the path \"{0}\", Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"
+        /// The unloading of the cards is completed. The cards are saved by the path ''{0}'', Выгрузка карточек завершена. Карточки сохранены в директории: ''{0}''
         /// </summary>
-        public static string message_export_card_down { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"";
+        public static string message_export_card_down { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: ''{0}''";
 
         /// <summary>
-        /// Profile upload is complete. Profiles are saved in the directory: \"{0}\", Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"
+        /// Profile upload is complete. Profiles are saved in the directory: ''{0}'', Выгрузка профилей завершена. Профили сохранены в директории: ''{0}''
         /// </summary>
-        public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: \"{0}\"";
+        public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: ''{0}''";
 
         /// <summary>
         /// Create population, Создать популяцию
@@ -1420,9 +1420,9 @@ namespace LiteGL.CommonSet
         public static string message_copy { get; set; } = "_(копия)";
 
         /// <summary>
-        /// The unloading of the cards is completed. The cards are saved by the path \"{0}\", Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"
+        /// The export of the population is completed. File saved by path: ''{0}'', Экспорт популяции завершен. Файл сохранен по пути: ''{0}''
         /// </summary>
-        public static string message_export_population { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: \"{0}\"";
+        public static string message_export_population { get; set; } = "Экспорт популяции завершен. Файл сохранен по пути: ''{0}''";
 
     }
 }

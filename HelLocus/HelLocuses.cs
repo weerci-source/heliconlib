@@ -82,15 +82,6 @@ namespace HelLocus
             }
         }
 
-        private void lvPops_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            if (DataContext is HelLocusVM hlvm)
-            {
-                hlvm.EditPopulationCommand.Execute(lvPops.SelectedItem);
-                lvPops.ScrollIntoView(lvPops.SelectedItem);
-            }
-        }
-
         public void Button_Click(object sender, RoutedEventArgs e)
         {
             string name = (sender as FrameworkElement).Name;
@@ -125,6 +116,68 @@ namespace HelLocus
                 hlvm.RefreshCommand();
         }
 
+        private void lvPops_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            SetEditablePopName();
+        }
+        private void EditPopButtonClick(object sender, RoutedEventArgs e)
+        {
+            SetEditablePopName();
+        }
+
+        private void SetEditablePopName()
+        {
+            if (lvPops.SelectedItem is Population p)
+            {
+                p.SetValue(WpfExtensions.IsEditItemProperty, true);
+            }
+        }
+
+        private void PopVisibleChange(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (sender is TextBox tbx && (bool)e.NewValue)
+            {
+                tbx.Focus();
+                tbx.SelectAll();
+            }
+        }
+
+        private void PopFocusLost(object sender, RoutedEventArgs e)
+        {
+            if (sender is TextBox tbx && tbx.Tag is Population pop)
+            {
+                pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                tbx.Text = pop.Name;
+            }
+        }
+
+        private void PopKeyUp(object sender, KeyEventArgs e)
+        {
+            if (sender is TextBox tbx && tbx.Tag is Population pop)
+            {
+                switch (e.Key)
+                {
+                    case System.Windows.Input.Key.Escape:
+                        pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                        tbx.Text = pop.Name;
+                        break;
+                    case System.Windows.Input.Key.Enter:
+                        if (DataContext is HelLocusVM hlm)
+                        {
+                            hlm.EditPopulationCommand.Execute(tbx.Text);
+                        }
+                        pop.Name = tbx.Text;
+                        pop.SetValue(WpfExtensions.IsEditItemProperty, false);
+                        break;
+                    default:
+                        break;
+                }
+
+            }
+        }
+
+
+
         private void lvLocuses_KeyUp(object sender, System.Windows.Input.KeyEventArgs e)
         {
             if (sender is Control ctrl && DataContext is HelLocusVM lvm && e.Key == Key.Delete)
@@ -148,7 +201,7 @@ namespace HelLocus
                 }
 
             }
-            
+
         }
     }
 }

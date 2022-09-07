@@ -41,6 +41,24 @@ namespace LIteGL.Core.Ordinary
         #endregion
 
         #region Common function
+        
+        /// <summary>
+        /// Преобразует строку name так, чтобы она не повторялась в списке list
+        /// </summary>
+        /// <param name="list"></param>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public static string GetUniqueName(IEnumerable<string> list, string name)
+        {
+            if(!list.Contains(name))
+                return name;
+
+            int i = 1;
+            while (list.Contains(name+ $"_({i})"))
+                i++;
+            return name + $"_({i})";
+        }
+
         /// <summary>
         /// Returns the string representation of a double, as a double with a decimal separator taken from the system
         /// </summary>

@@ -21,6 +21,29 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <DataTemplate x:Key="PopulationCellTemplate">
+                <Grid Margin="0 -1 0 1">
+                    <TextBox 
+                Name="tbxName"
+                Text="{Binding Name, Mode=OneWay}" 
+                Tag="{Binding}"
+                BorderThickness="0" 
+                IsVisibleChanged="PopVisibleChange"
+                LostFocus="PopFocusLost"
+                KeyUp="PopKeyUp"
+                Visibility="Collapsed"/>
+                    <TextBlock 
+                x:Name="tblName"
+                Text="{Binding Name}" 
+                Visibility="Visible"/>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Path=(ext:WpfExtensions.IsEditItem)}" Value="True">
+                        <Setter TargetName="tbxName" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="tblName" Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
             <Style TargetType="Image">
                 <Setter Property="Height" Value="16"/>
                 <Setter Property="Width" Value="16"/>
@@ -61,8 +84,7 @@
                 <Image Source="/LiteGL;Component/img/Add.ico" />
             </Button>
             <Button 
-                Command="{Binding EditPopulationCommand}" 
-                CommandParameter="{Binding ElementName=lvPops, Path=SelectedItem}" 
+                Click="EditPopButtonClick"
                 ToolTip="{Binding Path=(cs:PluggersRes.pop_edit)}"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="/LiteGL;Component/img/Edit.ico"/>

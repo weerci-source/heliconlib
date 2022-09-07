@@ -155,17 +155,21 @@ namespace HelLocus
                 Allelies.Add(item);
         }
 
-        private ActionCommand<Population> _EditPopulationCommand;
+        private ActionCommand<string> _EditPopulationCommand;
         /// <summary>
         /// Редактирование выбранной популяции
         /// </summary>
-        public ActionCommand<Population> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<Population>(this,
-            population =>
+        public ActionCommand<string> EditPopulationCommand => _EditPopulationCommand ?? (_EditPopulationCommand = new ActionCommand<string>(this,
+            name =>
             {
 #if TRIAL
                     LIteGL.Core.Common.UserMessage.SendAsync(PluggersRes.message_trial_data_modification, MessageBoxImage.Warning);
 #else
-                population.SetValue(WpfExtensions.IsEditItemProperty, true);
+                if (ViewPopulation.CurrentItem is Population p)
+                {
+                    Population.UpdateDb(new Population { Id = p.Id, Name = name });
+                }
+                
 #endif
             }, obj => ViewPopulation.CurrentItem != null
         ));
@@ -253,6 +257,7 @@ namespace HelLocus
                 Dialog = new vm.SaveFileDialogVM
                 {
                     Title = PluggersRes.pop_export,
+                    FileName = population.Name,
                     Filter = "Project files (*.ppl)|*.ppl|All files (*.*)|*.*",
                     Multiselect = false,
                     DialogType = DialogType.Modal,
