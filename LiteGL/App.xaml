@@ -16,6 +16,7 @@
         <ResourceDictionary >
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Core/Win/HelWindowStyle.xaml"/>
+                <ResourceDictionary Source="/Core/Win/ListView.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
             <view:SaveCardView x:Key="{x:Type vm:SaveCardVM}" x:Shared="False" />

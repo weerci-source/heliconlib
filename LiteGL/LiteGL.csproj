@@ -459,6 +459,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Core\Win\ListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Frames\FrameAllele.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
