@@ -13,25 +13,30 @@
     mc:Ignorable="d" 
     d:DesignHeight="300" d:DesignWidth="300">
     <Control.Resources>
-        <cmn:ZeroConverter x:Key="VisibleButton" IdValue="0" />
-        <CollectionViewSource x:Key="SortedLocus" Source="{Binding Profile.Locuses}" IsLiveSortingRequested="True">
-            <CollectionViewSource.SortDescriptions>
-                <scm1:SortDescription PropertyName="AllowCalc" Direction="Descending"/>
-                <scm1:SortDescription PropertyName="Ord"/>
-                <scm1:SortDescription PropertyName="Name"/>
-            </CollectionViewSource.SortDescriptions>
-        </CollectionViewSource>
-        <Style x:Key="HideButton" TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
-            <Setter Property="Visibility" Value="Collapsed"/>
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsExpertControl}" Value="False">
-                    <Setter Property="Visibility" Value="Visible"/>
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="HandleDoubleClick" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource LocusColor}" >
-            <EventSetter Event="MouseDoubleClick" Handler="HandleDoubleClick" />
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Core/Win/ListView.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <cmn:ZeroConverter x:Key="VisibleButton" IdValue="0" />
+            <CollectionViewSource x:Key="SortedLocus" Source="{Binding Profile.Locuses}" IsLiveSortingRequested="True">
+                <CollectionViewSource.SortDescriptions>
+                    <scm1:SortDescription PropertyName="AllowCalc" Direction="Descending"/>
+                    <scm1:SortDescription PropertyName="Ord"/>
+                    <scm1:SortDescription PropertyName="Name"/>
+                </CollectionViewSource.SortDescriptions>
+            </CollectionViewSource>
+            <Style x:Key="HideButton" TargetType="Button" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsExpertControl}" Value="False">
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="HandleDoubleClick" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource LocusColor}" >
+                <EventSetter Event="MouseDoubleClick" Handler="HandleDoubleClick" />
+            </Style>
+        </ResourceDictionary>
     </Control.Resources>
     <Grid Margin="0">
         <Grid.RowDefinitions>
@@ -79,24 +84,19 @@
                   ItemsSource="{Binding Source={StaticResource SortedLocus}}" 
                   IsSynchronizedWithCurrentItem="True"
                   ItemContainerStyle="{StaticResource HandleDoubleClick}" >
-            <ListView.Resources>
-                <Style x:Key="HeaderStyle" TargetType="GridViewColumnHeader">
-                    <Setter Property="HorizontalContentAlignment" Value="Left"/>
-                </Style>
-            </ListView.Resources>
             <ListView.View>
                 <GridView>
                     <GridViewColumn 
                         Header="{Binding HeaderListLocuses}" 
-                        Width="100" 
-                        HeaderContainerStyle="{StaticResource HeaderStyle}">
+                        Width="100"                         
+                        HeaderContainerStyle="{StaticResource GridHeaderLeftAllign}">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Name}" Style="{StaticResource WrongLocusStyle}"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="{Binding HeaderListAllelies}" Width="250" HeaderContainerStyle="{StaticResource HeaderStyle}" >
+                    <GridViewColumn Header="{Binding HeaderListAllelies}" Width="250" HeaderContainerStyle="{StaticResource GridHeaderLeftAllign}" >
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <local1:FrameAllele Grid.Column="1" VerticalAlignment="Center"/>
