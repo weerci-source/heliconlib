@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LiteGL.CommonSet;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace LiteGL.Model
 {
-    public class LoadedCard
+    public class LoadedCard : BaseNotify
     {
         public string Name { get; set; }
 
@@ -14,7 +15,8 @@ namespace LiteGL.Model
 
         public Profile Profile { get; set; }
 
-        public CardType CardType {
+        public CardType CardType
+        {
             get
             {
                 string upName = Name.ToUpper();
@@ -28,7 +30,8 @@ namespace LiteGL.Model
             }
         }
 
-        public bool IsChecked { get; set; }
+        private bool _IsChecked;
+        public bool IsChecked { get => _IsChecked; set { _IsChecked = value; OnPropertyChanged("IsChecked"); } }
         public bool IsMatched { get; set; }
         public bool IsSmes { get; set; }
         public bool IsMediumSmes { get; set; }
