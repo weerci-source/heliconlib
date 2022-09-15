@@ -41,6 +41,17 @@ namespace Relative
         }
 
         /// <summary>
+        /// Проверяет, содержит ли локус указанную аллель
+        /// </summary>
+        /// <param name="locus">Локус, у которогоо проверяется наличие аллели</param>
+        /// <param name="a">Аллель, наличие которой надо проверить у локуса</param>
+        /// <returns>True - если аллель присутствует в локусе, false - в обратном случае</returns>
+        public static bool NotHave(List<Allele> locus, Allele a)
+        {
+            return !locus.Contains(a, new AlleleIdNameComparer());
+        }
+
+        /// <summary>
         /// Переданный набор локусов делит на гомозиготные и гетерозиготные, первые сохраняет в Item1, вторые в Item2
         /// </summary>
         /// <param name="list">Список локусов</param>

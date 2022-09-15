@@ -13,6 +13,7 @@ using vm = LiteGL.ViewModels;
 using System.ComponentModel;
 using System.Windows.Data;
 using LiteGL.Core.Environment;
+using System.Windows;
 
 namespace Relative
 {
@@ -218,6 +219,7 @@ namespace Relative
 
             if (ct.Reason.Count() != 0)
             {
+               // LIteGL.Core.Common.UserMessage.SendAsync(ct.Reason.Aggregate((n, next) => $"{n}\r\n{next}"), MessageBoxImage.Error);
                 ComputeTable = ct;
                 OnPropertyChanged("ComputeTable");
                 return;

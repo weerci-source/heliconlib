@@ -1434,5 +1434,35 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string export_card_load { get; set; } = "Загрузить карты";
 
+        /// <summary>
+        /// The allele {1} must be present at the locus {0} of the intended parent, В локусе {0}  предполагаемого родителя должен присутствовать аллель {1}
+        /// </summary>
+        public static string method_cgv_error_1 { get; set; } = "В локусе {0}  предполагаемого родителя должен присутствовать аллель {1}";
+
+        /// <summary>
+        /// The locus "{0}" of the intended parent must contain alleles "{1}" and "{2}", Локус ''{0}'' предполагаемого родителя должен содержать аллели ''{1}'' и ''{2}''
+        /// </summary>
+        public static string method_cgv_error_2 { get; set; } = "Локус ''{0}'' предполагаемого родителя должен содержать аллели ''{1}'' и ''{2}''";
+
+        /// <summary>
+        /// Alleles "{1}" or "{2}" must be present at the "{0}" locus of the intended parent, В локусе ''{0}'' предполагаемого родителя должны присутствовать аллели ''{1}'' или ''{2}''
+        /// </summary>
+        public static string method_cgv_error_3 { get; set; } = "В локусе ''{0}'' предполагаемого родителя должны присутствовать аллели ''{1}'' или ''{2}''";
+
+        /// <summary>
+        /// The locus "{0}" cannot be calculated for the presented genotypes, Локус ''{0}'', не может быть расчитан для представленных генотипов
+        /// </summary>
+        public static string method_cgv_error_4 { get; set; } = "Локус ''{0}'', не может быть расчитан для представленных генотипов";
+
+        /// <summary>
+        /// The locus "{0}" of the intended parent must consist of alleles "{1}", Локус ''{0}'' предполагаемого родителя должен состоять из аллелей ''{1}''
+        /// </summary>
+        public static string method_cgv_error_5 { get; set; } = "Локус ''{0}'' предполагаемого родителя должен состоять из аллелей ''{1}''";
+
+        /// <summary>
+        /// The locus {0} of the intended parent must contain the allele {1} or its genotype must be equal to {2}, Локус {0} предполагаемого родителя должен содержать аллель {1} или генотип его должен быть равен {2}
+        /// </summary>
+        public static string method_cgv_error_6 { get; set; } = "Локус {0} предполагаемого родителя должен содержать аллель {1} или генотип его должен быть равен {2}";
+
     }
 }

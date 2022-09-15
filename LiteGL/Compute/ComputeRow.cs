@@ -24,7 +24,6 @@ namespace LiteGL.Compute
         /// </summary>
         public int IndexAccount => Index % 2;
 
-
         /// <summary>
         /// Лица участвующие в расчете, из которых составляются аллели локуса
         /// </summary>
