@@ -8,11 +8,13 @@
     xmlns:cmn="clr-namespace:LiteGL.CommonSet"
     xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase" 
     xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
+     xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+    dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
     d:DataContext="{d:DesignInstance Type=viewmodels:ProfileFromFile3VM}"
     mc:Ignorable="d"
     Help="Select_profile_id3m.html"
     Title="{Binding Caption}" 
-    Height="300" Width="384" 
+    Height="340" Width="507" 
     WindowStartupLocation="CenterOwner"
     Style="{DynamicResource HelDialogWindowStyle}">
     <Window.Resources>
@@ -44,6 +46,7 @@
         </Grid.RowDefinitions>
         <Grid Margin="5,0">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120"/>
                 <ColumnDefinition Width="120"/>
                 <ColumnDefinition Width="120"/>
                 <ColumnDefinition Width="120"/>
@@ -241,13 +244,109 @@
                     </ListBox.ItemTemplate>
                 </ListBox>
             </Grid>
-           
+
+            <Border 
+                Grid.Column="3" 
+                Style="{StaticResource BorderForWindow}" Margin="2"/>
+            <Grid Grid.Column="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock 
+                    d:Text="Загрузка карт"
+                    Margin="0 2 0 0"
+                    Text="{Binding Path=(cmn:PluggersRes.export_card_load)}" 
+                    VerticalAlignment="Center" 
+                    HorizontalAlignment="Center"/>
+                <DockPanel Grid.Row="1" 
+                    Grid.Column="2" 
+                    Style="{StaticResource DockPanelHel}"
+                    Margin="2 0">
+                    <DockPanel.Resources>
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Static ToolBar.ButtonStyleKey}}"/>
+                    </DockPanel.Resources>
+                    <Button 
+                        Command="{Binding SelectAllCardCommand}" 
+                        ToolTip="{Binding Path=(cmn:PluggersRes.gene_select_all)}" >
+                        <Image Source="/LiteGL;component/img/Chec16.png"/>
+                    </Button>
+                    <Button 
+                        Command="{Binding DeSelectAllCardCommand}" 
+                        ToolTip="{Binding Path=(cmn:PluggersRes.gene_clear_all)}">
+                        <Image Source="/LiteGL;component/img/UnCheck16.png"/>
+                    </Button>
+                    <Button 
+                        Command="{Binding RevertCardCommand}" 
+                        ToolTip="{Binding Path=(cmn:PluggersRes.gene_invert_selection)}">
+                        <Image Source="/LiteGL;component/img/SyncArrow_32.png" Stretch="Uniform"/>
+                    </Button>
+                    <Button 
+                        Command="{Binding LoadCardCommand}" 
+                        CommandParameter="load" 
+                        ToolTip="{Binding Path=(cmn:PluggersRes.export_card_load)}"
+                        HorizontalAlignment="Left">
+                        <Image Source="/LiteGL;component/img/DownFile_32x.png" Stretch="Uniform"/>
+                    </Button>
+                </DockPanel>
+                <ListBox 
+                    Grid.Row="2" 
+                    Grid.Column="2" 
+                    ItemsSource="{Binding LoadedCards}" 
+                    Margin="4,4,6,4" 
+                    HorizontalContentAlignment="Stretch" BorderThickness="0" >
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox 
+                                Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
+                                <CheckBox.Style>
+                                    <Style TargetType="CheckBox">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMatched}" Value="False">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </CheckBox.Style>
+                                <TextBlock Text="{Binding Name}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsMatched}" Value="False">
+                                                    <Setter Property="Foreground" Value="Gray"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                    <Image 
+                                    Source="../img/exc_red.png" 
+                                    Margin="1,0,0,0" 
+                                    Height="12" 
+                                    VerticalAlignment="Center">
+                                    <Image.Style>
+                                        <Style TargetType="{x:Type Image}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSmes}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>               
+                                        </Style>
+                                    </Image.Style>    
+                                </Image>
+                                </TextBlock>
+                            </CheckBox>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
         </Grid>
-        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" >
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="4" Orientation="Horizontal" >
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="200"/>
-                    <ColumnDefinition Width="163"/>
+                    <ColumnDefinition Width="283"/>
                 </Grid.ColumnDefinitions>
                 <TextBlock VerticalAlignment="Center" Margin="20,0,0,0" 
                            TextWrapping="Wrap" HorizontalAlignment="Left">

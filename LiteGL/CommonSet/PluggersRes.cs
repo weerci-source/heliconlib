@@ -315,6 +315,16 @@ namespace LiteGL.CommonSet
         public static string confirm_locus_delete { get; set; } = "Вы действительно хотите удалить выбранные локусы?";
 
         /// <summary>
+        /// Do you really want to delete the selected populations?, Вы действительно хотите удалить выбранные популяции?
+        /// </summary>
+        public static string confirm_pop_delete { get; set; } = "Вы действительно хотите удалить выбранные популяции?";
+
+        /// <summary>
+        /// Confirmation of population removal, Подтверждение на удаление популяции
+        /// </summary>
+        public static string confirm_pop_delete_name { get; set; } = "Подтверждение на удаление популяции";
+
+        /// <summary>
         /// Do you really want to delete the selected synonym?, Вы действительно хотите удалить выбранные синонимы?
         /// </summary>
         public static string confirm_synonym_delete { get; set; } = "Вы действительно хотите удалить выбранные синонимы?";
@@ -328,6 +338,11 @@ namespace LiteGL.CommonSet
         /// The number of mutations in locuses exceeds the specified limit, Число мутаций в локусах превышает заданный предел
         /// </summary>
         public static string error_count_mutation { get; set; } = "Число мутаций в локусах превышает заданный предел";
+
+        /// <summary>
+        /// This population is the default population. To delete it, you need to select another element, the default population., Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.
+        /// </summary>
+        public static string error_do_not_delete_default_population { get; set; } = "Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.";
 
         /// <summary>
         /// Profile file upload error, Ошибка загрузки файла профиля
@@ -530,6 +545,16 @@ namespace LiteGL.CommonSet
         public static string locus_up { get; set; } = "Вверх";
 
         /// <summary>
+        /// Tile cascade, Окна каскадом
+        /// </summary>
+        public static string main_cascade { get; set; } = "Окна каскадом";
+
+        /// <summary>
+        /// Tiled horizontally, Окна горизонтально
+        /// </summary>
+        public static string main_horizontal { get; set; } = "Окна горизонтально";
+
+        /// <summary>
         /// Actions, Действия
         /// </summary>
         public static string main_menu_actions { get; set; } = "Действия";
@@ -635,9 +660,44 @@ namespace LiteGL.CommonSet
         public static string main_status_bar_from_file { get; set; } = "Из файла";
 
         /// <summary>
+        /// Tile vertically, Окна вертикально
+        /// </summary>
+        public static string main_vertical { get; set; } = "Окна вертикально";
+
+        /// <summary>
+        /// (control\\expert), (контроль\\эксперт)
+        /// </summary>
+        public static string mdi_control_expert { get; set; } = "(контроль\\эксперт)";
+
+        /// <summary>
+        /// (created), (создан)
+        /// </summary>
+        public static string mdi_created { get; set; } = "(создан)";
+
+        /// <summary>
+        /// (from file), (из файла)
+        /// </summary>
+        public static string mdi_from_file { get; set; } = "(из файла)";
+
+        /// <summary>
         /// The allele name must be unique, Имя аллели должно быть уникально
         /// </summary>
         public static string message_allele_unique { get; set; } = "Имя аллели должно быть уникально";
+
+        /// <summary>
+        /// _(copy), _(копия)
+        /// </summary>
+        public static string message_copy { get; set; } = "_(копия)";
+
+        /// <summary>
+        /// The unloading of the cards is completed. The cards are saved by the path ''{0}'', Выгрузка карточек завершена. Карточки сохранены в директории: ''{0}''
+        /// </summary>
+        public static string message_export_card_down { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: ''{0}''";
+
+        /// <summary>
+        /// Profile upload is complete. Profiles are saved in the directory: ''{0}'', Выгрузка профилей завершена. Профили сохранены в директории: ''{0}''
+        /// </summary>
+        public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: ''{0}''";
 
         /// <summary>
         /// The locus name must be unique, Имя локуса должно быть уникально
@@ -645,9 +705,29 @@ namespace LiteGL.CommonSet
         public static string message_locus_unique { get; set; } = "Имя локуса должно быть уникально";
 
         /// <summary>
+        /// Name of population must be unique, Имя популящии должно быть уникально
+        /// </summary>
+        public static string message_pop_unique { get; set; } = "Имя популящии должно быть уникально";
+
+        /// <summary>
+        /// Profiles exported to file: ''{0}'', Профили экспортированы в файл: ''{0}''
+        /// </summary>
+        public static string message_profilies_loaded { get; set; } = "Профили экспортированы в файл: ''{0}''";
+
+        /// <summary>
         /// The synonym nameы for locusуы must be unique, Имена синонимов для локуса должны быть уникальны
         /// </summary>
         public static string message_synonym_unique { get; set; } = "Имена синонимов для локуса должны быть уникальны";
+
+        /// <summary>
+        /// Import and export are available in the full version of the program, Импорт и экспорт доступны в полной версии программы
+        /// </summary>
+        public static string message_trial_data_import_export { get; set; } = "Импорт и экспорт доступны в полной версии программы";
+
+        /// <summary>
+        /// Data modification is available only in the full version of the program, Изменение данных доступно только в полной версии программы
+        /// </summary>
+        public static string message_trial_data_modification { get; set; } = "Изменение данных доступно только в полной версии программы";
 
         /// <summary>
         /// Messages, Сообщения
@@ -675,9 +755,49 @@ namespace LiteGL.CommonSet
         public static string p_mut { get; set; } = "mut.";
 
         /// <summary>
+        /// Create population, Создать популяцию
+        /// </summary>
+        public static string pop_add { get; set; } = "Создать популяцию";
+
+        /// <summary>
+        /// Delete population, Удалить популяцию
+        /// </summary>
+        public static string pop_del { get; set; } = "Удалить популяцию";
+
+        /// <summary>
+        /// Edit population, Редактировать популяцию
+        /// </summary>
+        public static string pop_edit { get; set; } = "Редактировать популяцию";
+
+        /// <summary>
+        /// Export of population, Экспорт популяции
+        /// </summary>
+        public static string pop_export { get; set; } = "Экспорт популяции";
+
+        /// <summary>
+        /// Import of population, Импорт популяции
+        /// </summary>
+        public static string pop_import { get; set; } = "Импорт популяции";
+
+        /// <summary>
+        /// Population, Популяция
+        /// </summary>
+        public static string pop_name { get; set; } = "Популяция";
+
+        /// <summary>
+        /// The population on which the current one is based, Популяция, на которой основана текущая
+        /// </summary>
+        public static string pop_on_founded { get; set; } = "Популяция, на которой основана текущая";
+
+        /// <summary>
         /// Add population, Новая популяция
         /// </summary>
         public static string population_add { get; set; } = "Новая популяция";
+
+        /// <summary>
+        /// When creating a population based on another one, new loci and alleles are created for a new population. Data on loci and alleles, including names and frequencies of occurrence are copied., При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.
+        /// </summary>
+        public static string population_create_warning { get; set; } = "При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.";
 
         /// <summary>
         /// Edit population, Редактировать популяцию
@@ -938,6 +1058,11 @@ namespace LiteGL.CommonSet
         /// Calculation is impossible - more than 3 mismatched alleles, Расчет невозможен - более 3 несовпадающих аллелей
         /// </summary>
         public static string researcherror_allelenotmarched { get; set; } = "Расчет невозможен - более 3 несовпадающих аллелей";
+
+        /// <summary>
+        /// Manual input, Ручной ввод:
+        /// </summary>
+        public static string selected_allele_manual_inptut { get; set; } = "Ручной ввод:";
 
         /// <summary>
         /// A blend of 2 persons (2 alleged persons) (LR), Смесь 2-х лиц (2 предполагаемых лица) (LR)
@@ -1295,131 +1420,6 @@ namespace LiteGL.CommonSet
         public static string win_normal { get; set; } = "Восстановить";
 
         /// <summary>
-        /// Tiled horizontally, Окна горизонтально
-        /// </summary>
-        public static string main_horizontal { get; set; } = "Окна горизонтально";
-
-        /// <summary>
-        /// Tile vertically, Окна вертикально
-        /// </summary>
-        public static string main_vertical { get; set; } = "Окна вертикально";
-
-        /// <summary>
-        /// Tile cascade, Окна каскадом
-        /// </summary>
-        public static string main_cascade { get; set; } = "Окна каскадом";
-
-        /// <summary>
-        /// Manual input, Ручной ввод:
-        /// </summary>
-        public static string selected_allele_manual_inptut { get; set; } = "Ручной ввод:";
-
-        /// <summary>
-        /// Profiles exported to file: ''{0}'', Профили экспортированы в файл: ''{0}''
-        /// </summary>
-        public static string message_profilies_loaded { get; set; } = "Профили экспортированы в файл: ''{0}''";
-
-        /// <summary>
-        /// (from file), (из файла)
-        /// </summary>
-        public static string mdi_from_file { get; set; } = "(из файла)";
-
-        /// <summary>
-        /// (control\\expert), (контроль\\эксперт)
-        /// </summary>
-        public static string mdi_control_expert { get; set; } = "(контроль\\эксперт)";
-
-        /// <summary>
-        /// (created), (создан)
-        /// </summary>
-        public static string mdi_created { get; set; } = "(создан)";
-
-        /// <summary>
-        /// The unloading of the cards is completed. The cards are saved by the path ''{0}'', Выгрузка карточек завершена. Карточки сохранены в директории: ''{0}''
-        /// </summary>
-        public static string message_export_card_down { get; set; } = "Выгрузка карточек завершена. Карточки сохранены в директории: ''{0}''";
-
-        /// <summary>
-        /// Profile upload is complete. Profiles are saved in the directory: ''{0}'', Выгрузка профилей завершена. Профили сохранены в директории: ''{0}''
-        /// </summary>
-        public static string message_export_profile_down { get; set; } = "Выгрузка профилей завершена. Профили сохранены в директории: ''{0}''";
-
-        /// <summary>
-        /// Create population, Создать популяцию
-        /// </summary>
-        public static string pop_add { get; set; } = "Создать популяцию";
-
-        /// <summary>
-        /// Edit population, Редактировать популяцию
-        /// </summary>
-        public static string pop_edit { get; set; } = "Редактировать популяцию";
-
-        /// <summary>
-        /// Delete population, Удалить популяцию
-        /// </summary>
-        public static string pop_del { get; set; } = "Удалить популяцию";
-
-        /// <summary>
-        /// Population, Популяция
-        /// </summary>
-        public static string pop_name { get; set; } = "Популяция";
-
-        /// <summary>
-        /// Name of population must be unique, Имя популящии должно быть уникально
-        /// </summary>
-        public static string message_pop_unique { get; set; } = "Имя популящии должно быть уникально";
-
-        /// <summary>
-        /// When creating a population based on another one, new loci and alleles are created for a new population. Data on loci and alleles, including names and frequencies of occurrence are copied., При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.
-        /// </summary>
-        public static string population_create_warning { get; set; } = "При создании популяции, на основе другой, для новой популяции создаются новые локусы и аллели. Данные по локусам и аллелям, в том числе имена и частоты встречаемсти копируются.";
-
-        /// <summary>
-        /// The population on which the current one is based, Популяция, на которой основана текущая
-        /// </summary>
-        public static string pop_on_founded { get; set; } = "Популяция, на которой основана текущая";
-
-        /// <summary>
-        /// Do you really want to delete the selected populations?, Вы действительно хотите удалить выбранные популяции?
-        /// </summary>
-        public static string confirm_pop_delete { get; set; } = "Вы действительно хотите удалить выбранные популяции?";
-
-        /// <summary>
-        /// Confirmation of population removal, Подтверждение на удаление популяции
-        /// </summary>
-        public static string confirm_pop_delete_name { get; set; } = "Подтверждение на удаление популяции";
-
-        /// <summary>
-        /// Data modification is available only in the full version of the program, Изменение данных доступно только в полной версии программы
-        /// </summary>
-        public static string message_trial_data_modification { get; set; } = "Изменение данных доступно только в полной версии программы";
-
-        /// <summary>
-        /// This population is the default population. To delete it, you need to select another element, the default population., Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.
-        /// </summary>
-        public static string error_do_not_delete_default_population { get; set; } = "Эта популяция является популяцией по умолчанию. Чтобы ее удалить, надо выбрать другую популящию популяцией по умолчанию.";
-
-        /// <summary>
-        /// Import and export are available in the full version of the program, Импорт и экспорт доступны в полной версии программы
-        /// </summary>
-        public static string message_trial_data_import_export { get; set; } = "Импорт и экспорт доступны в полной версии программы";
-
-        /// <summary>
-        /// Import of population, Импорт популяции
-        /// </summary>
-        public static string pop_import { get; set; } = "Импорт популяции";
-
-        /// <summary>
-        /// Export of population, Экспорт популяции
-        /// </summary>
-        public static string pop_export { get; set; } = "Экспорт популяции";
-
-        /// <summary>
-        /// _(copy), _(копия)
-        /// </summary>
-        public static string message_copy { get; set; } = "_(копия)";
-
-        /// <summary>
         /// The export of the population is completed. File saved by path: ''{0}'', Экспорт популяции завершен. Файл сохранен по пути: ''{0}''
         /// </summary>
         public static string message_export_population { get; set; } = "Экспорт популяции завершен. Файл сохранен по пути: ''{0}''";
@@ -1428,6 +1428,11 @@ namespace LiteGL.CommonSet
         /// Create control/excpert, Создать контроль/эксперт
         /// </summary>
         public static string project_to_control { get; set; } = "Создать контроль/эксперт";
+
+        /// <summary>
+        /// Load cards, Загрузить карты
+        /// </summary>
+        public static string export_card_load { get; set; } = "Загрузить карты";
 
     }
 }

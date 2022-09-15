@@ -19,7 +19,6 @@
                 <ResourceDictionary Source="/Core/Win/ListView.xaml"/>
             </ResourceDictionary.MergedDictionaries>
             <view:TrialView x:Key="{x:Type vm:TrialVM}" x:Shared="False" />
-            <view:SaveCardView x:Key="{x:Type vm:SaveCardVM}" x:Shared="False" />
             <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
             <view:CompareView x:Key="{x:Type vm:CompareVM}" x:Shared="False" />
             <view:ProfileView x:Key="{x:Type vm:ProfileVM}" x:Shared="False" />

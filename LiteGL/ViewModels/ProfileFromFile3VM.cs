@@ -8,6 +8,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using LiteGL.Reports;
+using System.Windows;
+using core = LIteGL.Core;
+using System.IO;
 
 namespace LiteGL.ViewModels
 {
@@ -43,7 +47,8 @@ namespace LiteGL.ViewModels
             set { _ProfilesDNA = value; OnPropertyChanged("ProfilesDNA"); }
         }
 
-       
+        public ObservableCollection<LoadedCard> LoadedCards { get; set; } = new ObservableCollection<LoadedCard>();
+
         #endregion
 
         #region Command
@@ -93,8 +98,7 @@ namespace LiteGL.ViewModels
         ));
 
         private ActionCommand<string> selectAllCommand;
-        public ActionCommand<string> SelectAllCommand =>
-            selectAllCommand ?? (selectAllCommand = new ActionCommand<string>(this,
+        public ActionCommand<string> SelectAllCommand => selectAllCommand ?? (selectAllCommand = new ActionCommand<string>(this,
             s =>
             {
                 switch (s)
@@ -115,11 +119,84 @@ namespace LiteGL.ViewModels
             obj => ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => !n.IsChecked)
         ));
 
+        private ActionCommand<object> _SelectAllCardCommand;
+        public ActionCommand<object> SelectAllCardCommand => _SelectAllCardCommand ?? (_SelectAllCardCommand = new ActionCommand<object>(this,
+           s =>
+           {
+               LoadedCards.ToList().ForEach(n => n.IsChecked = true);
+
+               IsEnabled = true;
+           },
+           obj => LoadedCards.Any(n => !n.IsChecked)
+       ));
+
+        private ActionCommand<object> _DeSelectAllCardCommand;
+        public ActionCommand<object> DeSelectAllCardCommand => _DeSelectAllCardCommand ?? (_DeSelectAllCardCommand = new ActionCommand<object>(this,
+            s =>
+            {
+                LoadedCards.ToList().ForEach(n => n.IsChecked = false);
+
+                IsEnabled = false;
+            },
+            obj => LoadedCards.Any(n => n.IsChecked)
+        ));
+
+        private ActionCommand<object> _RevertCardCommand;
+        public ActionCommand<object> RevertCardCommand => _RevertCardCommand ?? (_RevertCardCommand = new ActionCommand<object>(this,
+            obj =>
+            {
+                LoadedCards.ToList().ForEach(n => n.IsChecked = !n.IsChecked);
+
+                IsEnabled = LoadedCards.Any(n => n.IsChecked);
+
+            },
+            obj => LoadedCards.Count() > 0
+         ));
+
+        private AllwaysExecCommand<object> _LoadCardCommand;
+        public AllwaysExecCommand<object> LoadCardCommand => _LoadCardCommand ?? (_LoadCardCommand = new AllwaysExecCommand<object>(
+            obj =>
+            {
+                Dialog = new OpenFolderDialogVM
+                {
+                    ShowNewFolderButton = true,
+                    RootFolder = Environment.SpecialFolder.Desktop,
+                    Description = Common.Res.MainWindow_UnloadCardExcel,
+                };
+
+                if (Dialog is OpenFolderDialogVM dlg && dlg.Result == true)
+                {
+                    LoadedCards.Clear();
+                    foreach (string cardPath in Directory.GetFiles(dlg.SelectedPath))
+                    {
+                        string cardName = Path.GetFileNameWithoutExtension(cardPath);
+                        bool matched = false;
+                        foreach (string profileName in ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Select(n => n.Name))
+                        {
+                            if (cardName.Contains(profileName))
+                            {
+                                matched = true;
+                                break;
+                            }
+                        }
+                        LoadedCards.Add(
+                            new LoadedCard
+                            {
+                                Name = cardName,
+                                IsChecked = false,
+                                Path = cardPath,
+                                IsMatched = matched
+                            });
+                    };
+                }
+
+            }));
+
         /// <summary>
         /// Изменяет доступность кнопки OK на IsEnabled = true, если есть выбранные профили
         /// </summary>
         private AllwaysExecCommand<object> selectLocusCommand;
-        public AllwaysExecCommand<object> SelectLocusCommand => 
+        public AllwaysExecCommand<object> SelectLocusCommand =>
             selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {

@@ -167,14 +167,14 @@
             <Separator x:Name="spExport" Style="{StaticResource groupExportVisible}" />
             <Button 
                     x:Name="btnExportToFile" 
-                    ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardExportToFile}" 
+                    ToolTip="{Binding Path=(cmn:PluggersRes.main_menu_actions_export_profile)}" 
                     Command="{Binding ExportToFileCommand}"
                     Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
                 <Image Source="img/exportToFile.png" />
             </Button>
             <Button 
                 x:Name="btnExportToCard" 
-                ToolTip="{Binding Source={x:Static cmn:Common.Res}, Path=CardCreateIK}" 
+                ToolTip="{Binding Path=(cmn:PluggersRes.main_menu_actions_export_cards)}" 
                 Command="{Binding ExportToExcelCommand}"
                 HorizontalAlignment="Left"
                 Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">

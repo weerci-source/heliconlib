@@ -349,6 +349,7 @@
     <Compile Include="Model\IClone.cs" />
     <Compile Include="Model\Lang.cs" />
     <Compile Include="Model\LinkList.cs" />
+    <Compile Include="Model\LoadedCards.cs" />
     <Compile Include="Model\Locus.cs" />
     <Compile Include="Model\Population.cs" />
     <Compile Include="Model\PopulationStore.cs" />
@@ -424,9 +425,6 @@
     </Compile>
     <Compile Include="View\ProfileView.xaml.cs">
       <DependentUpon>ProfileView.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\SaveCardView.xaml.cs">
-      <DependentUpon>SaveCardView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\SaveFileDialogPresenter.cs" />
     <Compile Include="View\SelectedAlleleDialog.xaml.cs">
@@ -524,10 +522,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\ProfileView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\SaveCardView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
