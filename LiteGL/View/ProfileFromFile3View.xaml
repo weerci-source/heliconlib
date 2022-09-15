@@ -299,11 +299,18 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <CheckBox 
+                                IsChecked="{Binding IsChecked}"
                                 Command="{Binding RelativeSource={RelativeSource AncestorType=Window}, Path=DataContext.SelectLocusCommand}">
                                 <CheckBox.Style>
                                     <Style TargetType="CheckBox">
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsMatched}" Value="False">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsSmes}" Value="True">
+                                                <Setter Property="IsEnabled" Value="False"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsLageSmes}" Value="True">
                                                 <Setter Property="IsEnabled" Value="False"/>
                                             </DataTrigger>
                                         </Style.Triggers>

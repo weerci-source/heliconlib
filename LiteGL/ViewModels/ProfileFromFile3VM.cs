@@ -171,11 +171,19 @@ namespace LiteGL.ViewModels
                     {
                         string cardName = Path.GetFileNameWithoutExtension(cardPath);
                         bool matched = false;
-                        foreach (string profileName in ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Select(n => n.Name))
+                        bool isSmes = false;
+                        bool isMediumSmes = false;
+                        bool isLargeSmes = false;
+                        Profile p = null;
+                        foreach (Profile profile in ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2))
                         {
-                            if (cardName.Contains(profileName))
+                            if (cardName.Contains(profile.Name))
                             {
                                 matched = true;
+                                isLargeSmes = profile.IsLageSmes;
+                                isMediumSmes = profile.IsMediumSmes;
+                                isSmes = profile.IsSmes;
+                                p = profile;
                                 break;
                             }
                         }
@@ -185,7 +193,11 @@ namespace LiteGL.ViewModels
                                 Name = cardName,
                                 IsChecked = false,
                                 Path = cardPath,
-                                IsMatched = matched
+                                IsMatched = matched,
+                                IsSmes = isSmes,
+                                IsMediumSmes = isMediumSmes,
+                                IsLageSmes = isLargeSmes,
+                                Profile = p
                             });
                     };
                 }
@@ -200,7 +212,7 @@ namespace LiteGL.ViewModels
             selectLocusCommand ?? (selectLocusCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                IsEnabled = ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => n.IsChecked);
+                IsEnabled = ProfilesDNA.Union(ProfilesIKL).Union(ProfilesIK2).Any(n => n.IsChecked) || LoadedCards.Any(n=>n.IsChecked);
             }, this));
 
         #endregion

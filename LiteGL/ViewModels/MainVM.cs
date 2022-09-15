@@ -136,7 +136,8 @@ namespace LiteGL.ViewModels
                                     MarkerReport.ToGeneMarkerExcel(dlg.SelectedPath,
                                         pvm.ProfilesIKL.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesDNA.Where(n => n.IsChecked).Cast<Profile>(),
-                                        pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>());
+                                        pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>(),
+                                        pvm.LoadedCards.Where(n=>n.IsChecked));
                                     CloseDialog();
 
                                     core.Common.UserMessage.Send(string.Format(PluggersRes.message_export_card_down, dlg.SelectedPath), MessageBoxImage.Information);
