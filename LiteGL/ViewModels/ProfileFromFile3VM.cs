@@ -202,7 +202,7 @@ namespace LiteGL.ViewModels
                     };
                 }
 
-            }));
+            }, this));
 
         /// <summary>
         /// Изменяет доступность кнопки OK на IsEnabled = true, если есть выбранные профили
