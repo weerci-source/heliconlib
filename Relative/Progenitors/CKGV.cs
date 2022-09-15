@@ -241,7 +241,17 @@ namespace Relative.Progenitors
                 { 
                     Allele a = RC.CommonAllelies(row.Zero, row.First)[0];
                     Allele b = row.Zero.Where(n=>n != a).FirstOrDefault();
-                    
+
+                    // Если генотип бабушки(дедушки) имеет аллель b 
+                    if (row.Second.Any(n=>n.Id == b.Id))
+                    {
+                        //pb (2 – pb)
+                        row.DirectFormula = ComputeOut.P_GA(b, out double res);
+                        row.DirectResult = res;
+                        row.Freq = ComputeOut.Freq(new List<Allele> { b }, lc.OutFormat.Rtf);
+                        return;
+                    }
+
                     switch (cc.CompareResult)
                     {
                         case CCR.GM_GT_INTERSECT:
@@ -288,7 +298,7 @@ namespace Relative.Progenitors
                                 string f2 = ComputeOut.P_GT(b, row.Second[1], out double res2);
                                 row.DirectFormula = $"{f1} + {f2}";
                                 row.DirectResult = res1 + res2;
-                                row.Freq = ComputeOut.Freq(new List<Allele> { b, row.Third[0], row.Third[1], }, lc.OutFormat.Rtf);
+                                row.Freq = ComputeOut.Freq(new List<Allele> { b, row.Second[0], row.Second[1], }, lc.OutFormat.Rtf);
                                 break;
                             }
                         default:
