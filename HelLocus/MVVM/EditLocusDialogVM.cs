@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using LiteGL.Model;
 using LIteGL.Core.MVVM;
 using LIteGL.Core.Ordinary;
@@ -140,7 +141,7 @@ namespace HelLocus.MVVM
         public AllwaysExecCommand<object> MutationClearCommand => _MutationClearCommand ?? (_MutationClearCommand = new AllwaysExecCommand<object>(
             obj =>
             {
-                Mutant = Mutations.Locus(LocusId, true).ToString("0.0000");
+                Mutant = Mutations.Locus(LocusId).ToString("0.0000");
                 IsCleared = true;
             }));
 

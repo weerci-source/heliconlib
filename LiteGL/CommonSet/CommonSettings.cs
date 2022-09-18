@@ -629,7 +629,7 @@ namespace LiteGL.CommonSet
         private int _CalcAvg;
         /// <summary>
         /// Выбор метода вычисления среднего значения:
-        /// 1 - среденее значение
+        /// 1 - среднее значение
         /// 2 - медиана
         /// </summary>
         public int CalcAvg { get => _CalcAvg; set { _CalcAvg = value; OnPropertyChanged("CalcAvg"); } }

@@ -145,6 +145,7 @@ namespace HelLocus
 
         private void RefreshLocusAllele()
         {
+
             Locuses.Clear();
             foreach (var item in Fb.Locus.Load())
                 Locuses.Add(item);
@@ -343,7 +344,8 @@ namespace HelLocus
                                 PopLocus = new PopLocus
                                 {   
                                     IsCalc = editLocusForm.AllowCalculate,
-                                    MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','))
+                                    MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ',')),
+                                    Mutant = editLocusForm.Mutant.Length == 0 ? 1 : Convert.ToDouble(editLocusForm.Mutant.Replace('.', ','))
                                 },
                                 PopId = PEnviron.CurrentId
                             };
@@ -352,10 +354,10 @@ namespace HelLocus
 #else
                             LocusHandler.Item.Add(locus);
 
-                            if (editLocusForm.Mutant != string.Empty)
-                                Fb.Locus.UpdateMutation(locus.Id, Convert.ToDouble(editLocusForm.Mutant.Replace('.', ',')));
+                            if (editLocusForm.Mutant != string.Empty)                            
+                                Fb.Locus.UpdateMutation(locus.Id, locus.Mutant);
                             else
-                                Fb.Locus.MutationClear(locus.Id, PEnviron.CurrentId);
+                                Fb.Locus.UpdateMutation(locus.Id, 1);
 
                             // Update view
                             Locuses.Add(locus);
@@ -412,12 +414,13 @@ namespace HelLocus
                             copyLocus.Name = editLocusForm.LocusName;
                             copyLocus.PopLocus.IsCalc = editLocusForm.AllowCalculate;
                             copyLocus.PopLocus.MinFreq = Convert.ToDouble(editLocusForm.MinFreq.Replace('.', ','));
+                            copyLocus.PopLocus.Mutant = ((EditLocusDialogVM)sender).Mutant.Length == 0 ? 1 : Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ','));
 
                             LocusHandler.Item.Edit(copyLocus);
 
                             if (editLocusForm.Mutant == string.Empty)
                             {
-                                Fb.Locus.MutationClear(locus.Id, PEnviron.CurrentId);
+                                Fb.Locus.UpdateMutation(locus.Id, 1);
                                 SysMessage.Get.Start(new SysMessageInfo
                                 {
                                     MessageType = LIteGL.Core.Observer.MessageType.ClearMutation,
@@ -425,7 +428,7 @@ namespace HelLocus
                                 });
                             }
                             else
-                                Fb.Locus.UpdateMutation(locus.Id, Convert.ToDouble(((EditLocusDialogVM)sender).Mutant.Replace('.', ',')));
+                                Fb.Locus.UpdateMutation(locus.Id, copyLocus.PopLocus.Mutant);
 
 
                             Locuses.Where(n=>n.Name == locus.Name).ToList().ForEach(n=>n.Name = copyLocus.Name);

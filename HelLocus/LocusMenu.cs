@@ -1,16 +1,15 @@
-﻿using LIteGL.Core.MVVM;
-using LIteGL.Core.Win;
-using LiteGL.CommonSet;
+﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using LiteGL.Model;
+using LIteGL.Core.MVVM;
+using LIteGL.Core.Win;
 using System;
 using System.ComponentModel.Composition;
-using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using System.Windows;
-using System.Resources;
-using System.Windows.Input;
 
 namespace HelLocus
 {
@@ -108,7 +107,7 @@ namespace HelLocus
             //    _AsyncCompute.Start();
             //    return null;
             //}
-           return 0;
+            return 0;
         }
     }
 }

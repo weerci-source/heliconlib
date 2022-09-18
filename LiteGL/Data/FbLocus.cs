@@ -119,17 +119,6 @@ namespace LiteGL.Data
             }
         }
 
-        public void MutationClear(int locusId, int PopId)
-        {
-            using (LglCommand cmd = new LglCommand(Fb.Connect.CreateCommand()))
-            {
-                cmd.CommandText = "update pop_locus set mutant = 1 where pop_id = :pop_id and locus_id = :locus_id ";
-                cmd.Parameters.Add(":pop_id", DbType.UInt32).Value = PopId;
-                cmd.Parameters.Add(":locus_id", DbType.UInt32).Value = locusId;
-                cmd.ExecuteNonQuery();
-            }
-        }
-
         /// <summary>
         /// Загружает список локусов из базы
         /// </summary>
@@ -160,6 +149,14 @@ namespace LiteGL.Data
                               MinFreq = locus.Key.MinFreq,
                               //Mutant = locus.Key.Mutant,
                               PopId = locus.Key.PopId,
+                              PopLocus = new PopLocus
+                              {
+                                  PopId = locus.Key.PopId,
+                                  LocusId = locus.Key.LocusId,
+                                  IsCalc = locus.Key.IsCalc,
+                                  MinFreq = locus.Key.MinFreq,
+                                  Mutant = locus.Key.Mutant
+                              },
                               Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId > 0)
                                   .Select(n => new Allele
                                   {
@@ -168,7 +165,13 @@ namespace LiteGL.Data
                                       Freq = n.Freq,
                                       LocusId = n.LocusId,
                                       Unknown = n.Unknown,
-                                      PopAllele = new PopAllele { PopId = n.PopId }
+                                      PopAllele = new PopAllele
+                                      {
+                                          PopId = n.PopId,
+                                          AlleleId = n.AlleleId,
+                                          Freq = n.Freq,
+                                          Unknown = n.Unknown
+                                      }
                                   }))
                           }).ToList();
             else
@@ -192,6 +195,14 @@ namespace LiteGL.Data
                               MinFreq = locus.Key.MinFreq,
                               //Mutant = locus.Key.Mutant,
                               PopId = locus.Key.PopId,
+                              PopLocus = new PopLocus
+                              { 
+                                PopId = locus.Key.PopId,
+                                LocusId = locus.Key.LocusId,
+                                IsCalc = locus.Key.IsCalc,
+                                MinFreq = locus.Key.MinFreq,
+                                Mutant = locus.Key.Mutant 
+                              },
                               Allelies = new ObservableCollection<Allele>(locus.Where(n => n.AlleleId != 0)
                                   .Select(n => new Allele
                                   {
@@ -200,7 +211,13 @@ namespace LiteGL.Data
                                       Freq = n.Freq,
                                       LocusId = n.LocusId,
                                       Unknown = n.Unknown,
-                                      PopAllele = new PopAllele { PopId = n.PopId }
+                                      PopAllele = new PopAllele 
+                                      { 
+                                          PopId = n.PopId,
+                                          AlleleId = n.AlleleId,
+                                          Freq = n.Freq,
+                                          Unknown = n.Unknown
+                                      }
                                   }))
                           }).ToList();
 
@@ -277,11 +294,12 @@ namespace LiteGL.Data
         public void AddPopLocus(Locus locus, SQLiteCommand cmd, int popId)
         {
             cmd.Parameters.Clear();
-            cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc)  VALUES (:pop_id, :locus_id, :min_freq, :is_calc); ";
+            cmd.CommandText = "INSERT INTO pop_locus (pop_id, locus_id, min_freq, is_calc, mutant)  VALUES (:pop_id, :locus_id, :min_freq, :is_calc, :mutant); ";
             cmd.Parameters.Add(":pop_id", DbType.Int32).Value = popId;
             cmd.Parameters.Add(":locus_id", DbType.Int32).Value = locus.Id;
             cmd.Parameters.Add(":min_freq", DbType.Double).Value = locus.PopLocus.MinFreq;
             cmd.Parameters.Add(":is_calc", DbType.Boolean).Value = locus.PopLocus.IsCalc;
+            cmd.Parameters.Add(":mutant", DbType.Double).Value = locus.PopLocus.Mutant;
 
             cmd.ExecuteNonQuery();
         }
@@ -303,10 +321,13 @@ namespace LiteGL.Data
                     cmd.ExecuteNonQuery();
 
                     cmd.Parameters.Clear();
-                    cmd.CommandText = "update pop_locus set is_calc = :is_calc, min_freq = :min_freq, mutant = :mutant where pop_id = :pop_id and locus_id = :lcous_id; ";
+                    cmd.CommandText = "update pop_locus set is_calc = :is_calc, min_freq = :min_freq, mutant = :mutant where pop_id = :pop_id and locus_id = :locus_id; ";
                     cmd.Parameters.Add(":is_calc", DbType.Int32).Value = Convert.ToInt32(locus.PopLocus.IsCalc);
                     cmd.Parameters.Add(":min_freq", DbType.Double).Value = locus.PopLocus.MinFreq;
                     cmd.Parameters.Add(":mutant", DbType.Double).Value = locus.PopLocus.Mutant;
+                    cmd.Parameters.Add(":pop_id", DbType.Int32).Value = PEnviron.CurrentId;
+                    cmd.Parameters.Add(":locus_id", DbType.Int32).Value = locus.Id;
+                    cmd.ExecuteNonQuery();
                 }
                 ft.Commit();
             }

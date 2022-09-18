@@ -16,6 +16,8 @@ using LiteGL.Search;
 using LiteGL.ViewModels;
 using System.Windows;
 using LIteGL.Core.Ordinary;
+using LiteGL.Core.Environment;
+using System.Diagnostics;
 
 namespace LiteGL.Model
 {
@@ -172,6 +174,7 @@ namespace LiteGL.Model
 
         public static Population InsertFromStore(PopulationStore pst)
         {
+            Debug.WriteLine($"Call function InsertFromStore");
             List<Locus> existLocuses = Fb.Locus.Load();
             List<Population> ps = Population.Load().ToList();
             Population result;
@@ -188,8 +191,9 @@ namespace LiteGL.Model
 
                     foreach (Locus addedLocus in pst.Locuses)
                     {
-                        addedLocus.PopLocus.IsCalc = addedLocus.AllowCalc;
-                        addedLocus.PopLocus.MinFreq = addedLocus.MinFreq;
+                        //addedLocus.PopLocus.IsCalc = addedLocus.AllowCalc;
+                        //addedLocus.PopLocus.MinFreq = addedLocus.MinFreq;
+                        //addedLocus.PopLocus.Mutant = addedLocus.Mutant;
 
                         if (!existLocuses.Contains(addedLocus, new LocusNameComparer()))
                         {
@@ -225,6 +229,9 @@ namespace LiteGL.Model
                     }
                 }
                 ft.Commit();
+                Mutations.Load();
+                Debug.WriteLine($"Hash Dic after load() of mutations = {Mutations.Dic.GetHashCode()}");
+                Debug.WriteLine($"Count of mutations = {Mutations.Dic.Count()}");
             }
             return result;
         }

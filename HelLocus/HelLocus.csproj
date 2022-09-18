@@ -103,7 +103,6 @@
     </Compile>
     <Compile Include="HelLocusVM.cs" />
     <Compile Include="LocusMenu.cs" />
-    <Compile Include="Mutations.cs" />
     <Compile Include="MVVM\AlleleDialogView.xaml.cs">
       <DependentUpon>AlleleDialogView.xaml</DependentUpon>
     </Compile>

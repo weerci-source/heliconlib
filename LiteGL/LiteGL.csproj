@@ -279,6 +279,7 @@
     <Compile Include="Core\Environment\AKeyValue.cs" />
     <Compile Include="Core\Environment\IEnviron.cs" />
     <Compile Include="Core\Environment\LKeyValue.cs" />
+    <Compile Include="Core\Environment\Mutations.cs" />
     <Compile Include="Core\Extensions\Converts.cs" />
     <Compile Include="Core\Extensions\CsExtentions.cs" />
     <Compile Include="Core\Extensions\WpfExtensions.cs" />
