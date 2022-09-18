@@ -18,7 +18,7 @@ namespace HelLocus
     {
         public string Name { get; } = "miAdmin";
 
-        public ICommand Command => new AllwaysExecCommand<object>(obj =>
+        public  ICommand Command => new AllwaysExecCommand<object>(obj =>
         {
             BaseControl uc = new HelLocuses();
             LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
@@ -101,12 +101,18 @@ namespace HelLocus
 
         public override object GetObject(object obj)
         {
-            //if (obj is Tuple<string, string> t && t.Item1 == "show_plugin")
-            //{
-            //    _AsyncCompute.Tick += (sender, e) => { LocusMenu.Command.Execute(null); _AsyncCompute.Stop(); };
-            //    _AsyncCompute.Start();
-            //    return null;
-            //}
+            if (obj is Tuple<string, string> t && t.Item1 == "show_plugin")
+            {
+                BaseControl uc = new HelLocuses();
+                LIteGL.Core.PlugWindow.Create(uc).ShowDialog();
+
+                //_AsyncCompute.Tick += (sender, e) => {
+                //    BaseControl uc = new HelLocuses();
+                //    LIteGL.Core.PlugWindow.Create(uc).ShowDialog(); 
+                //    _AsyncCompute.Stop(); };
+                //_AsyncCompute.Start();
+                return null;
+            }
             return 0;
         }
     }

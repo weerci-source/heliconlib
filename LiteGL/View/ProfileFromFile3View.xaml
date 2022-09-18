@@ -8,7 +8,7 @@
     xmlns:cmn="clr-namespace:LiteGL.CommonSet"
     xmlns:scm1="clr-namespace:System.ComponentModel;assembly=WindowsBase" 
     xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
-     xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
+    xmlns:dialog="clr-namespace:LIteGL.Core.MVVM"
     dialog:DialogBehavior.DialogViewModels="{Binding Dialog}"
     d:DataContext="{d:DesignInstance Type=viewmodels:ProfileFromFile3VM}"
     mc:Ignorable="d"
