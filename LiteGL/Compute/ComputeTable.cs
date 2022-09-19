@@ -77,6 +77,8 @@ namespace LiteGL.Compute
         /// </summary>
         public double LR => Direct / Reverse;
 
+        public double Probability => 1.0 / (1.0 + Direct) * 100;
+
         /// <summary>
         /// Список мутированных локусов
         /// </summary>

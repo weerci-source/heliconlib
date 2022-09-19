@@ -281,23 +281,8 @@
             ItemsSource="{Binding ComputeTable.Items}" 
             Grid.Row="2" 
             Margin="4" 
+            ItemContainerStyle="{StaticResource lviResearch}"
             Grid.ColumnSpan="3">
-            <ListView.ItemContainerStyle>
-                <Style TargetType="ListViewItem">
-                    <Style.Triggers>
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding Path=First}" Value="PP" />
-                                <Condition Binding="{Binding ElementName=btnExpert, Path=Visibility}" Value="Collapsed" />
-                            </MultiDataTrigger.Conditions>
-                        </MultiDataTrigger>
-                        <!--<DataTrigger Binding="{Binding obj1}" Value="Last">
-                            <Setter Property="Template" Value="{StaticResource listViewLastResearchTempl}"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                    <Setter Property="Template" Value="{StaticResource listViewItemsResearchTempl}"/>-->
-                </Style>
-            </ListView.ItemContainerStyle>
             <ListView.View>
                 <GridView>
                     <GridViewColumn 

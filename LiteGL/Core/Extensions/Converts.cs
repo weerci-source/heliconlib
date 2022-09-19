@@ -1,10 +1,13 @@
 ﻿using LiteGL.CommonSet;
+using comp = LiteGL.Compute;
 using LiteGL.Research;
+using Microsoft.Office.Interop.Word;
 using System;
 using System.Globalization;
 using System.Text;
 using System.Windows;
 using System.Windows.Data;
+using System.Linq;
 
 namespace LiteGL.Core.Extensions
 {
@@ -19,7 +22,10 @@ namespace LiteGL.Core.Extensions
         public static ConvertNotMutableString ConvertNotMutableString { get; } = new ConvertNotMutableString();
 
         public static ConvertTitleApp ConvertTitleApp { get; } = new ConvertTitleApp();
+
+        
     }
+
 
     public class ConvertTitleApp : IValueConverter
     {

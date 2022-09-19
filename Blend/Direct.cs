@@ -180,7 +180,20 @@ namespace Blend
 
         public static void DIR_PP(ComputeRow row)
         {
-
+            /*  N   |   Ребенок |  Формула 
+               1   |   aa      |   pa*pa     
+               2   |   ab      |  2*pa*pb
+           */
+            if (row.Zero.Count() == 1) // Гомозиготный локус
+            {
+                row.DirectFormula = ComputeOut.P_GM(row.Zero.ElementAt(0), out double res);
+                row.DirectResult = res;
+            }
+            else // Гетерозиготный локус
+            {
+                row.DirectFormula = ComputeOut.P_GT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), out double res);
+                row.DirectResult = res;
+            }
         }
 
         public override void AddLastRow(ComputeTable ct)
@@ -213,27 +226,27 @@ namespace Blend
                     {
                         ct.Add(new ComputeRow
                         {
-                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            Locus = new Locus { Name = @"\prod {}_{i=1}^nQ_i" },
                             DirectResult = ct.Direct,
-                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = "(произведение частот)"
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"LR=1/\prod {}_{i=1}^nQ_i" },
+                            DirectResult = ct.InvertDirect,
                             IsTotal = true,
                             obj1 = "Last",
                         });
                         ct.Add(new ComputeRow
                         {
-                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                            DirectResult = 0,
-                            ReversResult = ct.LR,
+                            Locus = new Locus { Name = @"PP=[1/(1+\prod {}_{i=1}^nQ_1)] \times100 \%" },
+                            DirectResult = ct.Probability,
                             IsTotal = true,
                             obj1 = "Last",
-                        });
-                        ct.Add(new ComputeRow
-                        {
-                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                            DirectResult = 0,
-                            ReversResult = ct.LR,
-                            IsTotal = true,
-                            obj1 = "Last",
+                            obj2 = "(вероятность идентичности, %)",
+                            obj3 = "Third"
                         });
                     }
                     break;

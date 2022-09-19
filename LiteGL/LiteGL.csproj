@@ -215,6 +215,9 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WpfMath, Version=0.11.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\WpfMath.0.11.0\lib\net452\WpfMath.dll</HintPath>
+    </Reference>
     <Reference Include="Xceed.Wpf.AvalonDock, Version=4.1.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
       <HintPath>..\packages\Extended.Wpf.Toolkit.4.1.0\lib\net40\Xceed.Wpf.AvalonDock.dll</HintPath>
     </Reference>
@@ -307,6 +310,7 @@
     <Compile Include="Core\PlugWindow.xaml.cs">
       <DependentUpon>PlugWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Core\TriggerTracing.cs" />
     <Compile Include="Core\Win\BaseControl.cs" />
     <Compile Include="Core\Win\BaseWindow.cs" />
     <Compile Include="Core\Win\FrameControl.cs" />

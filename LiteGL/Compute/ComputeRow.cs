@@ -41,7 +41,7 @@ namespace LiteGL.Compute
 
         public object obj1 { get; set; }
         public object obj2 { get; set; }
-
+        public object obj3 { get; set; }
 
         #endregion
 
@@ -87,6 +87,7 @@ namespace LiteGL.Compute
         /// Результат вычисления прямой гипотезы
         /// </summary>
         public double DirectResult { get; set; }
+
 
         /// <summary>
         /// Формула расчета прямой гипотезы

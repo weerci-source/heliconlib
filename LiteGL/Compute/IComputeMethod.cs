@@ -43,6 +43,8 @@ namespace LiteGL.Compute
         /// </summary>
         public virtual Options Options { get; set; } = new Options();
 
+        public virtual ComputeOptionType CurrentOptionType => Options.Items.FirstOrDefault(n => n.Value == true).Type;
+
         /// <summary>
         /// Поля участвующие в расчете
         /// </summary>

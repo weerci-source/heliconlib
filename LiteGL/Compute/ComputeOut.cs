@@ -35,6 +35,17 @@ namespace LiteGL.Compute
             return sb.ToString();
         }
 
+        public static string FreqLX(List<Allele> alleles)
+        {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < alleles.Count; i++)
+                if (i < alleles.Count - 1)
+                    sb.Append($@"p_{{{alleles[i].Name}}}={alleles[i].Freq}; \: ");
+                else
+                    sb.Append($@"p_{{{alleles[i].Name}}}={alleles[i].Freq};");
+            return sb.ToString();
+        }
+
         #endregion
 
         #region Formula
