@@ -1,6 +1,6 @@
 ﻿using LiteGL.CommonSet;
 
-namespace LiteGL.Data
+namespace LiteGL.Model
 {
     public class ProfileType : BaseNotify
     {

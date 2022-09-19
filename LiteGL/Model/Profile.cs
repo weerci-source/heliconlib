@@ -8,6 +8,12 @@ using System.Text.RegularExpressions;
 
 namespace LiteGL.Model
 {
+
+    // ID_FROM_FILE = 0;
+    // ID_EXPERT = 1;
+    // ID_CONTROL = 2;
+    // ID_PROFILE = 3; 
+
     public class Profile : BaseNotify
     {
         #region Constructors

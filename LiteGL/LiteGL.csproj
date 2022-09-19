@@ -321,7 +321,7 @@
     <Compile Include="Data\FbProfile.cs" />
     <Compile Include="Data\LglCommand.cs" />
     <Compile Include="Data\LoadOtherDb.cs" />
-    <Compile Include="Data\ProfileType.cs" />
+    <Compile Include="Model\ProfileType.cs" />
     <Compile Include="Frames\FrameAllele.xaml.cs">
       <DependentUpon>FrameAllele.xaml</DependentUpon>
     </Compile>

@@ -1464,5 +1464,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string method_cgv_error_6 { get; set; } = "Локус {0} предполагаемого родителя должен содержать аллель {1} или генотип его должен быть равен {2}";
 
+        /// <summary>
+        /// File {0} is not recognized., Файл {0} не распознан.
+        /// </summary>
+        public static string message_profilies_from_file { get; set; } = "Файл {0} не распознан.";
+
+        /// <summary>
+        /// Profiles {0} were not loaded because they do not contain type information., Профили {0} не были загружены, поскольку не содержат информацию о типе.
+        /// </summary>
+        public static string message_profilies_non_loaded_export { get; set; } = "Профили {0} не были загружены, поскольку не содержат информацию о типе.";
+
     }
 }
