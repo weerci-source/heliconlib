@@ -1,6 +1,11 @@
-﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    
+﻿<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:math="clr-namespace:WpfMath.Controls;assembly=WpfMath"
+    xmlns:cnv="clr-namespace:LiteGL.Core.Extensions"
+    xmlns:local="clr-namespace:LiteGL.Compute"
+    xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
     <Style x:Key="GridViewColumnHeaderGripper" TargetType="Thumb">
         <Setter Property="Width" Value="10" />
         <Setter Property="Background">
@@ -80,7 +85,7 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="GridViewColumnHeader">
-                            <Canvas Name="PART_FloatingHeaderCanvas"> 
+                            <Canvas Name="PART_FloatingHeaderCanvas">
                                 <Rectangle 
                                     Fill="#60000000" 
                                     Width="{TemplateBinding ActualWidth}"
@@ -114,9 +119,165 @@
     </Style>
 
     <Style TargetType="{x:Type GridViewColumnHeader}" BasedOn="{StaticResource GridViewColumnHeader}"/>
-    
+
     <Style x:Key="GridHeaderLeftAllign" TargetType="{x:Type GridViewColumnHeader}" BasedOn="{StaticResource GridViewColumnHeader}">
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
     </Style>
 
+    <ControlTemplate x:Key="listViewLastResearchTempl">
+        <Grid>
+            <Grid Margin="5,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[0].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[1].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[2].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[3].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[4].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[5].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[6].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
+                    <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+                </Grid.ColumnDefinitions>
+                <Border Background= "LightGray" Grid.ColumnSpan="2" Height="25" Margin="0,3,0,0">
+                    <TextBlock 
+                        Text="{Binding Locus.Name}" 
+                        VerticalAlignment="Center" 
+                        Margin="12, 0" 
+                        FontSize="14"/>
+                </Border>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="2"/>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="3"/>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="4"/>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="5"/>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="6"/>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="7"/>
+                <Border Background= "LightGray" Margin="0,3,0,0" Grid.Column="8" >
+                    <TextBlock                                                         
+                        VerticalAlignment="Center" Margin="1,0">
+                        <TextBlock.Style>
+                            <Style>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DirectResult}" Value="0">
+                                        <Setter Property="TextBlock.Text" Value=""/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                                <Setter Property="TextBlock.Text" Value="{Binding DirectResult, Converter={x:Static cnv:Converters.ConvertDoubleToString}}"/>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+                <Border Background= "LightGray" Grid.Column="9" Margin="0,3,0,0">
+                    <TextBlock
+                        Text = "{Binding ReversResult, Converter={x:Static cnv:Converters.ConvertDoubleToString}}"
+                        VerticalAlignment="Center" Margin="1,0"/>
+                </Border>
+            </Grid>
+        </Grid>
+    </ControlTemplate>
+
+    <Style TargetType="Border" x:Key="brListViewItemValue">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Margin" Value="0 3 0 0"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IndexAccount}" Value="0">
+                <Setter Property="Background" Value="#FFF0F0F0"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    
+    <ControlTemplate x:Key="listViewItemsResearchTempl">
+        <Grid Margin="5 1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[0].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[1].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[2].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[3].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[4].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[5].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[6].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
+                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource brListViewItemValue}">
+                <TextBlock 
+                    Margin="12 0 0 0"
+                    VerticalAlignment="Center"
+                    Text="{Binding Locus.Name}"/>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource brListViewItemValue}">
+                <local:ComputeAlleleFrame
+                    ItemsSource="{Binding Zero}" 
+                    Grid.Column="1" 
+                    VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource brListViewItemValue}">
+                <local:ComputeAlleleFrame 
+                    ItemsSource="{Binding First}" 
+                    Grid.Column="1" 
+                    VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Column="3" Style="{StaticResource brListViewItemValue}">
+                <local:ComputeAlleleFrame 
+                    ItemsSource="{Binding Second}" 
+                    Grid.Column="1" 
+                    VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Column="4" Style="{StaticResource brListViewItemValue}">
+                <local:ComputeAlleleFrame 
+                    ItemsSource="{Binding Third}" 
+                    Grid.Column="1" 
+                    VerticalAlignment="Center"/>
+            </Border>
+            <Border Grid.Column="5" Style="{StaticResource brListViewItemValue}">
+                <toolkit:RichTextBox 
+                    VerticalAlignment="Center"
+                    Text="{Binding Freq}" 
+                    Style="{StaticResource RichEditor}">
+                    <toolkit:RichTextBox.TextFormatter>
+                        <toolkit:RtfFormatter/>
+                    </toolkit:RichTextBox.TextFormatter>
+                </toolkit:RichTextBox>
+            </Border>
+            <Border Grid.Column="6" Style="{StaticResource brListViewItemValue}">
+                <toolkit:RichTextBox 
+                    VerticalAlignment="Center"
+                    Text="{Binding DirectFormula}" 
+                    Style="{StaticResource RichEditor}">
+                    <toolkit:RichTextBox.TextFormatter>
+                        <toolkit:RtfFormatter />
+                    </toolkit:RichTextBox.TextFormatter>
+                </toolkit:RichTextBox>
+            </Border>
+            <Border Grid.Column="7" Style="{StaticResource brListViewItemValue}">
+                <toolkit:RichTextBox 
+                     VerticalAlignment="Center"
+                     Text="{Binding ReversFormula}" 
+                     Style="{StaticResource RichEditor}">
+                    <toolkit:RichTextBox.TextFormatter>
+                        <toolkit:RtfFormatter />
+                    </toolkit:RichTextBox.TextFormatter>
+                </toolkit:RichTextBox>
+            </Border>
+            <Border Grid.Column="8" Style="{StaticResource brListViewItemValue}">
+                <DockPanel>
+                    <StackPanel>
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Text="{Binding DirectResult, Converter={x:Static cnv:Converters.ConvertDoubleToString}}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="9" Style="{StaticResource brListViewItemValue}">
+                <DockPanel>
+                    <StackPanel>
+                        <TextBlock 
+                            VerticalAlignment="Center"
+                            Text="{Binding ReversResult, Converter={x:Static cnv:Converters.ConvertDoubleToString}}"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </ControlTemplate>
 </ResourceDictionary>
