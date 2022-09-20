@@ -107,7 +107,7 @@ namespace LiteGL.ViewModels
         public ActionCommand<object> ExportCommand => _ExportCommand ?? (_ExportCommand = new ActionCommand<object>(this,
             obj =>
             {
-                CreateDialog(new ProfileFromFileVM(_Profiles)
+                CreateDialog(new ProfileFromFileVM(_Profiles.Where(n=>n.TypeId != 0))
                 {
                     Caption = Common.Res.ProfileFromFileWindow_Title,
 
@@ -118,22 +118,6 @@ namespace LiteGL.ViewModels
                         {
                             if (sender is ProfileFromFileVM pvm)
                             {
-                                IEnumerable<CheckedProfile> notUnloaded = pvm.Profiles.Where(n => n.TypeId == 0);
-
-                                if (notUnloaded.Count() > 0 &&
-                                    UserMessage.Get.SendAndWait(String.Format(
-                                        PluggersRes.profile_not_all_files_import,
-                                        notUnloaded.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))) == MessageBoxResult.Cancel)
-                                    return;
-
-                                var unloaded = pvm.Profiles.Where(n => n.IsChecked && n.TypeId != 0);
-
-                                if (unloaded.Count() == 0)
-                                {
-                                    UserMessage.Get.SendSilence(PluggersRes.profile_not_loaded_profiles);
-                                    return;
-                                };
-
                                 Dialog = new SaveFileDialogVM
                                 {
                                     Title = Common.Res.OpenGenotypeFile_Title,
@@ -167,7 +151,7 @@ namespace LiteGL.ViewModels
                         CloseDialog();
                     }
                 });
-            }, obj => ViewProfiles.Count > 0));
+            }, obj => Profiles.Where(n=>n.TypeId != 0).Count() > 0));
 
         /// <summary>
         /// Загрузка профилией из файла

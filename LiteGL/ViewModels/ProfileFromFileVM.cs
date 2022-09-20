@@ -17,6 +17,9 @@ namespace LiteGL.ViewModels
 {
     public class ProfileFromFileVM : BaseVM
     {
+
+        #region Constructors
+
         public ProfileFromFileVM(string fileName)
         {
             Mouse.OverrideCursor = System.Windows.Input.Cursors.Wait;
@@ -45,12 +48,12 @@ namespace LiteGL.ViewModels
                             {
                                 List<Profile> fromFile = new FileStructEx(fileName).Profiles;
                                 var nonSavedProfiles = fromFile.Where(n => n.TypeId != 0);
-                                
+
                                 if (nonSavedProfiles.Count() > 0)
                                 {
                                     LIteGL.Core.Common.UserMessage.SendAsync(
-                                        string.Format(PluggersRes.message_profilies_non_loaded_export, 
-                                        nonSavedProfiles.Select(n=>n.Name).Aggregate((n, next) => $@"{n};\r\n{next}")), MessageBoxImage.Error);
+                                        string.Format(PluggersRes.message_profilies_non_loaded_export,
+                                        nonSavedProfiles.Select(n => n.Name).Aggregate((n, next) => $@"{n};\r\n{next}")), MessageBoxImage.Error);
                                 }
 
                                 _Profiles = new ObservableCollection<CheckedProfile>(Fb.Profile.LoadFromFile(fileName).ProfileOrder().Select(n => new CheckedProfile
@@ -62,7 +65,7 @@ namespace LiteGL.ViewModels
                                     TypeId = n.TypeId
                                 }));
                             }
-                            catch (System.Exception )
+                            catch (System.Exception)
                             {
                                 LIteGL.Core.Common.UserMessage.SendAsync(string.Format(PluggersRes.message_profilies_from_file, fileName), MessageBoxImage.Error);
                             }
@@ -106,6 +109,11 @@ namespace LiteGL.ViewModels
                 Mouse.OverrideCursor = System.Windows.Input.Cursors.Arrow;
             }
         }
+
+        public ProfileFromFileVM() { }
+
+        #endregion
+
 
         #region Propertes
 

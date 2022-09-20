@@ -137,7 +137,7 @@ namespace LiteGL.ViewModels
                                         pvm.ProfilesIKL.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesDNA.Where(n => n.IsChecked).Cast<Profile>(),
                                         pvm.ProfilesIK2.Where(n => n.IsChecked).Cast<Profile>(),
-                                        pvm.LoadedCards.Where(n=>n.IsChecked));
+                                        pvm.LoadedCards.Where(n => n.IsChecked));
                                     CloseDialog();
 
                                     core.Common.UserMessage.Send(string.Format(PluggersRes.message_export_card_down, dlg.SelectedPath), MessageBoxImage.Information);
@@ -317,10 +317,21 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<System.Collections.IList> ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<System.Collections.IList>(
             list =>
             {
+                ProfileVM pvm = new ProfileVM();
+
                 if (list != null && list.Count > 0)
-                    CreateDialog(new ProfileVM(list));
-                else
-                    CreateDialog(new ProfileVM());
+                {
+                    List<Profile> profiles = list.Cast<Profile>().ToList();
+                    profiles.ForEach(n => { n.TypeId = 0; n.Name = n.Name + PluggersRes.profile_not_saved_profile; });
+                    foreach (Profile item in profiles)
+                        pvm.Profiles.Add(item);
+
+                    pvm.ViewProfiles.Refresh();
+                    pvm.ViewProfiles.MoveCurrentTo(profiles.Last());
+                }
+
+                CreateDialog(pvm);
+
             }));
 
         /// <summary>
