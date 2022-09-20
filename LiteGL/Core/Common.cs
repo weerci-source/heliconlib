@@ -1,5 +1,6 @@
 using LIteGL.Core.Observer;
 using LIteGL.Core.Ordinary;
+using Microsoft.Office.Interop.Excel;
 using System.Data;
 using System.Data.SQLite;
 
@@ -54,6 +55,7 @@ namespace LIteGL.Core
                 return _Connect;
             }
         }
+
     }
 
 

@@ -118,6 +118,22 @@ namespace LiteGL.ViewModels
                         {
                             if (sender is ProfileFromFileVM pvm)
                             {
+                                IEnumerable<CheckedProfile> notUnloaded = pvm.Profiles.Where(n => n.TypeId == 0);
+
+                                if (notUnloaded.Count() > 0 &&
+                                    UserMessage.Get.SendAndWait(String.Format(
+                                        PluggersRes.profile_not_all_files_import,
+                                        notUnloaded.Select(n => n.Name).Aggregate((n, next) => $"{n}, {next}"))) == MessageBoxResult.Cancel)
+                                    return;
+
+                                var unloaded = pvm.Profiles.Where(n => n.IsChecked && n.TypeId != 0);
+
+                                if (unloaded.Count() == 0)
+                                {
+                                    UserMessage.Get.SendSilence(PluggersRes.profile_not_loaded_profiles);
+                                    return;
+                                };
+
                                 Dialog = new SaveFileDialogVM
                                 {
                                     Title = Common.Res.OpenGenotypeFile_Title,
@@ -131,7 +147,7 @@ namespace LiteGL.ViewModels
                                     ProfileStore.Save(new ProfileStore
                                     {
                                         Name = dlg.FileName,
-                                        Profiles = pvm.Profiles.Where(n => n.IsChecked).Select(n => new Profile(n)).ToArray()
+                                        Profiles = pvm.Profiles.Where(n => n.IsChecked && n.TypeId != 0).Select(n => new Profile(n)).ToArray()
                                     }, dlg.FileName);
 
                                     UserMessage.Get.Send(string.Format(PluggersRes.message_profilies_loaded, dlg.FileName), MessageBoxImage.Information);
@@ -163,7 +179,7 @@ namespace LiteGL.ViewModels
                 Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
-                    Filter = Common.Routing.GetFilterForFiles(FileStruct.GetFileExt()),
+                    Filter = $"{string.Format(PluggersRes.win_open_files_filter, "(*.txt; *.csv; *.mgc) | *.txt;*csv;*mgc")}{PluggersRes.win_open_files_filter_all}",
                     Multiselect = false
                 };
 
@@ -179,7 +195,12 @@ namespace LiteGL.ViewModels
                             try
                             {
                                 if (sender is ProfileFromFileVM pvm)
+                                {
+                                    IEnumerable<CheckedProfile> loadedProfiles = pvm.Profiles.Where(n => n.IsChecked);
+                                    loadedProfiles.ToList().ForEach(n => n.Name = n.Name + PluggersRes.profile_not_saved_profile);
+                                    
                                     ProfileHandler.Item.AddProfileFromFile(pvm.Profiles.Where(n => n.IsChecked));
+                                };
 
                                 CloseDialog();
                             }
@@ -283,7 +304,14 @@ namespace LiteGL.ViewModels
                                 if (!Common.Routing.AbilitySave(p))
                                     return;
 
+                                // Удаляем суффикс о не сохраненности профиля
+                                if (p.Name.Contains(PluggersRes.profile_not_saved_profile))
+                                    p.Name = p.Name.Replace(PluggersRes.profile_not_saved_profile, "").Trim();
+                                
                                 ProfileHandler.Item.Add(p);
+                                
+                                // Удаляем профиль, на основе которого создан новый, из списка профилей
+                                ViewProfiles.Remove(ViewProfiles.CurrentItem);
                             }
                             else
                             {

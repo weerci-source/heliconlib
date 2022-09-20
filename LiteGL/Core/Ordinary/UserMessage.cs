@@ -10,6 +10,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using LiteGL.CommonSet;
 using System.Threading.Tasks;
+using LIteGL.Core.Observer;
+using System.Security.Cryptography;
 
 namespace LIteGL.Core.Ordinary
 {
@@ -79,6 +81,24 @@ namespace LIteGL.Core.Ordinary
             SendMessage(iHandle, WM_SYSCOMMAND, SC_CLOSE, 0);
         }
 
+        /// <summary>
+        /// Сообщение отображается и ожидает действия пользователя
+        /// </summary>
+        /// <param name="text"></param>
+        /// <param name="messageImage"></param>
+        public MessageBoxResult SendAndWait(string text)
+        {
+            return MessageBox.Show(text, Routine.AppName, MessageBoxButton.OKCancel, MessageBoxImage.Warning);
+        }
+
+        /// <summary>
+        /// Сообщение вызывается не перекрывая поток приложения
+        /// </summary>
+        /// <param name="text">Text of message</param>
+        /// <param name="image">Icon for message</param>
+        /// <param name="InLoc">If true, the message is written in log</param>
+        /// <param name="desc">Detailed description of the error</param>
+        /// <param name="inLoc"></param>
         public async void SendAsync(string text, MessageBoxImage messageType, string desc = "", bool inLoc = false)
         {
             await Task.Run(() =>
@@ -129,6 +149,26 @@ namespace LIteGL.Core.Ordinary
             Application.Current?.MainWindow.SetValue(MessageBehavior.MessageReceivedProperty, true);
         }
 
+        /// <summary>
+        /// Отображается предупреждение не сохраняемое ни в лог, ни в пул сообщений
+        /// </summary>
+        /// <param name="text"></param>
+        public void SendSilence(string text)
+        {
+            Text = text;
+            MessageImage = MessageBoxImage.Warning;
+            new UserSysMessageInfo
+            {
+                Text = text,
+                TypeMessage = MessageBoxImage.Warning
+            };
+            
+            _DispatcherTimer.Interval = LiteGL.CommonSet.Common.Settings.TIME_CLOSE_MESSAGE;
+            _DispatcherTimer.Tick += (sender, e) => Clear();
+            _DispatcherTimer.Start();
+
+            Application.Current?.MainWindow.SetValue(MessageBehavior.MessageReceivedProperty, true);
+        }
 
         /// <summary>
         /// 
@@ -167,6 +207,7 @@ namespace LIteGL.Core.Ordinary
             int wParam, // first message parameter 
             int lParam // second message parameter 
         );
+
 
         #endregion
 

@@ -1474,5 +1474,30 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string message_profilies_non_loaded_export { get; set; } = "Профили {0} не были загружены, поскольку не содержат информацию о типе.";
 
+        /// <summary>
+        /// Loaded files {0}, Загружаемые файлы {0}
+        /// </summary>
+        public static string win_open_files_filter { get; set; } = "Загружаемые файлы {0}";
+
+        /// <summary>
+        /// | All files (*.*) | *.*, | Все файлы (*.*) | *.*
+        /// </summary>
+        public static string win_open_files_filter_all { get; set; } = "| Все файлы (*.*) | *.*";
+
+        /// <summary>
+        /// Profiles {0} will not be unloaded because they do not contain type information., Профили {0} не будут выгружены, поскольку не содержат информацию о типе.
+        /// </summary>
+        public static string profile_not_all_files_import { get; set; } = "Профили {0} не будут выгружены, поскольку не содержат информацию о типе.";
+
+        /// <summary>
+        /// There are no profiles to upload to a file, Нет профилей для выгрузки в файл
+        /// </summary>
+        public static string profile_not_loaded_profiles { get; set; } = "Нет профилей для выгрузки в файл";
+
+        /// <summary>
+        ///  (not saved),  (не сохранен)
+        /// </summary>
+        public static string profile_not_saved_profile { get; set; } = " (не сохранен)";
+
     }
 }

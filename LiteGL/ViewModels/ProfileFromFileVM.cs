@@ -80,7 +80,6 @@ namespace LiteGL.ViewModels
                             break;
                         }
                 }
-
             }
             finally
             {
