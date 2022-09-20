@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LiteGL;
+using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Data;
@@ -41,7 +42,13 @@ namespace Relative
             _LR[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
             _LR.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth });
 
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
+            _PP = new Fields();
+            _PP[ComputeFields.Zero].Caption = PluggersRes.profile_name;
+            _PP[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
+            _PP.Hide(new ComputeFields[] { ComputeFields.Second, ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR, ComputeOptionType.PP }, true);
 
             Caption = Common.Res.CognationPresenter_MethodOneParent;
             Type = RC.TypeOfCompute.r_child_alleged;
@@ -56,13 +63,21 @@ namespace Relative
 
         private readonly Fields _P;
         private readonly Fields _LR;
+        private readonly Fields _PP;
 
         public override Fields Fields
         {
             get
             {
-                Fields res = ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P ? _P : _LR;
-                return res;
+                switch (ComputeCommon.SelectedOptionsType(this))
+                {
+                    case ComputeOptionType.LR:
+                        return _LR;
+                    case ComputeOptionType.PP:
+                        return _PP;
+                    default:
+                        return _P;
+                }
             }
         }
 
@@ -127,10 +142,18 @@ namespace Relative
                         return;
                     }
 
-                    if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
-                        CA_D(row);
-                    else
-                        CA_R(row);
+                    switch (ComputeCommon.SelectedOptionsType(this))
+                    {
+                        case ComputeOptionType.LR:
+                            CA_R(row);
+                            break;
+                        case ComputeOptionType.PP:
+                            CA_PP(row);
+                            break;
+                        default:
+                            CA_D(row);
+                            break;
+                    }
 
                     //Debug.WriteLine($"Direct formula: {row.DirectFormula}");
                     Debug.WriteLine($"Direct result: {row.DirectResult}");
@@ -154,42 +177,77 @@ namespace Relative
 
         public override void AddLastRow(ComputeTable ct)
         {
-            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+            switch (ComputeCommon.SelectedOptionsType(this))
             {
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                    DirectResult = ct.InvertDirect,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
+                case ComputeOptionType.LR:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        break;
+                    }
+                case ComputeOptionType.PP:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"\prod {}_{i=1}^nQ_i" },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = PluggersRes.r_frequency_multiplication
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"PI=1/\prod {}_{i=1}^nQ_i" },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = PluggersRes.r_kinship_index
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"PP=[1/(1+\prod {}_{i=1}^nQ_1)] \times100 \%" },
+                            DirectResult = ct.Probability,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = PluggersRes.r_probability_of_identity,
+                            obj3 = "Third"
+                        });
+                        break;
+                    }
+                default:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        break;
+                    }
             }
-            else
-            {
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    ReversResult = ct.Reverse,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                    DirectResult = 0,
-                    ReversResult = ct.LR,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-            }
+
         }
 
         public override void Report(ComputeTable ct)
@@ -235,9 +293,9 @@ namespace Relative
                                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
                 return;
             }
-            
+
         }
-        
+
         /// <summary>
         /// Ребенок и один предполагаемый родитель, прямой метод расчета
         /// </summary>
@@ -338,6 +396,10 @@ namespace Relative
             }
         }
 
+        private void CA_PP(ComputeRow row)
+        {
+            CA_D(row);
+        }
 
     }
 }

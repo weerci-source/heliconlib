@@ -23,9 +23,23 @@ namespace LiteGL.Core.Extensions
 
         public static ConvertTitleApp ConvertTitleApp { get; } = new ConvertTitleApp();
 
-        
+        public static ConvertProbabilityToString ConvertProbabilityToString { get; } = new ConvertProbabilityToString();
     }
 
+    public class ConvertProbabilityToString : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is double v)
+                return v > 99.9999 ? ">99.9999" : v.ToString();
+            return string.Empty;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
 
     public class ConvertTitleApp : IValueConverter
     {

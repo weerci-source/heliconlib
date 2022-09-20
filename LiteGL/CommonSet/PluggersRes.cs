@@ -1499,5 +1499,20 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string profile_not_saved_profile { get; set; } = " (не сохранен)";
 
+        /// <summary>
+        ///  (kinship index),  (индекс родства)
+        /// </summary>
+        public static string r_kinship_index { get; set; } = " (индекс родства)";
+
+        /// <summary>
+        ///   (frequency multiplication),  (произведение частот)
+        /// </summary>
+        public static string r_frequency_multiplication { get; set; } = " (произведение частот)";
+
+        /// <summary>
+        ///  (probability of identity, %),  (вероянтность родства, %)
+        /// </summary>
+        public static string r_probability_of_identity { get; set; } = " (вероянтность родства, %)";
+
     }
 }

@@ -180,20 +180,7 @@ namespace Blend
 
         public static void DIR_PP(ComputeRow row)
         {
-            /*  N   |   Ребенок |  Формула 
-               1   |   aa      |   pa*pa     
-               2   |   ab      |  2*pa*pb
-           */
-            if (row.Zero.Count() == 1) // Гомозиготный локус
-            {
-                row.DirectFormula = ComputeOut.P_GM(row.Zero.ElementAt(0), out double res);
-                row.DirectResult = res;
-            }
-            else // Гетерозиготный локус
-            {
-                row.DirectFormula = ComputeOut.P_GT(row.Zero.ElementAt(0), row.Zero.ElementAt(1), out double res);
-                row.DirectResult = res;
-            }
+            DIR_P(row);
         }
 
         public override void AddLastRow(ComputeTable ct)
@@ -230,7 +217,7 @@ namespace Blend
                             DirectResult = ct.Direct,
                             IsTotal = true,
                             obj1 = "Last",
-                            obj2 = "(произведение частот)"
+                            obj2 = PluggersRes.r_frequency_multiplication
                         });
                         ct.Add(new ComputeRow
                         {
@@ -245,7 +232,7 @@ namespace Blend
                             DirectResult = ct.Probability,
                             IsTotal = true,
                             obj1 = "Last",
-                            obj2 = "(вероятность идентичности, %)",
+                            obj2 = PluggersRes.r_probability_of_identity,
                             obj3 = "Third"
                         });
                     }
@@ -269,8 +256,6 @@ namespace Blend
                     }
                     break;
             }
-
-
         }
 
         public override void Report(ComputeTable ct)
@@ -299,7 +284,6 @@ namespace Blend
                     .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
                     break;
             }
-
 
         }
 

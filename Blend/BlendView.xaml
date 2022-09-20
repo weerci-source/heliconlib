@@ -25,7 +25,6 @@
                 <ResourceDictionary Source="pack://application:,,,/LiteGL;component/Core/Win/HelWindowStyle.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/LiteGL;component/Core/Win/ListView.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid Background="White" >
