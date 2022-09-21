@@ -247,7 +247,6 @@ namespace Relative
                         break;
                     }
             }
-
         }
 
         public override void Report(ComputeTable ct)

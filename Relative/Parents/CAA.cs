@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LiteGL;
+using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Data;
@@ -38,7 +39,13 @@ namespace Relative
             _LR[ComputeFields.Formula].Caption = PluggersRes.r_direct_hypothesis;
             _LR[ComputeFields.Result].Caption = Common.Res.CompareWindow_ResultD_1;
 
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
+            _PP = new Fields();
+            _PP[ComputeFields.Zero].Caption = PluggersRes.r_child;
+            _PP[ComputeFields.First].Caption = PluggersRes.r_alleged_parent_name;
+            _PP[ComputeFields.Second].Caption = PluggersRes.r_alleged_parent_name;
+            _PP.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR, ComputeOptionType.PP }, true);
 
             Caption = PluggersRes.r_child_alleged_alleged;
             Type = RC.TypeOfCompute.r_child_alleged_alleged;
@@ -54,13 +61,22 @@ namespace Relative
 
         private readonly Fields _P;
         private readonly Fields _LR;
+        private readonly Fields _PP;
+
 
         public override Fields Fields
         {
             get
             {
-                Fields res = ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P ? _P : _LR;
-                return res;
+                switch (ComputeCommon.SelectedOptionsType(this))
+                {
+                    case ComputeOptionType.LR:
+                        return _LR;
+                    case ComputeOptionType.PP:
+                        return _PP;
+                    default:
+                        return _P;
+                }
             }
         }
 
@@ -116,7 +132,7 @@ namespace Relative
 
                     // Проверка наличия мутаций с первым предполагаемым родителем
                     IEnumerable<Allele> isMut = RC.HasMutCAs(profiles[0], new List<Profile> { profiles[1], profiles[2] }, item);
-                    
+
                     row.IsMutant = isMut.Count() > 0;
                     if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
                     {
@@ -125,18 +141,35 @@ namespace Relative
                         return;
                     }
 
-                    if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+                    switch (ComputeCommon.SelectedOptionsType(this))
                     {
-                        if (row.IsMutant)
-                        {
-                            ct.Clear();
-                            ct.Reason = new List<string> { PluggersRes.error_no_mutation_compute };
-                            return;
-                        }
-                        CAA_P(row);
+                        case ComputeOptionType.LR:
+                            CAA_R(row);
+                            break;
+                        case ComputeOptionType.PP:
+                            if (row.IsMutant)
+                            {
+                                ct.Clear();
+                                ct.Reason = new List<string> { PluggersRes.error_no_mutation_compute };
+                                return;
+                            };
+
+                            CAA_PP(row);
+                            break;
+                        default:
+                            {
+                                if (row.IsMutant)
+                                {
+                                    ct.Clear();
+                                    ct.Reason = new List<string> { PluggersRes.error_no_mutation_compute };
+                                    return;
+                                };
+
+                                CAA_P(row);
+                                break;
+                            }
+
                     }
-                    else
-                        CAA_R(row);
 
                     Debug.WriteLine($"Direct result: {row.DirectResult:0.0000}");
                     Debug.WriteLine($"Reverse result: {row.ReversResult:0.0000}");
@@ -162,44 +195,80 @@ namespace Relative
             }
         }
 
+
         public override void AddLastRow(ComputeTable ct)
         {
             base.AddLastRow(ct);
-            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
+
+            switch (ComputeCommon.SelectedOptionsType(this))
             {
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                    DirectResult = ct.InvertDirect,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-            }
-            else
-            {
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    ReversResult = ct.Reverse,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                    DirectResult = 0,
-                    ReversResult = ct.LR,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
+                case ComputeOptionType.LR:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        break;
+                    }
+                case ComputeOptionType.PP:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"\prod {}_{i=1}^nQ_i" },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = PluggersRes.r_frequency_multiplication
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"PI=1/\prod {}_{i=1}^nQ_i" },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = PluggersRes.r_paternity_index
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = @"PP=[1/(1+\prod {}_{i=1}^nQ_1)] \times100 \%" },
+                            DirectResult = ct.Probability,
+                            IsTotal = true,
+                            obj1 = "Last",
+                            obj2 = PluggersRes.r_probability_of_paternity,
+                            obj3 = "Third"
+                        });
+                        break;
+                    }
+                default:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        break;
+                    }
             }
         }
 
@@ -251,7 +320,7 @@ namespace Relative
                     .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR))
                     );
             }
-                
+
         }
 
         /// <summary>
@@ -283,11 +352,16 @@ namespace Relative
             }
         }
 
+        private void CAA_PP(ComputeRow row)
+        {
+            CAA_P(row);
+        }
+
         /// <summary>
         /// Отношение вероятностей для метода расчета - ребенок и два предполагаемых родителя
         /// </summary>
         /// <param name="row"></param>
-        public static  void CAA_R(ComputeRow row)
+        public static void CAA_R(ComputeRow row)
         {
             /*
              * Методичка, стр. 79

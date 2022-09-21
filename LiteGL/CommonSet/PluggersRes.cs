@@ -1514,5 +1514,15 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static string r_probability_of_identity { get; set; } = " (вероянтность родства, %)";
 
+        /// <summary>
+        ///  (paternity index),  (индекс отцовства)
+        /// </summary>
+        public static string r_paternity_index { get; set; } = " (индекс отцовства)";
+
+        /// <summary>
+        ///  (probability of paternity %),  (вероятность отцовства %)
+        /// </summary>
+        public static string r_probability_of_paternity { get; set; } = " (вероятность отцовства %)";
+
     }
 }
