@@ -286,6 +286,7 @@
                                                         <MenuItem 
                                                             Header="{Binding Path=(cs:PluggersRes.main_menu_administrations_locuses)}" 
                                                             Style="{StaticResource HelWindowMenuItemStyle}"
+                                                            Visibility="{Binding LocusVisible}"
                                                             Command="{Binding OpenLocusViewCommand}">
                                                             <MenuItem.Icon>
                                                                 <Image Source="../../img/LocusesPng.png"/>

@@ -425,9 +425,9 @@ namespace LiteGL.CommonSet
         public static string error_plugg_relative_not_found { get; set; } = "Не подключена подсистема расчета родства. ";
 
         /// <summary>
-        /// The subsystem for settings is not connected., Не подключена подсистема расчета установки настроек. 
+        /// The subsystem for settings is not connected., Не подключена подсистема установки настроек. 
         /// </summary>
-        public static string error_plugg_settings_not_found { get; set; } = "Не подключена подсистема расчета установки настроек. ";
+        public static string error_plugg_settings_not_found { get; set; } = "Не подключена подсистема установки настроек. ";
 
         /// <summary>
         /// The string must not be empty, Строка не должна быть пустой
