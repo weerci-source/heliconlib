@@ -1,4 +1,5 @@
-﻿using LiteGL.CommonSet;
+﻿using LiteGL;
+using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
 using LiteGL.Data;
@@ -10,6 +11,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel.Composition;
 using System.Linq;
+using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 using lc = LiteGL.Compute;
 
 namespace Blend
@@ -22,24 +24,47 @@ namespace Blend
     {
         public AA()
         {
-            Fields[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
-            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            Fields.Hide(new ComputeFields[] {
-                ComputeFields.Third, ComputeFields.Fourth,
-                ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula
-            });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
+            _P = new Fields();
+            _P[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            _P[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            _P.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
+
+            _LR = new Fields();
+            _LR[ComputeFields.First].Caption = PluggersRes.blend_allaged_person;
+            _LR[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            _LR.Hide(new ComputeFields[] { ComputeFields.Third, ComputeFields.Fourth, ComputeFields.PP });
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
+
             Type = BlendCommon.Type.b_allaged_alleged;
             Caption = PluggersRes.b_method_two_alleged;
+            Ord = BlendCommon.Ord.AA_ORD;
+
             Profiles = new ObservableCollection<ComputeProfile>
             {
-                new ComputeProfile{Caption = PluggersRes.blend_name},
+                new ComputeProfile{ Caption = PluggersRes.blend_persons},
                 new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
-                new ComputeProfile{Caption = PluggersRes.blend_allaged_person},
+                new ComputeProfile{Caption = PluggersRes.blend_allaged_person}
             };
-            Ord = BlendCommon.Ord.AA_ORD;
+
+        }
+
+        private readonly Fields _P;
+        private readonly Fields _LR;
+
+        public override Fields Fields
+        {
+            get
+            {
+                switch (ComputeCommon.SelectedOptionsType(this))
+                {
+                    case ComputeOptionType.LR:
+                        return _LR;
+                    default:
+                        return _P;
+                }
+            }
         }
 
         public override void Compute(ComputeTable ct)
@@ -84,7 +109,7 @@ namespace Blend
 
                     ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList(), l2.Allelies.ToList() });
 
-                    ComputeRow cr = new ComputeRow
+                    ComputeRow row = new ComputeRow
                     {
                         Locus = item,
                         Zero = item.Allelies.AlleleOrder(),
@@ -92,36 +117,95 @@ namespace Blend
                         Second = l2.Allelies.AlleleOrder(),
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf),
                     };
-                    ResultFormula res = UniBlend.Calc(item.Allelies, item.Allelies, 2);
-                    cr.DirectFormula = res.Formula;
-                    cr.DirectResult = res.Result;
 
-                    ct.Add(cr);
+                    switch (ComputeCommon.SelectedOptionsType(this))
+                    {
+                        case ComputeOptionType.LR:
+                            AA_LR(row);
+                            break;
+                        default:
+                            AA_P(row);
+                            break;
+                    }
+
+                    ct.Add(row);
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
                 }
 
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
-                    DirectResult = ct.InvertDirect,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-
+                AddLastRow(ct);
 
             }
             catch (Exception e)
             {
                 ct.Reason = new List<string> { e.Message };
+            }
+        }
+
+        private void AA_P(ComputeRow row)
+        {
+            ResultFormula res = UniBlend.Calc(row.Locus.Allelies, row.Locus.Allelies, 2);
+            row.DirectFormula = res.Formula;
+            row.DirectResult = res.Result;
+        }
+
+        private void AA_LR(ComputeRow row)
+        {
+            row.DirectFormula = "1";
+            row.DirectResult = 1;
+
+            ResultFormula res = UniBlend.Calc(row.Locus.Allelies, row.Locus.Allelies, 2);
+            row.ReversFormula = res.Formula;
+            row.ReversResult = res.Result;
+        }
+
+        public override void AddLastRow(ComputeTable ct)
+        {
+            base.AddLastRow(ct);
+
+            switch (ComputeCommon.SelectedOptionsType(this))
+            {
+                case ComputeOptionType.LR:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+
+                        break;
+                    }
+                default:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+
+                        break;
+                    }
             }
         }
 

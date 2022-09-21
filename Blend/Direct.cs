@@ -116,7 +116,6 @@ namespace Blend
                             break;
                     }
 
-
                     Debug.WriteLine($"Direct result: {row.DirectResult:E3}");
                     Debug.WriteLine($"Total result: {ct.Direct:E3}");
                     Debug.WriteLine($"1/direct: {ct.InvertDirect:E3}");

@@ -168,7 +168,6 @@ namespace Relative
                                 CAA_P(row);
                                 break;
                             }
-
                     }
 
                     Debug.WriteLine($"Direct result: {row.DirectResult:0.0000}");
@@ -180,7 +179,6 @@ namespace Relative
 
                     if (ct.Diff > 2)
                         throw new Exception(PluggersRes.researcherror_allelenotmarched);
-
                 }
 
                 Debug.WriteLine($"Total direct result: {ct.Direct:0.0000}");
@@ -194,7 +192,6 @@ namespace Relative
                 ct.Reason = new List<string> { e.Message };
             }
         }
-
 
         public override void AddLastRow(ComputeTable ct)
         {
