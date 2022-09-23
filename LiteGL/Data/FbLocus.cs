@@ -8,6 +8,7 @@ using System.Collections.ObjectModel;
 using System.Data;
 using System.Data.SQLite;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Windows;
 
 namespace LiteGL.Data
@@ -506,11 +507,13 @@ namespace LiteGL.Data
             using (LglCommand fmd = new LglCommand(Fb.Connect.CreateCommand()))
             {
                 if (!onlyBased)
-                    fmd.CommandText = $"SELECT LV.ALLELE_ID, LV.ALLELE_NAME, LV.FREQ, LV.ID FROM LOCUS_ALLELE_VIEW LV WHERE ID = {locusId}";
+                    fmd.CommandText = $"SELECT LV.ALLELE_ID, LV.ALLELE_NAME, LV.FREQ, LV.ID FROM LOCUS_ALLELE_VIEW LV WHERE ID = :locus_id and pop_id = :pop_id";
                 else
-                    fmd.CommandText = $"SELECT LV.ALLELE_ID, LV.ALLELE_NAME, LV.FREQ, LV.ID FROM LOCUS_ALLELE_VIEW LV WHERE ID = {locusId} AND LV.ALLELE_ID > 0";
+                    fmd.CommandText = $"SELECT LV.ALLELE_ID, LV.ALLELE_NAME, LV.FREQ, LV.ID FROM LOCUS_ALLELE_VIEW LV WHERE ID = :locus_id and pop_id = :pop_id AND LV.ALLELE_ID > 0";
 
                 fmd.CommandType = CommandType.Text;
+                fmd.Parameters.AddWithValue(":locus_id", locusId);
+                fmd.Parameters.AddWithValue(":pop_id", PEnviron.CurrentId);
 
                 SQLiteDataReader r = fmd.ExecuteReader();
                 while (r.Read())
