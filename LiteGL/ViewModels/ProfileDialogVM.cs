@@ -1,4 +1,5 @@
 ﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
 using LiteGL.Core.Extensions;
 using LiteGL.Data;
 using LiteGL.Model;
@@ -31,7 +32,7 @@ namespace LiteGL.ViewModels
             WithHandleAddAllele = withHandleAddAllele;
             CurrentLocus = locus;
 
-            ListLocuses = Fb.Locus.Load().Select(n => new CheckedLocus(n)).ToList();
+            ListLocuses = Fb.Locus.Load().Where(n=>n.PopId == PEnviron.CurrentId).Select(n => new CheckedLocus(n)).ToList();
             Locuses = new ListCollectionView(ListLocuses);
             Locuses.SortDescriptions.Add(new SortDescription("AllowCalc", ListSortDirection.Descending));
             Locuses.SortDescriptions.Add(new SortDescription("Ord", ListSortDirection.Ascending));
