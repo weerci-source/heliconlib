@@ -401,7 +401,6 @@
     <Compile Include="ViewModels\SaveCardVM.cs" />
     <Compile Include="ViewModels\SaveFileDialogVM.cs" />
     <Compile Include="ViewModels\SelectAlleleDialogVM.cs" />
-    <Compile Include="ViewModels\SettingsVM.cs" />
     <Compile Include="ViewModels\TrialVM.cs" />
     <Compile Include="View\AboutView.xaml.cs">
       <DependentUpon>AboutView.xaml</DependentUpon>
@@ -434,9 +433,6 @@
     <Compile Include="View\SaveFileDialogPresenter.cs" />
     <Compile Include="View\SelectedAlleleDialog.xaml.cs">
       <DependentUpon>SelectedAlleleDialog.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="View\SettingsAddView.xaml.cs">
-      <DependentUpon>SettingsAddView.xaml</DependentUpon>
     </Compile>
     <Compile Include="View\TrialView.xaml.cs">
       <DependentUpon>TrialView.xaml</DependentUpon>
@@ -531,10 +527,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="View\SelectedAlleleDialog.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="View\SettingsAddView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

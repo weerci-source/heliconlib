@@ -120,6 +120,10 @@ namespace LiteGL.Reports
         /// Место в документе, куда будет вставляться количество не мутированных локусов
         /// </summary>
         public const string D_NOT_MUTANT_COUNT = @"\u9556\'e3"; //2554
+        /// <summary>
+        /// Место в документе, куда будет вставляться вероятность в процентах
+        /// </summary>
+        public const string D_PROBABILITY_PERCENT = @"\u9557\'ac"; //2555
 
 
         #region Fields

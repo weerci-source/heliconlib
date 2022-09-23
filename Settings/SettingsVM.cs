@@ -715,14 +715,14 @@ namespace Settings
         public mvvm.AllwaysExecCommand<object> CopyDbCommand => _CopyDbCommand ?? (_CopyDbCommand = new mvvm.AllwaysExecCommand<object>(
             obj =>
             {
-                var dlg = new OpenFileDialogVM
+                Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.CopyDb_Title,
                     Filter = "Database files (*.fdb)|*.fdb|All files (*.*)|*.*",
                     Multiselect = false
                 };
 
-                if (dlg.Show(Dialog))
+                if (Dialog is OpenFileDialogVM dlg && dlg.Result == true)
                 {
                     LoadFromDb loadFrom = new LoadFromDb(dlg.FileName);
                     List<GroupTable> groupTables = loadFrom.LoadGroup(TargetBase.otherDb);
@@ -855,7 +855,7 @@ namespace Settings
         public string SelectedTemplate { get => _SelectedTemplate; set { _SelectedTemplate = value; OnPropertyChanged("SelectedTemplate"); } }
 
         /// <summary>
-        /// Вызывает диалог выбора файла для загрузки шаблона отчета
+        /// Сохранение шаблона отчета в базе данных
         /// </summary>
         private mvvm.AllwaysExecCommand<string> _LoadReportCommand;
         public mvvm.AllwaysExecCommand<string> LoadReportCommand => _LoadReportCommand ?? (_LoadReportCommand = new mvvm.AllwaysExecCommand<string>(
@@ -864,7 +864,10 @@ namespace Settings
                 string fileName;
                 switch (name)
                 {
-                    #region Report for 1.3.x version
+                    case "btnLoadDirPPW":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_d_pp, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_d_pp, fileName);
+                        break;
                     case "btnLoadPP_E":
                         fileName = GetFileName(PluggersRes.settings_temp_relative_d_pp, Common.Settings.FILE_EXCEL);
                         SaveExcelToDb(PluggersRes.settings_temp_relative_d_pp, fileName);
@@ -1034,7 +1037,7 @@ namespace Settings
                         SaveWordToDb(PluggersRes.report_ccca_lr, fileName);
                         break;
 
-                    #endregion
+ 
 
                     case "btnLoadDirW":
                         fileName = GetFileName(Common.Res.ProfileWindow_DirectIdentification, Common.Settings.FILE_WORD);
@@ -1125,7 +1128,7 @@ namespace Settings
                 }
             }));
         /// <summary>
-        /// Загружает документ шаблона для просмотра
+        /// Просмотр шаблона отчета сохраненного в базе данных
         /// </summary>
         private mvvm.AllwaysExecCommand<string> _ShowReportCommand;
         public mvvm.AllwaysExecCommand<string> ShowReportCommand => _ShowReportCommand ?? (_ShowReportCommand = new mvvm.AllwaysExecCommand<string>(
@@ -1136,7 +1139,9 @@ namespace Settings
                 {
                     switch (name)
                     {
-                        #region Report fo 1.3.x version
+                        case "btnShowDirPPW":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_d_pp);
+                            break;
                         case "btnShowPP_E":
                             new ReportTemplates().ShowExcelReportEx(PluggersRes.settings_temp_relative_d_pp);
                             break;
@@ -1264,7 +1269,6 @@ namespace Settings
                             new ReportTemplates().ShowWordReportEx(PluggersRes.report_ccca_lr);
                             break;
 
-                        #endregion
 
                         case "btnShowDirW":
                             new ReportTemplates().ShowWordReport(NC.direct);
@@ -1340,14 +1344,14 @@ namespace Settings
             }));
         private string GetFileName(string title, string filter)
         {
-            var dlg = new OpenFileDialogVM
+            Dialog = new OpenFileDialogVM
             {
                 Title = title,
                 Filter = filter,
                 Multiselect = false
             };
 
-            if (dlg.Show(Dialog))
+            if (Dialog is OpenFileDialogVM dlg && dlg.Result == true)
                 return dlg.FileName;
             else
                 return String.Empty;

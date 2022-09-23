@@ -22,7 +22,6 @@
             <view:GeneTableView x:Key="{x:Type vm:GeneTableVM}" x:Shared="False" />
             <view:CompareView x:Key="{x:Type vm:CompareVM}" x:Shared="False" />
             <view:ProfileView x:Key="{x:Type vm:ProfileVM}" x:Shared="False" />
-            <view:SettingsAddView x:Key="{x:Type vm:SettingsVM}" x:Shared="False"/>
             <view:ProfileDialogView x:Key="{x:Type vm:ProfileDialogVM}" x:Shared="False" />
             <view:MessageBoxView x:Key="{x:Type vm:MessageBoxVM}" />
             <view:SelectedAlleleDialog x:Key="{x:Type vm:SelectAlleleDialogVM}" x:Shared="False" />

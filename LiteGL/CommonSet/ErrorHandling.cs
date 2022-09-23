@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LIteGL.Core.Ordinary;
+using System;
 using System.Data.SQLite;
 using System.IO;
 using System.Text;
@@ -27,8 +28,9 @@ namespace LiteGL.CommonSet
                     WarningExceptionMessage(e as WarningException);
                     break;
                 default:
-                    MessageBox.Show(e.Message, application_error, MessageBoxButton.OK, MessageBoxImage.Error);
-                    ToLog(e);
+                    UserMessage.Get.Send(e.Message,  MessageBoxImage.Warning, e.StackTrace, true);
+                    //MessageBox.Show(e.Message, application_error, MessageBoxButton.OK, MessageBoxImage.Error);
+                    //ToLog(e);
                     break;
             }
         }
@@ -86,10 +88,12 @@ namespace LiteGL.CommonSet
                         sb.Append(not_null_locus_name);
                     else
                         sb.Append(e.Message);
-                    MessageBox.Show(sb.ToString(), Common.Res.ExceptionBaseWarrning, MessageBoxButton.OK, MessageBoxImage.Warning);
+                    //MessageBox.Show(sb.ToString(), Common.Res.ExceptionBaseWarrning, MessageBoxButton.OK, MessageBoxImage.Warning);
+                    UserMessage.Get.Send(sb.ToString(), MessageBoxImage.Warning);
                     break;
                 default:
-                    MessageBox.Show(e.Message, Common.Res.ExceptionBaseWarrning, MessageBoxButton.OK, MessageBoxImage.Warning);
+                    //MessageBox.Show(e.Message, Common.Res.ExceptionBaseWarrning, MessageBoxButton.OK, MessageBoxImage.Warning);
+                    UserMessage.Get.Send(e.Message, MessageBoxImage.Error, e.StackTrace, true);
                     break;
             }
             ToLog(e);
@@ -97,17 +101,20 @@ namespace LiteGL.CommonSet
 
         private static void WarningExceptionMessage(WarningException e)
         {
-            MessageBox.Show($"{e.Text}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
+            UserMessage.Get.Send($"{e.Text}\r\n{e.Message}", MessageBoxImage.Warning);
+            //MessageBox.Show($"{e.Text}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
         private static void LoadProfileExceptionMessage(LoadProfileException e)
         {
-            MessageBox.Show($"{LoadProfileException.error_load_profile_file}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
+            UserMessage.Get.Send($"{LoadProfileException.error_load_profile_file}\r\n{e.Message}", MessageBoxImage.Warning);
+            //MessageBox.Show($"{LoadProfileException.error_load_profile_file}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         private static void ReportExceptionMessage(ReportException e)
         {
-            MessageBox.Show($"{e.Text}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
-            ToLog(e);
+            UserMessage.Get.Send($"{e.Text}\r\n{e.Message}", MessageBoxImage.Warning, e.StackTrace, true);
+            //MessageBox.Show($"{e.Text}\r\n{e.Message}", application_error, MessageBoxButton.OK, MessageBoxImage.Warning);
+            //ToLog(e);
         }
 
         private static readonly string unique_locus_name = Common.Res.ExceptionUniqueLocusName;
