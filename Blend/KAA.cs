@@ -24,18 +24,25 @@ namespace Blend
 
         public KAA()
         {
-            Fields[ComputeFields.First].Caption = PluggersRes.blend_known_person;
-            Fields[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
-            Fields[ComputeFields.Third].Caption = PluggersRes.blend_allaged_person;
-            Fields.Hide(new ComputeFields[] {
-                ComputeFields.Fourth,
-                ComputeFields.PP, ComputeFields.LR, ComputeFields.Revers, ComputeFields.ReversFormula
-            });
+            _P = new Fields();
+            _P[ComputeFields.First].Caption = PluggersRes.blend_known_person;
+            _P[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            _P[ComputeFields.Third].Caption = PluggersRes.blend_allaged_person;
+            _P.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP, ComputeFields.Revers, ComputeFields.ReversFormula });
 
-            Options.Hide(new ComputeOptionType[] { ComputeOptionType.PP, ComputeOptionType.LR }, false);
-            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P }, true);
+            _LR = new Fields();
+            _LR[ComputeFields.First].Caption = PluggersRes.blend_known_person;
+            _LR[ComputeFields.Second].Caption = PluggersRes.blend_allaged_person;
+            _LR[ComputeFields.Third].Caption = PluggersRes.blend_allaged_person;
+            _LR.Hide(new ComputeFields[] { ComputeFields.Fourth, ComputeFields.PP });
+
+
+            Options.Enabled(new ComputeOptionType[] { ComputeOptionType.P, ComputeOptionType.LR }, true);
+
             Caption = PluggersRes.b_method_known_2_alleged;
             Type = BlendCommon.Type.b_known_alleged_alleged;
+            Ord = BlendCommon.Ord.KAA_ORD;
+
             Profiles = new ObservableCollection<ComputeProfile>
             {
                 new ComputeProfile{ Caption = PluggersRes.blend_persons},
@@ -43,8 +50,24 @@ namespace Blend
                 new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
                 new ComputeProfile{ Caption = PluggersRes.blend_allaged_person},
             };
+        }
 
-            Ord = BlendCommon.Ord.KAA_ORD;
+
+        private readonly Fields _P;
+        private readonly Fields _LR;
+
+        public override Fields Fields
+        {
+            get
+            {
+                switch (ComputeCommon.SelectedOptionsType(this))
+                {
+                    case ComputeOptionType.LR:
+                        return _LR;
+                    default:
+                        return _P;
+                }
+            }
         }
 
         public override void Compute(ComputeTable ct)
@@ -90,7 +113,7 @@ namespace Blend
                         return;
                     }
 
-                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList(), 
+                    ComputeCommon.SetIsMatchedProperty(new List<List<Allele>> { item.Allelies.ToList(), l1.Allelies.ToList(),
                         l2.Allelies.ToList(), l3.Allelies.ToList() });
 
                     ComputeRow cr = new ComputeRow
@@ -103,34 +126,26 @@ namespace Blend
                         Freq = ComputeOut.Freq(item.Allelies.ToArray(), lc.OutFormat.Rtf),
                     };
 
-                    ResultFormula res;
-                    switch (item.Allelies.Count)
-                    {
-                        // Гомозиготный локус - все аллели от известного лица
-                        case 1:
-                            res = UniBlend.Calc(null, cr.Zero, 2);
-                            break;
-                        case 2:
-                            {
-                                var u = item.Allelies.Except(cr.First, new AlleleIdNameComparer());
-                                if (u.Count() == 0)
-                                {
-                                    res = UniBlend.Calc(null, cr.Zero, 2);
-                                }
-                                else
-                                    res = UniBlend.Calc(u, cr.Zero, 2);
-                                break;
-                            }
-                        default:
-                            {
-                                var u = item.Allelies.Except(cr.First, new AlleleIdNameComparer());
-                                res = UniBlend.Calc(u, cr.Zero, 2);
-                                break;
-                            }
-                    }
+                    ResultFormula res = GetKAA_P(item, cr);
 
-                    cr.DirectResult = res.Result;
-                    cr.DirectFormula = res.Formula;
+                    switch (ComputeCommon.SelectedOptionsType(this))
+                    {
+                        case ComputeOptionType.LR:
+                            cr.DirectFormula = "1";
+                            cr.DirectResult = 1;
+
+                            cr.ReversFormula = res.Formula;
+                            cr.ReversResult = res.Result;
+
+                            break;
+                        default:
+                            cr.DirectResult = res.Result;
+                            cr.DirectFormula = res.Formula;
+                            
+
+                            break;
+                    };
+
 
                     ct.Add(cr);
 
@@ -139,24 +154,91 @@ namespace Blend
 
                 }
 
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Total },
-                    DirectResult = ct.Direct,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
-                ct.Add(new ComputeRow
-                {
-                    Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
-                    DirectResult = ct.InvertDirect,
-                    IsTotal = true,
-                    obj1 = "Last",
-                });
+                AddLastRow(ct);
             }
             catch (Exception e)
             {
                 ct.Reason = new List<string> { e.Message };
+            }
+        }
+
+        private static ResultFormula GetKAA_P(Locus item, ComputeRow cr)
+        {
+            ResultFormula res;
+            switch (item.Allelies.Count)
+            {
+                // Гомозиготный локус - все аллели от известного лица
+                case 1:
+                    res = UniBlend.Calc(null, cr.Zero, 2);
+                    break;
+                case 2:
+                    {
+                        var u = item.Allelies.Except(cr.First, new AlleleIdNameComparer());
+                        if (u.Count() == 0)
+                        {
+                            res = UniBlend.Calc(null, cr.Zero, 2);
+                        }
+                        else
+                            res = UniBlend.Calc(u, cr.Zero, 2);
+                        break;
+                    }
+                default:
+                    {
+                        var u = item.Allelies.Except(cr.First, new AlleleIdNameComparer());
+                        res = UniBlend.Calc(u, cr.Zero, 2);
+                        break;
+                    }
+            }
+
+            return res;
+        }
+
+        public override void AddLastRow(ComputeTable ct)
+        {
+            base.AddLastRow(ct);
+
+            switch (ComputeCommon.SelectedOptionsType(this))
+            {
+                case ComputeOptionType.LR:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            ReversResult = ct.Reverse,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_ResultLR_1 },
+                            DirectResult = 0,
+                            ReversResult = ct.LR,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+
+                        break;
+                    }
+                default:
+                    {
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Total },
+                            DirectResult = ct.Direct,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+                        ct.Add(new ComputeRow
+                        {
+                            Locus = new Locus { Name = Common.Res.CompareWindow_Inverse },
+                            DirectResult = ct.InvertDirect,
+                            IsTotal = true,
+                            obj1 = "Last",
+                        });
+
+                        break;
+                    }
             }
         }
 
@@ -185,8 +267,8 @@ namespace Blend
                        .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
             }
 
-            
-            
+
+
         }
     }
 }
