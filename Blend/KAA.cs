@@ -141,7 +141,6 @@ namespace Blend
                         default:
                             cr.DirectResult = res.Result;
                             cr.DirectFormula = res.Formula;
-                            
 
                             break;
                     };

@@ -254,8 +254,7 @@ namespace LiteGL.ViewModels
         /// Редкатирование существующего профиля
         /// </summary>
         private ActionCommand<object> _EditProfileCommand;
-        public ActionCommand<object> EditProfileCommand =>
-            _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
+        public ActionCommand<object> EditProfileCommand => _EditProfileCommand ?? (_EditProfileCommand = new ActionCommand<object>(this,
             obj =>
             {
                 CreateDialog(new ProfileDialogVM(ViewProfiles.CurrentItem as Profile)

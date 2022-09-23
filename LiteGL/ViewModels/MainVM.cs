@@ -608,7 +608,7 @@ namespace LiteGL.ViewModels
                 Dialog = new OpenFileDialogVM
                 {
                     Title = Common.Res.OpenGenotypeFile_Title,
-                    Filter = Common.Routing.GetFilterForFiles(FileStruct.GetFileExt()),
+                    Filter = $"{string.Format(PluggersRes.win_open_files_filter, "(*.txt; *.csv; *.mgc) | *.txt;*csv;*mgc")}{PluggersRes.win_open_files_filter_all}",
                     Multiselect = false
                 };
 
