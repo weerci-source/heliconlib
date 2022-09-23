@@ -55,7 +55,7 @@ namespace LiteGL.Reports
         /// <summary>
         /// Место в документе, куда будет вставлятся прямой расчет
         /// </summary>
-        public const string D_RES = @"\u9569\'a6"; //2561
+        public const string D_RES = @"\u9569\'a6"; //2561 
         /// <summary>
         /// Место в документе, куда будет вставлятся 1/Прямой расчет
         /// </summary>

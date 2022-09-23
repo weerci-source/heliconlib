@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SQLite;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace LiteGL.Data
 {
@@ -120,7 +121,7 @@ namespace LiteGL.Data
                     res = cmd.ExecuteScalar()?.ToString();
                 }
             }
-            return res;
+            return Regex.Replace(res, @"[\r\n]", ""); ;
         }
     
     /// <summary>
