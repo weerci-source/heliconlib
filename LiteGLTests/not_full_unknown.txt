@@ -1,7 +1,0 @@
-Sample Name	Run Name	Panel	Marker	Dye	Allele 1	Allele 2	Allele 3	Allele 4	Allele 5	Allele 6	AE Reason For Change 1	AE Reason For Change 2	AE Reason For Change 3	AE Reason For Change 4	AE Reason For Change 5	AE Reason For Change 6	ADO	ME	BIN	AN	BD	CC	OVL	GQ	UD1	UD4	UD5	UD7	
-Ne polnaya cmes	Gribalev_E_GE-365._2019-07-11-18-10-31	GlobalFiler_Panel_v1	CSF1PO	B	10	12											false	false	0.0	0.0	0.0	-2.0	0.0	0.7	 	 	 	 	
-Ne polnaya cmes	Gribalev_E_GE-365._2019-07-11-18-10-31	GlobalFiler_Panel_v1	D21S11	G	f	31												false	true	0.0	0.0	0.0	-2.0	0.0	0.49	 	 	 	 	
-Face-1	Gribalev_E_GE-365._2019-07-11-18-10-31	GlobalFiler_Panel_v1	CSF1PO	B	10	12											false	false	0.0	0.0	0.0	-2.0	0.0	1.0	 	 	 	 	
-Face-1	Gribalev_E_GE-365._2019-07-11-18-10-31	GlobalFiler_Panel_v1	D21S11	G	f	10											false	false	0.0	0.0	0.0	-2.0	0.0	1.0	 	 	 	 	
-Face-2	Gribalev_E_GE-365._2019-07-11-18-10-31	GlobalFiler_Panel_v1	CSF1PO	B	10												false	false	0.0	0.0	0.0	-2.0	0.0	1.0	 	 	 	 	
-Face-2	Gribalev_E_GE-365._2019-07-11-18-10-31	GlobalFiler_Panel_v1	D21S11	G	31												false	false	0.0	0.0	0.0	-2.0	0.0	1.0	 	 	 	 	

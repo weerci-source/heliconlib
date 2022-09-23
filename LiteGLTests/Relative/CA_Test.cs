@@ -1,0 +1,75 @@
+﻿using LiteGL.Compute;
+using LiteGL.Data;
+using LiteGL.Model;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Relative;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LiteGLTests.Relative
+{
+    /// <summary>
+    /// Ребенок и один предполагаемый родитель.
+    /// Существует 3 метода расчета:
+    ///     1. Вероятность случайного совпадения
+    ///     2. Отношение вероятностей
+    ///     3. Отношение вероятностей с учетом мутационных данных
+    ///     4. Вероятность случайного совпадения с учетом мутаций ??? Не используется
+    /// </summary>
+
+    [TestClass()]
+    public class CA_Test
+    {
+
+        IComputeMethod cm = new CA();
+        ComputeTable ct = new ComputeTable();
+        static Project project = Project.Get;
+
+        [ClassInitialize()]
+        public static void MyClassInitialize(TestContext testContext)
+        {
+            project.LoadFromFile(@"Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc");
+        }
+
+
+
+        [TestMethod()]
+        public void P_Test()
+        {
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+
+            cm.Compute(ct);
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("5,307E-022", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,884E+021", ct.InvertDirect.ToString("E3"));
+
+        }
+
+        [TestMethod()]
+        public void LR_Test()
+        {
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+
+            cm.Compute(ct);
+            Assert.AreEqual(0, ct.Reason.Count());
+
+            Assert.AreEqual("6,297E-030", ct.Direct.ToString("E3"));
+            Assert.AreEqual("9,815E-054", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("6,416E+023", ct.LR.ToString("E3"));
+
+        }
+
+        public void LR_Mutation_Test()
+        {
+        }
+    }
+}

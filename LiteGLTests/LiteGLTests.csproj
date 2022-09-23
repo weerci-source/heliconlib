@@ -101,7 +101,7 @@
     <OutputPath>bin\no_access\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <DebugType>full</DebugType>
-    <PlatformTarget>AnyCPU</PlatformTarget>
+    <PlatformTarget>x86</PlatformTarget>
     <LangVersion>7.3</LangVersion>
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
@@ -173,105 +173,9 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
-    <Compile Include="CommonSet\SCTests.cs" />
-    <Compile Include="CommonSet\TrialTests.cs" />
-    <Compile Include="Compute\RelativeTest.cs" />
-    <Compile Include="Compute\H_GenAnalysis.cs" />
-    <Compile Include="Data\FbDictionaryTests.cs" />
-    <Compile Include="Data\FbProfileTests.cs" />
-    <Compile Include="Data\FbTests.cs" />
-    <Compile Include="Handlers\LocusHandlerTests.cs" />
-    <Compile Include="Handlers\ProfileHandlerTests.cs" />
-    <Compile Include="Issues\ZeroIssues.cs" />
+    <Compile Include="Initialize.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Reports\ReportsTests.cs" />
-    <Compile Include="ViewModels\BlendVMETests.cs" />
-    <Compile Include="ViewModels\BlendVmTest.cs" />
-    <Compile Include="ViewModels\CognationVMTests.cs" />
-    <Compile Include="ViewModels\MdiProfileTest.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="412-CS7_AlleleReport.csv">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="App.config" />
-    <None Include="GE-295 Genotypes Table.txt.csv">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="import.exp">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="packages.config" />
-    <None Include="RelativeFiles\1-2-3_детей_и_1_предполагаемый_родитель_LR.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\ForError\c_ss.mgc" />
-    <None Include="RelativeFiles\ForError\Ребенок с 3 мутациями и предполагаемый родитель.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\ForError\Родитель с неизвестными аллелями.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Siblings.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Двое детей, один известный и один предпалогаемый родитель.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Известный родитель с мутацией, предполагаемый с мутацией, ребенок.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ошибка_анализа_профилей_при_мутации.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо__известный_родитель__дедушка__бабушка__и_предполагаемый_родитель__.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_брат_сестра_.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_дедушка_и_предполагаемая_бабушка_.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо_и_два_предполагаемых_брата__сестры__.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо_и_один_предполагаемый_брат__сестра__.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Проект_для_GL__проверяемое_лицо_и_предполагаемый_дедушка__предполагаемая_бабушка__.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок бабушка %28дедушка%29 предполагаемый родитель.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок и два предполагаемых родителя с мутацией.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок и предполагаемая бабушка %28дедушка%29.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок известный родитель, бабушка %28дедушка%29 предполагаемый родитель.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок предполагаемый родитель бабушка и дедушка.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок предполагаемый родитель бабушка.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Ребенок, бабушка и дедушка.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Специальный_для_3_детей_и_1_предполагаемый_родитель_LR.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="RelativeFiles\Трое детей один известный и один предполагаемый родитель.mgc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
+    <Compile Include="Relative\CA_Test.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Blend\Blend.csproj">
@@ -291,47 +195,13 @@
       <Name>Relative</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
-    <Content Include="412-CS7_AlleleReport.txt">
+    <Folder Include="Blend\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="958.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Fusion_04.05.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="GE-291 Genotypes Table.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="non_base_allele.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="not_full_unknown.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="RelativeFiles\Ребенок и два предполагаемых родителя.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Smes 2x Genotypes Table.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="test.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="ThreeChild.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="TwoChildParent.txt">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Неполная смесь 2х лиц Genotypes Table.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Сместь3лиц.txt">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    </None>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

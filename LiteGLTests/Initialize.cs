@@ -1,4 +1,6 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using LiteGL.CommonSet;
+using LiteGL.Core.Environment;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,19 +16,9 @@ namespace LiteGLTests
         [AssemblyInitialize]
         public static void AssemblyInit(TestContext context)
         {
-            //C:\temp\helicon\LiteGLTests\bin\no_access
-            File.Copy(@"C:\temp\helicon\LiteGL\hel.res", @"C:\temp\helicon\LiteGLTests\bin\no_access\hel.res", true);
-            File.Copy(@"C:\temp\helicon\LiteGL\bin\no_access\plugs\Blend\Blend.dll", @"C:\temp\helicon\LiteGLTests\bin\no_access\plugs\Blend.dll", true);
+            Common.Res.Load();
+            PEnviron.Load();
         }
     }
-
-
-
-
-
-
-
-
-
 
 }
