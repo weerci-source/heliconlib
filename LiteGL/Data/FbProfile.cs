@@ -20,12 +20,9 @@ namespace LiteGL.Data
         public int TypeId { get; set; }
         public int AlleleId { get; set; }
         public string AlleleName { get; set; }
-        public double Freq { get; set; }
-        public bool Unknown { get; set; }
         public int LocusId { get; set; }
         public string LocusName { get; set; }
         public int Ord { get; set; }
-        public bool AllowCalc { get; set; }
     }
 
     public class FbProfile
@@ -48,17 +45,14 @@ namespace LiteGL.Data
                     while (r.Read())
                         result.Add(new ProfileView
                         {
-                            Id = r[0].ToString(),
-                            Name = r[1].ToString(),
-                            TypeId = Convert.ToInt32(r[2]),
+                            Id = r.GetString(0),
+                            Name = r.GetString(1),
+                            TypeId = r.GetInt32(2),
                             AlleleId = r[3] == DBNull.Value ? 0 : Convert.ToInt32(r[3]),
                             AlleleName = r[4].ToString(),
-                            Freq = r[5] == DBNull.Value ? 0 : Convert.ToDouble(r[5]),
-                            LocusId = r[6] == DBNull.Value ? 0 : Convert.ToInt32(r[6]),
-                            LocusName = r[7].ToString(),
-                            Ord = r[8] == DBNull.Value ? 0 : Convert.ToInt32(r[8]),
-                            AllowCalc = r[9] == DBNull.Value ? false : Convert.ToBoolean(r[9]),
-                            Unknown = r[10] == DBNull.Value ? false : Convert.ToBoolean(r[10])
+                            LocusId = r[5] == DBNull.Value ? 0 : Convert.ToInt32(r[5]),
+                            LocusName = r[6].ToString(),
+                            Ord = r[7] == DBNull.Value ? 0 : Convert.ToInt32(r[7])
                         }); ;
                 }
                 return result;
@@ -94,16 +88,13 @@ namespace LiteGL.Data
                             {
                                 Id = lq.Key,
                                 Name = lq.Select(n => n.LocusName).FirstOrDefault(),
-                                AllowCalc = lq.Select(n => n.AllowCalc).FirstOrDefault(),
                                 Ord = lq.Select(n => n.Ord).FirstOrDefault(),
                                 Allelies = new ObservableCollection<Allele>(
                                     lq.Select(n => new Allele
                                     {
                                         Id = n.AlleleId,
-                                        Name = n.AlleleName,
-                                        Freq = n.Freq,
-                                        LocusId = n.LocusId,
-                                        Unknown = n.Unknown
+                                        Name = n.AlleleName,                                        
+                                        LocusId = n.LocusId
                                     }))
                             })
                     }).ToList();

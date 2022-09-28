@@ -35,7 +35,6 @@ namespace LiteGLTests.Relative
         }
 
 
-
         [TestMethod()]
         public void P_Test()
         {
