@@ -7,6 +7,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
 using System.Windows.Data;
+using LiteGL.Core.Environment;
 
 namespace HelLocus.MVVM
 {
@@ -45,7 +46,7 @@ namespace HelLocus.MVVM
 
         public ListCollectionView ViewLocuses { get; set; }
 
-        public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load());
+        public ObservableCollection<Locus> Locuses { get; } = new ObservableCollection<Locus>(Fb.Locus.Load().Where(n=>n.PopId == PEnviron.CurrentId));
 
 
         private string _Name = string.Empty;
