@@ -50,82 +50,117 @@ namespace LiteGL.Reports
 
         /// <summary>
         /// Разделитель в шаблоне документа, куда будет вставлятся тело отчета
+        /// 2560 alt-x
         /// </summary>
-        public const string D_TAB = @"\u9568\'a6"; //2560 write in word and press alt+x
+        public const string D_TAB = @"\u9568\'a6";
+        
         /// <summary>
         /// Место в документе, куда будет вставлятся прямой расчет
+        /// 2561 alt-x
         /// </summary>
-        public const string D_RES = @"\u9569\'a6"; //2561 
+        public const string D_RES = @"\u9569\'a6";
+
         /// <summary>
         /// Место в документе, куда будет вставлятся 1/Прямой расчет
+        /// 2562 alt-x
         /// </summary>
-        public const string D_1RES = @"\u9570\'a6"; //2562
+        public const string D_1RES = @"\u9570\'a6"; 
+
         /// <summary>
         /// Место в документе, куда будет вставлятся первое предполагаемое лицо
+        /// 2563 alt-x
         /// </summary>
-        public const string D_P1 = @"\u9571\'a6"; //2563
+        public const string D_P1 = @"\u9571\'a6";
+
         /// <summary>
         /// Первый профиль
+        /// 2563 alt-x
         /// </summary>
         public const string D_PROFILE_1 = D_P1;
+
         /// <summary>
         /// Место в документе, куда будет вставлятся второе предполагаемое лицо
+        /// 2564 alt-x
         /// </summary>
-        public const string D_P2 = @"\u9572\'54"; //2564
+        public const string D_P2 = @"\u9572\'54";
+
         /// <summary>
         /// Второй профиль
+        /// 2564 alt-x
         /// </summary>
         public const string D_PROFILE_2 = D_P2;
+
         /// <summary>
         /// Место в документе, куда будет вставлятся известное лицо
+        /// 2565 alt-x
         /// </summary>
-        public const string D_KNOWN = @"\u9573\'54"; //2565
+        public const string D_KNOWN = @"\u9573\'54";
+
         /// <summary>
         /// Третий профиль
+        /// 2565 alt-x
         /// </summary>
         public const string D_PROFILE_3 = D_KNOWN;
+
         /// <summary>
         /// Место в документе, куда будет вставлятся смесь
+        /// 2566 alt-x
         /// </summary>
-        public const string D_SMES = @"\u9574\'54"; //2566
+        public const string D_SMES = @"\u9574\'54";
+
         /// <summary>
         /// Нулевой профиль
+        /// 2566 alt-x
         /// </summary>
         public const string D_PROFILE_0 = D_SMES;
+
         /// <summary>
         /// Место в документе, куда будет вставлятся отношение вероятностей
+        /// 2567 alt-x
         /// </summary>
-        public const string D_PP = @"\u9575\'a6"; //2567
+        public const string D_PP = @"\u9575\'a6";
+
         /// <summary>
         /// Место в документе, куда будет вставляться третье предполагаемое лицо
+        /// 2568 alt-x
         /// </summary>
-        public const string D_P3 = @"\u9576\'a6"; //2568
+        public const string D_P3 = @"\u9576\'a6";
+
         /// <summary>
         /// Четвертый профиль
+        /// 2568 alt-x
         /// </summary>
         public const string D_PROFILE_4 = D_P3;
+
         /// <summary>
         /// Место в документе, куда будет вставлятся обратная гипотеза
+        /// 2569 alt-x
         /// </summary>
-        public const string D_INVERS = @"\u9577\'a6"; //2569
+        public const string D_INVERS = @"\u9577\'a6";
+
         /// <summary>
         /// Место в документе, куда будут вставляться мутированные локусы
+        /// 2552 alt-x
         /// </summary>
-        public const string D_MUTANT = @"\u9554\'2d"; // 2552
+        public const string D_MUTANT = @"\u9554\'2d";
+
         /// <summary>
         /// Место в документе, куда будет вставляться общее количество локусов
+        /// 2553 alt-x
         /// </summary>
-        public const string D_COUNT_LOCUS_TOTAL = @"\u9555\'e3"; //2553
+        public const string D_COUNT_LOCUS_TOTAL = @"\u9555\'e3";
+
         /// <summary>
         /// Место в документе, куда будет вставляться количество не мутированных локусов
+        /// 2554 alt-x
         /// </summary>
-        public const string D_NOT_MUTANT_COUNT = @"\u9556\'e3"; //2554
+        public const string D_NOT_MUTANT_COUNT = @"\u9556\'e3";
+
         /// <summary>
         /// Место в документе, куда будет вставляться вероятность в процентах
+        /// 2555 alt-x
         /// </summary>
-        public const string D_PROBABILITY_PERCENT = @"\u9557\'ac"; //2555
-
-        public const string D_TABLE_PP = "";//2556
+        public const string D_PROBABILITY_PERCENT = @"\u9557\'ac";
 
         #region Fields
 

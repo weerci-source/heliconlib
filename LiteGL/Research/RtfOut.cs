@@ -220,6 +220,11 @@ namespace LiteGL.Research
             return $@"{{\fs23\super {pow}}}";
         }
 
+        public static string PersentToReport(double percent)
+        {
+            return percent > 99.9999 ?  ">99,9999" : $"{percent.ToString()}";
+        }
+
         #endregion
     }
 

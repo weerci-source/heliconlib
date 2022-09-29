@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Data;
+using LiteGL.Model;
 using LiteGL.Reports;
 using LiteGL.Research;
 using System;
@@ -90,7 +91,7 @@ namespace LiteGL.Compute
 \cell\row
 ");
                 }
-                
+
                 sb.Append($@"\trowd\trgaph108\trqc\trrh422\trbrdrl\brdrs\brdrw10 \trbrdrt\brdrs\brdrw10 \trbrdrr\brdrs\brdrw10 \trbrdrb\brdrs\brdrw10 \trpaddl108\trpaddr108\trpaddfl3\trpaddfr3
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx8000
 \clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx9000
@@ -141,6 +142,52 @@ namespace LiteGL.Compute
         public static string getTableCognation(ComputeTable computeTable, IComputeMethod cm)
         {
             return getTableBlend(computeTable, cm);
+        }
+
+        public static string getTablePP(ComputeTable computeTable)
+        {
+            string getAlleleName(Locus locus, int cellIdx, int i = 0)
+            {
+                if (locus.Allelies.Count == 1)
+                    return cellIdx == 1 ? locus.Allelies[0].Name : PluggersRes.main_no;
+                else
+                    return cellIdx == 1 ? PluggersRes.main_no : locus.Allelies[i].Name;
+            }
+
+            string getAlleleFreq(Locus locus, int cellIdx, int i = 0)
+            {
+                if (locus.Allelies.Count == 1)
+                    return cellIdx == 2 ? locus.Allelies[0].Freq.ToString("0.0000") : "0,0000";
+                else
+                    return cellIdx == 2 ? "0,0000" : locus.Allelies[i].Freq.ToString("0.0000");
+            }
+
+            StringBuilder sb = new StringBuilder();
+            foreach (ComputeRow item in computeTable.Items.Where(n => n.obj1?.ToString() != "Last"))
+            {
+                bool gm = item.Locus.Allelies.Count == 1;
+                sb.Append($@"{{\trowd
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx1276
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx2410
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx4192
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx5383
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx6379
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx7934
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx9072
+\clvertalc\clbrdrl\brdrw10\brdrs\clbrdrt\brdrw10\brdrs\clbrdrr\brdrw10\brdrs\clbrdrb\brdrw10\brdrs\cellx10498
+\pard\intbl\fs23\qc {item.Locus.Name}\cell 
+\pard\intbl\fs23\qc {getAlleleName(item.Locus, 1)}\cell 
+\pard\intbl\fs23\qc {getAlleleFreq(item.Locus, 2)}\cell 
+\pard\intbl\fs23\qc {item.Locus.Name}\cell
+\pard\intbl\fs23\qc {getAlleleName(item.Locus, 4)}\cell
+\pard\intbl\fs23\qc {getAlleleFreq(item.Locus, 5)}\cell 
+\pard\intbl\fs23\qc {getAlleleName(item.Locus, 6, 1)}\cell
+\pard\intbl\fs23\qc {getAlleleFreq(item.Locus, 7, 1)}\cell
+\row}}");
+            }
+
+            return sb.ToString();
+
         }
     }
 }
