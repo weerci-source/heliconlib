@@ -317,20 +317,21 @@ namespace LiteGL.ViewModels
         public AllwaysExecCommand<System.Collections.IList> ShowExpertWindowCommand => _ShowExpertWindowCommand ?? (_ShowExpertWindowCommand = new AllwaysExecCommand<System.Collections.IList>(
             list =>
             {
-                ProfileVM pvm = new ProfileVM();
+                CreateDialog(new ProfileVM(list));
+                //ProfileVM pvm = new ProfileVM();
 
-                if (list != null && list.Count > 0)
-                {
-                    List<Profile> profiles = list.Cast<Profile>().Select(n=>new Profile(n)).ToList();
-                    profiles.ForEach(n => { n.TypeId = 0; n.Name += PluggersRes.profile_not_saved_profile; });
-                    foreach (Profile item in profiles)
-                        pvm.Profiles.Add(item);
+                //if (list != null && list.Count > 0)
+                //{
+                //    List<Profile> profiles = list.Cast<Profile>().Select(n=>new Profile(n)).ToList();
+                //    //profiles.ForEach(n => { n.TypeId = 0; n.Name += PluggersRes.profile_not_saved_profile; });
+                //    foreach (Profile item in profiles)
+                //        pvm.Profiles.Add(item);
 
-                    pvm.ViewProfiles.Refresh();
-                    pvm.ViewProfiles.MoveCurrentTo(profiles.Last());
-                }
+                //    pvm.ViewProfiles.Refresh();
+                //    pvm.ViewProfiles.MoveCurrentTo(profiles.Last());
+                //}
 
-                CreateDialog(pvm);
+                //CreateDialog(pvm);
 
             }));
 

@@ -125,6 +125,7 @@ namespace LiteGL.Reports
         /// </summary>
         public const string D_PROBABILITY_PERCENT = @"\u9557\'ac"; //2555
 
+        public const string D_TABLE_PP = "";//2556
 
         #region Fields
 

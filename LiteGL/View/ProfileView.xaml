@@ -8,6 +8,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     mc:Ignorable="d" x:Class="LiteGL.View.ProfileView"
+    xmlns:cnv="clr-namespace:LiteGL.Converters"
     xmlns:dialog="clr-namespace:LIteGL.Core.MVVM" 
     xmlns:viewmodels="clr-namespace:LiteGL.ViewModels" 
     d:DataContext="{d:DesignInstance Type=viewmodels:ProfileVM}"
@@ -93,7 +94,10 @@
                   ItemContainerStyle="{StaticResource ProfileDoubleEvent}" >
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="{Binding ProfileWindow_Profiles, Source={x:Static cmn:Common.Res}}" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                    <GridViewColumn 
+                        Header="{Binding ProfileWindow_Profiles, Source={x:Static cmn:Common.Res}}" 
+                        DisplayMemberBinding="{Binding ., Converter={x:Static cnv:Converters.ProfileNameNotSaved}}" 
+                        Width="150"/>
                 </GridView>
             </ListView.View>
             <ListView.ContextMenu>

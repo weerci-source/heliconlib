@@ -204,7 +204,6 @@
                 <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[7].Width}"/>
                 <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[8].Width}"/>
                 <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[9].Width}"/>
-                <ColumnDefinition Width="{Binding ElementName=lvLocuses, Path=View.Columns[10].Width}"/>
             </Grid.ColumnDefinitions>
             <Border Grid.Column="0" Style="{StaticResource brListViewItemValue}">
                 <TextBlock 

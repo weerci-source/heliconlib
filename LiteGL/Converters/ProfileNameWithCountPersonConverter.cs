@@ -1,5 +1,6 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
+using LiteGL.Model;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -17,6 +18,8 @@ namespace LiteGL.Converters
     public static class Converters
     {
         public static ProfileNameWithCountPersonConverter ProfileNameWithCountPersonConverter { get; } = new ProfileNameWithCountPersonConverter();
+
+        public static ProfileNameNotSaved ProfileNameNotSaved { get; } = new ProfileNameNotSaved();
 
         public static ConvertMutantIsReadOnly ConvertMutantIsReadOnly { get; } = new ConvertMutantIsReadOnly();
 
@@ -48,6 +51,25 @@ namespace LiteGL.Converters
 
         public static MainTitleToProjectNameConverter MainTitleToProjectName { get; } = new MainTitleToProjectNameConverter();
     }
+
+    public class ProfileNameNotSaved : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is Profile profile)
+                return profile.TypeId == 0 ? profile.Name + PluggersRes.profile_not_saved_profile : profile.Name;
+
+            return string.Empty;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+
+            
+        }
+    }
+
     public class MainTitleToProjectNameConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

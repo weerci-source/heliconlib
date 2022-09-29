@@ -180,8 +180,8 @@ namespace LiteGL.ViewModels
                             {
                                 if (sender is ProfileFromFileVM pvm)
                                 {
-                                    IEnumerable<CheckedProfile> loadedProfiles = pvm.Profiles.Where(n => n.IsChecked);
-                                    loadedProfiles.ToList().ForEach(n => n.Name = n.Name + PluggersRes.profile_not_saved_profile);
+                                //    IEnumerable<CheckedProfile> loadedProfiles = pvm.Profiles.Where(n => n.IsChecked);
+                                //    loadedProfiles.ToList().ForEach(n => n.Name = n.Name + PluggersRes.profile_not_saved_profile);
                                     
                                     ProfileHandler.Item.AddProfileFromFile(pvm.Profiles.Where(n => n.IsChecked));
                                 };
@@ -287,9 +287,9 @@ namespace LiteGL.ViewModels
                                 if (!Common.Routing.AbilitySave(p))
                                     return;
 
-                                // Удаляем суффикс о не сохраненности профиля
-                                if (p.Name.Contains(PluggersRes.profile_not_saved_profile))
-                                    p.Name = p.Name.Replace(PluggersRes.profile_not_saved_profile, "").Trim();
+                                //// Удаляем суффикс о не сохраненности профиля
+                                //if (p.Name.Contains(PluggersRes.profile_not_saved_profile))
+                                //    p.Name = p.Name.Replace(PluggersRes.profile_not_saved_profile, "").Trim();
                                 
                                 ProfileHandler.Item.Add(p);
                                 
