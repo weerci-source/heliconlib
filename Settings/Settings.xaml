@@ -481,6 +481,7 @@
                                 VerticalAlignment="Center"
                                 Text="{Binding ElementName=tvTemplates, Path=SelectedItem.Header}"/>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviDirect}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -638,13 +639,13 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
-                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
+                                        d:Text="Ребенок и один предполагаемый родитель (P)"
                                             Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_p)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
@@ -671,6 +672,7 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
+                                        d:Text="Ребенок и один предполагаемый родитель (LR)"
                                             Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_lr)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />
@@ -698,6 +700,7 @@
                                     Style="{StaticResource RowReport}"
                                     IsEnabled="True">
                                     <TextBlock 
+                                        d:Text="Ребенок и один предполагаемый родитель (PP)"
                                             Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_ca_pp)}" 
                                             Style="{StaticResource CaptionTemplate}"
                                             Grid.ColumnSpan="2" />

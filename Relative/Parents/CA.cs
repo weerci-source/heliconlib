@@ -293,6 +293,17 @@ namespace Relative
                 return;
             }
 
+            if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.PP)
+            {
+                string res = Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_ca_pp);
+                new ReportToWord().Upload(res?
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTablePP(ct))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
+                .Replace(ReportToWord.D_PROBABILITY_PERCENT, RtfExcelOut.PersentToReport(ct.Probability))
+                .Replace(ReportToWord.D_COUNT_LOCUS_TOTAL, $"{ct.Items.Count - 3}"));
+                return;
+            }
         }
 
         /// <summary>
