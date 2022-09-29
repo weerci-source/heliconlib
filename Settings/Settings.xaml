@@ -639,6 +639,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -858,13 +859,13 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
-                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCAA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
+                                        d:Text="Ребенок и два предполагаемых родителя (P)"
                                          Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_p)}" 
                                          Style="{StaticResource CaptionTemplate}"
                                          Grid.ColumnSpan="2" />
@@ -891,9 +892,10 @@
                                 <DockPanel 
                                         Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_lr)}" 
-                                            Style="{StaticResource CaptionTemplate}"
-                                            Grid.ColumnSpan="2" />
+                                        d:Text="Ребенок и два предполагаемых родителя (LR)"
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_lr)}" 
+                                        Style="{StaticResource CaptionTemplate}"
+                                        Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
                                         <TextBlock 
                                             Text="Word" 
@@ -915,12 +917,12 @@
                                     </StackPanel>
                                 </DockPanel>
                                 <DockPanel 
-                                    Style="{StaticResource RowReport}"
-                                    IsEnabled="False">
+                                    Style="{StaticResource RowReport}">
                                     <TextBlock 
-                                            Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_pp)}" 
-                                            Style="{StaticResource CaptionTemplate}"
-                                            Grid.ColumnSpan="2" />
+                                        d:Text="Ребенок и два предполагаемых родителя (PP)"
+                                        Text="{Binding Path=(cmn:PluggersRes.settings_temp_relative_caa_pp)}" 
+                                        Style="{StaticResource CaptionTemplate}"
+                                        Grid.ColumnSpan="2" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2" Margin="0,0,6,0" >
                                         <TextBlock 
                                             Text="Word" 

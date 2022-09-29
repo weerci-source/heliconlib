@@ -864,6 +864,10 @@ namespace Settings
                 string fileName;
                 switch (name)
                 {
+                    case "btnLoadCAA_PP":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_caa_pp, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_caa_pp, fileName);
+                        break;
                     case "btnLoadCAP_PP":
                         fileName = GetFileName(PluggersRes.settings_temp_relative_ca_pp, Common.Settings.FILE_WORD);
                         SaveWordToDb(PluggersRes.settings_temp_relative_ca_pp, fileName);
@@ -1143,6 +1147,9 @@ namespace Settings
                 {
                     switch (name)
                     {
+                        case "btnShowCAA_PP":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_caa_pp);
+                            break;
                         case "btnShowCAP_PP":
                             new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ca_pp);
                             break;
