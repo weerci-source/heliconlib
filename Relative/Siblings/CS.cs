@@ -268,7 +268,7 @@ namespace Relative.Siblings
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
                     .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
                     .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
-                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                    .Replace(ReportToWord.D_LR, RtfExcelOut.DoubleToReport(ct.LR)));
             return;
         }
 

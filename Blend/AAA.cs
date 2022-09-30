@@ -221,10 +221,10 @@ namespace Blend
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
-                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                    .Replace(ReportToWord.D_P3, this.Profiles[3]?.Profile?.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_4, this.Profiles[3]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name));
             }
             else
             {
@@ -232,10 +232,10 @@ namespace Blend
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(ct.InvertDirect))
-                    .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                    .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                    .Replace(ReportToWord.D_P3, this.Profiles[3]?.Profile?.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name));
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_4, this.Profiles[3]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name));
             }
         }
     }

@@ -269,7 +269,7 @@ namespace Blend
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
                     .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
-                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                    .Replace(ReportToWord.D_LR, RtfExcelOut.DoubleToReport(ct.LR)));
                     break;
                 case ComputeOptionType.PP:
                     string res = Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_relative_d_pp);
@@ -285,7 +285,7 @@ namespace Blend
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name));
                     break;
             }
 

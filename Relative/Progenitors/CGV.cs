@@ -299,10 +299,10 @@ namespace Relative.Progenitors
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                 .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                .Replace(ReportToWord.D_P1, this.Profiles[1]?.Profile?.Name)
-                .Replace(ReportToWord.D_P2, this.Profiles[2]?.Profile?.Name)
-                .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile?.Name)
+                .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile?.Name)
+                .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name)
+                .Replace(ReportToWord.D_LR, RtfExcelOut.DoubleToReport(ct.LR)));
         }
 
     }

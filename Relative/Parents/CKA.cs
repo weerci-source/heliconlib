@@ -211,18 +211,18 @@ namespace Relative
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
-                    .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile.Name)
-                    .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile.Name));
+                    .Replace(ReportToWord.D_PROFILE_3, this.Profiles[1]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[2]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name));
             else
                 new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type + optionType)?
                     .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
                     .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                     .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))
-                    .Replace(ReportToWord.D_P1, this.Profiles[2]?.Profile?.Name)
-                    .Replace(ReportToWord.D_KNOWN, this.Profiles[1]?.Profile.Name)
-                    .Replace(ReportToWord.D_SMES, this.Profiles[0]?.Profile?.Name)
-                    .Replace(ReportToWord.D_PP, RtfExcelOut.DoubleToReport(ct.LR)));
+                    .Replace(ReportToWord.D_PROFILE_1, this.Profiles[2]?.Profile?.Name)
+                    .Replace(ReportToWord.D_PROFILE_3, this.Profiles[1]?.Profile.Name)
+                    .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile?.Name)
+                    .Replace(ReportToWord.D_LR, RtfExcelOut.DoubleToReport(ct.LR)));
         }
 
         public static void CKA_P(ComputeRow row)

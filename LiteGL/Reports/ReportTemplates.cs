@@ -281,7 +281,7 @@ namespace MegaC.Reports
                     .Replace(D_TAB, getTableCognation(list))
                     .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                     .Replace(D_1RES, RtfExcelOut.DoubleToReport(resultMathInvers))
-                    .Replace(D_SMES, list[0]?.ChildProfile.Name));
+                    .Replace(D_PROFILE_0, list[0]?.ChildProfile.Name));
             }
             catch (Exception err)
             {
@@ -364,33 +364,33 @@ namespace MegaC.Reports
                             .Replace(D_TAB, getTableCognation(list))
                             .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                             .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                            .Replace(D_P1, list[0]?.FirstProfile.Name)
-                            .Replace(D_SMES, list[0]?.ChildProfile.Name));
+                            .Replace(D_PROFILE_1, list[0]?.FirstProfile.Name)
+                            .Replace(D_PROFILE_0, list[0]?.ChildProfile.Name));
                         break;
                     case NC.cognition_ss:
                         new ReportToWord().Upload(text?
                             .Replace(D_TAB, getTableCognation(list))
                             .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                             .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                            .Replace(D_P1, list[0]?.FirstProfile.Name)
-                            .Replace(D_P2, list[0]?.SecondProfile.Name)
-                            .Replace(D_SMES, list[0]?.ChildProfile.Name));
+                            .Replace(D_PROFILE_1, list[0]?.FirstProfile.Name)
+                            .Replace(D_PROFILE_2, list[0]?.SecondProfile.Name)
+                            .Replace(D_PROFILE_0, list[0]?.ChildProfile.Name));
                         break;
                     case NC.cognition_ks:
                         new ReportToWord().Upload(text?
                             .Replace(D_TAB, getTableCognation(list))
                             .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                             .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                            .Replace(D_KNOWN, list[0]?.FirstProfile.Name)
-                            .Replace(D_P1, list[0]?.SecondProfile.Name)
-                            .Replace(D_SMES, list[0]?.ChildProfile.Name));
+                            .Replace(D_PROFILE_3, list[0]?.FirstProfile.Name)
+                            .Replace(D_PROFILE_1, list[0]?.SecondProfile.Name)
+                            .Replace(D_PROFILE_0, list[0]?.ChildProfile.Name));
                         break;
                     default:
                         new ReportToWord().Upload(text?
                             .Replace(D_TAB, getTableCognation(list))
                             .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                             .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                            .Replace(D_SMES, list[0]?.ChildProfile.Name));
+                            .Replace(D_PROFILE_0, list[0]?.ChildProfile.Name));
                         break;
                 }
             }
@@ -428,9 +428,9 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(D_P1, list[0]?.FirstProfile?.Name)
-                                .Replace(D_P2, list[0]?.SecondProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
+                                .Replace(D_PROFILE_1, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_2, list[0]?.SecondProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
                                 );
                             break;
                         case NC.blend_ks:
@@ -438,9 +438,9 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(D_KNOWN, list[0]?.FirstProfile?.Name)
-                                .Replace(D_P1, list[0]?.SecondProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
+                                .Replace(D_PROFILE_3, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_1, list[0]?.SecondProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
                                 );
                             break;
                         case NC.blend_su:
@@ -448,9 +448,9 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(D_P1, list[0]?.FirstProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
-                                .Replace(D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                .Replace(D_PROFILE_1, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
+                                .Replace(D_LR, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
                         case NC.blend_sss:
@@ -458,10 +458,10 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(D_P1, list[0]?.FirstProfile?.Name)
-                                .Replace(D_P2, list[0]?.SecondProfile?.Name)
-                                .Replace(D_P3, list[0]?.ThirdProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
+                                .Replace(D_PROFILE_1, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_2, list[0]?.SecondProfile?.Name)
+                                .Replace(D_PROFILE_4, list[0]?.ThirdProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
                                 );
                             break;
                         case NC.blend_kss:
@@ -469,10 +469,10 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_1RES, RtfExcelOut.DoubleToReport(result_1Math))
-                                .Replace(D_P1, list[0]?.SecondProfile?.Name)
-                                .Replace(D_P2, list[0]?.ThirdProfile?.Name)
-                                .Replace(D_KNOWN, list[0]?.FirstProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
+                                .Replace(D_PROFILE_1, list[0]?.SecondProfile?.Name)
+                                .Replace(D_PROFILE_2, list[0]?.ThirdProfile?.Name)
+                                .Replace(D_PROFILE_3, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
                                 );
                             break;
                         case NC.blend_ksu:
@@ -480,10 +480,10 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(D_KNOWN, list[0]?.FirstProfile?.Name)
-                                .Replace(D_P1, list[0]?.SecondProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
-                                .Replace(D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                .Replace(D_PROFILE_3, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_1, list[0]?.SecondProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
+                                .Replace(D_LR, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
                         case NC.blend_suu:
@@ -491,9 +491,9 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(D_P1, list[0]?.FirstProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
-                                .Replace(D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                .Replace(D_PROFILE_1, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
+                                .Replace(D_LR, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
                         case NC.blend_ssu:
@@ -501,10 +501,10 @@ namespace MegaC.Reports
                                 .Replace(D_TAB, getTableBlend(list))
                                 .Replace(D_RES, RtfExcelOut.DoubleToReport(resultMath))
                                 .Replace(D_INVERS, RtfExcelOut.DoubleToReport(resultInvers))
-                                .Replace(D_P1, list[0]?.FirstProfile?.Name)
-                                .Replace(D_P2, list[0]?.SecondProfile?.Name)
-                                .Replace(D_SMES, list[0]?.BlendProfile?.Name)
-                                .Replace(D_PP, RtfExcelOut.DoubleToReport(reversLR))
+                                .Replace(D_PROFILE_1, list[0]?.FirstProfile?.Name)
+                                .Replace(D_PROFILE_2, list[0]?.SecondProfile?.Name)
+                                .Replace(D_PROFILE_0, list[0]?.BlendProfile?.Name)
+                                .Replace(D_LR, RtfExcelOut.DoubleToReport(reversLR))
                                 );
                             break;
                         default:

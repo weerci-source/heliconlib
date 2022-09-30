@@ -48,89 +48,60 @@ namespace LiteGL.Reports
             }
         }
 
-        /// <summary>
-        /// Разделитель в шаблоне документа, куда будет вставлятся тело отчета
-        /// 2560 alt-x
-        /// </summary>
-        public const string D_TAB = @"\u9568\'a6";
-        
-        /// <summary>
-        /// Место в документе, куда будет вставлятся прямой расчет
-        /// 2561 alt-x
-        /// </summary>
-        public const string D_RES = @"\u9569\'a6";
-
-        /// <summary>
-        /// Место в документе, куда будет вставлятся 1/Прямой расчет
-        /// 2562 alt-x
-        /// </summary>
-        public const string D_1RES = @"\u9570\'a6"; 
-
-        /// <summary>
-        /// Место в документе, куда будет вставлятся первое предполагаемое лицо
-        /// 2563 alt-x
-        /// </summary>
-        public const string D_P1 = @"\u9571\'a6";
-
-        /// <summary>
-        /// Первый профиль
-        /// 2563 alt-x
-        /// </summary>
-        public const string D_PROFILE_1 = D_P1;
-
-        /// <summary>
-        /// Место в документе, куда будет вставлятся второе предполагаемое лицо
-        /// 2564 alt-x
-        /// </summary>
-        public const string D_P2 = @"\u9572\'54";
-
-        /// <summary>
-        /// Второй профиль
-        /// 2564 alt-x
-        /// </summary>
-        public const string D_PROFILE_2 = D_P2;
-
-        /// <summary>
-        /// Место в документе, куда будет вставлятся известное лицо
-        /// 2565 alt-x
-        /// </summary>
-        public const string D_KNOWN = @"\u9573\'54";
-
-        /// <summary>
-        /// Третий профиль
-        /// 2565 alt-x
-        /// </summary>
-        public const string D_PROFILE_3 = D_KNOWN;
-
-        /// <summary>
-        /// Место в документе, куда будет вставлятся смесь
-        /// 2566 alt-x
-        /// </summary>
-        public const string D_SMES = @"\u9574\'54";
 
         /// <summary>
         /// Нулевой профиль
         /// 2566 alt-x
         /// </summary>
-        public const string D_PROFILE_0 = D_SMES;
+        public const string D_PROFILE_0 = @"\u9574\'54";
 
         /// <summary>
-        /// Место в документе, куда будет вставлятся отношение вероятностей
-        /// 2567 alt-x
+        /// Первый профиль
+        /// 2563 alt-x
         /// </summary>
-        public const string D_PP = @"\u9575\'a6";
+        public const string D_PROFILE_1 = @"\u9571\'a6";
 
         /// <summary>
-        /// Место в документе, куда будет вставляться третье предполагаемое лицо
-        /// 2568 alt-x
+        /// Второй профиль
+        /// 2564 alt-x
         /// </summary>
-        public const string D_P3 = @"\u9576\'a6";
+        public const string D_PROFILE_2 = @"\u9572\'54";
+
+        /// <summary>
+        /// Третий профиль
+        /// 2565 alt-x
+        /// </summary>
+        public const string D_PROFILE_3 = @"\u9573\'54";
 
         /// <summary>
         /// Четвертый профиль
         /// 2568 alt-x
         /// </summary>
-        public const string D_PROFILE_4 = D_P3;
+        public const string D_PROFILE_4 = @"\u9576\'a6";
+
+        /// <summary>
+        /// Разделитель в шаблоне документа, куда будет вставлятся тело отчета
+        /// 2560 alt-x
+        /// </summary>
+        public const string D_TAB = @"\u9568\'a6";
+
+        /// <summary>
+        /// Место в документе, куда будет вставлятся прямой расчет P(R)
+        /// 2561 alt-x
+        /// </summary>
+        public const string D_RES = @"\u9569\'a6";
+
+        /// <summary>
+        /// Место в документе, куда будет вставлятся 1/P(R)
+        /// 2562 alt-x
+        /// </summary>
+        public const string D_1RES = @"\u9570\'a6";
+
+        /// <summary>
+        /// Место в документе, куда будет вставлятся отношение вероятностей P(R)/P(R')
+        /// 2567 alt-x
+        /// </summary>
+        public const string D_LR = @"\u9575\'a6";
 
         /// <summary>
         /// Место в документе, куда будет вставлятся обратная гипотеза
