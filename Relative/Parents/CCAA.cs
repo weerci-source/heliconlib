@@ -1,7 +1,9 @@
 ﻿using LiteGL.CommonSet;
 using LiteGL.Compute;
 using LiteGL.Converters;
+using LiteGL.Data;
 using LiteGL.Model;
+using LiteGL.Reports;
 using LiteGL.Research;
 using System;
 using System.Collections.Generic;
@@ -120,7 +122,7 @@ namespace Relative
                             First = l2.Allelies.AlleleOrder(),
                             Second = l3.Allelies.AlleleOrder()
                         };
-                        
+
                         Debug.WriteLine(item.Name);
                         Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                         Debug.WriteLine("Родитель 1: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
@@ -222,7 +224,7 @@ namespace Relative
                         row.DirectFormula = $"2 * {f1} * {f2} + 2 * {f3} * {f4}";
                         row.DirectResult = (2 * res * res1) + 2 * (res2 * res3);
 
-                        row.Freq = ComputeOut.Freq( new List<Allele> { row.Zero[0], row.Zero[1], row.First[0], row.First[1] }, lc.OutFormat.Rtf);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { row.Zero[0], row.Zero[1], row.First[0], row.First[1] }, lc.OutFormat.Rtf);
                         break;
                     }
                 default:
@@ -247,6 +249,18 @@ namespace Relative
                 IsTotal = true,
                 obj1 = "Last",
             });
+        }
+
+        public override void Report(ComputeTable ct)
+        {
+            new ReportToWord().Upload(Fb.Dictionary.LoadReportTemplate(Type)?
+                .Replace(ReportToWord.D_TAB, ComputeReports.getTableCognation(ct, this))
+                .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
+                .Replace(ReportToWord.D_1RES, RtfExcelOut.DoubleToReport(1 / ct.Direct))
+                .Replace(ReportToWord.D_PROFILE_0, this.Profiles[0]?.Profile.Name)
+                .Replace(ReportToWord.D_PROFILE_1, this.Profiles[1]?.Profile.Name)
+                .Replace(ReportToWord.D_PROFILE_2, this.Profiles[2]?.Profile.Name)
+                );
         }
     }
 }

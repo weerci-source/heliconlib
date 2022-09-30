@@ -639,6 +639,7 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
+                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">
@@ -861,7 +862,6 @@
                                 </DockPanel>
                             </StackPanel>
                             <StackPanel
-                                d:Visibility="Hidden"
                                 Visibility="{Binding SelectedTemplate, Converter={StaticResource templateVisible}, ConverterParameter=tviCAA}"
                                 Grid.Row="1"
                                 Margin="10 0 0 0">

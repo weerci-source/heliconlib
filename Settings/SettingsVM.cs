@@ -864,6 +864,14 @@ namespace Settings
                 string fileName;
                 switch (name)
                 {
+                    case "btnLoadCCCAA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_cccaa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_cccaa_p, fileName);
+                        break;
+                    case "btnLoadCCAA_P":
+                        fileName = GetFileName(PluggersRes.settings_temp_relative_ccaa_p, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_relative_ccaa_p, fileName);
+                        break;
                     case "btnLoadCCCA_P":
                         fileName = GetFileName(PluggersRes.settings_temp_relative_ccca_p, Common.Settings.FILE_WORD);
                         SaveWordToDb(PluggersRes.settings_temp_relative_ccca_p, fileName);
@@ -1155,6 +1163,12 @@ namespace Settings
                 {
                     switch (name)
                     {
+                        case "btnShowCCCAA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cccaa_p);
+                            break;
+                        case "btnShowCCAA_P":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccaa_p);
+                            break;
                         case "btnShowCCCA_P":
                             new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_ccca_p);
                             break;
