@@ -152,6 +152,7 @@ namespace Build
             File.Copy($@"{c.BinDir}\{dir}\plugs\blend.dll", $@"{outDir}\plugs\blend.dll");
             File.Copy($@"{c.BinDir}\{dir}\plugs\relative.dll", $@"{outDir}\plugs\relative.dll");
             File.Copy($@"{c.BinDir}\{dir}\plugs\HelLocus.dll", $@"{outDir}\plugs\HelLocus.dll");
+            File.Copy($@"{c.BinDir}\{dir}\plugs\WpfMath.dll", $@"{outDir}\plugs\WpfMath.dll");
             File.Copy($@"{c.BinDir}\{dir}\plugs\Settings.dll", $@"{outDir}\plugs\Settings.dll");
         }
 

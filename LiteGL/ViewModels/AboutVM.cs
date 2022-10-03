@@ -64,12 +64,12 @@ namespace LiteGL.ViewModels
         }
 
 #if TRIAL
-        private RelayCommand _SaveKeyCommand;
-        public RelayCommand SaveKeyCommand => _SaveKeyCommand ?? (_SaveKeyCommand = new RelayCommand(
+        private AllwaysExecCommand<object> _SaveKeyCommand;
+        public AllwaysExecCommand<object> SaveKeyCommand => _SaveKeyCommand ?? (_SaveKeyCommand = new AllwaysExecCommand<object>(
            obj =>
            {
                Trial.SaveDlg();
-           }));
+           }, this));
 #endif
     }
 }

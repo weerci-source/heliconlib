@@ -318,21 +318,6 @@ namespace LiteGL.ViewModels
             list =>
             {
                 CreateDialog(new ProfileVM(list));
-                //ProfileVM pvm = new ProfileVM();
-
-                //if (list != null && list.Count > 0)
-                //{
-                //    List<Profile> profiles = list.Cast<Profile>().Select(n=>new Profile(n)).ToList();
-                //    //profiles.ForEach(n => { n.TypeId = 0; n.Name += PluggersRes.profile_not_saved_profile; });
-                //    foreach (Profile item in profiles)
-                //        pvm.Profiles.Add(item);
-
-                //    pvm.ViewProfiles.Refresh();
-                //    pvm.ViewProfiles.MoveCurrentTo(profiles.Last());
-                //}
-
-                //CreateDialog(pvm);
-
             }));
 
         /// <summary>

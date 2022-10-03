@@ -1,12 +1,16 @@
 using LiteGL.Data;
+using LiteGL.Model;
 using LiteGL.ViewModels;
+using LIteGL.Core.MVVM;
 using System;
 using System.Collections.ObjectModel;
 using System.Data;
 using System.Diagnostics;
 using System.IO;
 using System.Windows;
+using core = LIteGL.Core;
 using System.Windows.Threading;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 #if TRIAL
 namespace LiteGL.CommonSet
@@ -54,38 +58,38 @@ namespace LiteGL.CommonSet
         /// </summary>
         public static void SaveDlg()
         {
-            var dlg = new SaveFileDialogVM
+
+            BaseVM dialog = new SaveFileDialogVM
             {
                 Title = Common.Res.TrialWindow_SaveKey,
                 Filter = "Keys files (*.key)|*.key|All files (*.*)|*.*",
                 Multiselect = false,
                 FileName = $"Key_{DateTime.Now:dd.MM.yyyy}"
             };
-
-            if (dlg.Show(Common.Routing.Dialogs(App.Current.MainWindow)))
+            if (dialog is SaveFileDialogVM dlg && dlg.Result == true)
             {
                 File.WriteAllText(dlg.FileName, SC.Item.GetSHA1(SC.Item.GetHardIdLetter()));
-                MessageBox.Show(Common.Res.TrialWindow_Success, Common.Res.TrialWindow_Caption, MessageBoxButton.OK, MessageBoxImage.Information);
+                core.Common.UserMessage.Send(Common.Res.TrialWindow_Success, MessageBoxImage.Information);
             }
         }
 
         public static void SaveRegKey()
         {
             ObservableCollection<IDialogViewModel> dialogs = Common.Routing.Dialogs(App.Current.MainWindow);
-
-            dialogs.Add(new TrialVM
-            {
-                Caption = Common.Res.TrialWindow_Caption,
-                OnOk = (sender) =>
+            Common.Routing.GetMainVM().CreateDialog(
+                new TrialVM
                 {
-                    SaveDlg();
-                    sender.Close();
-                },
-                OnCancel = (sender) =>
-                {
-                    sender.Close();
-                }
-            });
+                    Caption = Common.Res.TrialWindow_Caption,
+                    OnOk = (sender) =>
+                    {
+                        SaveDlg();
+                        sender.CloseDialog();
+                    },
+                    OnCancel = (sender) =>
+                    {
+                        sender.CloseDialog();
+                    }
+                });
         }
 
         #endregion
