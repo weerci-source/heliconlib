@@ -219,7 +219,7 @@ namespace Relative
 
             if (ct.Reason.Count() != 0)
             {
-               // LIteGL.Core.Common.UserMessage.SendAsync(ct.Reason.Aggregate((n, next) => $"{n}\r\n{next}"), MessageBoxImage.Error);
+                // LIteGL.Core.Common.UserMessage.SendAsync(ct.Reason.Aggregate((n, next) => $"{n}\r\n{next}"), MessageBoxImage.Error);
                 ComputeTable = ct;
                 OnPropertyChanged("ComputeTable");
                 return;
@@ -229,8 +229,6 @@ namespace Relative
 
             if (rows.Count() > 0)
             {
-                Mouse.OverrideCursor = Cursors.Arrow;
-
                 CreateDialog(new MutationConfirmVM(ct, CurrentMethod)
                 {
                     Caption = PluggersRes.calc_no_common_locus,
@@ -241,11 +239,6 @@ namespace Relative
                         {
                             if (m.IsMutation == false)
                                 ct.Items = new ObservableCollection<ComputeRow>(ct.Items.Except(ct.Mutants));
-
-                            CurrentMethod.AddLastRow(ct);
-                            ComputeTable = ct;
-                            OnPropertyChanged("ComputeTable");
-
                         }
                         this.CloseDialog();
                     },
@@ -255,12 +248,10 @@ namespace Relative
                     }
                 });
             }
-            else
-            {
-                CurrentMethod.AddLastRow(ct);
-                ComputeTable = ct;
-                OnPropertyChanged("ComputeTable");
-            }
+
+            CurrentMethod.AddLastRow(ct);
+            ComputeTable = ct;
+            OnPropertyChanged("ComputeTable");
         }
 
         public void SetEnviron()

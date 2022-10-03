@@ -1,4 +1,6 @@
-﻿using LiteGL.Compute;
+﻿using HelLocus;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -28,16 +30,11 @@ namespace LiteGLTests.Relative
         ComputeTable ct = new ComputeTable();
         static Project project = Project.Get;
 
-        [ClassInitialize()]
-        public static void MyClassInitialize(TestContext testContext)
-        {
-            project.LoadFromFile(@"Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc");
-        }
-
-
         [TestMethod()]
         public void P_Test()
         {
+            project.Clear();
+            project.LoadFromFile(@"Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc");
 
             cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
@@ -52,6 +49,9 @@ namespace LiteGLTests.Relative
         [TestMethod()]
         public void LR_Test()
         {
+            project.Clear();
+            project.LoadFromFile(@"Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc");
+
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
             ct.Clear();
 
@@ -70,6 +70,11 @@ namespace LiteGLTests.Relative
         [TestMethod()]
         public void LR_Mutation_Test()
         {
+            // Считываем данные о муцтациях
+            Pluggers.HelMenus.Add(new LocusMenu());
+            Common.Settings.CalcAvg = 5;
+
+            project.Clear();
             project.LoadFromFile(@"Relative\Ошибка_анализа_профилей_при_мутации.mgc");
 
             ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
@@ -81,9 +86,9 @@ namespace LiteGLTests.Relative
             cm.Compute(ct);
             Assert.AreEqual(0, ct.Reason.Count());
 
-            Assert.AreEqual("2,961E-010", ct.Direct.ToString("E3"));
+            Assert.AreEqual("8,883E-013", ct.Direct.ToString("E3"));
             Assert.AreEqual("3,977E-018", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("7,446E+007", ct.LR.ToString("E3"));
+            Assert.AreEqual("2,234E+005", ct.LR.ToString("E3"));
         }
     }
 }

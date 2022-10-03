@@ -145,7 +145,7 @@ namespace Relative
                     switch (ComputeCommon.SelectedOptionsType(this))
                     {
                         case ComputeOptionType.LR:
-                            CA_R(row);
+                            CA_LR(row);
                             break;
                         case ComputeOptionType.PP:
                             CA_PP(row);
@@ -343,7 +343,7 @@ namespace Relative
         /// Отношение вероятностей для метода расчета - Ребенок и один предполагаемый родитель
         /// </summary>
         /// <param name="row"></param>
-        public static void CA_R(ComputeRow row)
+        public static void CA_LR(ComputeRow row)
         {
             /*  Методичка стр. 57.
              *  Две гипотезы:

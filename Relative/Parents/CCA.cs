@@ -147,7 +147,7 @@ namespace Relative
                         if (ComputeCommon.SelectedOptionsType(this) == ComputeOptionType.P)
                             CA.CA_D(row);
                         else
-                            CA.CA_R(row);
+                            CA.CA_LR(row);
 
                         row.First = l1.Allelies.AlleleOrder();
                         row.Second = l2.Allelies.AlleleOrder();
