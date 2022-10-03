@@ -49,7 +49,7 @@
                 <Setter Property="HorizontalAlignment" Value="Center"/>
                 <Setter Property="VerticalAlignment" Value="Stretch"/>
             </Style>
-           
+            <mvvm:MutationConfirmView x:Key="{x:Type mvvm:MutationConfirmVM}" x:Shared="False" />
         </ResourceDictionary>
     </UserControl.Resources>
     <Grid Background="White" >

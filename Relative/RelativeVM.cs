@@ -33,7 +33,7 @@ namespace Relative
             Siblings = computeMethods.Where(n => getMethod(n.Type, 3)).OrderBy(n => n.Ord);
             CurrentMethod = Parents.ElementAt(0);
             AsyncCompute.Interval = new TimeSpan(0, 0, 0, 0, 50);
-            AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); };
+            AsyncCompute.Tick += (sender, e) => { _Compute(); AsyncCompute.Stop(); base.RefreshCommand(); };
 
             ViewPopulation = new CollectionViewSource { Source = Populations }.View as ListCollectionView;
             ViewPopulation.SortDescriptions.Add(new SortDescription("Name", ListSortDirection.Ascending));

@@ -115,7 +115,7 @@ namespace LIteGL.Core.MVVM
         #region Command
 
         public List<IRaise> Commands = new List<IRaise>();
-        public async void RefreshCommand()
+        public void RefreshCommand()
         {
             foreach (IRaise item in Commands)
             {

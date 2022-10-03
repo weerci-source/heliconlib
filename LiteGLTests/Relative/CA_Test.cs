@@ -67,8 +67,23 @@ namespace LiteGLTests.Relative
 
         }
 
+        [TestMethod()]
         public void LR_Mutation_Test()
         {
+            project.LoadFromFile(@"Relative\Ошибка_анализа_профилей_при_мутации.mgc");
+
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок 1 (мут)");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Отец (предп)");
+
+            cm.Compute(ct);
+            Assert.AreEqual(0, ct.Reason.Count());
+
+            Assert.AreEqual("2,961E-010", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,977E-018", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("7,446E+007", ct.LR.ToString("E3"));
         }
     }
 }

@@ -202,6 +202,9 @@
     <None Include="Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="Relative\Ошибка_анализа_профилей_при_мутации.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
