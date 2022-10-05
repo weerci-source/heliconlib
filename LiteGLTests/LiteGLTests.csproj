@@ -173,6 +173,7 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
+    <Compile Include="Relative\CAA_Test.cs" />
     <Compile Include="Initialize.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Relative\CA_Test.cs" />
@@ -205,6 +206,11 @@
     <None Include="Relative\Ошибка_анализа_профилей_при_мутации.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Relative\Ребенок и два предполагаемых родителя.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
