@@ -11,7 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LiteGLTests.Relative
+namespace Relative
 {
     /// <summary>
     /// Ребенок и один предполагаемый родитель.
