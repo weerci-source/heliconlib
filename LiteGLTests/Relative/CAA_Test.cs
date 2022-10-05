@@ -1,4 +1,6 @@
-﻿using LiteGL.Compute;
+﻿using HelLocus;
+using LiteGL.CommonSet;
+using LiteGL.Compute;
 using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -33,6 +35,36 @@ namespace LiteGLTests
 
             Assert.AreEqual("7,869E-025", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,271E+024", ct.InvertDirect.ToString("E3"));
+
+        }
+
+        [TestMethod]
+        public void LR_Test()
+        {
+            Pluggers.HelMenus.Add(new LocusMenu());
+            Project project = Project.Get;
+            project.Clear();
+
+            ComputeTable ct = new ComputeTable();
+            ct.Clear();
+            project.LoadFromFile(@"Relative\Ребенок и два предполагаемых родителя с мутацией.mgc");
+
+            IComputeMethod cm = new CAA();
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "rebenok");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "mama");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "papa");
+
+            // Проверка невозможности провдения расчета для вероятности случайного совпадения
+            cm.Compute(ct);
+            Assert.AreEqual(PluggersRes.error_no_mutation_compute, ct.Reason.Last());
+
+            // Вычисление итоговой вероятности
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            cm.Compute(ct);
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,600E-006", ct.Direct.ToString("E3"));
+            Assert.AreEqual("7,869E-025", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("2,033E+018", ct.LR.ToString("E3"));
 
         }
     }

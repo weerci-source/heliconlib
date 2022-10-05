@@ -206,6 +206,9 @@
     <None Include="Relative\Ошибка_анализа_профилей_при_мутации.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="Relative\Ребенок и два предполагаемых родителя с мутацией.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Relative\Ребенок и два предполагаемых родителя.txt">
