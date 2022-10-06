@@ -90,5 +90,27 @@ namespace Relative
             Assert.AreEqual("3,977E-018", ct.Reverse.ToString("E3"));
             Assert.AreEqual("2,234E+005", ct.LR.ToString("E3"));
         }
+
+        [TestMethod()]
+        public void PP_Test()
+        {
+            project.Clear();
+            project.LoadFromFile(@"Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc");
+
+            ComputeCommon.SetOptions(cm, ComputeOptionType.PP);
+            ct.Clear();
+
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок-1");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Родитель");
+
+            cm.Compute(ct);
+            Assert.AreEqual(0, ct.Reason.Count());
+
+            Assert.AreEqual("5,307E-022", ct.Direct.ToString("E3"));
+            Assert.AreEqual("1,884E+021", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual(100, ct.Probability);
+
+        }
+
     }
 }

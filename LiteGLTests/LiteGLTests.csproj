@@ -191,6 +191,7 @@
     <Compile Include="Relative\CG_Test.cs" />
     <Compile Include="Relative\CKA_Test.cs" />
     <Compile Include="Relative\CKGV_Test.cs" />
+    <Compile Include="Relative\CS_Test.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Blend\Blend.csproj">
@@ -228,6 +229,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Relative\Проект_для_GL__проверяемое_лицо_и_один_предполагаемый_брат__сестра__.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Проект_для_GL__проверяемое_лицо_и_предполагаемый_дедушка__предполагаемая_бабушка__.mgc">
