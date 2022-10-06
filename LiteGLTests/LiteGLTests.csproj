@@ -191,6 +191,7 @@
     <Compile Include="Relative\CG_Test.cs" />
     <Compile Include="Relative\CKA_Test.cs" />
     <Compile Include="Relative\CKGV_Test.cs" />
+    <Compile Include="Relative\CSS_Test.cs" />
     <Compile Include="Relative\CS_Test.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -229,6 +230,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Relative\Проект_для_GL__проверяемое_лицо_и_два_предполагаемых_брата__сестры__.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Проект_для_GL__проверяемое_лицо_и_один_предполагаемый_брат__сестра__.mgc">
