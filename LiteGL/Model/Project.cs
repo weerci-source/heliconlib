@@ -44,20 +44,20 @@ namespace LiteGL.Model
 
         private static readonly object syncRoot = new Object();
         private static Project _Project;
-        public static Project Get
-        {
-            get
-            {
-                lock (syncRoot)
-                {
-                    if (_Project == null)
-                    {
-                        _Project = new Project();
-                    }
-                }
-                return _Project;
-            }
-        }
+        public static Project Get => new Project();
+        //{
+        //    get
+        //    {
+        //        lock (syncRoot)
+        //        {
+        //            if (_Project == null)
+        //            {
+        //                _Project = new Project();
+        //            }
+        //        }
+        //        return _Project;
+        //    }
+        //}
 
         #region Отслеживание изменений локусов и аллелей
 
