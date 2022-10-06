@@ -178,8 +178,11 @@
     <Compile Include="Initialize.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Relative\CA_Test.cs" />
+    <Compile Include="Relative\CCAA_Test.cs" />
     <Compile Include="Relative\CCA_Test.cs" />
+    <Compile Include="Relative\CCCAA_Test.cs" />
     <Compile Include="Relative\CCCA_Test.cs" />
+    <Compile Include="Relative\CCCKA_Test.cs" />
     <Compile Include="Relative\CCKA_Test.cs" />
     <Compile Include="Relative\CKA_Test.cs" />
   </ItemGroup>
