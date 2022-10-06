@@ -179,6 +179,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Relative\CAGG_Test.cs" />
     <Compile Include="Relative\CAG_Test.cs" />
+    <Compile Include="Relative\CAS_Test.cs" />
     <Compile Include="Relative\CA_Test.cs" />
     <Compile Include="Relative\CCAA_Test.cs" />
     <Compile Include="Relative\CCA_Test.cs" />
@@ -227,6 +228,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Ошибка_анализа_профилей_при_мутации.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Relative\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_брат_сестра_.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc">
