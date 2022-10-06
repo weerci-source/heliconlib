@@ -173,6 +173,7 @@
     <Otherwise />
   </Choose>
   <ItemGroup>
+    <Compile Include="Blend\Blend_Test.cs" />
     <Compile Include="Relative\CAA_Test.cs" />
     <Compile Include="Initialize.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -197,11 +198,12 @@
       <Name>Relative</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Blend\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="Relative\1-2-3_детей_и_1_предполагаемый_родитель.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Blend\1-2-3_детей_и_1_предполагаемый_родитель_LR.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Ошибка_анализа_профилей_при_мутации.mgc">
@@ -212,6 +214,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Blend\Smes 2x Genotypes Table.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Relative\Ребенок и два предполагаемых родителя.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
