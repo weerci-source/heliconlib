@@ -178,6 +178,8 @@
     <Compile Include="Initialize.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Relative\CA_Test.cs" />
+    <Compile Include="Relative\CCA_Test.cs" />
+    <Compile Include="Relative\CCCA_Test.cs" />
     <Compile Include="Relative\CKA_Test.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -210,6 +212,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Ребенок и два предполагаемых родителя с мутацией.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Relative\Трое детей один известный и один предполагаемый родитель.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
