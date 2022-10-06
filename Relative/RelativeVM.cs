@@ -104,7 +104,7 @@ namespace Relative
                     CurrentMethod = cm;
                     OnPropertyChanged("CurrentMethod");
                     _SetMethod();
-                    _Compute();
+                    AsyncCompute.Start();
                 }
                 finally
                 {
@@ -127,7 +127,7 @@ namespace Relative
                 {
                     ProfileList.Select(t.Item1, t.Item2, t.Item3, new SortProfileLinq());
                     CurrentMethod.Profiles[t.Item1].Profile = t.Item3;
-                    _Compute();
+                    AsyncCompute.Start();
                 }
                 finally
                 {
@@ -162,7 +162,7 @@ namespace Relative
                 try
                 {
 
-                    _Compute();
+                    AsyncCompute.Start();
                 }
                 finally
                 {

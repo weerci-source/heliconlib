@@ -184,6 +184,7 @@
     <Compile Include="Relative\CCCA_Test.cs" />
     <Compile Include="Relative\CCCKA_Test.cs" />
     <Compile Include="Relative\CCKA_Test.cs" />
+    <Compile Include="Relative\CGG_Test.cs" />
     <Compile Include="Relative\CGV_Test.cs" />
     <Compile Include="Relative\CG_Test.cs" />
     <Compile Include="Relative\CKA_Test.cs" />
@@ -222,6 +223,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Ошибка_анализа_профилей_при_мутации.mgc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Relative\Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Relative\Проект_для_GL__проверяемое_лицо_и_предполагаемый_дедушка__предполагаемая_бабушка__.mgc">
