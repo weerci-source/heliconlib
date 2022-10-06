@@ -14,13 +14,15 @@ namespace Relative
 {
     /// <summary>
     /// Ребенок, один известный и один предполагаемый родитель
+    /// 1. Вероятность случайного совпадения
+    /// 2. Отношение вероятностей с учетом мутационных данных
     /// </summary>
 
     [TestClass()]
     public class CKA_Test
     {
         [TestMethod()]
-        public void LR_Test()
+        public void P_Test()
         {
             IEnumerable<Profile> profiles = Fb.Profile.LoadFromFile(@"Relative\Ребенок и два предполагаемых родителя.txt");
             ComputeTable ct = new ComputeTable();
