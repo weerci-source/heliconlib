@@ -136,7 +136,7 @@ namespace Blend
         }
         public override void Report(ComputeTable ct)
         {
-            new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_auu_p)?
+            new ReportToWord().Upload(Fb.Dictionary.LoadReportFromDb(PluggersRes.settings_temp_blend_auu_lr)?
                 .Replace(ReportToWord.D_TAB, ComputeReports.getTableBlend(ct, this))
                 .Replace(ReportToWord.D_RES, RtfExcelOut.DoubleToReport(ct.Direct))
                 .Replace(ReportToWord.D_INVERS, RtfExcelOut.DoubleToReport(ct.Reverse))

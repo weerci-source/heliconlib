@@ -210,5 +210,53 @@ namespace Blends
             Assert.AreEqual("1,733E-035", ct.Reverse.ToString("E3"));
             Assert.AreEqual("2,083E+014", ct.LR.ToString("E3"));
         }
+
+        /// <summary>
+        /// Смесь 3-х лиц: 1 предполагаемое + 2 неизвестных
+        /// </summary>
+        [TestMethod]
+        public void AUU_Test()
+        {
+            // LR_Test
+            IComputeMethod cm = new AUU();
+
+            cm.Profiles[0].Profile = profiles3.FirstOrDefault(n => n.Name == "smes");
+            cm.Profiles[1].Profile = profiles3.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[2].Profile = profiles3.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[3].Profile = profiles3.FirstOrDefault(n => n.Name == "Face-3");
+
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("1,733E-035", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,653E-047", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("6,531E+011", ct.LR.ToString("E3"));
+        }
+
+        /// <summary>
+        /// Смесь 3-х лиц: 2 предполагаемых + 1 неизвестное
+        /// </summary>
+        [TestMethod]
+        public void AAU_Test()
+        {
+            // LR_Test
+            IComputeMethod cm = new AAU();
+
+            cm.Profiles[0].Profile = profiles3.FirstOrDefault(n => n.Name == "smes");
+            cm.Profiles[1].Profile = profiles3.FirstOrDefault(n => n.Name == "Face-1");
+            cm.Profiles[2].Profile = profiles3.FirstOrDefault(n => n.Name == "Face-2");
+            cm.Profiles[3].Profile = profiles3.FirstOrDefault(n => n.Name == "Face-3");
+
+            ComputeCommon.SetOptions(cm, ComputeOptionType.LR);
+            ct.Clear();
+            cm.Compute(ct);
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual("3,609E-021", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,653E-047", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,360E+026", ct.LR.ToString("E3"));
+        }
     }
 }
