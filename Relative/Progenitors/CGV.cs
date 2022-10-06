@@ -180,12 +180,14 @@ namespace Relative.Progenitors
                 switch (zf.CompareResult)
                 {
                     case CCR.GM_GT_INTERSECT:
-                        // ab | aa | an
+                        // ab | aa | an или
+                        // ab | bb | bn
                         {
-                            // Если предполагаемый родитель  не имеет аллели a - ошибка
-                            if (!row.Second.Any(n => n.Id == row.Zero[0].Id))
+                            // Проверяемый родитель должен иметь аллель из гомозиготного профиля прародителя
+                            if (!row.Second.Any(n => n.Id == zf.GmGt.Item1[0].Id))
                                 return string.Format(PluggersRes.method_cgv_error_1, row.Locus.Name, zf.GmGt.Item1[0].Name);
 
+                            //pa(2 – pa) | pb(2-pb), если гомозиготен b
                             row.DirectFormula = ComputeOut.P_GA(zf.GmGt.Item1[0], out double res);
                             row.DirectResult = res;
                             row.Freq = ComputeOut.Freq(new List<Allele> { zf.GmGt.Item1[0] }, lc.OutFormat.Rtf);
