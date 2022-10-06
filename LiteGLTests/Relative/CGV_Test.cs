@@ -3,6 +3,7 @@ using LiteGL.Data;
 using LiteGL.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Relative;
+using Relative.Progenitors;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,7 +18,7 @@ namespace Relative
     [TestClass]
     public class CGV_Test
     {
-        IComputeMethod cm = new CCA();
+        IComputeMethod cm = new CGV();
         ComputeTable ct = new ComputeTable();
         static Project project = Project.Get;
 

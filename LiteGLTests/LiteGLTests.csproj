@@ -186,6 +186,7 @@
     <Compile Include="Relative\CCKA_Test.cs" />
     <Compile Include="Relative\CGV_Test.cs" />
     <Compile Include="Relative\CKA_Test.cs" />
+    <Compile Include="Relative\CKGV_Test.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Blend\Blend.csproj">
