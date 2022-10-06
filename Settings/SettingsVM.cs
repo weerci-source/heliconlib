@@ -864,6 +864,10 @@ namespace Settings
                 string fileName;
                 switch (name)
                 {
+                    case "btnLoadKAA_LR":
+                        fileName = GetFileName(PluggersRes.settings_temp_blend_kaa_lr, Common.Settings.FILE_WORD);
+                        SaveWordToDb(PluggersRes.settings_temp_blend_kaa_lr, fileName);
+                        break;
                     case "btnLoadCCCAA_P":
                         fileName = GetFileName(PluggersRes.settings_temp_relative_cccaa_p, Common.Settings.FILE_WORD);
                         SaveWordToDb(PluggersRes.settings_temp_relative_cccaa_p, fileName);
@@ -1163,6 +1167,9 @@ namespace Settings
                 {
                     switch (name)
                     {
+                        case "btnShowKAA_LR":
+                            new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_blend_kaa_lr);
+                            break;
                         case "btnShowCCCAA_P":
                             new ReportTemplates().ShowWordReportEx(PluggersRes.settings_temp_relative_cccaa_p);
                             break;
