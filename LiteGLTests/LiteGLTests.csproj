@@ -214,6 +214,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Blend\GE-291 Genotypes Table.txt">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Blend\Smes 2x Genotypes Table.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
