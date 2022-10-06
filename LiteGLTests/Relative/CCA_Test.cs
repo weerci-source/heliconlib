@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LiteGLTests.Relative
+namespace Relative
 {
     /// <summary>
     /// Метод расчета - двое детей и один предполагаемый родитель
