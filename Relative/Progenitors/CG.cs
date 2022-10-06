@@ -107,12 +107,20 @@ namespace Relative.Progenitors
             {
                 switch (cc.CompareResult)
                 {
-                    case CCR.GM_EQUAL:
+                    case CCR.GM_EQUAL: //aa | aa
                         {
                             // pa(2 – pa)
                             row.DirectFormula = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
                             row.DirectResult = res;
 
+                            break;
+                        }
+                    case CCR.GM_GT_INTERSECT:
+                        {
+                            // (0,5 + 0,5pa) × (pa(2 – pa)
+                            string f1 = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
+                            row.DirectFormula = $"(0,5 + 0,5{ComputeOut.pn(cc.GmGt.Item1[0].Name)}) * {f1}";
+                            row.DirectResult = (0.5 + 0.5 * cc.GmGt.Item1[0].Freq) * res;
                             break;
                         }
                     case CCR.GM_NOT_EQUAL:
@@ -123,14 +131,6 @@ namespace Relative.Progenitors
                             row.DirectFormula = $"{ComputeOut.pn(row.Zero[0].Name)} * ({f1})";
                             row.DirectResult = row.Zero[0].Freq * res;
 
-                            break;
-                        }
-                    case CCR.GM_GT_INTERSECT:
-                        {
-                            // (0,5 + 0,5pa) × (pa(2 – pa)
-                            string f1 = ComputeOut.P_GA(cc.GmGt.Item1[0], out double res);
-                            row.DirectFormula = $"(0,5 + 0,5{ComputeOut.pn(cc.GmGt.Item1[0].Name)}) * {f1}";
-                            row.DirectResult = (0.5 + 0.5 * cc.GmGt.Item1[0].Freq) * res;
                             break;
                         }
                     default:
@@ -148,14 +148,15 @@ namespace Relative.Progenitors
                 switch (cc.CompareResult)
                 {
                     case CCR.GM_GT_INTERSECT:
+                        // ab | aa ->  pb(2 – pb) + pb × (pa(2 – pa) – 2pa pb)
+                        // ab | bb ->  pa(2 – pa) + pa × (pb(2 – pb) – 2pa pb)
                         {
-                            // pb(2 – pb) + pb × pa(2 – pa) – 2pa pb
                             string f1 = ComputeOut.P_GA(cc.Diff[0], out double res1);
                             string f2 = ComputeOut.P_GA(cc.Common[0], out double res2);
                             string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
 
-                            row.DirectFormula = $"{f1} + {ComputeOut.pn(cc.Diff[0].Name)} * {f2} - {f3}";
-                            row.DirectResult = res1 + cc.Diff[0].Freq * res2 - res3;
+                            row.DirectFormula = $"{f1} + {ComputeOut.pn(cc.Diff[0].Name)} * ({f2} - {f3})";
+                            row.DirectResult = res1 + cc.Diff[0].Freq * (res2 - res3);
                             break;
                         }
                     case CCR.GT_EQUAL:
