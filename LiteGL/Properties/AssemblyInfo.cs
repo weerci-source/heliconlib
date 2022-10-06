@@ -49,5 +49,5 @@ using System.Windows;
 // You can specify all the values or you can default the Build and Revision Numbers
 // by using the '*' as shown below:
 //[assembly: AssemblyVersion("1.19.1.115")]
-[assembly: AssemblyVersion("2.0.3.14")]
-[assembly: AssemblyFileVersion("2.0.3.14")]
+[assembly: AssemblyVersion("2.0.3.15")]
+[assembly: AssemblyFileVersion("2.0.3.15")]

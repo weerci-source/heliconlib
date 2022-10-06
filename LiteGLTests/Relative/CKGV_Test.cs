@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 namespace Relative
 {
     /// <summary>
-    /// Метод расчета - двое детей и один предполагаемый родитель
+    /// Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка 
     /// </summary>
     [TestClass]
     public class CKGV_Test
