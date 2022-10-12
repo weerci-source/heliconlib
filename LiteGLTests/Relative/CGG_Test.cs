@@ -38,9 +38,9 @@ namespace Relative
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("2,624E-014", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,790E-014", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,693E-023", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,551E+009", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,648E+009", ct.LR.ToString("E3"));
 
             cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка");
             cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "бабушка");
@@ -48,9 +48,9 @@ namespace Relative
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("2,624E-014", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,790E-014", ct.Direct.ToString("E3"));
             Assert.AreEqual("1,693E-023", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,551E+009", ct.LR.ToString("E3"));
+            Assert.AreEqual("1,648E+009", ct.LR.ToString("E3"));
         }
 
 

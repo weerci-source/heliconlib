@@ -177,7 +177,17 @@ namespace Relative.Progenitors
                 // ab | aa
                 if (fs.HaveGM_AorB(new List<Allele> { row.Zero[0], row.Zero[1] }))
                 {
-                    Allele b = RC.MinusLocuses(row.Zero, fs.GmGt.Item1)[0];
+                    Allele a = fs.GmGt.Item1[0];
+                    Allele b = row.Zero.FirstOrDefault(n=>n.Id != a.Id);
+
+                    // Revers formula  2pa(2 – pa) × pb(2 – pb) – 2pa pb × 2pa pb
+                    string rf1 = ComputeOut.P_GA(a, out double rres1);
+                    string rf2 = ComputeOut.P_GA(b, out double rres2);
+                    string rf3 = ComputeOut.P_GT(a, b, out double rres3);
+                    row.ReversFormula = $"2 * {rf1} * {rf2} - {rf3} * {rf3}";
+                    row.ReversResult = 2 * rres1 * rres2 - rres3 * rres3;
+                    row.Freq = ComputeOut.Freq(new List<Allele> { a, b }, lc.OutFormat.Rtf);
+
 
                     // Если прародители не содержат аллель b
                     // ab | aa | an или cn, где n ≠ b
@@ -194,7 +204,7 @@ namespace Relative.Progenitors
                     if (fs.HaveGM_A(row.Zero[0]) && fs.HaveGM_A(row.Zero[1]))
                     {
                         // (pa + pb) × (2 – (pa + pb))
-                        row.DirectFormula = ComputeOut.P_AB(row.Zero[0], row.Zero[1], out double res1);
+                        row.DirectFormula = ComputeOut.P_AB(a, b, out double res1);
                         row.DirectResult = res1;
                         return;
                     }
@@ -203,7 +213,7 @@ namespace Relative.Progenitors
                     // ab | aa | bn, где n ≠ b
                     if (fs.HaveAny_A(b))
                     {
-                        Allele a = row.Zero.FirstOrDefault(n=>n.Id != b.Id);
+                        //Allele aa = row.Zero.FirstOrDefault(n=>n.Id != b.Id);
                         // pb(2 – pb) + 0,5 × (pa(2 – pa) – 2pa pb)
                         string f1 = ComputeOut.P_GA(b, out double res1);
                         string f2 = ComputeOut.P_GA(a, out double res2);
@@ -237,12 +247,12 @@ namespace Relative.Progenitors
                     // ab | ab | ac
                     if (fs.IsIntersect)
                     {
-                        // 0,75 × pb(2 – pb) + 0,5 × pa(2 – pa) – 2pa pb)
+                        // 0,75 × pb(2 – pb) + 0,5 × (pa(2 – pa) – 2pa pb)
                         string f1 = ComputeOut.P_GA(row.Zero[1], out double res1);
                         string f2 = ComputeOut.P_GA(row.Zero[0], out double res2);
                         string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
-                        row.DirectFormula = $"0,75 * {f1} + 0,5 * {f2} - {f3}";
-                        row.DirectResult = 0.75 * res1 + 0.5 * res2 - res3;
+                        row.DirectFormula = $"0,75 * {f1} + 0,5 * ({f2} - {f3})";
+                        row.DirectResult = 0.75 * res1 + 0.5 * (res2 - res3);
                         return;
                     }
 
@@ -280,12 +290,12 @@ namespace Relative.Progenitors
                     // ab | ac | bc
                     if (fs.HaveAll_AorB(row.Zero))
                     {
-                        // 0,5 × pa(2 – pa) + 0,5 × pb(2 – pb) – pa pb)
+                        // 0,5 × pa(2 – pa) + 0,5 × (pb(2 – pb) – pa pb)
                         string f1 = ComputeOut.P_GA(row.Zero[0], out double res1);
                         string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
                         string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
-                        row.DirectFormula = $"0,5 * {f1} + 0,5 * {f2} - {f3}";
-                        row.DirectResult = 0.5 * res1 + 0.5 * res2 - res3;
+                        row.DirectFormula = $"0,5 * {f1} + 0,5 * ({f2} - {f3})";
+                        row.DirectResult = 0.5 * res1 + 0.5 * (res2 - res3);
                         return;
                     }
 
