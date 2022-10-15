@@ -145,9 +145,9 @@ namespace Relative
                     else
                     {
                         if (row.IsMutant) // Мутация в известном родителе
-                            calc_R_Mutant(row);
+                            CKA_LR_MUT(row);
                         else
-                            calc_R(row);
+                            CKA_LR(row);
                     }
 
                     ct.Add(row);
@@ -260,7 +260,7 @@ namespace Relative
             }
         }
 
-        private void calc_R(ComputeRow row)
+        private void CKA_LR(ComputeRow row)
         {
             int c_count = row.Zero.Count();
 
@@ -301,7 +301,7 @@ namespace Relative
             }
         }
 
-        private void calc_R_Mutant(ComputeRow row)
+        private void CKA_LR_MUT(ComputeRow row)
         {
             int c_count = row.Zero.Count();
 
