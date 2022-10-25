@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ProfileStore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <Name>C:\temp\helicon\LiteGLTests\Relative\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_брат_сестра_.mgc</Name>
+  <Name>F:\Users\Евгений\Documents\LGL\heliconlib\LiteGLTests\Relative\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_брат_сестра_.mgc</Name>
   <Profiles>
     <Profile>
       <Id>5afb27b6-e183-489b-a6c4-7c16eb83b712</Id>
@@ -406,20 +406,6 @@
               <Freq>0.2824</Freq>
               <LocusId>1</LocusId>
               <Ord>10</Ord>
-              <Unknown>false</Unknown>
-            </Allele>
-            <Allele>
-              <PopAllele>
-                <PopId>0</PopId>
-                <AlleleId>0</AlleleId>
-                <Freq>1</Freq>
-                <Unknown>false</Unknown>
-              </PopAllele>
-              <Id>14</Id>
-              <Name>11</Name>
-              <Freq>0.2882</Freq>
-              <LocusId>1</LocusId>
-              <Ord>11</Ord>
               <Unknown>false</Unknown>
             </Allele>
           </Allelies>
