@@ -238,7 +238,7 @@ namespace LiteGL.Data
             using (SQLiteTransaction ft = Fb.Connect.BeginTransaction())
             {
                 AddWT(locus, ft, PEnviron.CurrentId);
-
+                Mutations.Load();
                 ft.Commit();
             }
             return locus.Id;
@@ -281,8 +281,8 @@ namespace LiteGL.Data
                         {
                             while (r.Read())
                             {
-                                locus.Id = Convert.ToInt32(r[2]);
-                                locus.Ord = Convert.ToInt32(r[3]);
+                                locus.Id = Convert.ToInt32(r[0]);
+                                locus.Ord = Convert.ToInt32(r[1]);
                             }
                         }
                     }
