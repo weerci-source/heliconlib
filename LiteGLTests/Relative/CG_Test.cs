@@ -37,9 +37,9 @@ namespace Relative
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("1,465E-008", ct.Direct.ToString("E3"));
-            Assert.AreEqual("9,058E-015", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("1,618E+006", ct.LR.ToString("E3"));
+            Assert.AreEqual("5,629E-009", ct.Direct.ToString("E3"));
+            Assert.AreEqual("3,273E-015", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,720E+006", ct.LR.ToString("E3"));
         }
 
         

@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 namespace Relative
 {
     /// <summary>
-    /// Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка) (LR) — [1] стр.108
+    /// Проверяемое лицо, предполагаемый родитель и предполагаемая бабушка (дедушка) (LR) CAG — [1] стр.108
     /// </summary>
     [TestClass()]
     public class CAG_Test
@@ -31,18 +31,32 @@ namespace Relative
 
             Project project = Project.Get;
             project.Clear();
-            project.LoadFromFile(@"Relative\Ребенок предполагаемый родитель бабушка.mgc");
+            project.LoadFromFile(@"Relative\Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель_и_предполагаемый_дедушка___бабушка_.mgc");
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок_1");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Предполагаемый родитель");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Бабушка");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "проверяемый");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "родитель");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка");
 
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("2,801E-015", ct.Direct.ToString("E3"));
-            Assert.AreEqual("4,999E-039", ct.Reverse.ToString("E3"));
-            Assert.AreEqual("5,604E+023", ct.LR.ToString("E3"));
+            Assert.AreEqual("4,584E-004", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,777E-017", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("1,651E+013", ct.LR.ToString("E3"));
+
+            // Расчет при наличии мутаций
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "проверяемый");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "родитель");
+
+            cm.Compute(ct);
+
+
+            Assert.AreEqual(0, ct.Reason.Count());
+            Assert.AreEqual(2, ct.Mutants.Count());
+            Assert.AreEqual("5,925E-004", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,777E-017", ct.Reverse.ToString("E3"));
+            Assert.AreEqual("2,134E+013", ct.LR.ToString("E3"));
         }
 
 

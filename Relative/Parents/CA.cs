@@ -17,7 +17,7 @@ using lc = LiteGL.Compute;
 namespace Relative
 {
     /// <summary>
-    /// Метод расчета: ребенок и один предполагаемый родитель
+    /// Метод расчета: ребенок и один предполагаемый родитель CA [1] стр.17
     /// </summary>
     [Export(typeof(IComputeMethod))]
     public class CA : IComputeMethod

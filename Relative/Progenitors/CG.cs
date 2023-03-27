@@ -161,7 +161,7 @@ namespace Relative.Progenitors
                         }
                     case CCR.GT_EQUAL:
                         {
-                            // (0,5 + 0,5pa) × pb (2 – pb) + (0, 5 + 0, 5pb) ×pa(2 – pa) – 0,5(pa + pb) × 2pa pb
+                            // (0,5 + 0,5pa) × pb (2 – pb) + (0, 5 + 0,5pb) × pa(2 – pa) – 0,5(pa + pb) × 2pa pb
                             string pa = ComputeOut.pn(row.Zero[0].Name);
                             double pa_r = row.Zero[0].Freq;
 
@@ -172,7 +172,7 @@ namespace Relative.Progenitors
                             string f2 = ComputeOut.P_GA(row.Zero[1], out double res2);
                             string f3 = ComputeOut.P_GT(row.Zero[0], row.Zero[1], out double res3);
                             row.DirectFormula = $"(0,5 + 0,5{pa}) * {f2} + (0,5 + 0,5{pb}) * {f1} - 0,5({pa} + {pb}) * {f3}";
-                            row.DirectResult = (0.5 + 0.5 * pa_r) * res2 + (0.5 + 0.5 * pb_r) * res1 - 0.5 * pa_r + pb_r * res3;
+                            row.DirectResult = (0.5 + 0.5 * pa_r) * res2 + (0.5 + 0.5 * pb_r) * res1 - 0.5 * (pa_r + pb_r) * res3;
 
                             break;
                         }
