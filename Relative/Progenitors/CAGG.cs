@@ -17,7 +17,7 @@ namespace Relative.Progenitors
 {
     [Export(typeof(IComputeMethod))]
     /// <summary>
-    /// Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка (LR) — [1] стр.113
+    /// Проверяемое лицо, предполагаемый родитель и предполагаемые бабушка и дедушка (LR) CAGG — [1] стр.113
     /// </summary>
     public class CAGG : IComputeMethod
     {
