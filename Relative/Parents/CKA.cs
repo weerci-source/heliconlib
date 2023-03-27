@@ -17,7 +17,7 @@ using lc = LiteGL.Compute;
 namespace Relative
 {
     /// <summary>
-    /// Метод расчета - ребенок, известный и один предполагаемый родитель
+    /// Метод расчета - ребенок, известный и один предполагаемый родитель CKA — [1] стр.76
     /// </summary>
     [Export(typeof(IComputeMethod))]
     public class CKA : IComputeMethod
@@ -144,7 +144,7 @@ namespace Relative
                     }
                     else
                     {
-                        if (row.IsMutant) // Мутация в известном родителе
+                        if (row.IsMutant)
                             CKA_LR_MUT(row);
                         else
                             CKA_LR(row);
@@ -256,7 +256,7 @@ namespace Relative
                     row.Freq = ComputeOut.Freq(row.Zero.ToArray(), lc.OutFormat.Rtf);
                 }
 
-                
+
             }
         }
 
@@ -305,47 +305,66 @@ namespace Relative
         {
             int c_count = row.Zero.Count();
 
-            row.DirectFormula = row.IsMutant ? $@"{{\fs21\i {ComputeOut.p_mut()}}}" : "{\\fs21\\i 1}";
+            // Мутация в известном родителе
+            bool mutInKnown = !new GC(row.Zero, row.First).IsIntersect;
+            string pMut = $@"{{\fs21\i {ComputeOut.p_mut()}}}";
+
+            row.DirectFormula = row.IsMutant ? pMut : "{\\fs21\\i 1}";
             row.DirectResult = row.IsMutant ? row.Locus.Mutant : 1;
 
             // Ребенок гомозиготен => 1
             if (c_count == 1)
             {
-                row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
-                row.ReversResult = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
+                string f = ComputeOut.OKOP(row.Zero.ElementAt(0), null, lc.OutFormat.Rtf);
+                double res = row.Zero.ElementAt(0).Freq * (2 - row.Zero.ElementAt(0).Freq);
+                row.ReversFormula = mutInKnown ? $"{pMut}*{f}" : f;
+                row.ReversResult = mutInKnown ? row.Locus.Mutant * res : res;
 
                 // Частоты аллелей 
                 row.Freq = ComputeOut.Freq(new List<Allele> { new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant } }, lc.OutFormat.Rtf);
 
+                return;
             }
-            else // Ребенок гетерозиготен
+
+            // Ребенок гетерозиготен и локусы ребенка и известного родителя совпадают
+            if (c_count > 1 & RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
             {
                 double pa = row.Zero.ElementAt(0).Freq;
                 double pb = row.Zero.ElementAt(1).Freq;
-                // Если локусы ребенка и известного родителя совпадают
-                if (RC.IsEqualAllele(new List<List<Allele>> { row.Zero, row.First }))
-                {
-                    row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
-                    row.ReversResult = (pa + pb) * (2 - (pa + pb));
-                    // Частоты аллелей 
-                    row.Freq = ComputeOut.Freq(new List<Allele> {
+
+                row.ReversFormula = ComputeOut.OKOP(row.Zero.ElementAt(0), row.Zero.ElementAt(1), lc.OutFormat.Rtf);
+                row.ReversResult = (pa + pb) * (2 - (pa + pb));
+
+                // Частоты аллелей 
+                row.Freq = ComputeOut.Freq(new List<Allele> {
                         new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant },
                         row.Zero.ElementAt(0), row.Zero.ElementAt(1)}, lc.OutFormat.Rtf);
 
-                }
-                else
-                {
-                    Allele diffAllele = RC.MinusAllelies(new List<List<Allele>> { row.Zero }, new List<List<Allele>> { row.First }).FirstOrDefault();
-                    row.ReversFormula = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
-                    row.ReversResult = diffAllele.Freq * (2 - diffAllele.Freq);
-                    // Частоты аллелей 
-                    row.Freq = ComputeOut.Freq(new List<Allele> {
+                return;
+
+            }
+
+            // Если ребенок гетерозиготен и локусы извесного родителя и ребенка пересекаются
+            if (c_count > 1)
+            {
+                Allele diffAllele = RC.MinusAllelies(new List<List<Allele>> { row.Zero }, new List<List<Allele>> { row.First }).FirstOrDefault();
+
+                string f = ComputeOut.OKOP(diffAllele, null, lc.OutFormat.Rtf);
+                double res = diffAllele.Freq * (2 - diffAllele.Freq);
+
+                row.ReversFormula = mutInKnown ? $"{pMut}*{f}" : f;
+                row.ReversResult = mutInKnown ? row.Locus.Mutant * res : res;
+
+                // Частоты аллелей 
+                row.Freq = ComputeOut.Freq(new List<Allele> {
                         new Allele { Name = PluggersRes.p_mut, Freq = row.Locus.Mutant },
                         diffAllele}, lc.OutFormat.Rtf);
 
-                }
+                return;
 
             }
+
         }
     }
 }
+
