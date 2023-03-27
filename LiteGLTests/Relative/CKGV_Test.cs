@@ -26,18 +26,18 @@ namespace Relative
         public void P_Test()
         {
             project.Clear();
-            project.LoadFromFile(@"Relative\Дочь_бабушка_мама_папа.mgc");
+            project.LoadFromFile(@"Relative\Проект_для_GL__проверяемое_лицо__известный_родитель__дедушка__бабушка__и_предполагаемый_родитель__.mgc");
 
-            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дочь");
-            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "мама");
-            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "бабушка");
-            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "папа");
+            cm.Profiles[0].Profile = project.Profiles.FirstOrDefault(n => n.Name == "Ребенок");
+            cm.Profiles[1].Profile = project.Profiles.FirstOrDefault(n => n.Name == "известный родитель");
+            cm.Profiles[2].Profile = project.Profiles.FirstOrDefault(n => n.Name == "дедушка (бабушка)");
+            cm.Profiles[3].Profile = project.Profiles.FirstOrDefault(n => n.Name == "предполагаемый родитель");
 
             cm.Compute(ct);
 
             Assert.AreEqual(0, ct.Reason.Count());
-            Assert.AreEqual("4,402E-008", ct.Direct.ToString("E3"));
-            Assert.AreEqual("2,272E+007", ct.InvertDirect.ToString("E3"));
+            Assert.AreEqual("3,907E-021", ct.Direct.ToString("E3"));
+            Assert.AreEqual("2,560E+020", ct.InvertDirect.ToString("E3"));
         }
 
     }

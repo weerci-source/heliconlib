@@ -117,6 +117,8 @@ namespace Relative.Progenitors
         {
             GC zf = new GC(row.Zero, row.First);
             GC zs = new GC(row.Zero, row.Second);
+            GC zt = new GC(row.Zero, row.Third);
+            GC st = new GC(row.Second, row.Third);
 
             // Если локусы проверяемого лица и известного родителя не пересекаются - мутация
             if (!zf.IsIntersect)
@@ -125,7 +127,21 @@ namespace Relative.Progenitors
                 return;
             }
 
-            if (RC.IsGM(row.Zero))
+            // Если локусы проверяемого лица и предполагаемого родителя не пересекаются - мутация
+            if (!zt.IsIntersect)
+            {
+                RC.DirectZero(row);
+                return;
+            }
+
+            // Если локусы предполагаемого родителя и бабушки(дедушки) не пересекаются - мутация
+            if (!st.IsIntersect)
+            {
+                RC.DirectZero(row);
+                return;
+            }
+
+            if (RC.IsGM(row.Zero)) // Гомозиготный профиль
             {
                 // Если локусы известного родителя, прародителя и предполагаемого родителя пересекются по а
                 // aa | an | an | an
@@ -173,7 +189,7 @@ namespace Relative.Progenitors
                 }
 
             }
-            else // Только гетерозиготные локусы
+            else // Гетерозиготный профиль
             {
                 GC cc = new GC(row.Zero, row.Second);
                 // Если генотипы ребенка и известного родителя совпадают
@@ -271,7 +287,7 @@ namespace Relative.Progenitors
                                     string f2 = ComputeOut.P_GT(cc.Diff[0], cc.Diff[1], out double res2);
                                     row.DirectFormula = $"{f1} + {f2}";
                                     row.DirectResult = res1 + res2;
-                                    row.Freq = ComputeOut.Freq(RC.AllAllelies(new List<List<Allele>> { row.Zero, row.First, row.Second }), lc.OutFormat.Rtf);
+                                    row.Freq = ComputeOut.Freq(RC.AllAllelies(new List<List<Allele>> { row.Zero, cc.Diff }), lc.OutFormat.Rtf);
                                     
                                 }
                                 else
