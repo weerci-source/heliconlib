@@ -95,6 +95,17 @@ namespace Relative.Progenitors
                         Third = l3.Allelies.AlleleOrder(),
                     };
 
+                    // Проверка наличия мутаций - генотипы проверяемого лица и предполагаемого родителя должны пересекаться
+                    IEnumerable<Allele> mut = RC.HasMutCAs(profiles[0], new List<Profile> { profiles[1] }, item);
+
+                    row.IsMutant = mut.Count() > 0;
+                    if (row.IsMutant && ct.Diff + 1 /*Мутированный локус еще не внесен в таблицу, но уже есть*/ > Common.Settings.MutationCount)
+                    {
+                        ct.Clear();
+                        ct.Reason = new List<string> { PluggersRes.error_count_mutation };
+                        return;
+                    }
+
                     Debug.WriteLine(item.Name);
                     Debug.WriteLine("Ребенок: " + row.Zero.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
                     Debug.WriteLine("Родитель: " + row.First.Select(n => n.Name).Aggregate((n, next) => n + ", " + next));
@@ -105,7 +116,8 @@ namespace Relative.Progenitors
                     CAGG_LR(row);
 
                     ct.Add(row);
-
+                    Debug.WriteLine(mut.Count());
+                    Debug.WriteLine(ct.Mutants.Count());
                 }
 
             }
