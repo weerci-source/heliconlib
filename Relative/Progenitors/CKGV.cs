@@ -17,7 +17,7 @@ namespace Relative.Progenitors
 {
     [Export(typeof(IComputeMethod))]
     /// <summary>
-    /// Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка (P) — [1] стр.51
+    /// Ребенок, один известный родитель, бабушка (дедушка) и проверяемый родитель ребенка (P) CKGV — [1] стр.51
     /// </summary>
     public class CKGV : IComputeMethod
     {
