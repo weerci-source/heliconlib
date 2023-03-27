@@ -18,7 +18,7 @@ namespace Relative.Siblings
 {
     [Export(typeof(IComputeMethod))]
     /// <summary>
-    /// Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра) (LR) — [1] стр.94
+    /// Проверяемое лицо, предполагаемый родитель и один предполагаемый брат (сестра) (LR) CAS — [1] стр.94
     /// </summary>
     public class CAS : IComputeMethod
     {
@@ -115,6 +115,7 @@ namespace Relative.Siblings
             GC zf = new GC(row.Zero, row.First);
             GC fs = new GC(row.First, row.Second);
             GC zs = new GC(row.Zero, row.Second);
+            
             // Если генотипы проверяемого лица и предполагаемого родителя не пересекается - мутация
             if (!zf.IsIntersect)
             {
@@ -343,7 +344,7 @@ namespace Relative.Siblings
                         string f2 = ComputeOut.P_GA(d, out double res2);
                         row.DirectFormula = $"{f1} / {f2}";
                         row.DirectResult = res1 / res2;
-                        row.Freq = ComputeOut.Freq(new List<Allele> { b, d }, lc.OutFormat.Rtf);
+                        row.Freq = ComputeOut.Freq(new List<Allele> { a, b, d }, lc.OutFormat.Rtf);
                         return;
                     }
                     // ab | ac | cc
