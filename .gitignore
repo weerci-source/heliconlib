@@ -18,6 +18,9 @@ mono_crash.*
 
 # Build results
 out/
+/node_modules/
+/dist/
+/src-tauri/target/
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/

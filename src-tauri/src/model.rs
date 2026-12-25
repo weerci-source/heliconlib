@@ -1,0 +1,132 @@
+use rusqlite::{Connection, OpenFlags};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::io::Write;
+
+pub type Result<T> = std::result::Result<T, String>;
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Profile {
+    pub id: String,
+    pub name: String,
+    pub kind: i32,
+    pub loci: Vec<Locus>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Locus {
+    pub name: String,
+    pub alleles: Vec<String>,
+    pub run: String,
+    pub panel: String,
+}
+
+#[derive(Serialize)]
+pub struct Population {
+    pub id: i32,
+    pub name: String,
+    pub loci: Vec<Marker>,
+}
+
+#[derive(Serialize)]
+pub struct Marker {
+    pub name: String,
+    pub id: i32,
+    pub order: i32,
+    pub enabled: bool,
+    pub minimum: f64,
+    pub mutation: f64,
+    pub alleles: BTreeMap<String, Frequency>,
+}
+
+#[derive(Serialize)]
+pub struct Frequency {
+    pub id: i32,
+    pub value: f64,
+}
+
+pub fn catalog() -> Result<Vec<Population>> {
+    let mut file = tempfile::NamedTempFile::new().map_err(|e| e.to_string())?;
+    file.write_all(include_bytes!("../../dbsql/ld"))
+        .map_err(|e| e.to_string())?;
+    let db = Connection::open_with_flags(file.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .map_err(|e| e.to_string())?;
+    read_catalog(&db).map_err(|e| e.to_string())
+}
+
+fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
+    let mut populations = db.prepare("SELECT id,name FROM population ORDER BY id")?;
+    let mut markers = db.prepare(
+        "SELECT l.name,l.id,l.ord,p.is_calc,p.min_freq,p.mutant
+        FROM locus l JOIN pop_locus p ON p.locus_id=l.id WHERE p.pop_id=? ORDER BY l.ord",
+    )?;
+    let mut frequencies = db.prepare(
+        "SELECT name,allele_id,freq FROM pop_allele_view
+        WHERE pop_id=? AND locus_id=?",
+    )?;
+    let rows = populations.query_map([], |row| {
+        let id = row.get(0)?;
+        let mut loci = markers
+            .query_map([id], |m| {
+                Ok(Marker {
+                    name: m.get(0)?,
+                    id: m.get(1)?,
+                    order: m.get(2)?,
+                    enabled: m.get(3)?,
+                    minimum: m.get(4)?,
+                    mutation: m.get::<_, Option<f64>>(5)?.unwrap_or_default(),
+                    alleles: BTreeMap::new(),
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        for locus in &mut loci {
+            locus.alleles = frequencies
+                .query_map([id, locus.id], |a| {
+                    Ok((
+                        a.get(0)?,
+                        Frequency {
+                            id: a.get(1)?,
+                            value: a.get(2)?,
+                        },
+                    ))
+                })?
+                .collect::<rusqlite::Result<_>>()?;
+        }
+        Ok(Population {
+            id,
+            name: row.get(1)?,
+            loci,
+        })
+    })?;
+    rows.collect()
+}
+
+impl Population {
+    pub fn marker(&self, name: &str) -> Option<&Marker> {
+        self.loci.iter().find(|m| m.name.eq_ignore_ascii_case(name))
+    }
+}
+
+impl Profile {
+    pub fn locus(&self, name: &str) -> Option<&Locus> {
+        self.loci.iter().find(|m| m.name.eq_ignore_ascii_case(name))
+    }
+    pub fn validate(&self) -> Result<()> {
+        if self.name.trim().is_empty() || self.loci.is_empty() {
+            return Err("Укажите название профиля и хотя бы один локус".into());
+        }
+        let mut names = std::collections::HashSet::new();
+        for locus in &self.loci {
+            if locus.name.trim().is_empty() || !names.insert(locus.name.to_lowercase()) {
+                return Err(format!(
+                    "Повторный или пустой локус в профиле {}",
+                    self.name
+                ));
+            }
+            if locus.alleles.iter().any(|a| a.trim().is_empty()) {
+                return Err(format!("Пустой аллель: {}", locus.name));
+            }
+        }
+        Ok(())
+    }
+}

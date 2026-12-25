@@ -1,0 +1,23 @@
+{
+  "name": "litegl-linux",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^0.544.0",
+    "@tauri-apps/api": "2.13.1",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "4.0.4",
+    "@tauri-apps/cli": "^2.13.1",
+    "vite": "5.4.21"
+  }
+}
