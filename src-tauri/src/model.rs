@@ -21,15 +21,17 @@ pub struct Locus {
     pub panel: String,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize,Deserialize,Clone)]
 pub struct Population {
     pub id: i32,
     pub name: String,
     pub loci: Vec<Marker>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize,Deserialize,Clone)]
 pub struct Marker {
+    #[serde(default)]
+    pub aliases: Vec<String>,
     pub name: String,
     pub id: i32,
     pub order: i32,
@@ -39,7 +41,7 @@ pub struct Marker {
     pub alleles: BTreeMap<String, Frequency>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize,Deserialize,Clone)]
 pub struct Frequency {
     pub id: i32,
     pub value: f64,
@@ -55,6 +57,11 @@ pub fn catalog() -> Result<Vec<Population>> {
 }
 
 fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
+    let average: f64 = db.query_row(
+        "SELECT avg(mutant) FROM pop_locus WHERE mutant != 1",
+        [],
+        |row| row.get(0),
+    )?;
     let mut populations = db.prepare("SELECT id,name FROM population ORDER BY id")?;
     let mut markers = db.prepare(
         "SELECT l.name,l.id,l.ord,p.is_calc,p.min_freq,p.mutant
@@ -69,12 +76,16 @@ fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
         let mut loci = markers
             .query_map([id], |m| {
                 Ok(Marker {
+                    aliases:Vec::new(),
                     name: m.get(0)?,
                     id: m.get(1)?,
                     order: m.get(2)?,
                     enabled: m.get(3)?,
                     minimum: m.get(4)?,
-                    mutation: m.get::<_, Option<f64>>(5)?.unwrap_or_default(),
+                    mutation: match m.get::<_, Option<f64>>(5)? {
+                        Some(1.0) => average,
+                        value => value.unwrap_or_default(),
+                    },
                     alleles: BTreeMap::new(),
                 })
             })?
@@ -103,7 +114,7 @@ fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
 
 impl Population {
     pub fn marker(&self, name: &str) -> Option<&Marker> {
-        self.loci.iter().find(|m| m.name.eq_ignore_ascii_case(name))
+        self.loci.iter().find(|m| m.name.eq_ignore_ascii_case(name) || m.aliases.iter().any(|a|a.eq_ignore_ascii_case(name)))
     }
 }
 

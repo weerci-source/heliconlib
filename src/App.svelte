@@ -5,8 +5,9 @@
   import { readFile, writeTextFile } from '@tauri-apps/plugin-fs'
   import { FilePlus2, FolderOpen, Save, FileInput, Plus, Pencil, Trash2, Table2, Columns2,
     GitFork, Layers, Database, Users, Settings, Download, Search, X, Dna, CircleHelp,
-    PanelLeft, ChevronRight, Check, FileText, Library, ArrowRight, BookOpen } from '@lucide/svelte'
-  import { methods, groups, format } from './methods.js'
+    PanelLeft, ChevronRight, FileText, Library, ArrowRight } from '@lucide/svelte'
+  import { groups } from './methods.js'
+  import { getCurrentWindow } from '@tauri-apps/api/window'
   import Editor from './Editor.svelte'
   import Analysis from './Analysis.svelte'
 
@@ -36,24 +37,36 @@
   let compare = $state([])
   let query = $state('')
   let title = $derived(project.split('/').pop() || 'Новый проект')
-  let markers = $derived([...new Set([...pop?.loci.map(m => m.name) ?? [], ...profiles.flatMap(p => p.loci.map(l => l.name))])])
+  let markers = $derived([...new Set([...(pop?.loci.map(m => m.name) ?? []), ...profiles.flatMap(p => p.loci.map(l => l.name))])])
   let matrix = $derived(markers.filter(name => profiles.some(p => locus(p, name)) && name.toLowerCase().includes(query.toLowerCase())))
   let filtered = $derived(profiles.filter(p => p.name.toLowerCase().includes(search.toLowerCase())))
   let library = $derived(experts.filter(p => p.name.toLowerCase().includes(expertSearch.toLowerCase())))
   let columns = $derived(tab === 'Сравнение' ? profiles.filter(p => compare.includes(p.id)) : profiles)
   let fileFilters = [{name:'Проект Lite.GL',extensions:['mgc']}]
 
-  onMount(async () => {
-    try {
-      catalog = await invoke('get_catalog')
-      experts = await invoke('library')
-    } catch (e) { error = String(e) }
+  onMount(() => {
+    const unsubscribe = getCurrentWindow().onCloseRequested(async event => {
+      if (!changed) return
+      event.preventDefault()
+      if (await canReplace()) {
+        changed = false
+        await getCurrentWindow().close()
+      }
+    })
+    safe(loadData)
+    return () => unsubscribe.then(stop => stop())
   })
+
+  async function loadData() {
+    catalog = await invoke('get_catalog')
+    experts = await invoke('library')
+  }
 
   function locus(profile, name) {
     return profile.loci.find(l => l.name.toLowerCase() === name.toLowerCase())
   }
   function show(name) {
+    if (name === tab) return
     if (!tabs.includes(name)) tabs.push(name)
     tab = name
     query = ''
@@ -66,6 +79,7 @@
   }
   function choose(id) {
     selected = id
+    query = ''
     show('Генотипы')
   }
   async function safe(action) {
@@ -76,6 +90,7 @@
     return !changed || await confirm('Закрыть проект без сохранения изменений?', { title:'Lite.GL', kind:'warning' })
   }
   function replace(list, path='') {
+    tabs = ['Генотипы']
     profiles = list
     project = path
     changed = false
@@ -169,8 +184,8 @@
 </script>
 
 <svelte:window onkeydown={keyboard}/>
-{#snippet tool(icon, label, action, disabled=false)}
-  <button class="tool" title={label} {disabled} onclick={() => safe(action)}><svelte:component this={icon} size={19}/>{label}</button>
+{#snippet tool(Icon, label, action, disabled=false)}
+  <button class="tool" title={label} {disabled} onclick={() => safe(action)}><Icon size={19}/>{label}</button>
 {/snippet}
 <header>
   <div class="brand"><Dna size={26}/> Lite.GL</div>
@@ -248,7 +263,7 @@
           <button class="primary" onclick={()=>safe(()=>addFiles(false))}><FolderOpen size={18}/>Открыть проект</button>
           <button onclick={()=>safe(()=>addFiles(true))}><FileInput size={18}/>Импорт профилей</button>
         </div>
-        <button class="link" onclick={()=>edit()}><Plus size={16}/>Создать профиль вручную</button>
+        <button class="link" disabled={!pop} onclick={()=>edit()}><Plus size={16}/>Создать профиль вручную</button>
       </div>
     {:else if tab==='Генотипы' || tab==='Сравнение'}
       <div class="subbar">

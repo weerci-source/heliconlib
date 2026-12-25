@@ -2,9 +2,13 @@ mod calc;
 mod files;
 mod library;
 mod model;
+mod reports;
+mod populations;
 
 use model::*;
-use tauri::State;
+use tauri::{State,Manager};
+use std::sync::RwLock;
+type Catalog = RwLock<Vec<Population>>;
 
 fn population<'a>(catalog: &'a [Population], id: i32) -> Result<&'a Population> {
     catalog
@@ -14,23 +18,24 @@ fn population<'a>(catalog: &'a [Population], id: i32) -> Result<&'a Population> 
 }
 
 #[tauri::command]
-fn get_catalog(data: State<'_, Vec<Population>>) -> &[Population] {
-    data.inner()
+fn get_catalog(data: State<'_, Catalog>) -> Result<Vec<Population>> {
+    Ok(data.read().map_err(|e|e.to_string())?.clone())
 }
 
 #[tauri::command]
 fn save_project(
-    data: State<Vec<Population>>,
+    data: State<Catalog>,
     profiles: Vec<Profile>,
     pop: i32,
     name: String,
 ) -> Result<String> {
+    let data=data.read().map_err(|e|e.to_string())?;
     files::project_xml(&profiles, population(&data, pop)?, &name)
 }
 
 #[tauri::command]
 fn calculate(
-    data: State<Vec<Population>>,
+    data: State<Catalog>,
     profiles: Vec<Profile>,
     pop: i32,
     method: calc::Method,
@@ -38,6 +43,7 @@ fn calculate(
     minimum: bool,
     max_mutations: usize,
 ) -> Result<calc::Report> {
+    let data=data.read().map_err(|e|e.to_string())?;
     calc::calculate(
         population(&data, pop)?,
         &profiles,
@@ -50,7 +56,10 @@ fn calculate(
 
 fn main() {
     tauri::Builder::default()
-        .manage(catalog().expect("Ошибка чтения справочника локусов"))
+        .setup(|app| {
+            app.manage(RwLock::new(populations::load(app.handle())?));
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             get_catalog,
             files::parse_profiles,
@@ -58,6 +67,12 @@ fn main() {
             calculate,
             library::library,
             library::store_expert,
+            library::store_experts,
+            reports::office_report,
+            reports::gene_mapper,
+            populations::save_catalog,
+            populations::read_population,
+            populations::write_population,
             library::remove_expert
         ])
         .plugin(tauri_plugin_fs::init())

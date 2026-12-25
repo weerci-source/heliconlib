@@ -3,7 +3,7 @@
   import { methods, groups, format } from './methods.js'
   import { Calculator } from '@lucide/svelte'
   let {tab, profiles, selected, population, minimum, mutations, report=$bindable()} = $props()
-  let method = $state(groups[tab][0])
+  let method = $state('')
   let roles = $derived(methods[method][1])
   let ids = $state([])
   let lr = $state(false)
@@ -11,13 +11,16 @@
   let error = $state('')
   let busy = $state(false)
   let inputs = $derived(ids.map(id=>profiles.find(p=>p.id===id)))
-  let isLR = $derived(lr || methods[method][2])
+  let isLR = $derived(lr || methods[method][2] === true)
   function reset() {
-    ids = [selected,...profiles.map(p=>p.id).filter(id=>id!==selected)].slice(0,roles.length)
-    while(ids.length<roles.length) ids.push('')
+    ids = roles.map((_,i)=>i===0 ? selected : '')
     lr = false
   }
-  reset()
+  function initialize() {
+    method = groups[tab][0]
+    reset()
+  }
+  initialize()
   $effect(()=>{
     const key = JSON.stringify([inputs, method, population, minimum, mutations, isLR])
     if (key) { result=null; report=null; error='' }
@@ -26,12 +29,19 @@
     busy=true
     error=''
     try {
-      result=await invoke('calculate',{profiles:inputs,pop:population,method,lr:isLR,minimum,maxMutations:mutations ?? 2})
+      const request = {profiles:inputs,pop:population,method,lr:isLR,minimum,maxMutations:mutations ?? 2}
+      const calculated = await invoke('calculate',request)
+      if (request.method !== method || request.pop !== population || request.lr !== isLR ||
+          request.minimum !== minimum || request.maxMutations !== (mutations ?? 2) ||
+          request.profiles !== inputs) return
+      result = calculated
+      const headings = isLR ? ['Прямая гипотеза','Обратная гипотеза','LR'] : ['P','1 / P']
+      const values = row => isLR ? [row.direct,row.reverse,row.direct/row.reverse] : [row.direct,1/row.direct]
       report=[
         [methods[method][0],...inputs.map(p=>p.name)],
-        ['Локус',...roles,'Частоты','Прямая гипотеза','Обратная гипотеза','LR'],
-        ...result.rows.map(r=>[r.marker,...r.genotypes,r.frequencies.join(' / '),r.direct,r.reverse,r.direct/r.reverse]),
-        ['Итого',...roles.map(()=>''),'',result.direct,result.reverse,result.lr]
+        ['Локус',...roles,'Частоты',...headings],
+        ...result.rows.map(r=>[r.marker,...r.genotypes,r.frequencies.join(' / '),...values(r)]),
+        ['Итого',...roles.map(()=>''),'',...values(result)]
       ]
     } catch (e) {error=String(e)}
     finally {busy=false}

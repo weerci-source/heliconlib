@@ -1,11 +1,12 @@
 <script>
   import { X } from '@lucide/svelte'
   let {profile, pop, oncancel, onapply} = $props()
-  let name = $state(profile.name)
-  let fields = $state([...new Set([...pop.loci.map(m=>m.name),...profile.loci.map(l=>l.name)])].map(marker=>{
+  import { untrack } from 'svelte'
+  let name = $state(untrack(()=>profile.name))
+  let fields = $state(untrack(()=>[...new Set([...pop.loci.map(m=>m.name),...profile.loci.map(l=>l.name)])].map(marker=>{
     const original = profile.loci.find(l=>l.name.toLowerCase()===marker.toLowerCase())
     return {marker, value:original?.alleles.join(' ') || '', run:original?.run || '', panel:original?.panel || ''}
-  }))
+  })))
   let filled = $derived(fields.filter(f=>f.value.trim()).length)
   function apply() {
     const loci=fields.filter(f=>f.value.trim()).map(f=>({

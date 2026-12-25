@@ -26,6 +26,21 @@ pub enum Method {
     CA,
     CKA,
     CAA,
+    CS,
+    CG,
+    CCA,
+    CCKA,
+    CCCKA,
+    CCCA,
+    CCCAA,
+    CCAA,
+    CAG,
+    CAGG,
+    CGG,
+    CGV,
+    CKGV,
+    CAS,
+    CSS,
     AA,
     KA,
     AU,
@@ -105,6 +120,57 @@ fn blend(method: Method, loci: &[&Locus], freq: &[f64], lr: bool) -> Result<(f64
     })
 }
 
+fn hit(x: f64) -> f64 {
+    x * (2. - x)
+}
+
+fn pair(f: &[f64]) -> f64 {
+    if f.len() == 1 {
+        hit(f[0]).powi(2)
+    } else {
+        2. * hit(f[0]) * hit(f[1]) - (2. * f[0] * f[1]).powi(2)
+    }
+}
+
+fn relatives(method: Method, loci: &[&Locus], f: &[f64], other: &[f64]) -> f64 {
+    let first = &loci[0].alleles;
+    let second = &loci[1].alleles;
+    let shared = first.iter().position(|a| second.contains(a));
+    let a = f[shared.unwrap_or(0)];
+    let b = f.get(1 - shared.unwrap_or(0)).copied().unwrap_or_default();
+    let c = other
+        .iter()
+        .zip(second)
+        .find(|(_, allele)| !first.contains(allele))
+        .map_or(0., |(p, _)| *p);
+    let ab = 2. * a * b;
+    if method == Method::CG {
+        return match (f.len(), other.len(), shared) {
+            (1, 1, Some(_)) => hit(a),
+            (1, 2, Some(_)) => (0.5 + 0.5 * a) * hit(a),
+            (1, _, None) => a * hit(a),
+            (2, 1, Some(_)) => hit(b) + b * (hit(a) - ab),
+            (2, 2, Some(_)) if c == 0. => {
+                (0.5 + 0.5 * a) * hit(b) + (0.5 + 0.5 * b) * hit(a) - 0.5 * (a + b) * ab
+            }
+            (2, 2, Some(_)) => (0.5 + 0.5 * a) * hit(b) + b * hit(a) - 0.5 * b * ab,
+            _ => a * hit(b) + b * hit(a),
+        };
+    }
+    let numerator = match (f.len(), other.len(), shared) {
+        (1, 1, Some(_)) => return 1.,
+        (1, 1, None) => (2. * a * c).powi(2),
+        (1, 2, Some(_)) => 2. * hit(a) * (2. * a * c) - (2. * a * c).powi(2),
+        (1, 2, None) => 2. * (2. * a * other[0]) * (2. * a * other[1]),
+        (2, 1, Some(_)) => 2. * hit(a) * ab - ab.powi(2),
+        (2, 1, None) => 2. * (2. * a * c) * (2. * b * c),
+        (2, 2, Some(_)) if c == 0. => return 1.,
+        (2, 2, Some(_)) => 2. * hit(a) * (2. * b * c) + 2. * ab * (2. * a * c),
+        _ => 4. * ab * (2. * other[0] * other[1]),
+    };
+    numerator / pair(other)
+}
+
 fn kinship(
     method: Method,
     loci: &[&Locus],
@@ -121,26 +187,21 @@ fn kinship(
         .filter(|(_, a)| !parent.contains(a))
         .map(|(i, _)| i)
         .collect::<Vec<_>>();
-    let mutant = if method == CA {
-        missing.len() == child.len()
-    } else {
-        child
-            .iter()
-            .any(|a| !loci[1..].iter().any(|l| l.alleles.contains(a)))
-    };
-    if method == CKA && mutant {
-        return Err("Для этой тройки требуется расчёт мутации".into());
+    let mutant = loci[1..]
+        .iter()
+        .any(|l| !l.alleles.iter().any(|a| child.contains(a)))
+        || (method != CA
+            && child
+                .iter()
+                .any(|a| !loci[1..].iter().any(|l| l.alleles.contains(a))));
+    if !lr && mutant {
+        return Err("При несовпадении аллелей выберите расчёт LR".into());
     }
     if mutant && mutation <= 0. {
         return Err("Нет частоты мутации".into());
     }
-    let hit = |x: f64| x * (2. - x);
     let sum = f.iter().sum::<f64>();
-    let pair = if f.len() == 1 {
-        hit(f[0]).powi(2)
-    } else {
-        2. * hit(f[0]) * hit(f[1]) - (2. * f[0] * f[1]).powi(2)
-    };
+    let pair = pair(f);
     let m = if mutant { mutation } else { 1. };
     let (a, b) = match method {
         CA if lr => (
@@ -159,7 +220,14 @@ fn kinship(
                 sum
             });
             if lr {
-                (1., p)
+                (
+                    m,
+                    if missing.len() == child.len() {
+                        m * hit(f[0])
+                    } else {
+                        p
+                    },
+                )
             } else {
                 (p, 1.)
             }
@@ -182,9 +250,12 @@ pub fn calculate(
     use Method::*;
     let size = match method {
         Direct => 1,
-        CA | AU | AUU => 2,
+        CA | CS | CG | AU | AUU => 2,
         CKA | CAA | AA | KA | AAU | KAU => 3,
         AAA | KAA => 4,
+        CCA | CCKA | CCCKA | CCCA | CCCAA | CCAA => parents::roles(method).0,
+        CAG | CAGG | CGG | CGV | CKGV => grand::roles(method).0,
+        CAS | CSS => siblings::roles(method).0,
     };
     if profiles.len() != size {
         return Err("Выберите профили для всех участников".into());
@@ -207,20 +278,25 @@ pub fn calculate(
             continue;
         };
         let alleles = &loci[0].alleles;
-        if matches!(method, Direct | CA | CKA | CAA) && loci.iter().any(|l| l.alleles.len() > 2) {
+        if !matches!(method, AA | KA | AU | AAA | KAA | AAU | KAU | AUU)
+            && loci.iter().any(|l| l.alleles.len() > 2)
+        {
             return Err(format!("{}: профиль содержит смесь", marker.name));
         }
-        let f = alleles
-            .iter()
-            .map(|a| {
-                let p = marker
-                    .alleles
-                    .get(a)
-                    .ok_or_else(|| format!("{}: неизвестный аллель {a}", marker.name))?
-                    .value;
-                Ok(if minimum { p.max(marker.minimum) } else { p })
-            })
-            .collect::<Result<Vec<_>>>()?;
+        let frequencies = |alleles: &[String]| {
+            alleles
+                .iter()
+                .map(|a| {
+                    let p = marker
+                        .alleles
+                        .get(a)
+                        .ok_or_else(|| format!("{}: неизвестный аллель {a}", marker.name))?
+                        .value;
+                    Ok(if minimum { p.max(marker.minimum) } else { p })
+                })
+                .collect::<Result<Vec<_>>>()
+        };
+        let f = frequencies(alleles)?;
         let (direct, reverse, mutation) = match method {
             Direct => {
                 let p = if f.len() == 1 {
@@ -235,6 +311,13 @@ pub fn calculate(
                 }
             }
             CA | CKA | CAA => kinship(method, &loci, &f, lr, marker.mutation)?,
+            CS | CG => {
+                let other = frequencies(&loci[1].alleles)?;
+                (relatives(method, &loci, &f, &other), pair(&f), false)
+            }
+            CCA | CCKA | CCCKA | CCCA | CCCAA | CCAA => parents::calculate(method,&loci,marker,minimum,lr)?,
+            CAG | CAGG | CGG | CGV | CKGV => grand::calculate(method,&loci,marker,minimum,lr)?,
+            CAS | CSS => siblings::calculate(method,&loci,marker,minimum,lr)?,
             _ => {
                 let (d, r) =
                     blend(method, &loci, &f, lr).map_err(|e| format!("{}: {e}", marker.name))?;
@@ -313,6 +396,49 @@ mod tests {
         );
         let xml = crate::files::project_xml(&p, pop, "Профили & локусы").unwrap();
         assert_eq!(parse_profiles(xml.into_bytes()).unwrap(), p);
+    }
+    #[test]
+    fn relatives_and_mutations() {
+        let pop = &catalog().unwrap()[0];
+        let siblings = parse_profiles(include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо_и_один_предполагаемый_брат__сестра__.mgc").to_vec()).unwrap();
+        let mut grandparents = parse_profiles(include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо_и_предполагаемый_дедушка__предполагаемая_бабушка__.mgc").to_vec()).unwrap();
+        grandparents.reverse();
+        for (method, profiles, expected) in [
+            (Method::CS, siblings, 7.894e4),
+            (Method::CG, grandparents, 1.720e6),
+        ] {
+            check(
+                calculate(pop, &profiles, method, true, true, 2).unwrap().lr,
+                expected,
+            );
+        }
+        let mut trio = parse_profiles(
+            include_bytes!(
+                "../../LiteGLTests/Relative/Ребенок и два предполагаемых родителя с мутацией.mgc"
+            )
+            .to_vec(),
+        )
+        .unwrap();
+        trio.rotate_right(1);
+        assert!(calculate(pop, &trio, Method::CAA, false, true, 2).is_err());
+        check(
+            calculate(pop, &trio, Method::CAA, true, true, 2)
+                .unwrap()
+                .lr,
+            2.033e18,
+        );
+        let mut trio = parse_profiles(
+            include_bytes!("../../LiteGLTests/Relative/Ошибка_анализа_профилей_при_мутации.mgc")
+                .to_vec(),
+        )
+        .unwrap();
+        trio.rotate_left(1);
+        check(
+            calculate(pop, &trio, Method::CKA, true, true, 5)
+                .unwrap()
+                .lr,
+            1.204e5,
+        );
     }
     #[test]
     fn original_mixtures() {

@@ -2,11 +2,12 @@ use crate::model::*;
 use rusqlite::{params, Connection};
 use tauri::{AppHandle, Manager};
 
-fn database(app: &AppHandle) -> Result<Connection> {
+pub fn database(app: &AppHandle) -> Result<Connection> {
     let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let db = Connection::open(dir.join("profiles.sqlite")).map_err(|e| e.to_string())?;
-    db.execute_batch("CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL);")
+    db.execute_batch("CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, name TEXT NOT NULL, data TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS preferences(key TEXT PRIMARY KEY, value TEXT NOT NULL);")
         .map_err(|e|e.to_string())?;
     Ok(db)
 }
@@ -28,16 +29,24 @@ pub fn library(app: AppHandle) -> Result<Vec<Profile>> {
 
 #[tauri::command]
 pub fn store_expert(app: AppHandle, profile: Profile) -> Result<()> {
-    profile.validate()?;
-    let data = serde_json::to_string(&profile).map_err(|e| e.to_string())?;
-    database(&app)?
-        .execute(
+    store_experts(app,vec![profile])
+}
+
+#[tauri::command]
+pub fn store_experts(app: AppHandle, profiles: Vec<Profile>) -> Result<()> {
+    let mut db=database(&app)?;
+    let tx=db.transaction().map_err(|e|e.to_string())?;
+    for profile in profiles {
+        profile.validate()?;
+        let data = serde_json::to_string(&profile).map_err(|e| e.to_string())?;
+        tx.execute(
             "INSERT INTO profiles VALUES (?1,?2,?3)
         ON CONFLICT(id) DO UPDATE SET name=excluded.name,data=excluded.data",
             params![profile.id, profile.name, data],
         )
         .map_err(|e| e.to_string())?;
-    Ok(())
+    }
+    tx.commit().map_err(|e|e.to_string())
 }
 
 #[tauri::command]
