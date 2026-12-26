@@ -29,13 +29,13 @@ pub fn library(app: AppHandle) -> Result<Vec<Profile>> {
 
 #[tauri::command]
 pub fn store_expert(app: AppHandle, profile: Profile) -> Result<()> {
-    store_experts(app,vec![profile])
+    store_experts(app, vec![profile])
 }
 
 #[tauri::command]
 pub fn store_experts(app: AppHandle, profiles: Vec<Profile>) -> Result<()> {
-    let mut db=database(&app)?;
-    let tx=db.transaction().map_err(|e|e.to_string())?;
+    let mut db = database(&app)?;
+    let tx = db.transaction().map_err(|e| e.to_string())?;
     for profile in profiles {
         profile.validate()?;
         let data = serde_json::to_string(&profile).map_err(|e| e.to_string())?;
@@ -46,7 +46,7 @@ pub fn store_experts(app: AppHandle, profiles: Vec<Profile>) -> Result<()> {
         )
         .map_err(|e| e.to_string())?;
     }
-    tx.commit().map_err(|e|e.to_string())
+    tx.commit().map_err(|e| e.to_string())
 }
 
 #[tauri::command]

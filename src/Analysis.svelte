@@ -7,14 +7,17 @@
   let roles = $derived(methods[method][1])
   let ids = $state([])
   let lr = $state(false)
+  let probability = $state(false)
+  let hasProbability = $derived(['CA','CAA','Direct'].includes(method))
   let result = $state(null)
   let error = $state('')
   let busy = $state(false)
   let inputs = $derived(ids.map(id=>profiles.find(p=>p.id===id)))
-  let isLR = $derived(lr || methods[method][2] === true)
+  let isLR = $derived(methods[method][2] ?? lr)
   function reset() {
     ids = roles.map((_,i)=>i===0 ? selected : '')
-    lr = false
+    lr = methods[method][2] ?? false
+    probability = false
   }
   function initialize() {
     method = groups[tab][0]
@@ -22,7 +25,7 @@
   }
   initialize()
   $effect(()=>{
-    const key = JSON.stringify([inputs, method, population, minimum, mutations, isLR])
+    const key = JSON.stringify([inputs, method, population, minimum, mutations, isLR, probability])
     if (key) { result=null; report=null; error='' }
   })
   async function calculate() {
@@ -36,22 +39,29 @@
           request.profiles !== inputs) return
       result = calculated
       const headings = isLR ? ['Прямая гипотеза','Обратная гипотеза','LR'] : ['P','1 / P']
-      const values = row => isLR ? [row.direct,row.reverse,row.direct/row.reverse] : [row.direct,1/row.direct]
+      const values = row => (isLR ? [row.direct,row.reverse,row.direct/row.reverse] : [row.direct,1/row.direct]).map(format)
       report=[
         [methods[method][0],...inputs.map(p=>p.name)],
         ['Локус',...roles,'Частоты',...headings],
         ...result.rows.map(r=>[r.marker,...r.genotypes,r.frequencies.join(' / '),...values(r)]),
         ['Итого',...roles.map(()=>''),'',...values(result)]
       ]
+      if (probability) report.push(['Вероятность, %',100/(1+result.direct)])
+      if (result.skipped.length) report.push(['Пропущенные локусы',result.skipped.join(', ')])
+      if (result.rows.some(r=>r.mutation)) report.push(['Отмеченные локусы', result.rows.filter(r=>r.mutation).map(r=>r.marker).join(', ')])
+      if (result.unknown.length) report.push(['Неизвестные аллели',result.unknown.join(', ')])
     } catch (e) {error=String(e)}
     finally {busy=false}
   }
 </script>
 <div class="calculation">
   <label>Метод<select bind:value={method} onchange={reset}>{#each groups[tab] as id}<option value={id}>{methods[id][0]}</option>{/each}</select></label>
-  <label>Расчёт<select bind:value={lr} disabled={methods[method][2]}>
+  <label>Расчёт<select bind:value={lr} onchange={()=>probability=false} disabled={methods[method][2] !== undefined}>
     {#if !methods[method][2]}<option value={false}>Вероятность случайного совпадения</option>{/if}
-    <option value={true}>Отношение правдоподобия (LR)</option></select></label>
+    {#if methods[method][2] !== false}<option value={true}>Отношение правдоподобия (LR)</option>{/if}</select></label>
+  {#if hasProbability && !isLR}
+    <label><input type="checkbox" bind:checked={probability}/>Вероятность в процентах (PP)</label>
+  {/if}
   {#each roles as role,i}
     <label>{role}<select bind:value={ids[i]}><option value="">Выберите профиль</option>
       {#each profiles as p}<option value={p.id} disabled={ids.includes(p.id) && ids[i]!==p.id}>{p.name}</option>{/each}
@@ -66,8 +76,10 @@
     <span>Прямая: {format(result.direct)}</span>
     {#if isLR}<span>Обратная: {format(result.reverse)}</span><strong>LR = {format(result.lr)}</strong>
     {:else}<strong>1 / P = {format(1/result.direct)}</strong>{/if}
+    {#if probability}<strong>PP = {(100/(1+result.direct)).toFixed(6)} %</strong>{/if}
   </div>
   {#if result.skipped.length}<p>Пропущены: {result.skipped.join(', ')}</p>{/if}
+  {#if result.unknown.length}<p>Аллели вне справочника: {result.unknown.join(', ')}. При отсутствии частоты используется значение 1, как в Lite.GL.</p>{/if}
   <div class="scroll"><table>
     <thead><tr><th>Локус</th>{#each roles as role}<th>{role}</th>{/each}<th>Частоты</th><th>Прямая</th>{#if isLR}<th>Обратная</th><th>LR</th>{/if}</tr></thead>
     <tbody>{#each result.rows as row}

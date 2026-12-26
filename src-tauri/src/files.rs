@@ -88,7 +88,15 @@ fn columns(line: &str, separator: char) -> Result<Vec<String>> {
 
 fn parse_table(text: &str) -> Result<Vec<Profile>> {
     let mut lines = text.lines().filter(|s| !s.trim().is_empty());
-    let first = lines.next().ok_or("Пустой файл")?;
+    let mut panel = "";
+    let first = lines
+        .find(|line| {
+            if let Some((_, name)) = line.split_once("Panel: ") {
+                panel = name.trim();
+            }
+            line.contains("Sample Name") && line.contains("Marker")
+        })
+        .ok_or("Нет заголовка Sample Name / Marker")?;
     let sep = if first.contains('\t') {
         '\t'
     } else if first.contains(';') {
@@ -123,11 +131,13 @@ fn parse_table(text: &str) -> Result<Vec<Profile>> {
         if name.is_empty() || locus.is_empty() {
             continue;
         }
-        let values: Vec<String> = alleles
+        let mut values: Vec<String> = alleles
             .iter()
             .map(|&i| get(i))
             .filter(|a| !a.is_empty())
             .collect();
+        let mut seen = std::collections::HashSet::new();
+        values.retain(|a| seen.insert(a.clone()));
         if values.is_empty() {
             continue;
         }
@@ -159,7 +169,7 @@ fn parse_table(text: &str) -> Result<Vec<Profile>> {
                 name: locus,
                 alleles: values,
                 run: index("Run Name").map(get).unwrap_or_default(),
-                panel: index("Panel").map(get).unwrap_or_default(),
+                panel: index("Panel").map(get).unwrap_or_else(|| panel.to_string()),
             });
         }
     }
@@ -168,9 +178,15 @@ fn parse_table(text: &str) -> Result<Vec<Profile>> {
 
 #[tauri::command]
 pub fn parse_profiles(bytes: Vec<u8>) -> Result<Vec<Profile>> {
-    let text = match std::str::from_utf8(&bytes) {
-        Ok(v) => std::borrow::Cow::Borrowed(v),
-        Err(_) => encoding_rs::WINDOWS_1251.decode(&bytes).0,
+    let text = if bytes.starts_with(&[0xff, 0xfe]) {
+        encoding_rs::UTF_16LE.decode(&bytes).0
+    } else if bytes.starts_with(&[0xfe, 0xff]) {
+        encoding_rs::UTF_16BE.decode(&bytes).0
+    } else {
+        match std::str::from_utf8(&bytes) {
+            Ok(v) => std::borrow::Cow::Borrowed(v),
+            Err(_) => encoding_rs::WINDOWS_1251.decode(&bytes).0,
+        }
     };
     let text = text.trim_start_matches('\u{feff}').trim_start();
     let profiles = if text.starts_with('<') {
@@ -221,7 +237,7 @@ pub fn project_xml(profiles: &[Profile], population: &Population, name: &str) ->
             let id = marker.map_or(0, |m| m.id);
             tag!("Locus", true);
             field!("Id", id);
-            field!("Name", l.name);
+            field!("Name", marker.map_or(l.name.as_str(), |m| m.name.as_str()));
             field!("Ord", marker.map_or(0, |m| m.order));
             field!("AllowCalc", marker.is_some_and(|m| m.enabled));
             field!("MinFreq", marker.map_or(0., |m| m.minimum));

@@ -69,8 +69,8 @@ thead th:first-child{z-index:3}
 tbody tr:nth-child(even) td{background:#f8fafc}
 tbody tr:hover td{background:#edf7f8}
 td.focus,thead .focus{background:#e2f5f4!important}
-td.match{background:#e2f5e9!important;color:#176447}
-td.diff{background:#fff4db!important;color:#895a12}
+span.match{background:#e2f5e9;color:#176447;padding:3px 4px;border-radius:3px;font-weight:600}
+span.diff{background:#fff4db;color:#895a12;padding:3px 4px;border-radius:3px;font-weight:600}
 .frequencies{white-space:normal;min-width:350px;line-height:1.8}
 .frequencies span{display:inline-block;margin-right:15px}
 .calculation{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;align-items:end}
@@ -92,3 +92,6 @@ footer b{width:1px;height:14px;background:#c1d0d8;margin:0 3px}
 .compact{width:min(450px,90vw)}
 .compact p{margin:0}
 .compact input[type=number]{max-width:80px}
+.selection{padding:9px 5px;border-bottom:1px solid var(--line)}
+.calculation select{width:100%}
+.editor .actions input[type=number]{width:100px}

@@ -1,6 +1,13 @@
 use crate::model::*;
 use serde::{Deserialize, Serialize};
 
+#[path = "grand.rs"]
+mod grand;
+#[path = "parents.rs"]
+mod parents;
+#[path = "siblings.rs"]
+mod siblings;
+
 #[derive(Serialize)]
 pub struct Row {
     marker: String,
@@ -18,9 +25,11 @@ pub struct Report {
     reverse: f64,
     lr: f64,
     skipped: Vec<String>,
+    unknown: Vec<String>,
 }
 
 #[derive(Deserialize, Clone, Copy, PartialEq, Debug)]
+#[allow(clippy::upper_case_acronyms)] // Method codes are part of the Lite.GL IPC contract.
 pub enum Method {
     Direct,
     CA,
@@ -264,12 +273,22 @@ pub fn calculate(
         p.validate()?
     }
     let mut rows = Vec::new();
-    let mut skipped = Vec::new();
+    let mut skipped = profiles[0]
+        .loci
+        .iter()
+        .filter(|l| pop.marker(&l.name).is_none_or(|m| !m.enabled))
+        .map(|l| l.name.clone())
+        .collect::<Vec<_>>();
+    let mut unknown = Vec::new();
     let mut mutations = 0;
     for marker in pop.loci.iter().filter(|m| m.enabled) {
         let Some(loci) = profiles
             .iter()
-            .map(|p| p.locus(&marker.name).filter(|l| !l.alleles.is_empty()))
+            .map(|p| {
+                p.locus(&marker.name)
+                    .or_else(|| marker.aliases.iter().find_map(|name| p.locus(name)))
+                    .filter(|l| !l.alleles.is_empty())
+            })
             .collect::<Option<Vec<_>>>()
         else {
             if profiles[0].locus(&marker.name).is_some() {
@@ -277,6 +296,14 @@ pub fn calculate(
             }
             continue;
         };
+        for allele in loci.iter().flat_map(|l| &l.alleles) {
+            if !marker.alleles.contains_key(allele) {
+                let label = format!("{} / {}", marker.name, allele);
+                if !unknown.contains(&label) {
+                    unknown.push(label)
+                }
+            }
+        }
         let alleles = &loci[0].alleles;
         if !matches!(method, AA | KA | AU | AAA | KAA | AAU | KAU | AUU)
             && loci.iter().any(|l| l.alleles.len() > 2)
@@ -287,16 +314,16 @@ pub fn calculate(
             alleles
                 .iter()
                 .map(|a| {
-                    let p = marker
-                        .alleles
-                        .get(a)
-                        .ok_or_else(|| format!("{}: неизвестный аллель {a}", marker.name))?
-                        .value;
-                    Ok(if minimum { p.max(marker.minimum) } else { p })
+                    let p = marker.alleles.get(a).map_or(1., |freq| freq.value);
+                    if minimum {
+                        p.max(marker.minimum)
+                    } else {
+                        p
+                    }
                 })
-                .collect::<Result<Vec<_>>>()
+                .collect::<Vec<_>>()
         };
-        let f = frequencies(alleles)?;
+        let f = frequencies(alleles);
         let (direct, reverse, mutation) = match method {
             Direct => {
                 let p = if f.len() == 1 {
@@ -312,12 +339,14 @@ pub fn calculate(
             }
             CA | CKA | CAA => kinship(method, &loci, &f, lr, marker.mutation)?,
             CS | CG => {
-                let other = frequencies(&loci[1].alleles)?;
+                let other = frequencies(&loci[1].alleles);
                 (relatives(method, &loci, &f, &other), pair(&f), false)
             }
-            CCA | CCKA | CCCKA | CCCA | CCCAA | CCAA => parents::calculate(method,&loci,marker,minimum,lr)?,
-            CAG | CAGG | CGG | CGV | CKGV => grand::calculate(method,&loci,marker,minimum,lr)?,
-            CAS | CSS => siblings::calculate(method,&loci,marker,minimum,lr)?,
+            CCA | CCKA | CCCKA | CCCA | CCCAA | CCAA => {
+                parents::calculate(method, &loci, marker, minimum, lr)?
+            }
+            CAG | CAGG | CGG | CGV | CKGV => grand::calculate(method, &loci, marker, minimum, lr)?,
+            CAS | CSS => siblings::calculate(method, &loci, marker, minimum, lr)?,
             _ => {
                 let (d, r) =
                     blend(method, &loci, &f, lr).map_err(|e| format!("{}: {e}", marker.name))?;
@@ -328,7 +357,7 @@ pub fn calculate(
             return Err(format!("{}: невозможно вычислить результат", marker.name));
         }
         mutations += usize::from(mutation);
-        if mutations > max_mutations {
+        if mutations > max_mutations && !matches!(method, CAS | CSS | CGG | CKGV) {
             return Err("Превышено допустимое число мутаций".into());
         }
         rows.push(Row {
@@ -354,6 +383,7 @@ pub fn calculate(
         reverse,
         lr: direct / reverse,
         skipped,
+        unknown,
     })
 }
 

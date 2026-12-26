@@ -21,14 +21,14 @@ pub struct Locus {
     pub panel: String,
 }
 
-#[derive(Serialize,Deserialize,Clone)]
+#[derive(Serialize, Deserialize, Clone)]
 pub struct Population {
     pub id: i32,
     pub name: String,
     pub loci: Vec<Marker>,
 }
 
-#[derive(Serialize,Deserialize,Clone)]
+#[derive(Serialize, Deserialize, Clone)]
 pub struct Marker {
     #[serde(default)]
     pub aliases: Vec<String>,
@@ -41,7 +41,7 @@ pub struct Marker {
     pub alleles: BTreeMap<String, Frequency>,
 }
 
-#[derive(Serialize,Deserialize,Clone)]
+#[derive(Serialize, Deserialize, Clone)]
 pub struct Frequency {
     pub id: i32,
     pub value: f64,
@@ -76,7 +76,7 @@ fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
         let mut loci = markers
             .query_map([id], |m| {
                 Ok(Marker {
-                    aliases:Vec::new(),
+                    aliases: Vec::new(),
                     name: m.get(0)?,
                     id: m.get(1)?,
                     order: m.get(2)?,
@@ -114,7 +114,10 @@ fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
 
 impl Population {
     pub fn marker(&self, name: &str) -> Option<&Marker> {
-        self.loci.iter().find(|m| m.name.eq_ignore_ascii_case(name) || m.aliases.iter().any(|a|a.eq_ignore_ascii_case(name)))
+        self.loci.iter().find(|m| {
+            m.name.eq_ignore_ascii_case(name)
+                || m.aliases.iter().any(|a| a.eq_ignore_ascii_case(name))
+        })
     }
 }
 
@@ -136,6 +139,15 @@ impl Profile {
             }
             if locus.alleles.iter().any(|a| a.trim().is_empty()) {
                 return Err(format!("Пустой аллель: {}", locus.name));
+            }
+            if locus
+                .alleles
+                .iter()
+                .collect::<std::collections::HashSet<_>>()
+                .len()
+                != locus.alleles.len()
+            {
+                return Err(format!("Повторный аллель: {}", locus.name));
             }
         }
         Ok(())

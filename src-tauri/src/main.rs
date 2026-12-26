@@ -2,15 +2,15 @@ mod calc;
 mod files;
 mod library;
 mod model;
-mod reports;
 mod populations;
+mod reports;
 
 use model::*;
-use tauri::{State,Manager};
 use std::sync::RwLock;
+use tauri::{Manager, State};
 type Catalog = RwLock<Vec<Population>>;
 
-fn population<'a>(catalog: &'a [Population], id: i32) -> Result<&'a Population> {
+fn population(catalog: &[Population], id: i32) -> Result<&Population> {
     catalog
         .iter()
         .find(|p| p.id == id)
@@ -19,7 +19,7 @@ fn population<'a>(catalog: &'a [Population], id: i32) -> Result<&'a Population> 
 
 #[tauri::command]
 fn get_catalog(data: State<'_, Catalog>) -> Result<Vec<Population>> {
-    Ok(data.read().map_err(|e|e.to_string())?.clone())
+    Ok(data.read().map_err(|e| e.to_string())?.clone())
 }
 
 #[tauri::command]
@@ -29,7 +29,7 @@ fn save_project(
     pop: i32,
     name: String,
 ) -> Result<String> {
-    let data=data.read().map_err(|e|e.to_string())?;
+    let data = data.read().map_err(|e| e.to_string())?;
     files::project_xml(&profiles, population(&data, pop)?, &name)
 }
 
@@ -43,7 +43,7 @@ fn calculate(
     minimum: bool,
     max_mutations: usize,
 ) -> Result<calc::Report> {
-    let data=data.read().map_err(|e|e.to_string())?;
+    let data = data.read().map_err(|e| e.to_string())?;
     calc::calculate(
         population(&data, pop)?,
         &profiles,

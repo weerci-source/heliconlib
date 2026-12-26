@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import { invoke } from '@tauri-apps/api/core'
   import { open, save, confirm } from '@tauri-apps/plugin-dialog'
-  import { readFile, writeTextFile } from '@tauri-apps/plugin-fs'
+  import { readFile, writeTextFile, writeFile } from '@tauri-apps/plugin-fs'
   import { FilePlus2, FolderOpen, Save, FileInput, Plus, Pencil, Trash2, Table2, Columns2,
     GitFork, Layers, Database, Users, Settings, Download, Search, X, Dna, CircleHelp,
     PanelLeft, ChevronRight, FileText, Library, ArrowRight } from '@lucide/svelte'
@@ -10,6 +10,7 @@
   import { getCurrentWindow } from '@tauri-apps/api/window'
   import Editor from './Editor.svelte'
   import Analysis from './Analysis.svelte'
+  import Catalog from './Catalog.svelte'
 
   let catalog = $state([])
   let profiles = $state([])
@@ -34,13 +35,19 @@
   let minimum = $state(true)
   let mutations = $state(2)
   let report = $state(null)
+  let exportDialog = $state(false)
+  let pending = $state([])
+  let importExperts = $state(false)
+  let selectedImports = $state([])
   let compare = $state([])
+  let colorShared = $state(true)
+  let onlyMatches = $state(false)
   let query = $state('')
   let title = $derived(project.split('/').pop() || 'Новый проект')
-  let markers = $derived([...new Set([...(pop?.loci.map(m => m.name) ?? []), ...profiles.flatMap(p => p.loci.map(l => l.name))])])
-  let matrix = $derived(markers.filter(name => profiles.some(p => locus(p, name)) && name.toLowerCase().includes(query.toLowerCase())))
+  let markers = $derived([...new Set([...(pop?.loci.map(m => m.name) ?? []), ...profiles.flatMap(p => p.loci.map(l => canonical(l.name)))])])
+  let matrix = $derived(markers.filter(name => columns.some(p => locus(p, name)) && name.toLowerCase().includes(query.toLowerCase())))
   let filtered = $derived(profiles.filter(p => p.name.toLowerCase().includes(search.toLowerCase())))
-  let library = $derived(experts.filter(p => p.name.toLowerCase().includes(expertSearch.toLowerCase())))
+  let library = $derived(experts.filter(p => p.name.toLowerCase().includes(expertSearch.toLowerCase()) && (!onlyMatches || matches(active,p))))
   let columns = $derived(tab === 'Сравнение' ? profiles.filter(p => compare.includes(p.id)) : profiles)
   let fileFilters = [{name:'Проект Lite.GL',extensions:['mgc']}]
 
@@ -60,10 +67,24 @@
   async function loadData() {
     catalog = await invoke('get_catalog')
     experts = await invoke('library')
+    const saved = JSON.parse(localStorage.getItem('settings') || '{}')
+    if (catalog.some(p=>p.id===saved.population)) population=saved.population
+    minimum = saved.minimum ?? true
+    mutations = saved.mutations ?? 2
+    sidebar = saved.sidebar ?? true
   }
 
+  function canonical(name) {
+    const key=name.toLowerCase()
+    return pop?.loci.find(m=>m.name.toLowerCase()===key || m.aliases.some(a=>a.toLowerCase()===key))?.name ?? name
+  }
   function locus(profile, name) {
-    return profile.loci.find(l => l.name.toLowerCase() === name.toLowerCase())
+    return profile.loci.find(l => canonical(l.name).toLowerCase() === name.toLowerCase())
+  }
+  function matches(profile,expert) {
+    if (!profile) return false
+    const pairs = profile.loci.map(l=>[l,locus(expert,canonical(l.name))]).filter(([a,b])=>a.alleles.length && b?.alleles.length)
+    return pairs.length>0 && [0,1].some(i=>pairs.every(pair=>pair[i].alleles.every(a=>pair[1-i].alleles.includes(a))))
   }
   function show(name) {
     if (name === tab) return
@@ -79,6 +100,7 @@
   }
   function choose(id) {
     selected = id
+    onlyMatches = false
     query = ''
     show('Генотипы')
   }
@@ -98,7 +120,7 @@
     status = ''
     choose(list[0]?.id ?? '')
   }
-  async function addFiles(append) {
+  async function addFiles(append, toExperts=false) {
     const paths = await open({multiple: append, filters: append
       ? [{name:'Профили', extensions:['txt','csv','mgc','exp','gm']}] : fileFilters})
     if (!paths || (!append && !await canReplace())) return
@@ -107,21 +129,36 @@
       const bytes = await readFile(path)
       list.push(...await invoke('parse_profiles',{bytes:Array.from(bytes)}))
     }
-    const ids = new Set(append ? profiles.map(p => p.id) : [])
+    const ids = new Set(append ? (toExperts ? experts : profiles).map(p => p.id) : [])
     for (const p of list) {
       if (ids.has(p.id)) p.id = crypto.randomUUID()
       ids.add(p.id)
     }
     if (append) {
+      pending = list
+      importExperts = toExperts
+      selectedImports = list.map(p=>p.id)
+      return
+    } else replace(list, paths)
+    status = 'Загружено профилей: ' + list.length
+  }
+  async function finishImport() {
+    const list = pending.filter(p=>selectedImports.includes(p.id))
+    if (!list.length) return
+    if (importExperts) {
+      await invoke('store_experts',{profiles:list.map(p=>({...p,kind:p.kind===2?2:1}))})
+      experts = await invoke('library')
+    } else {
       profiles = [...profiles,...list]
       changed = true
       choose(list[0].id)
-    } else replace(list, paths)
+    }
+    pending = []
     status = 'Загружено профилей: ' + list.length
   }
   async function saveProject(asNew=false) {
     if (!profiles.length) return
-    const path = !asNew && project || await save({defaultPath:title.endsWith('.mgc') ? title : 'Проект.mgc',filters:fileFilters})
+    const path = !asNew && project || await save({defaultPath:title.endsWith('.mgc') ? title.slice(0,-4) : 'Проект',filters:fileFilters})
     if (!path) return
     const xml = await invoke('save_project',{profiles,pop:population,name:path})
     await writeTextFile(path,xml)
@@ -162,16 +199,26 @@
     changed = true
     choose(profiles.at(-1).id)
   }
-  async function exportTable() {
-    const path = await save({defaultPath:'Генотипы.csv', filters:[{name:'CSV',extensions:['csv']}]})
+  async function exportTable(format) {
+    const path = await save({defaultPath:report?'Расчёт':'Генотипы', filters:[{name:format.toUpperCase(),extensions:[format]}]})
     if (!path) return
     const lines = report ? report : [['Локус',...columns.map(p => p.name)],...matrix.map(name => [name,...columns.map(p => locus(p,name)?.alleles.join(', ') ?? '')])]
     const quote = value => '"' + String(value).replaceAll('"','""') + '"'
-    await writeTextFile(path,'\ufeff'+lines.map(row => row.map(quote).join(';')).join('\r\n'))
+    if (format==='txt') await writeTextFile(path,await invoke('gene_mapper',{profiles:columns}))
+    else if (format==='csv') await writeTextFile(path,'\ufeff'+lines.map(row => row.map(quote).join(';')).join('\r\n'))
+    else {
+      const bytes=await invoke('office_report',{format,rows:lines.map(row=>row.map(String))})
+      await writeFile(path,new Uint8Array(bytes))
+    }
+    exportDialog = false
     status = 'Таблица сохранена'
   }
+  async function exportExperts() {
+    const path = await save({defaultPath:'Эксперты',filters:[{name:'Эксперты',extensions:['exp']}]})
+    if (path) await writeTextFile(path,await invoke('save_project',{profiles:experts,pop:population,name:path}))
+  }
   function keyboard(event) {
-    if (draft || settings || help) return
+    if (draft || settings || help || pending.length || exportDialog || tab==='Локусы') return
     if (event.ctrlKey && ['s','o','n'].includes(event.key)) {
       event.preventDefault()
       safe(() => event.key === 's' ? saveProject(event.shiftKey) : event.key === 'o' ? addFiles(false) : newProject())
@@ -216,7 +263,7 @@
   <i></i>
   {@render tool(Database,'Локусы',()=>show('Локусы'),!pop)}
   {@render tool(Users,'Эксперты',()=>show('Эксперты'))}
-  {@render tool(Download,'Экспорт CSV',exportTable, !report && (!profiles.length || !['Генотипы','Сравнение'].includes(tab)))}
+  {@render tool(Download,'Экспорт',()=>exportDialog=true, !report && (!columns.length || !['Генотипы','Сравнение'].includes(tab)))}
 </nav>
 <div class="body">
   {#if sidebar}
@@ -235,10 +282,11 @@
       <section>
         <h3><Library size={17}/> Экспертные профили <span>{experts.length}</span></h3>
         <div class="search"><Search size={15}/><input placeholder="Поиск по базе" bind:value={expertSearch}/></div>
+        {#if active && experts.length}<label><input type="checkbox" bind:checked={onlyMatches}/>Только совпадения</label>{/if}
         <div class="list">
           {#each library as p (p.id)}
             <button onclick={()=>edit(p,true)} title={p.name}><Users size={16}/><span>{p.name}</span><ChevronRight size={14}/></button>
-          {:else}<p>{expertSearch?'Профили не найдены':'База пуста'}</p>{/each}
+          {:else}<p>{expertSearch || onlyMatches?'Профили не найдены':'База пуста'}</p>{/each}
         </div>
         <button class="add" onclick={()=>edit(null,true)}><Plus size={16}/>Добавить в базу</button>
       </section>
@@ -273,18 +321,23 @@
         {#if tab==='Генотипы'}<button onclick={()=>safe(()=>saveProject(true))}>Сохранить как…</button>{/if}
       </div>
       {#if tab==='Сравнение'}
-        <div class="choices">{#each profiles as p}<label><input type="checkbox" value={p.id} bind:group={compare}/>{p.name}</label>{/each}</div>
+        <div class="choices">{#each profiles as p}<label><input type="checkbox" value={p.id} disabled={compare.length>=4 && !compare.includes(p.id)} bind:group={compare}/>{p.name}</label>{/each}
+          <label><input type="checkbox" bind:checked={colorShared}/>Выделять совпадения</label>
+        </div>
       {/if}
       <div class="scroll"><table>
         <thead><tr><th>Локус</th>{#each columns as p}<th class:focus={selected===p.id}><button onclick={()=>edit(p)}>{p.name}</button></th>{/each}</tr></thead>
         <tbody>
         {#each matrix as name}
           {@const values=columns.map(p=>locus(p,name)?.alleles)}
-          {@const same=values.length>1 && values.every(a=>a?.length && a.slice().sort().join('|')===values[0]?.slice().sort().join('|'))}
           <tr><th>{name}</th>
             {#each values as a,i}
-              <td class:focus={tab==='Генотипы' && selected===columns[i].id} class:match={tab==='Сравнение' && same} class:diff={tab==='Сравнение' && !same && a?.length}>
-                {a?.join('  ·  ') || '—'}
+              <td class:focus={tab==='Генотипы' && selected===columns[i].id}>
+                {#each a ?? [] as allele, j}
+                  {#if j} · {/if}
+                  {@const shared=values.filter(v=>v?.includes(allele)).length>1}
+                  <span class:match={tab==='Сравнение' && shared && colorShared} class:diff={tab==='Сравнение' && !shared && !colorShared}>{allele}</span>
+                {:else}—{/each}
               </td>
             {/each}
           </tr>
@@ -292,14 +345,11 @@
         </tbody>
       </table></div>
     {:else if tab==='Локусы' && pop}
-      <div class="subbar"><strong>Справочник локусов</strong><div class="fill"></div><div class="search"><Search size={15}/><input placeholder="Поиск локуса" bind:value={query}/></div></div>
-      <div class="scroll"><table><thead><tr><th>Локус</th><th>Расчёт</th><th>Мин. частота</th><th>Мутация</th><th>Аллели и частоты</th></tr></thead>
-      <tbody>{#each pop.loci.filter(m=>m.name.toLowerCase().includes(query.toLowerCase())) as m}
-        <tr><th>{m.name}</th><td>{m.enabled?'Да':'Нет'}</td><td>{m.minimum}</td><td>{m.mutation}</td>
-          <td class="frequencies">{#each Object.entries(m.alleles) as [a,f]}<span><b>{a}</b> {f.value}</span>{/each}</td></tr>
-      {/each}</tbody></table></div>
+      <Catalog bind:catalog bind:population {safe}/>
     {:else if tab==='Эксперты'}
       <div class="subbar"><strong>Экспертные профили</strong><div class="fill"></div>
+        <button onclick={()=>safe(()=>addFiles(true,true))}>Импорт</button>
+        <button disabled={!experts.length} onclick={()=>safe(exportExperts)}>Экспорт .exp</button>
         <button onclick={()=>edit(null,true)}><Plus size={16}/>Добавить</button>
         <button disabled={!active} onclick={()=>safe(()=>invoke('store_expert',{profile:{...active,kind:1}}).then(async()=>experts=await invoke('library')))}>Сохранить выбранный профиль</button></div>
       <div class="scroll"><table><thead><tr><th>Название</th><th>Локусы</th><th>Действия</th></tr></thead>
@@ -317,8 +367,34 @@
 </div>
 <footer><span class="dot"></span>{status || 'Готово'}<div class="fill"></div>{profiles.length} профилей <b></b> {pop?.name || '—'} <b></b> Lite.GL · Linux</footer>
 
+{#if pending.length}
+  <div class="overlay"><div class="dialog compact" role="dialog" aria-modal="true">
+    <h2>Выберите профили</h2>
+    <div class="actions">
+      <button onclick={()=>selectedImports=pending.map(p=>p.id)}>Все</button>
+      <button onclick={()=>selectedImports=[]}>Снять выбор</button>
+      <button onclick={()=>selectedImports=pending.filter(p=>!selectedImports.includes(p.id)).map(p=>p.id)}>Инвертировать</button>
+    </div>
+    <div class="scroll">{#each pending as p}
+      <label class="selection"><input type="checkbox" value={p.id} bind:group={selectedImports}/>{p.name}<div class="fill"></div>{p.loci.length}</label>
+    {/each}</div>
+    {#if error}<div class="error">{error}</div>{/if}
+    <div class="actions"><button onclick={()=>pending=[]}>Отмена</button>
+      <button class="primary" disabled={!selectedImports.length} onclick={()=>safe(finishImport)}>Импортировать ({selectedImports.length})</button></div>
+  </div></div>
+{/if}
+{#if exportDialog}
+  <div class="overlay"><div class="dialog compact" role="dialog" aria-modal="true">
+    <h2>Экспорт {report?'расчёта':'генотипов'}</h2>
+    {#each ['docx','xlsx','csv',...report?[]:['txt']] as format}
+      <button onclick={()=>safe(()=>exportTable(format))}>{({docx:'Word',xlsx:'Excel',csv:'Таблица',txt:'GeneMapper'})[format]} · .{format}</button>
+    {/each}
+    {#if error}<div class="error">{error}</div>{/if}
+    <button onclick={()=>exportDialog=false}>Отмена</button>
+  </div></div>
+{/if}
 {#if draft && pop}
-  <Editor profile={draft} {pop} oncancel={()=>draft=null} onapply={p=>safe(()=>apply(p))}/>
+  <Editor profile={draft} {pop} expert={editingExpert} oncancel={()=>draft=null} onapply={p=>safe(()=>apply(p))}/>
 {/if}
 {#if settings || help}
   <div class="overlay"><div class="dialog compact" role="dialog" aria-modal="true">
@@ -331,6 +407,9 @@
       <label><input type="checkbox" bind:checked={minimum}/> Учитывать минимальную частоту аллеля</label>
       <label>Допустимое число мутаций <input type="number" min="0" max="39" bind:value={mutations}/></label>
     {/if}
-    <div class="actions"><button class="primary" onclick={()=>{settings=false;help=false}}>Закрыть</button></div>
+    <div class="actions"><button class="primary" onclick={()=>{
+      if (settings) localStorage.setItem('settings',JSON.stringify({population,minimum,mutations,sidebar}))
+      settings=false;help=false
+    }}>Закрыть</button></div>
   </div></div>
 {/if}

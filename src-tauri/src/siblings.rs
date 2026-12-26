@@ -90,7 +90,10 @@ fn two_siblings(loci: &[&Locus], freq: &impl Fn(&String) -> f64) -> Option<f64> 
     if first.len() > second.len() {
         std::mem::swap(&mut first, &mut second);
     }
-    let a = freq(&child[0]);
+    let index = usize::from(
+        child.len() == 2 && child[0].parse::<f64>().ok()? > child[1].parse::<f64>().ok()?,
+    );
+    let a = freq(&child[index]);
     let shared = first.iter().find(|name| second.contains(name));
     if child.len() == 1 {
         if (first.len() == 1 && equal(child, first)) || (second.len() == 1 && equal(child, second))
@@ -119,7 +122,7 @@ fn two_siblings(loci: &[&Locus], freq: &impl Fn(&String) -> f64) -> Option<f64> 
     if equal(child, first) || equal(child, second) {
         return Some(1.);
     }
-    let b = freq(&child[1]);
+    let b = freq(&child[1 - index]);
     let ab = gt(a, b);
     let first_matches = overlaps(child, first);
     let second_matches = overlaps(child, second);
@@ -147,11 +150,11 @@ fn two_siblings(loci: &[&Locus], freq: &impl Fn(&String) -> f64) -> Option<f64> 
         }
         return Some(0.5);
     }
-    let c = freq(shared?);
-    let d = freq(distinct(
-        if first_matches { second } else { first },
-        if first_matches { first } else { second },
-    )?);
+    shared?;
+    let other = if first_matches { second } else { first };
+    let i = usize::from(other[0].parse::<f64>().ok()? > other[1].parse::<f64>().ok()?);
+    let c = freq(&other[i]);
+    let d = freq(&other[1 - i]);
     Some(gt(a, d) * gt(b, c) / (hit(c) * gt(a, d) + gt(a, c) * gt(c, d)))
 }
 
@@ -165,13 +168,8 @@ pub fn calculate(
     if !lr || loci.len() != 3 || loci.iter().any(|l| !(1..=2).contains(&l.alleles.len())) {
         return Err("Для расчёта LR нужны три индивидуальных профиля".into());
     }
-    for allele in loci.iter().flat_map(|l| &l.alleles) {
-        if !marker.alleles.contains_key(allele) {
-            return Err(format!("{}: неизвестный аллель {allele}", marker.name));
-        }
-    }
     let freq = |name: &String| {
-        let p = marker.alleles[name].value;
+        let p = marker.alleles.get(name).map_or(1., |a| a.value);
         if minimum {
             p.max(marker.minimum)
         } else {

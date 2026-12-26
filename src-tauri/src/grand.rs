@@ -178,7 +178,8 @@ fn grandparents(child: &[String], first: &[String], second: &[String], f: &[f64]
             return Some(0.75 * (hit(a) + hit(b)) - ab);
         }
         if intersects(first, second) {
-            return Some(0.75 * hit(b) + 0.5 * (hit(a) - ab));
+            let i = usize::from(child[0].parse::<f64>().ok()? < child[1].parse::<f64>().ok()?);
+            return Some(0.75 * hit(f[i]) + 0.5 * (hit(f[1 - i]) - ab));
         }
         return Some(0.5 * (hit(a) + hit(b)));
     }
@@ -229,7 +230,7 @@ mod tests {
         check(
             Method::CGV,
             include_bytes!("../../LiteGLTests/Relative/Дочь_бабушка_мама_папа.mgc"),
-            &[0, 1, 3],
+            &[1, 3, 0],
             8.446e-6,
             1.,
         );
