@@ -52,15 +52,45 @@
   let importExperts = $state(false)
   let compare = $state([])
   let colorShared = $state(true)
+  let onlyDifferences = $state(false)
   let onlyMatches = $state(false)
+  let matches = $state.raw({})
   let query = $state('')
   let title = $derived(project.split('/').pop() || 'Новый проект')
-  let markers = $derived([...new Set([...(pop?.loci.map(m => m.name) ?? []), ...profiles.flatMap(p => p.loci.map(l => canonical(l.name)))])])
-  let matrix = $derived(markers.filter(name => columns.some(p => locus(p, name)) && name.toLowerCase().includes(query.toLowerCase())))
+  let options = $derived([
+    ...profiles.map(profile=>({key:'project:'+profile.id, profile, expert:false})),
+    ...experts.map(profile=>({key:'expert:'+profile.id, profile, expert:true}))
+  ])
+  let columns = $derived(tab === 'Сравнение' ? compare.map(key=>options.find(item=>item.key===key)?.profile).filter(Boolean) : profiles)
+  let markers = $derived([...new Set([...(pop?.loci.map(m => m.name) ?? []), ...columns.flatMap(p => p.loci.map(l => canonical(l.name)))])])
+  let matrix = $derived(markers.filter(name => {
+    if (!name.toLowerCase().includes(query.toLowerCase())) return false
+    const values = columns.map(p=>locus(p,name)?.alleles)
+    if (!values.some(Boolean)) return false
+    if (tab !== 'Сравнение' || !onlyDifferences || columns.length < 2) return true
+    const first = values[0] ?? []
+    return values.some(value=>(value?.length ?? 0)!==first.length || first.some(a=>!value?.includes(a)))
+  }))
   let filtered = $derived(profiles.filter(p => p.name.toLowerCase().includes(search.toLowerCase())))
-  let library = $derived(experts.filter(p => p.name.toLowerCase().includes(expertSearch.toLowerCase()) && (!onlyMatches || matches(active,p))))
-  let columns = $derived(tab === 'Сравнение' ? profiles.filter(p => compare.includes(p.id)) : profiles)
+  let activeMatches = $derived(new Map((matches[selected] ?? []).map(item=>[item.expert_id,item])))
+  let library = $derived(experts.filter(p => p.name.toLowerCase().includes(expertSearch.trim().toLowerCase()) && (!onlyMatches || activeMatches.has(p.id))))
   let fileFilters = [{name:'Проект Lite.GL',extensions:['mgc']}]
+  const relations = {
+    exact:'Полное совпадение', partial:'Частичное совпадение',
+    project_in_expert:'Аллели проекта входят в профиль базы',
+    expert_in_project:'Аллели из базы входят в профиль проекта'
+  }
+
+  $effect(()=>{
+    const current = pop
+    matches = {}
+    if (!current || !profiles.length || !experts.length) return
+    let cancelled = false
+    invoke('find_matches', {pop:current.id, profiles:$state.snapshot(profiles), experts:$state.snapshot(experts)})
+      .then(result=>{ if (!cancelled) matches=result })
+      .catch(e=>{ if (!cancelled) error=String(e) })
+    return ()=>{ cancelled=true }
+  })
 
   onMount(() => {
     let confirming = false
@@ -117,10 +147,24 @@
   function locus(profile, name) {
     return profile.loci.find(l => canonical(l.name).toLowerCase() === name.toLowerCase())
   }
-  function matches(profile,expert) {
-    if (!profile) return false
-    const pairs = profile.loci.map(l=>[l,locus(expert,canonical(l.name))]).filter(([a,b])=>a.alleles.length && b?.alleles.length)
-    return pairs.length>0 && [0,1].some(i=>pairs.every(pair=>pair[i].alleles.every(a=>pair[1-i].alleles.includes(a))))
+  function columnKey(profile) {
+    return (experts.includes(profile) ? 'expert:' : 'project:') + profile.id
+  }
+  function matchDescription(item) {
+    return relations[item.relation] + ' · Общих локусов — ' + item.common + ', одинаковых — ' + item.identical
+  }
+  function openMatches(profile) {
+    selected = profile.id
+    show('Сравнение')
+    query = ''
+    onlyDifferences = false
+    compare = [columnKey(profile), ...matches[profile.id].slice(0,3).map(item=>'expert:'+item.expert_id)]
+  }
+  function changeComparison(index,key) {
+    const next = compare.slice()
+    if (!key) next.splice(index,1)
+    else next[index] = key
+    compare = next
   }
   function show(name) {
     if (name === tab) return
@@ -128,7 +172,11 @@
     tab = name
     query = ''
     report = null
-    if (name === 'Сравнение') compare = [selected, ...profiles.map(p => p.id).filter(id => id !== selected)].slice(0, 2)
+    if (name === 'Сравнение') {
+      const first = active ? columnKey(active) : options[0]?.key
+      compare = [first, ...options.map(item=>item.key).filter(key=>key!==first)].filter(Boolean).slice(0,2)
+      onlyDifferences = false
+    }
   }
   function close(name) {
     tabs = tabs.filter(t => t !== name)
@@ -213,6 +261,7 @@
     if (expert) {
       await invoke('remove_expert',{id:p.id})
       experts = await invoke('library')
+      compare = compare.filter(key=>key!=='expert:'+p.id)
     } else {
       profiles = profiles.filter(item => item.id !== p.id)
       changed = true
@@ -230,7 +279,7 @@
     const lines = report ? report : [['Локус',...columns.map(p => p.name)],...matrix.map(name => [name,...columns.map(p => locus(p,name)?.alleles.join(', ') ?? '')])]
     const quote = value => '"' + String(value).replaceAll('"','""') + '"'
     if (format==='gm' || format==='txt') {
-      const selected = columns.filter(p=>exportProfiles.includes(p.id))
+      const selected = columns.filter(p=>exportProfiles.includes(columnKey(p)))
       await writeTextFile(path,await invoke('gene_mapper',{profiles:selected,full:format==='gm'}))
     }
     else if (format==='csv') await writeTextFile(path,'\ufeff'+lines.map(row => row.map(quote).join(';')).join('\r\n'))
@@ -251,7 +300,7 @@
   async function exportCards() {
     const path = await save({defaultPath:'Карточки-'+cardKind,filters:[{name:'ZIP',extensions:['zip']}]})
     if (!path) return
-    const list=columns.filter(p=>exportProfiles.includes(p.id))
+    const list=columns.filter(p=>exportProfiles.includes(columnKey(p)))
     const bytes=await invoke('export_cards',{profiles:list,kind:cardKind,pop:population})
     await writeFile(path,new Uint8Array(bytes))
     exportDialog=false
@@ -260,6 +309,10 @@
   }
   function keyboard(event) {
     if (draft || settings || help || pending.length || exportDialog || tab==='Локусы' || document.querySelector('dialog[open]')) return
+    if (event.ctrlKey && event.key === 'f' && options.length>=2) {
+      event.preventDefault()
+      show('Сравнение')
+    }
     if (event.ctrlKey && ['s','o','n'].includes(event.key)) {
       event.preventDefault()
       safe(() => event.key === 's' ? saveProject(event.shiftKey) : event.key === 'o' ? addFiles(false) : newProject())
@@ -298,13 +351,13 @@
   {@render tool(Trash2,'Удалить',()=>remove(active),!active)}
   <i></i>
   {@render tool(Table2,'Генотипы',()=>show('Генотипы'))}
-  {@render tool(Columns2,'Сравнение',()=>show('Сравнение'),profiles.length<2)}
+  {@render tool(Columns2,'Сравнение',()=>show('Сравнение'),options.length<2)}
   {@render tool(GitFork,'Родство',()=>show('Родство'),profiles.length<2)}
   {@render tool(Layers,'Смеси',()=>show('Смеси'),!active)}
   <i></i>
   {@render tool(Database,'Локусы',()=>show('Локусы'),!pop)}
   {@render tool(Users,'Эксперты',()=>show('Эксперты'))}
-  {@render tool(Download,'Экспорт',()=>{cardKind='';mapperExport=false;exportProfiles=columns.map(p=>p.id);exportDialog=true}, !report && (!columns.length || !['Генотипы','Сравнение'].includes(tab)))}
+  {@render tool(Download,'Экспорт',()=>{cardKind='';mapperExport=false;exportProfiles=columns.map(columnKey);exportDialog=true}, !report && (!columns.length || !['Генотипы','Сравнение'].includes(tab)))}
 </nav>
 <div class="body">
   {#if sidebar}
@@ -314,19 +367,33 @@
         <div class="search"><Search size={15}/><input placeholder="Найти профиль" bind:value={search}/></div>
         <div class="list">
           {#each filtered as p (p.id)}
-            <button class:chosen={selected===p.id} onclick={()=>choose(p.id)} ondblclick={()=>edit(p)} title={p.name}>
-              <Dna size={16}/><span>{p.name}</span><small>{p.loci.length}</small>
-            </button>
+            <div class="profile-row">
+              <button class:chosen={selected===p.id} onclick={()=>choose(p.id)} ondblclick={()=>edit(p)} title={p.name}>
+                <Dna size={16}/><span>{p.name}</span><small>{p.loci.length}</small>
+              </button>
+              {#if matches[p.id]?.length}
+                <button class="match-count" onclick={()=>openMatches(p)}
+                  title={'Сравнить с профилями базы · ' + matches[p.id].map(m=>experts.find(e=>e.id===m.expert_id)?.name).join(', ')}
+                  aria-label={'Совпадений для ' + p.name + ' — ' + matches[p.id].length}>
+                  <Columns2 size={15}/>{matches[p.id].length}
+                </button>
+              {/if}
+            </div>
           {:else}<p>{search?'Профили не найдены':'В проекте пока нет профилей'}</p>{/each}
         </div>
       </section>
       <section>
         <h3><Library size={17}/> Экспертные профили <span>{experts.length}</span></h3>
         <div class="search"><Search size={15}/><input placeholder="Поиск по базе" bind:value={expertSearch}/></div>
-        {#if active && experts.length}<label><input type="checkbox" bind:checked={onlyMatches}/>Только совпадения</label>{/if}
+        {#if active && experts.length}<label><input type="checkbox" bind:checked={onlyMatches}/>Только совпадения ({activeMatches.size})</label>{/if}
         <div class="list">
           {#each library as p (p.id)}
-            <button onclick={()=>edit(p,true)} title={p.name}><Users size={16}/><span>{p.name}</span><ChevronRight size={14}/></button>
+            {@const match = activeMatches.get(p.id)}
+            <button onclick={()=>edit(p,true)} title={match ? p.name + ' · ' + matchDescription(match) : p.name}>
+              <Users size={16}/><span>{p.name}</span>
+              {#if match}<small>{match.identical}/{match.common}</small>{/if}
+              <ChevronRight size={14}/>
+            </button>
           {:else}<p>{expertSearch || onlyMatches?'Профили не найдены':'База пуста'}</p>{/each}
         </div>
         <button class="add" onclick={()=>edit(null,true)}><Plus size={16}/>Добавить в базу</button>
@@ -362,12 +429,35 @@
         {#if tab==='Генотипы'}<button onclick={()=>safe(()=>saveProject(true))}>Сохранить как…</button>{/if}
       </div>
       {#if tab==='Сравнение'}
-        <div class="choices">{#each profiles as p}<label><input type="checkbox" value={p.id} disabled={compare.length>=4 && !compare.includes(p.id)} bind:group={compare}/>{p.name}</label>{/each}
-          <label><input type="checkbox" bind:checked={colorShared}/>Выделять совпадения</label>
+        <div class="compare-selectors">
+          {#each [0,1,2,3] as index}
+            <select aria-label={'Профиль ' + (index+1)} value={compare[index] ?? ''} disabled={index>compare.length}
+              onchange={event=>changeComparison(index,event.currentTarget.value)}>
+              <option value="">Выберите профиль</option>
+              {#each options as item}
+                <option value={item.key} disabled={compare.includes(item.key) && compare[index]!==item.key}>
+                  {item.profile.name}{item.expert ? ' · База' : ' · Проект'}
+                </option>
+              {/each}
+            </select>
+          {/each}
+        </div>
+        <div class="choices">
+          <label><input type="checkbox" bind:checked={colorShared}/>{colorShared?'Выделены совпадения':'Выделены отличия'}</label>
+          <label><input type="checkbox" bind:checked={onlyDifferences} disabled={columns.length<2}/>Только различия</label>
+          <div class="fill"></div>
+          <small>{matrix.length} локусов</small>
         </div>
       {/if}
       <div class="scroll"><table>
-        <thead><tr><th>Локус</th>{#each columns as p}<th class:focus={selected===p.id}><button onclick={()=>edit(p)}>{p.name}</button></th>{/each}</tr></thead>
+        <thead><tr><th>Локус</th>{#each columns as p}
+          {@const expert=experts.includes(p)}
+          {@const match=expert && compare.includes('project:'+selected) ? activeMatches.get(p.id) : null}
+          <th class:focus={!expert && selected===p.id}>
+            <button onclick={()=>edit(p,expert)}>{p.name}</button>
+            {#if match}<small class="match-detail">{matchDescription(match)}</small>{/if}
+          </th>
+        {/each}</tr></thead>
         <tbody>
         {#each matrix as name}
           {@const values=columns.map(p=>locus(p,name)?.alleles)}
@@ -377,7 +467,7 @@
                 {#each a ?? [] as allele, j}
                   {#if j} · {/if}
                   {@const shared=values.filter(v=>v?.includes(allele)).length>1}
-                  <span class:match={tab==='Сравнение' && shared && colorShared} class:diff={tab==='Сравнение' && !shared && !colorShared}>{allele}</span>
+                  <span class:match={tab==='Сравнение' && shared && colorShared} class:diff={tab==='Сравнение' && columns.length>1 && !shared && !colorShared}>{allele}</span>
                 {:else}—{/each}
               </td>
             {/each}
@@ -394,7 +484,7 @@
         <button onclick={()=>edit(null,true)}><Plus size={16}/>Добавить</button>
         <button disabled={!active} onclick={()=>safe(()=>invoke('store_expert',{profile:{...active,kind:1}}).then(async()=>experts=await invoke('library')))}>Сохранить выбранный профиль</button></div>
       <div class="scroll"><table><thead><tr><th>Название</th><th>Тип</th><th>Локусы</th><th>Действия</th></tr></thead>
-      <tbody>{#each experts as p}<tr><th>{p.name}</th><td>{({1:'Экспертный',2:'Контрольный',3:'Профиль'})[p.kind] ?? '—'}</td><td>{p.loci.length}</td><td class="actions">
+      <tbody>{#each library as p}<tr><th>{p.name}</th><td>{({1:'Экспертный',2:'Контрольный',3:'Профиль'})[p.kind] ?? '—'}</td><td>{p.loci.length}</td><td class="actions">
         <button onclick={()=>copyExpert(p)}><ArrowRight size={15}/>В проект</button>
         <button onclick={()=>edit(p,true)}>Изменить</button>
         <button onclick={()=>safe(()=>remove(p,true))}>Удалить</button>
@@ -419,12 +509,12 @@
         <label>Тип <select bind:value={cardKind}><option>ИКЛ</option><option>ДНК</option><option>ИК2</option></select></label>
       {/if}
       <div class="actions">
-        <button onclick={()=>exportProfiles=columns.map(p=>p.id)}>Все</button>
+        <button onclick={()=>exportProfiles=columns.map(columnKey)}>Все</button>
         <button onclick={()=>exportProfiles=[]}>Снять выбор</button>
       </div>
       <div class="scroll">
         {#each columns as p}
-          <label class="selection"><input type="checkbox" value={p.id} bind:group={exportProfiles}/>{p.name}</label>
+          <label class="selection"><input type="checkbox" value={columnKey(p)} bind:group={exportProfiles}/>{p.name}</label>
         {/each}
       </div>
       {#if mapperExport}
@@ -457,7 +547,7 @@
     {#if help}
       <p>Откройте проект .mgc или импортируйте таблицу TXT / CSV со столбцами Sample Name, Marker и Allele 1, Allele 2 …</p>
       <p>Двойной щелчок по профилю открывает редактор. Для анализа выберите «Родство» или «Смеси» и назначьте участников.</p>
-      <p>Ctrl+O — открыть, Ctrl+S — сохранить, Ctrl+Shift+S — сохранить как, Ctrl+N — новый проект.</p>
+      <p>Ctrl+O — открыть, Ctrl+S — сохранить, Ctrl+Shift+S — сохранить как, Ctrl+N — новый проект, Ctrl+F — сравнить профили.</p>
     {:else}
       <div class="actions">
         <button class:primary={!administration && !templates} onclick={()=>{administration=false;templates=false}}>Расчёты</button>

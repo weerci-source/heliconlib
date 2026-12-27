@@ -2,6 +2,7 @@ mod access;
 mod backup;
 mod calc;
 mod cards;
+mod comparison;
 mod files;
 mod legacy;
 mod library;
@@ -92,6 +93,7 @@ fn main() {
             legacy::inspect_legacy,
             legacy::import_legacy,
             get_catalog,
+            comparison::find_matches,
             files::parse_profiles,
             preview_loci,
             save_project,

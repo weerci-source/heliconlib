@@ -40,6 +40,10 @@ h3 span{margin-left:auto;color:#597486;font-weight:400;font-variant-numeric:tabu
 .list button{width:100%;gap:8px;justify-content:flex-start;border:0;text-align:left;padding:9px 7px}
 .list button span{overflow:hidden;text-overflow:ellipsis;flex:1}
 .list button.chosen{background:#d9f2f0;color:#00686d;box-shadow:inset 3px 0 var(--accent)}
+.profile-row{display:flex;align-items:center}
+.profile-row button:first-child{min-width:0;flex:1}
+.profile-row .match-count{width:auto;color:#00686d;background:#e2f5e9;font-size:12px;padding:5px 7px;gap:4px}
+.profile-row .match-count:hover{background:#bce9dd}
 small{color:#557384;font-size:12px}
 p{color:#587182;line-height:1.55}
 .list p{font-size:13px;margin:12px 6px}
@@ -59,6 +63,8 @@ h1{font-size:25px;letter-spacing:-.4px;margin:22px 0 0}
 .subbar{gap:16px}
 .subbar strong{color:#185367}
 .choices{gap:14px}
+.compare-selectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 16px 0;background:white}
+.match-detail{display:block;font-weight:400;margin-top:5px;max-width:230px;white-space:normal;line-height:1.35}
 .scroll{overflow:auto;flex:1;background:white}
 table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;letter-spacing:.1px;font-variant-numeric:tabular-nums}
 th,td{padding:10px 13px;border-right:1px solid #e3eaef;border-bottom:1px solid #e3eaef;white-space:nowrap;text-align:left;min-width:105px}
