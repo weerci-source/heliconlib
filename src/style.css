@@ -86,12 +86,19 @@ footer b{width:1px;height:14px;background:#c1d0d8;margin:0 3px}
 .dialog label input:not([type=checkbox]){flex:1}
 .dialog .actions{justify-content:flex-end}
 .dialog .scroll{border:1px solid var(--line)}
+dialog.dialog{border:none;margin:auto;color:inherit;width:min(910px,90vw)}
+dialog.dialog::backdrop{background:#12303e66}
 .editor{height:80vh}
 .editor td{padding:4px 8px}
 .editor td input{width:100%}
-.compact{width:min(450px,90vw)}
+.compact{width:min(450px,90vw);overflow:auto}
 .compact p{margin:0}
 .compact input[type=number]{max-width:80px}
 .selection{padding:9px 5px;border-bottom:1px solid var(--line)}
+.selection small{display:block;color:#547183;margin-top:3px;overflow-wrap:anywhere}
+.import-dialog{width:min(920px,90vw)}
+.import-dialog p{margin:0}
+.import-dialog select{width:100%;max-width:52vw}
+.import-dialog td{white-space:normal;overflow-wrap:anywhere}
 .calculation select{width:100%}
 .editor .actions input[type=number]{width:100px}

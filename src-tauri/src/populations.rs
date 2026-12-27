@@ -46,29 +46,36 @@ fn validate(pop: &Population) -> Result<()> {
 #[tauri::command]
 pub fn save_catalog(
     app: AppHandle,
+    session: State<crate::access::Session>,
     data: State<Catalog>,
     populations: Vec<Population>,
 ) -> Result<()> {
+    validate_catalog(&populations)?;
+    let json = serde_json::to_string(&populations).map_err(|e| e.to_string())?;
+    let mut lock = data.write().map_err(|e| e.to_string())?;
+    let db = database(&app)?;
+    session.require(&db, crate::access::Role::Moderator)?;
+    db.execute(
+        "INSERT OR REPLACE INTO preferences VALUES ('catalog',?)",
+        [json],
+    )
+    .map_err(|e| e.to_string())?;
+    *lock = populations;
+    Ok(())
+}
+
+pub fn validate_catalog(populations: &[Population]) -> Result<()> {
     if populations.is_empty() {
         return Err("Сохраните хотя бы одну популяцию".into());
     }
     let mut ids = HashSet::new();
     let mut names = HashSet::new();
-    for p in &populations {
+    for p in populations {
         validate(p)?;
         if !ids.insert(p.id) || !names.insert(p.name.trim().to_lowercase()) {
             return Err("Популяция уже существует".into());
         }
     }
-    let json = serde_json::to_string(&populations).map_err(|e| e.to_string())?;
-    let mut lock = data.write().map_err(|e| e.to_string())?;
-    database(&app)?
-        .execute(
-            "INSERT OR REPLACE INTO preferences VALUES ('catalog',?)",
-            [json],
-        )
-        .map_err(|e| e.to_string())?;
-    *lock = populations;
     Ok(())
 }
 

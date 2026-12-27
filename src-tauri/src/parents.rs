@@ -256,6 +256,18 @@ pub fn calculate(
         genotypes.push(genotype);
     }
     let (children, parents) = genotypes.split_at(count);
+    if method == Method::CCCA {
+        let alleles = union(&genotypes);
+        let homozygous = genotypes.iter().filter(|g| g.len() == 1).count();
+        if alleles.len() > 4 || (alleles.len() == 4 && homozygous != 0) {
+            return Err("Слишком много разных аллелей для указанных генотипов".into());
+        }
+        if alleles.len() == 4 && children.contains(&parents[0]) {
+            return Err(
+                "При четырёх разных аллелях генотип родителя совпадает с генотипом ребёнка".into(),
+            );
+        }
+    }
     let mut distinct = children.to_vec();
     distinct.sort_unstable();
     distinct.dedup();
@@ -315,18 +327,49 @@ mod tests {
     use crate::{files::parse_profiles, model::catalog};
 
     #[test]
+    fn three_children_incompatible_genotypes() {
+        let mut pop = catalog().unwrap().remove(0);
+        pop.loci.retain(|m| m.enabled && m.alleles.len() >= 5);
+        pop.loci.truncate(1);
+        let marker = &pop.loci[0];
+        let alleles = marker.alleles.keys().take(5).collect::<Vec<_>>();
+        let calculate = |genotypes: [&[usize]; 4]| {
+            let profiles = genotypes
+                .iter()
+                .enumerate()
+                .map(|(i, genotype)| crate::model::Profile {
+                    id: i.to_string(),
+                    name: i.to_string(),
+                    kind: 3,
+                    loci: vec![Locus {
+                        name: marker.name.clone(),
+                        alleles: genotype.iter().map(|&a| alleles[a].clone()).collect(),
+                        run: String::new(),
+                        panel: String::new(),
+                    }],
+                })
+                .collect::<Vec<_>>();
+            super::super::calculate(&pop, &profiles, Method::CCCA, false, true, 2)
+        };
+        assert!(calculate([&[0, 1], &[0, 2], &[0, 3], &[0, 4]]).is_err());
+        assert!(calculate([&[0], &[0, 1], &[0, 2], &[0, 3]]).is_err());
+        assert!(calculate([&[0, 1], &[0, 2], &[1, 3], &[0, 1]]).is_err());
+        assert!(calculate([&[0, 1], &[0, 2], &[1, 3], &[0, 3]]).is_ok());
+    }
+
+    #[test]
     fn original_parent_cases() {
         let catalog = catalog().unwrap();
         let pop = &catalog[0];
         let first = parse_profiles(
             include_bytes!(
-                "../../LiteGLTests/Relative/1-2-3_детей_и_1_предполагаемый_родитель.mgc"
+                "../tests/fixtures/Relative/1-2-3_детей_и_1_предполагаемый_родитель.mgc"
             )
             .to_vec(),
         )
         .unwrap();
-        let second = parse_profiles(include_bytes!("../../LiteGLTests/Relative/Двое детей, один известный и один предпалогаемый родитель.mgc").to_vec()).unwrap();
-        let third = parse_profiles(include_bytes!("../../LiteGLTests/Relative/Трое детей один известный и один предполагаемый родитель.mgc").to_vec()).unwrap();
+        let second = parse_profiles(include_bytes!("../tests/fixtures/Relative/Двое детей, один известный и один предпалогаемый родитель.mgc").to_vec()).unwrap();
+        let third = parse_profiles(include_bytes!("../tests/fixtures/Relative/Трое детей один известный и один предполагаемый родитель.mgc").to_vec()).unwrap();
         for (method, source, order, p, lr) in [
             (
                 Method::CCA,
@@ -359,6 +402,13 @@ mod tests {
                 if let Some(expected) = lr {
                     let result = super::super::calculate(pop, &profiles, method, true, true, 2)
                         .unwrap_or_else(|e| panic!("{method:?}: {e}"));
+                    let (direct, reverse) = if method == Method::CCA {
+                        (1.794e-44, 1.294e-78)
+                    } else {
+                        (1.984e-38, 1.385e-70)
+                    };
+                    assert!((result.direct / direct - 1.).abs() < 0.0005);
+                    assert!((result.reverse / reverse - 1.).abs() < 0.0005);
                     assert!(
                         (result.lr / expected - 1.).abs() < 0.0005,
                         "{method:?}: {} != {expected}",

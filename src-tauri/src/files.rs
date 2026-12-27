@@ -4,6 +4,8 @@ use quick_xml::{
     Writer,
 };
 use roxmltree::Node;
+use serde::Serialize;
+use std::collections::BTreeMap;
 use uuid::Uuid;
 
 fn child<'a, 'b>(node: Node<'a, 'b>, name: &str) -> Option<Node<'a, 'b>> {
@@ -159,10 +161,11 @@ fn parse_table(text: &str) -> Result<Vec<Profile>> {
             .iter_mut()
             .find(|l| l.name.eq_ignore_ascii_case(&locus))
         {
-            for value in values {
-                if !existing.alleles.contains(&value) {
-                    existing.alleles.push(value)
-                }
+            if !same_genotype(&existing.alleles, &values) {
+                return Err(format!(
+                    "{} / {locus}: разные генотипы в одном файле. Разделите измерения по файлам.",
+                    profile.name
+                ));
             }
         } else {
             profile.loci.push(Locus {
@@ -174,6 +177,62 @@ fn parse_table(text: &str) -> Result<Vec<Profile>> {
         }
     }
     Ok(profiles)
+}
+
+fn same_genotype(first: &[String], second: &[String]) -> bool {
+    first.len() == second.len() && first.iter().all(|a| second.contains(a))
+}
+
+#[derive(Serialize)]
+pub struct LocusPreview {
+    name: String,
+    existing: Option<Locus>,
+    choices: Vec<Locus>,
+}
+
+pub fn preview_loci(
+    pop: &Population,
+    current: &[Locus],
+    sources: &[Profile],
+) -> Result<Vec<LocusPreview>> {
+    let canonical = |name: &str| {
+        pop.marker(name)
+            .map_or_else(|| name.to_owned(), |m| m.name.clone())
+    };
+    let mut filled = BTreeMap::new();
+    for locus in current.iter().filter(|l| !l.alleles.is_empty()) {
+        let name = canonical(&locus.name);
+        if filled.insert(name.to_lowercase(), locus).is_some() {
+            return Err(format!("В профиле повторяется локус {name}"));
+        }
+    }
+    let mut groups = BTreeMap::new();
+    for profile in sources {
+        profile.validate()?;
+        for locus in profile.loci.iter().filter(|l| !l.alleles.is_empty()) {
+            let name = canonical(&locus.name);
+            let key = name.to_lowercase();
+            let group = groups.entry(key.clone()).or_insert_with(|| LocusPreview {
+                name: name.clone(),
+                existing: filled.get(&key).map(|l| (*l).clone()),
+                choices: Vec::new(),
+            });
+            if !group
+                .choices
+                .iter()
+                .any(|other| same_genotype(&other.alleles, &locus.alleles))
+            {
+                group.choices.push(Locus {
+                    name,
+                    ..locus.clone()
+                });
+            }
+        }
+    }
+    if groups.is_empty() {
+        return Err("В выбранных профилях нет заполненных локусов".into());
+    }
+    Ok(groups.into_values().collect())
 }
 
 #[tauri::command]
@@ -264,4 +323,117 @@ pub fn project_xml(profiles: &[Profile], population: &Population, name: &str) ->
     tag!("Profiles", false);
     tag!("ProfileStore", false);
     String::from_utf8(xml.into_inner()).map_err(|e| e.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn preview_multiple_panels() {
+        let mut pop = catalog().unwrap().remove(0);
+        let sources = [
+            include_bytes!("../../doc/Для калькулятора/Несколько наборов для одних и тех же следов/GF Genotypes Table.txt").as_slice(),
+            include_bytes!("../../doc/Для калькулятора/Несколько наборов для одних и тех же следов/HD Genotypes Table.txt").as_slice(),
+            include_bytes!("../../doc/Для калькулятора/Несколько наборов для одних и тех же следов/CS7 Genotypes Table.txt").as_slice(),
+        ].map(|bytes| parse_profiles(bytes.to_vec()).unwrap().into_iter()
+            .find(|p| p.name == "Pos_K").unwrap());
+        let preview = preview_loci(&pop, &[], &sources).unwrap();
+        assert_eq!(preview.len(), 41);
+        let conflicts = preview
+            .iter()
+            .filter(|row| row.choices.len() > 1)
+            .map(|row| row.name.as_str())
+            .collect::<Vec<_>>();
+        assert_eq!(conflicts, ["D12S391", "D18S51", "SE33"]);
+        let marker = pop.loci.iter_mut().find(|m| m.name == "D12S391").unwrap();
+        marker.aliases.push("Alias".into());
+        let mut existing = preview
+            .iter()
+            .find(|row| row.name == "D12S391")
+            .unwrap()
+            .choices[1]
+            .clone();
+        existing.name = "Alias".into();
+        let preview = preview_loci(&pop, std::slice::from_ref(&existing), &sources).unwrap();
+        let row = preview.iter().find(|row| row.name == "D12S391").unwrap();
+        assert_eq!(row.existing.as_ref(), Some(&existing));
+        let mut merged = sources[0].clone();
+        merged.loci = preview
+            .into_iter()
+            .map(|row| row.existing.unwrap_or_else(|| row.choices[0].clone()))
+            .collect();
+        let xml = project_xml(&[merged.clone()], &pop, "Проверка").unwrap();
+        let loaded = parse_profiles(xml.into_bytes()).unwrap().remove(0);
+        let saved = loaded.locus("D12S391").unwrap();
+        assert_eq!(saved.alleles, existing.alleles);
+        assert_eq!(saved.panel, existing.panel);
+        assert_eq!(saved.run, existing.run);
+        assert_eq!(loaded.loci.len(), 41);
+        assert!(loaded
+            .loci
+            .iter()
+            .all(|l| !l.panel.is_empty() && !l.run.is_empty()));
+    }
+
+    #[test]
+    fn marker_reports_and_repeated_samples() {
+        let files = [
+            (
+                include_bytes!("../../doc/gmaker/Пробеги из GeneMarker HID/Fusion_04.05.txt")
+                    .as_slice(),
+                26,
+                624,
+            ),
+            (
+                include_bytes!("../../doc/gmaker/Пробеги из GeneMarker HID/Fusion_21.05.txt")
+                    .as_slice(),
+                11,
+                264,
+            ),
+            (
+                include_bytes!(
+                    "../../doc/gmaker/Пробеги из GeneMarker HID/412-CS7_AlleleReport.txt"
+                )
+                .as_slice(),
+                2,
+                14,
+            ),
+        ];
+        let csv = [
+            include_bytes!("../../doc/gmaker/Пробеги из GeneMarker HID/Fusion_04.05.csv")
+                .as_slice(),
+            include_bytes!("../../doc/gmaker/Пробеги из GeneMarker HID/Fusion_21.05.csv")
+                .as_slice(),
+            include_bytes!("../../doc/gmaker/Пробеги из GeneMarker HID/412-CS7_AlleleReport.csv")
+                .as_slice(),
+        ];
+        for ((txt, count, loci), csv) in files.into_iter().zip(csv) {
+            let a = parse_profiles(txt.to_vec()).unwrap();
+            let b = parse_profiles(csv.to_vec()).unwrap();
+            assert_eq!(a.len(), count);
+            assert_eq!(b.len(), count);
+            assert_eq!(a.iter().map(|p| p.loci.len()).sum::<usize>(), loci);
+            for (p, q) in a.iter().zip(b) {
+                assert_eq!(p.name, q.name);
+                assert_eq!(p.loci, q.loci);
+                assert!(p.loci.iter().all(|l| !l.panel.is_empty()));
+            }
+        }
+        let repeated = parse_profiles(
+            include_bytes!("../../doc/Для калькулятора/GE-329 Genotypes Table.txt").to_vec(),
+        )
+        .unwrap();
+        assert_eq!(repeated.len(), 32);
+        assert_eq!(repeated.iter().map(|p| p.loci.len()).sum::<usize>(), 856);
+    }
+
+    #[test]
+    fn repeated_markers_do_not_create_mixtures() {
+        let table =
+            "Sample Name\tMarker\tAllele 1\tAllele 2\nA\tD12S391\t18\t19\nA\tD12S391\t19\t18\n";
+        assert_eq!(parse_table(table).unwrap()[0].loci.len(), 1);
+        let conflict = format!("{table}A\tD12S391\t18\t24\n");
+        assert!(parse_table(&conflict).is_err());
+    }
 }

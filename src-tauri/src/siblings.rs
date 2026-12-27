@@ -199,9 +199,9 @@ mod tests {
     fn sibling_fixtures() {
         let populations = catalog().unwrap();
         let pop = &populations[0];
-        let mut cas = parse_profiles(include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_брат_сестра_.mgc").to_vec()).unwrap();
+        let mut cas = parse_profiles(include_bytes!("../tests/fixtures/Relative/Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_брат_сестра_.mgc").to_vec()).unwrap();
         cas.swap(0, 2);
-        let mut css = parse_profiles(include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо_и_два_предполагаемых_брата__сестры__.mgc").to_vec()).unwrap();
+        let mut css = parse_profiles(include_bytes!("../tests/fixtures/Relative/Проект_для_GL__проверяемое_лицо_и_два_предполагаемых_брата__сестры__.mgc").to_vec()).unwrap();
         for (method, profiles, expected) in [
             (Method::CAS, &cas, [6.287e-23, 3.787e-58, 1.660e35]),
             (Method::CSS, &css, [3.969e-9, 4.288e-22, 9.257e12]),

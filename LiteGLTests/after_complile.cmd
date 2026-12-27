@@ -1,6 +1,0 @@
-copy /Y "C:\temp\helicon\dbsql\ld" "C:\temp\helicon\LiteGLTests\bin\Debug\ld"
-copy /Y "C:\temp\helicon\dbsql\ld" "C:\temp\helicon\LiteGLTests\bin\no_access\ld"
-copy /Y "C:\temp\helicon\dbsql\nulversion" "C:\temp\helicon\LiteGLTests\bin\Debug\nulversion"
-copy /Y "C:\temp\helicon\dbsql\nulversion" "C:\temp\helicon\LiteGLTests\bin\no_access\nulversion"
-copy /Y "C:\temp\helicon\dbsql\firstversion" "C:\temp\helicon\LiteGLTests\bin\Debug\firstversion"
-copy /Y "C:\temp\helicon\dbsql\firstversion" "C:\temp\helicon\LiteGLTests\bin\no_access\firstversion"

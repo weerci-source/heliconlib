@@ -216,11 +216,11 @@ mod tests {
 
     #[test]
     fn grandparent_lr() {
-        let cag = include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель_и_предполагаемый_дедушка___бабушка_.mgc");
+        let cag = include_bytes!("../tests/fixtures/Relative/Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель_и_предполагаемый_дедушка___бабушка_.mgc");
         check(Method::CAG, cag, &[0, 1, 2], 4.584e-4, 2.777e-17);
         check(Method::CAG, cag, &[0, 2, 1], 5.925e-4, 2.777e-17);
-        check(Method::CAGG, include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_дедушка_и_предполагаемая_бабушка_.mgc"), &[0,1,2,3], 5.273e-2, 2.777e-17);
-        let cgg = include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc");
+        check(Method::CAGG, include_bytes!("../tests/fixtures/Relative/Проект_для_GL__проверяемое_лицо__один_предполагаемый_родитель__предполагаемый_дедушка_и_предполагаемая_бабушка_.mgc"), &[0,1,2,3], 5.273e-2, 2.777e-17);
+        let cgg = include_bytes!("../tests/fixtures/Relative/Проект_для_GL__проверяемое_лицо__предполагаемый_дедушка_и_предполагаемая_бабушка.mgc");
         check(Method::CGG, cgg, &[0, 2, 1], 2.790e-14, 1.693e-23);
         check(Method::CGG, cgg, &[0, 1, 2], 2.790e-14, 1.693e-23);
     }
@@ -229,11 +229,11 @@ mod tests {
     fn tested_parent() {
         check(
             Method::CGV,
-            include_bytes!("../../LiteGLTests/Relative/Дочь_бабушка_мама_папа.mgc"),
+            include_bytes!("../tests/fixtures/Relative/Дочь_бабушка_мама_папа.mgc"),
             &[1, 3, 0],
             8.446e-6,
             1.,
         );
-        check(Method::CKGV, include_bytes!("../../LiteGLTests/Relative/Проект_для_GL__проверяемое_лицо__известный_родитель__дедушка__бабушка__и_предполагаемый_родитель__.mgc"), &[0,1,2,3], 3.907e-21, 1.);
+        check(Method::CKGV, include_bytes!("../tests/fixtures/Relative/Проект_для_GL__проверяемое_лицо__известный_родитель__дедушка__бабушка__и_предполагаемый_родитель__.mgc"), &[0,1,2,3], 3.907e-21, 1.);
     }
 }

@@ -21,14 +21,14 @@ pub struct Locus {
     pub panel: String,
 }
 
-#[derive(Serialize, Deserialize, Clone)]
+#[derive(Serialize, Deserialize, Clone, PartialEq)]
 pub struct Population {
     pub id: i32,
     pub name: String,
     pub loci: Vec<Marker>,
 }
 
-#[derive(Serialize, Deserialize, Clone)]
+#[derive(Serialize, Deserialize, Clone, PartialEq)]
 pub struct Marker {
     #[serde(default)]
     pub aliases: Vec<String>,
@@ -41,22 +41,29 @@ pub struct Marker {
     pub alleles: BTreeMap<String, Frequency>,
 }
 
-#[derive(Serialize, Deserialize, Clone)]
+#[derive(Serialize, Deserialize, Clone, PartialEq)]
 pub struct Frequency {
     pub id: i32,
     pub value: f64,
 }
 
 pub fn catalog() -> Result<Vec<Population>> {
-    let mut file = tempfile::NamedTempFile::new().map_err(|e| e.to_string())?;
-    file.write_all(include_bytes!("../../dbsql/ld"))
-        .map_err(|e| e.to_string())?;
-    let db = Connection::open_with_flags(file.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)
-        .map_err(|e| e.to_string())?;
+    let db = source_database()?;
     read_catalog(&db).map_err(|e| e.to_string())
 }
 
-fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
+pub fn source_database() -> Result<Connection> {
+    open_snapshot(include_bytes!("../data/catalog.sqlite"))
+}
+
+pub fn open_snapshot(bytes: &[u8]) -> Result<Connection> {
+    let mut file = tempfile::NamedTempFile::new().map_err(|e| e.to_string())?;
+    file.write_all(bytes).map_err(|e| e.to_string())?;
+    Connection::open_with_flags(file.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)
+        .map_err(|e| e.to_string())
+}
+
+pub fn read_catalog(db: &Connection) -> rusqlite::Result<Vec<Population>> {
     let average: f64 = db.query_row(
         "SELECT avg(mutant) FROM pop_locus WHERE mutant != 1",
         [],
@@ -118,6 +125,14 @@ impl Population {
             m.name.eq_ignore_ascii_case(name)
                 || m.aliases.iter().any(|a| a.eq_ignore_ascii_case(name))
         })
+    }
+}
+
+impl Marker {
+    pub fn in_profile<'a>(&self, profile: &'a Profile) -> Option<&'a Locus> {
+        profile
+            .locus(&self.name)
+            .or_else(|| self.aliases.iter().find_map(|name| profile.locus(name)))
     }
 }
 
